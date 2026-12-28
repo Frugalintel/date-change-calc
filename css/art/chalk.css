@@ -1,0 +1,969 @@
+/* SIDEWALK CHALK
+   Three slabs of pavement seen from above, with a lawn along the top. What you type is drawn on the left slab, the date
+   on the middle one and the message on the right one. The days are a hopscotch court that runs over both left slabs.
+   Everything drawn is a picture of chalk with see-through gaps, so the same pictures can lie anywhere on the ground.
+   What can be pressed is an object: a stick of chalk, a sponge, a pebble. js/art/chalk.js draws the letters of the date
+   and lays out the court. Without it the date is plain text and the days are a plain row of squares. */
+
+/* ==========================================================================
+   COLORS. The pictures and chalk colors of each color setting: shade, golden hour, after rain, streetlight.
+   ========================================================================== */
+[data-theme="artbox"][data-art="chalk"] {
+    --p-ground: url("../../images/art/chalk/shade/ground.webp?v=2.3.0");
+    --p-joint: url("../../images/art/chalk/shade/joint.webp?v=2.3.0");
+    --p-gap: url("../../images/art/chalk/shade/gap.webp?v=2.3.0");
+    --p-grass: url("../../images/art/chalk/shade/grass.webp?v=2.3.0");
+    --p-tufts: url("../../images/art/chalk/shade/tufts.webp?v=2.3.0");
+    --p-things: url("../../images/art/chalk/shade/things.webp?v=2.3.0");
+    --p-drawn: url("../../images/art/chalk/shade/drawn.webp?v=2.3.0");
+    --p-big: url("../../images/art/chalk/shade/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/chalk/shade/letters-small.webp?v=2.3.0");
+    --p-box: url("../../images/art/chalk/shade/box.webp?v=2.3.0");
+    --p-box-on: url("../../images/art/chalk/shade/box-on.webp?v=2.3.0");
+    --p-blank: url("../../images/art/chalk/shade/blank.webp?v=2.3.0");
+    --p-sway: url("../../images/art/chalk/shade/sway.webp?v=2.3.0");
+    --p-message: url("../../images/art/chalk/shade/message.webp?v=2.3.0");
+    --p-light-top: url("../../images/art/chalk/shade/light-top.webp?v=2.3.0");
+    --p-light-mid: url("../../images/art/chalk/shade/light-mid.webp?v=2.3.0");
+    --p-light-keys: url("../../images/art/chalk/shade/light-keys.webp?v=2.3.0");
+    --p-light-copy: url("../../images/art/chalk/shade/light-copy.webp?v=2.3.0");
+    --p-rim-white: url("../../images/art/chalk/shade/rim-white.webp?v=2.3.0"); --p-copy-white: url("../../images/art/chalk/shade/copy-white.webp?v=2.3.0");
+    --p-rim-pink: url("../../images/art/chalk/shade/rim-pink.webp?v=2.3.0"); --p-copy-pink: url("../../images/art/chalk/shade/copy-pink.webp?v=2.3.0");
+    --p-rim-orange: url("../../images/art/chalk/shade/rim-orange.webp?v=2.3.0"); --p-copy-orange: url("../../images/art/chalk/shade/copy-orange.webp?v=2.3.0");
+    --p-rim-green: url("../../images/art/chalk/shade/rim-green.webp?v=2.3.0"); --p-copy-green: url("../../images/art/chalk/shade/copy-green.webp?v=2.3.0");
+    --p-rim-blue: url("../../images/art/chalk/shade/rim-blue.webp?v=2.3.0"); --p-copy-blue: url("../../images/art/chalk/shade/copy-blue.webp?v=2.3.0");
+    --p-rim-violet: url("../../images/art/chalk/shade/rim-violet.webp?v=2.3.0"); --p-copy-violet: url("../../images/art/chalk/shade/copy-violet.webp?v=2.3.0");
+    --p-copy-off: url("../../images/art/chalk/shade/copy-off.webp?v=2.3.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --ground: #595c61; --chalk: #fdfaf0; --date: #ffdc52; --yellow: #ffdc52; --pink: #ff8fb8; --orange: #ffa75c; --green: #9fdc7c; --blue: #7db9f0; --violet: #c8a2f0; --sponge: #e6cf96; --paper: #fdfaf0; --wrong: #ff9a86; --mark: #ffe06a; --off-stick: #aeb1b4; --sheet-color: #fdfaf0; --on-message: #26222b; --on-mark: #26222b; --day-off: #d9dfea;
+}
+[data-theme="artbox"][data-art="chalk"][data-color="golden"] {
+    --p-ground: url("../../images/art/chalk/golden/ground.webp?v=2.3.0");
+    --p-joint: url("../../images/art/chalk/golden/joint.webp?v=2.3.0");
+    --p-gap: url("../../images/art/chalk/golden/gap.webp?v=2.3.0");
+    --p-grass: url("../../images/art/chalk/golden/grass.webp?v=2.3.0");
+    --p-tufts: url("../../images/art/chalk/golden/tufts.webp?v=2.3.0");
+    --p-things: url("../../images/art/chalk/golden/things.webp?v=2.3.0");
+    --p-drawn: url("../../images/art/chalk/golden/drawn.webp?v=2.3.0");
+    --p-big: url("../../images/art/chalk/golden/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/chalk/golden/letters-small.webp?v=2.3.0");
+    --p-box: url("../../images/art/chalk/golden/box.webp?v=2.3.0");
+    --p-box-on: url("../../images/art/chalk/golden/box-on.webp?v=2.3.0");
+    --p-blank: url("../../images/art/chalk/golden/blank.webp?v=2.3.0");
+    --p-sway: url("../../images/art/chalk/golden/sway.webp?v=2.3.0");
+    --p-message: url("../../images/art/chalk/golden/message.webp?v=2.3.0");
+    --p-light-top: url("../../images/art/chalk/golden/light-top.webp?v=2.3.0");
+    --p-light-mid: url("../../images/art/chalk/golden/light-mid.webp?v=2.3.0");
+    --p-light-keys: url("../../images/art/chalk/golden/light-keys.webp?v=2.3.0");
+    --p-light-copy: url("../../images/art/chalk/golden/light-copy.webp?v=2.3.0");
+    --p-rim-white: url("../../images/art/chalk/golden/rim-white.webp?v=2.3.0"); --p-copy-white: url("../../images/art/chalk/golden/copy-white.webp?v=2.3.0");
+    --p-rim-pink: url("../../images/art/chalk/golden/rim-pink.webp?v=2.3.0"); --p-copy-pink: url("../../images/art/chalk/golden/copy-pink.webp?v=2.3.0");
+    --p-rim-orange: url("../../images/art/chalk/golden/rim-orange.webp?v=2.3.0"); --p-copy-orange: url("../../images/art/chalk/golden/copy-orange.webp?v=2.3.0");
+    --p-rim-green: url("../../images/art/chalk/golden/rim-green.webp?v=2.3.0"); --p-copy-green: url("../../images/art/chalk/golden/copy-green.webp?v=2.3.0");
+    --p-rim-blue: url("../../images/art/chalk/golden/rim-blue.webp?v=2.3.0"); --p-copy-blue: url("../../images/art/chalk/golden/copy-blue.webp?v=2.3.0");
+    --p-rim-violet: url("../../images/art/chalk/golden/rim-violet.webp?v=2.3.0"); --p-copy-violet: url("../../images/art/chalk/golden/copy-violet.webp?v=2.3.0");
+    --p-copy-off: url("../../images/art/chalk/golden/copy-off.webp?v=2.3.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --ground: #50474a; --chalk: #fff3df; --date: #ffc597; --yellow: #ffd35a; --pink: #ff96a4; --orange: #ffa464; --green: #b9d777; --blue: #8fc0e8; --violet: #dba9dc; --sponge: #e3bf86; --paper: #fff3df; --wrong: #ffa08a; --mark: #ffd06e; --off-stick: #b8a898; --sheet-color: #fff3df; --on-message: #2b2024; --on-mark: #2b2024; --day-off: #efd9c4;
+}
+[data-theme="artbox"][data-art="chalk"][data-color="rain"] {
+    --p-ground: url("../../images/art/chalk/rain/ground.webp?v=2.3.0");
+    --p-joint: url("../../images/art/chalk/rain/joint.webp?v=2.3.0");
+    --p-gap: url("../../images/art/chalk/rain/gap.webp?v=2.3.0");
+    --p-grass: url("../../images/art/chalk/rain/grass.webp?v=2.3.0");
+    --p-tufts: url("../../images/art/chalk/rain/tufts.webp?v=2.3.0");
+    --p-things: url("../../images/art/chalk/rain/things.webp?v=2.3.0");
+    --p-drawn: url("../../images/art/chalk/rain/drawn.webp?v=2.3.0");
+    --p-big: url("../../images/art/chalk/rain/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/chalk/rain/letters-small.webp?v=2.3.0");
+    --p-box: url("../../images/art/chalk/rain/box.webp?v=2.3.0");
+    --p-box-on: url("../../images/art/chalk/rain/box-on.webp?v=2.3.0");
+    --p-blank: url("../../images/art/chalk/rain/blank.webp?v=2.3.0");
+    --p-sway: url("../../images/art/chalk/rain/sway.webp?v=2.3.0");
+    --p-message: url("../../images/art/chalk/rain/message.webp?v=2.3.0");
+    --p-leaves: url("../../images/art/chalk/rain/leaves.webp?v=2.3.0");
+    --p-light-top: url("../../images/art/chalk/rain/light-top.webp?v=2.3.0");
+    --p-light-mid: url("../../images/art/chalk/rain/light-mid.webp?v=2.3.0");
+    --p-light-keys: url("../../images/art/chalk/rain/light-keys.webp?v=2.3.0");
+    --p-light-copy: url("../../images/art/chalk/rain/light-copy.webp?v=2.3.0");
+    --p-rim-white: url("../../images/art/chalk/rain/rim-white.webp?v=2.3.0"); --p-copy-white: url("../../images/art/chalk/rain/copy-white.webp?v=2.3.0");
+    --p-rim-pink: url("../../images/art/chalk/rain/rim-pink.webp?v=2.3.0"); --p-copy-pink: url("../../images/art/chalk/rain/copy-pink.webp?v=2.3.0");
+    --p-rim-orange: url("../../images/art/chalk/rain/rim-orange.webp?v=2.3.0"); --p-copy-orange: url("../../images/art/chalk/rain/copy-orange.webp?v=2.3.0");
+    --p-rim-green: url("../../images/art/chalk/rain/rim-green.webp?v=2.3.0"); --p-copy-green: url("../../images/art/chalk/rain/copy-green.webp?v=2.3.0");
+    --p-rim-blue: url("../../images/art/chalk/rain/rim-blue.webp?v=2.3.0"); --p-copy-blue: url("../../images/art/chalk/rain/copy-blue.webp?v=2.3.0");
+    --p-rim-violet: url("../../images/art/chalk/rain/rim-violet.webp?v=2.3.0"); --p-copy-violet: url("../../images/art/chalk/rain/copy-violet.webp?v=2.3.0");
+    --p-copy-off: url("../../images/art/chalk/rain/copy-off.webp?v=2.3.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --ground: #39424c; --chalk: #f3f6f4; --date: #8fd8e8; --yellow: #ffe25e; --pink: #f58db6; --orange: #f9a968; --green: #8fdcae; --blue: #86c5ee; --violet: #bca6ee; --sponge: #d8d3a4; --paper: #f3f6f4; --wrong: #f79a8a; --mark: #ffe678; --off-stick: #a4afb8; --sheet-color: #f3f6f4; --on-message: #1d2630; --on-mark: #1d2630; --day-off: #d3dde4;
+}
+[data-theme="artbox"][data-art="chalk"][data-color="streetlight"] {
+    --p-ground: url("../../images/art/chalk/streetlight/ground.webp?v=2.3.0");
+    --p-joint: url("../../images/art/chalk/streetlight/joint.webp?v=2.3.0");
+    --p-gap: url("../../images/art/chalk/streetlight/gap.webp?v=2.3.0");
+    --p-grass: url("../../images/art/chalk/streetlight/grass.webp?v=2.3.0");
+    --p-tufts: url("../../images/art/chalk/streetlight/tufts.webp?v=2.3.0");
+    --p-things: url("../../images/art/chalk/streetlight/things.webp?v=2.3.0");
+    --p-drawn: url("../../images/art/chalk/streetlight/drawn.webp?v=2.3.0");
+    --p-big: url("../../images/art/chalk/streetlight/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/chalk/streetlight/letters-small.webp?v=2.3.0");
+    --p-box: url("../../images/art/chalk/streetlight/box.webp?v=2.3.0");
+    --p-box-on: url("../../images/art/chalk/streetlight/box-on.webp?v=2.3.0");
+    --p-blank: url("../../images/art/chalk/streetlight/blank.webp?v=2.3.0");
+    --p-sway: url("../../images/art/chalk/streetlight/sway.webp?v=2.3.0");
+    --p-message: none;
+    --p-light-top: none;
+    --p-light-mid: none;
+    --p-light-keys: none;
+    --p-light-copy: none;
+    --p-rim-white: url("../../images/art/chalk/streetlight/rim-white.webp?v=2.3.0"); --p-copy-white: url("../../images/art/chalk/streetlight/copy-white.webp?v=2.3.0");
+    --p-rim-pink: url("../../images/art/chalk/streetlight/rim-pink.webp?v=2.3.0"); --p-copy-pink: url("../../images/art/chalk/streetlight/copy-pink.webp?v=2.3.0");
+    --p-rim-orange: url("../../images/art/chalk/streetlight/rim-orange.webp?v=2.3.0"); --p-copy-orange: url("../../images/art/chalk/streetlight/copy-orange.webp?v=2.3.0");
+    --p-rim-green: url("../../images/art/chalk/streetlight/rim-green.webp?v=2.3.0"); --p-copy-green: url("../../images/art/chalk/streetlight/copy-green.webp?v=2.3.0");
+    --p-rim-blue: url("../../images/art/chalk/streetlight/rim-blue.webp?v=2.3.0"); --p-copy-blue: url("../../images/art/chalk/streetlight/copy-blue.webp?v=2.3.0");
+    --p-rim-violet: url("../../images/art/chalk/streetlight/rim-violet.webp?v=2.3.0"); --p-copy-violet: url("../../images/art/chalk/streetlight/copy-violet.webp?v=2.3.0");
+    --p-copy-off: url("../../images/art/chalk/streetlight/copy-off.webp?v=2.3.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --ground: #23273c; --chalk: #f6f1e4; --date: #fff0b4; --yellow: #ffe48a; --pink: #f7a3c4; --orange: #ffbe84; --green: #aee0a0; --blue: #9cc9f2; --violet: #c9b3f2; --sponge: #e0c890; --paper: #f6f1e4; --wrong: #f7a294; --mark: #ffe48a; --off-stick: #9a9db0; --sheet-color: transparent; --on-message: #f6f1e4; --on-mark: #ffe48a; --day-off: #d6d8e4; --strip: rgb(14 18 44 / .84); --slab: linear-gradient(rgb(14 18 44 / .84) 0 0); --dark: radial-gradient(ellipse var(--pool, min(50rem, 56vw) 33rem) at var(--pool-at, 46% 40%), rgb(126 70 0 / .22) 0, rgb(96 50 8 / .32) 34%, rgb(50 30 44 / .46) 58%, rgb(15 15 42 / .72) 78%, rgb(9 12 34 / .9) 100%);
+}
+
+@font-face { font-family: "Darumadrop One"; font-weight: 400; src: url("../../Fonts/ArtBox/DarumadropOne.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Mali"; font-weight: 600; src: url("../../Fonts/ArtBox/Mali-600.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Mali"; font-weight: 700; src: url("../../Fonts/ArtBox/Mali-700.woff2") format("woff2"); font-display: block; }
+
+[data-theme="artbox"][data-art="chalk"] {
+    --font: "Mali", Verdana, sans-serif;
+    --font-hand: "Darumadrop One", "Comic Sans MS", Verdana, sans-serif;
+    --size-small: .8125rem;
+    --size-label: .9375rem;
+    --size-text: 1rem;
+    --size-key: 1rem;
+    --size-field: 1.25rem;
+    --ink: #26222b;                 /* what is written on chalk */
+    --text: var(--chalk);
+    --text-soft: var(--chalk);
+    --focus: #17141c;
+    --focus-gap: #fff;
+    --key-face: none;
+    --key-rim: none;
+    background: var(--ground);
+    /* Where each drawing is in drawn.webp, and each object in things.webp: position / size, for an element as large as it */
+    --at-a1: 19.749% 60.664% / 1129.032% 1155%;
+    --at-a2: 29.624% 60.664% / 1129.032% 1155%;
+    --at-a3: 39.498% 60.664% / 1129.032% 1155%;
+    --at-b1: 59.248% 51.027% / 1129.032% 1155%;
+    --at-b2: 69.122% 51.027% / 1129.032% 1155%;
+    --at-b3: 78.997% 51.027% / 1129.032% 1155%;
+    --at-bad1: 0% 29.695% / 271.318% 990%;
+    --at-bad2: 47.963% 29.695% / 437.5% 990%;
+    --at-c1: 0% 85.692% / 241.379% 1386%;
+    --at-c2: 70.976% 93.624% / 241.379% 1386%;
+    --at-f1: 96.288% 60.094% / 289.256% 1283.333%;
+    --at-f2: 0% 69.64% / 289.256% 1283.333%;
+    --at-f3: 43.705% 69.64% / 486.111% 1283.333%;
+    --at-f4: 69.784% 69.64% / 486.111% 1283.333%;
+    --at-g1: 0% 40.829% / 224.359% 1050%;
+    --at-g2: 80.67% 40.829% / 224.359% 1050%;
+    --at-home: 0% 0% / 448.718% 376.63%;
+    --at-home0: 28.86% 0% / 448.718% 376.63%;
+    --at-m1: 49.373% 60.664% / 1129.032% 1155%;
+    --at-off1: 6.212% 100% / 1750% 1732.5%;
+    --at-off2: 12.424% 100% / 1750% 1732.5%;
+    --at-on1: 88.182% 92.19% / 1750% 1732.5%;
+    --at-on2: 94.394% 92.19% / 1750% 1732.5%;
+    --at-on3: 0% 100% / 1750% 1732.5%;
+    --at-p1: 9.875% 60.664% / 1129.032% 1155%;
+    --at-pk: 59.248% 60.664% / 1129.032% 1155%;
+    --at-q1: 0% 51.027% / 1129.032% 1155%;
+    --at-q2: 9.875% 51.027% / 1129.032% 1155%;
+    --at-q3: 19.749% 51.027% / 1129.032% 1155%;
+    --at-q4: 29.624% 51.027% / 1129.032% 1155%;
+    --at-q5: 39.498% 51.027% / 1129.032% 1155%;
+    --at-q6: 49.373% 51.027% / 1129.032% 1155%;
+    --at-r1: 0% 77.76% / 241.379% 1386%;
+    --at-r2: 70.976% 85.692% / 241.379% 1386%;
+    --at-ring: 60.853% 0% / 380.435% 770%;
+    --at-s1: 70.976% 77.76% / 241.379% 1386%;
+    --at-s2: 0% 93.624% / 241.379% 1386%;
+    --at-stamp: 99.8% 0% / 350% 962.5%;
+    --at-tick: 24.848% 100% / 1750% 1732.5%;
+    --at-track: 90.034% 69.64% / 648.148% 1283.333%;
+    --at-ul: 34.167% 95.608% / 700% 6930%;
+    --at-v1: 90.988% 40.442% / 5833.333% 1155%;
+    --at-v2: 92.878% 40.442% / 5833.333% 1155%;
+    --at-w1: 88.871% 51.027% / 1129.032% 1155%;
+    --at-w2: 98.746% 51.027% / 1129.032% 1155%;
+    --at-w3: 0% 60.664% / 1129.032% 1155%;
+    --at-warn: 18.636% 100% / 1750% 1732.5%;
+    --at-calc: 0% 0% / 226.757% 445%;
+    --at-clear: 64.853% 0% / 312.5% 445%;
+    --at-basic: 0% 28.537% / 265.252% 470.485%;
+    --at-osnp: 60.514% 28.537% / 265.252% 470.485%;
+    --at-osp: 0% 55.529% / 265.252% 470.485%;
+    --at-isp: 60.514% 55.529% / 265.252% 470.485%;
+    --at-isnp: 0% 82.521% / 265.252% 470.485%;
+    --at-dpsr: 60.514% 82.521% / 265.252% 470.485%;
+    --at-settings: 0% 100% / 363.636% 726.531%;
+    --at-cal1: 32.239% 100% / 680.272% 726.531%;
+    --at-cal2: 49.472% 100% / 680.272% 726.531%;
+    --at-stone: 65.704% 98.608% / 746.269% 797.015%;
+}
+[data-theme="artbox"][data-art="chalk"] body { font-weight: 600; background: none; }
+[data-theme="artbox"][data-art="chalk"] :is(h1, h2, h3, h4, .maker, .lamp, .label-row, .field > label, .alaska-label, .lever, .key, .type-key span, .region-key b, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button, .stats, .lead, .notes, .checklist li, .route, .stamp, .cal-head strong) { font-family: var(--font-hand); font-weight: 400; }
+
+
+/* ---------- The ground ---------- */
+
+/* The concrete repeats without a seam. Its size goes with the text, like everything that lies on it */
+[data-theme="artbox"][data-art="chalk"] .device { color: var(--chalk); background: var(--p-ground) 0 0 / 50rem 50rem, var(--ground); container: walk / inline-size; }
+[data-theme="artbox"][data-art="chalk"] .device > :is(.top, .body) { position: relative; z-index: 1; }
+/* Sun between the leaves, or puddles, over the gaps between the slabs. The narrow line of each gap is drawn once more on top of the light */
+[data-theme="artbox"][data-art="chalk"] .wear { display: block; position: absolute; inset: 0; z-index: 0; opacity: 1; overflow: hidden; border-radius: 0; -webkit-mask: none; mask: none; background: var(--p-joint) calc(var(--left) - 3.75rem) 0 / 7.5rem 50rem repeat-y, var(--p-joint) calc(100% - var(--right) + 3.75rem) 0 / 7.5rem 50rem repeat-y; }
+[data-theme="artbox"][data-art="chalk"] .screw { position: absolute; z-index: 0; left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; pointer-events: none; }
+[data-theme="artbox"][data-art="chalk"] .s1 { display: block; background:
+    var(--p-tufts) calc(100% - var(--right) + 2.75rem) 19rem / 5.5rem 50rem repeat-y,
+    var(--p-gap) calc(var(--left) - .6875rem) 0 / 1.375rem 50rem repeat-y, var(--p-gap) calc(100% - var(--right) + .6875rem) 0 / 1.375rem 50rem repeat-y; }
+/* The court crosses the left gap, so grass grows there only above it: a day's number must not lie on leaves */
+[data-theme="artbox"][data-art="chalk"] .s1::before { content: ""; position: absolute; inset: 0 0 calc(var(--deck, 0rem) + var(--court, 0rem) - .5rem); background: var(--p-tufts) calc(var(--left) - 2.75rem) 0 / 5.5rem 50rem repeat-y; -webkit-mask: linear-gradient(#000 calc(100% - 1.5rem), transparent); mask: linear-gradient(#000 calc(100% - 1.5rem), transparent); }
+[data-theme="artbox"][data-art="chalk"] .s2 { display: block; background: var(--dark, none), var(--p-grass) 50% var(--lawn, 0) / 90rem 5.25rem repeat-x; }
+
+
+/* ---------- Pieces that several things are made of ---------- */
+
+/* An object that can be picked up, with its shadow */
+[data-theme="artbox"][data-art="chalk"] :is(.settings-button, #calculate, #reset, .type-key span, .pick, .lever-bat)::before { content: ""; position: absolute; z-index: -1; background: var(--p-things) var(--at) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button, .pick, .type-key span) { isolation: isolate; border: 0; background: none !important; box-shadow: none; transition: transform .1s; }
+[data-theme="artbox"][data-art="chalk"] :is(.settings-button, #calculate, #reset, .pick, .type-key span, #copy-dates) { color: var(--ink) !important; }
+[data-theme="artbox"][data-art="chalk"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button, .pick):hover:not(:disabled, [aria-selected="true"], [aria-disabled="true"]), [data-theme="artbox"][data-art="chalk"] .type-key:hover input:not(:checked) + span { transform: translate(-1px, -2px) rotate(-.6deg); }
+[data-theme="artbox"][data-art="chalk"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button, .pick):active:not(:disabled, [aria-selected="true"], [aria-disabled="true"]) { transform: translate(1px, 2px); box-shadow: none; }
+/* A box drawn round a small key. The chosen one is filled in with white and has a yellow line */
+[data-theme="artbox"][data-art="chalk"] :is(.choice-key, .flip, .chip, .preset, .theme-card, .hatch .key, .calendar .key, .glass-button)::before { content: ""; position: absolute; z-index: -1; inset: -.25rem; border: 0 solid transparent; border-image: var(--p-box) 40 fill / 1.25rem stretch; }
+[data-theme="artbox"][data-art="chalk"] :is(.choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .flip[aria-checked="true"], .hatch .key[aria-selected="true"])::before { border-image-source: var(--p-box-on); }
+[data-theme="artbox"][data-art="chalk"] :is(.choice-key, .flip, .chip, .preset, .theme-card, .hatch .key, .calendar .key, .glass-button, .text-button) { color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] :is(.choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .flip[aria-checked="true"], .hatch .key[aria-selected="true"]) { color: var(--ink); background: linear-gradient(var(--chalk) 0 0) 50% 50% / calc(100% - .75rem) calc(100% - .75rem) no-repeat !important; }
+
+/* Under what has dark words on it lies a patch of its color, a little smaller. It is seen only where a picture is late or missing */
+[data-theme="artbox"][data-art="chalk"] :is(.settings-button, #calculate, #reset, .type-key span, #copy-dates, .well, .route-days i) { background: linear-gradient(var(--under, var(--chalk)) 0 0) 50% 50% / var(--patch, calc(100% - 1.25rem) calc(100% - 1rem)) no-repeat !important; background-position: var(--patch-at, 50%) !important; }
+[data-theme="artbox"][data-art="chalk"] #calculate { --under: var(--yellow); --patch: calc(100% - 2.5rem) calc(100% - 1.4rem); }
+[data-theme="artbox"][data-art="chalk"] #reset { --under: var(--sponge); --patch: calc(100% - 1.6rem) calc(100% - 1.4rem); }
+
+
+/* ---------- Header ---------- */
+
+[data-theme="artbox"][data-art="chalk"] .top { color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .maker { padding: 0; color: var(--chalk); transform: rotate(-.6deg); font-size: .8125rem; line-height: 1.1; letter-spacing: .09em; white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] h1 { font-size: 2.25rem; line-height: 1.16; letter-spacing: 0; white-space: nowrap; transform: rotate(-1.1deg); }
+[data-theme="artbox"][data-art="chalk"] .lamp { gap: .2rem; font-size: 1.0625rem; color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .lamp i { width: 2.5rem; height: 2.5rem; border-radius: 0; box-shadow: none; background: var(--p-drawn) var(--at-off1) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .lamp:nth-child(even) i { background: var(--p-drawn) var(--at-off2) no-repeat; }
+/* Lit is a sun with rays, not lit an empty ring */
+[data-theme="artbox"][data-art="chalk"] .lamp[data-on="true"] i { background: var(--p-drawn) var(--at-on1) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .lamp[data-on="true"]:nth-child(even) i { background: var(--p-drawn) var(--at-on2) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .lamp.warn[data-on="true"] i { background: var(--p-drawn) var(--at-warn) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .settings-button { --at: var(--at-settings); min-height: 2.5rem; width: 7rem; padding: 0 0 0 .1rem; gap: .35rem; font-size: 1.0625rem; }
+[data-theme="artbox"][data-art="chalk"] .settings-button::before { left: -16.1%; top: -30%; width: 153.6%; height: 230%; }
+[data-theme="artbox"][data-art="chalk"] .settings-button .icon { width: 1.125rem; height: 1.125rem; }
+
+
+/* ---------- What you type: boxes of white chalk on the left slab ---------- */
+
+[data-theme="artbox"][data-art="chalk"] .controls { color: var(--chalk); --case-text: var(--chalk); --case-text-soft: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .label-row, [data-theme="artbox"][data-art="chalk"] .field > label { position: relative; z-index: 1; margin: 0 .25rem .1875rem; height: 1.375rem; align-items: baseline; }
+[data-theme="artbox"][data-art="chalk"] .label-row label { margin-bottom: 0; }
+[data-theme="artbox"][data-art="chalk"] .field label { font-size: 1.125rem; line-height: 1.375rem; white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] .field label .optional { font-size: .875rem; margin-left: .15rem; }
+[data-theme="artbox"][data-art="chalk"] .day { font-size: 1rem; line-height: 1.375rem; color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .well { height: 2.5rem; border-radius: 0; color: var(--ink); box-shadow: none; isolation: isolate; --patch: calc(100% - .75rem) calc(100% - .75rem); }
+[data-theme="artbox"][data-art="chalk"] .well::before { content: ""; position: absolute; z-index: -1; inset: -.4375rem; background: var(--p-drawn) var(--at) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] [data-field="packDate"] .well { --at: var(--at-f1); }
+[data-theme="artbox"][data-art="chalk"] [data-field="loadDate"] .well { --at: var(--at-f2); }
+[data-theme="artbox"][data-art="chalk"] [data-field="weight"] .well { --at: var(--at-f3); }
+[data-theme="artbox"][data-art="chalk"] [data-field="distance"] .well { --at: var(--at-f4); }
+[data-theme="artbox"][data-art="chalk"] .well input { padding: .05rem 0 0 .75rem; font: 700 1.375rem/1 var(--font); letter-spacing: .01em; caret-color: var(--ink); }
+[data-theme="artbox"][data-art="chalk"] .well input::placeholder { font-weight: 600; font-size: 1.0625rem; color: #56505c; }
+[data-theme="artbox"][data-art="chalk"] .well input::selection { background: var(--ink); color: #fff; }
+[data-theme="artbox"][data-art="chalk"] .fields :is([data-field="weight"], [data-field="distance"]) input { font-size: 1.25rem; padding-left: .7rem; }
+[data-theme="artbox"][data-art="chalk"] .unit { padding-right: .6rem; font-size: .9375rem; color: var(--ink); }
+/* The little blue blocks lie beside the box, in line with it */
+[data-theme="artbox"][data-art="chalk"] .fields > .field:is([data-field="packDate"], [data-field="loadDate"]) .well { margin-right: 3.375rem; }
+[data-theme="artbox"][data-art="chalk"] .well:focus-within { outline-offset: -.1rem !important; box-shadow: 0 0 0 .3rem var(--focus-gap) !important; }      /* closer, clear of the label */
+[data-theme="artbox"][data-art="chalk"] .pick { --at: var(--at-cal1); position: absolute; left: calc(100% + .9rem); top: .125rem; width: 2.25rem; height: 2.25rem; }
+[data-theme="artbox"][data-art="chalk"] [data-field="loadDate"] .pick { --at: var(--at-cal2); }
+[data-theme="artbox"][data-art="chalk"] .pick::before { left: -44.4%; top: -44.4%; width: 255.6%; height: 255.6%; }
+[data-theme="artbox"][data-art="chalk"] .pick .icon { width: 1.125rem; height: 1.125rem; }
+/* Wrong: ringed twice in red, with an open orange triangle beside the words */
+[data-theme="artbox"][data-art="chalk"] .field.bad .well { box-shadow: none; }
+[data-theme="artbox"][data-art="chalk"] .field.bad .well::after { content: ""; position: absolute; z-index: 1; inset: -.5rem -.8rem -.6rem; background: var(--p-drawn) var(--at-bad1) no-repeat; pointer-events: none; }
+[data-theme="artbox"][data-art="chalk"] .field:is([data-field="weight"], [data-field="distance"]).bad .well::after { background: var(--p-drawn) var(--at-bad2) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .field.bad :is(.label-row, label) { margin-bottom: .3125rem; }
+[data-theme="artbox"][data-art="chalk"] .field.bad .label-row label { margin-bottom: 0; }
+[data-theme="artbox"][data-art="chalk"] .error { position: relative; z-index: 2; align-items: flex-start; gap: .3rem; margin: .5rem .1rem 0; padding: 0; font: 600 .8125rem/1.15 var(--font); color: var(--chalk); background: none; }
+[data-theme="artbox"][data-art="chalk"] .error .icon { width: .9rem; height: .9rem; color: var(--wrong); stroke-width: 2.6; }
+
+/* Alaska: a pebble on a track. The two places are half rubbed out until the pebble is moved */
+[data-theme="artbox"][data-art="chalk"] .alaska { margin: 0; padding: 0; border: 0; box-shadow: none; }
+[data-theme="artbox"][data-art="chalk"] .alaska-row { min-height: 0; }
+[data-theme="artbox"][data-art="chalk"] .alaska-label { width: 5.8rem; font-size: 1.0625rem; line-height: 1.18; }
+[data-theme="artbox"][data-art="chalk"] .lever { gap: .15rem; min-height: 2.75rem; padding: 0; font-size: 1rem; }
+[data-theme="artbox"][data-art="chalk"] .lever :is(.lever-off, .lever-on) { padding: 0; color: var(--chalk); background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="chalk"] .lever[aria-checked="false"] .lever-off, [data-theme="artbox"][data-art="chalk"] .lever[aria-checked="true"] .lever-on { text-decoration: underline; text-decoration-thickness: .13em; text-underline-offset: .22em; }
+[data-theme="artbox"][data-art="chalk"] .lever-body { width: 6.75rem; height: 3.375rem; margin: -.3rem 0; border-radius: 0; background: var(--p-drawn) var(--at-track) no-repeat; box-shadow: none; }
+[data-theme="artbox"][data-art="chalk"] .lever-bat { --at: var(--at-stone); isolation: isolate; left: .8125rem; top: .5rem; width: 2.5rem; height: 2.125rem; margin: 0; border-radius: 0; background: none; box-shadow: none; transform: none; transition: transform .16s ease-out; }
+[data-theme="artbox"][data-art="chalk"] .lever-bat::before { left: -25%; top: -38.2%; width: 210%; height: 247.1%; }
+[data-theme="artbox"][data-art="chalk"] .lever[aria-checked="true"] .lever-bat { transform: translateX(2.6875rem); }
+[data-theme="artbox"][data-art="chalk"] .regions { grid-template-columns: 1fr; gap: .1875rem; margin: 0; }
+[data-theme="artbox"][data-art="chalk"] .region-key { position: relative; isolation: isolate; display: grid; grid-template-columns: 4.375rem minmax(0, 1fr); align-items: center; min-height: 3.125rem; padding: .1rem .75rem .1rem 1.125rem; border-radius: 0; font: 600 .8125rem/1.18 var(--font); color: var(--chalk) !important; background: none !important; box-shadow: none !important; }
+[data-theme="artbox"][data-art="chalk"] .region-key b { font-size: 1rem; line-height: 1; white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] .region-key::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--p-drawn) var(--at) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .region-key { --at: var(--at-r1); }
+[data-theme="artbox"][data-art="chalk"] .region + .region .region-key { --at: var(--at-r2); }
+[data-theme="artbox"][data-art="chalk"] [data-alaska="on"] .region-key { --at: var(--at-s1); }
+[data-theme="artbox"][data-art="chalk"] [data-alaska="on"] .region + .region .region-key { --at: var(--at-s2); }
+[data-theme="artbox"][data-art="chalk"] [data-alaska="on"] .region input:checked + .region-key { --at: var(--at-c1); color: var(--ink) !important; background: linear-gradient(var(--chalk) 0 0) 50% 50% / calc(100% - 1rem) calc(100% - 1rem) no-repeat !important; }
+[data-theme="artbox"][data-art="chalk"] [data-alaska="on"] .region + .region input:checked + .region-key { --at: var(--at-c2); }
+[data-theme="artbox"][data-art="chalk"] [data-alaska="on"] .region input:checked + .region-key::after { content: ""; position: absolute; inset: -.5rem -.6875rem; background: var(--p-drawn) var(--at-g1) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] [data-alaska="on"] .region + .region input:checked + .region-key::after { background: var(--p-drawn) var(--at-g2) no-repeat; }
+
+[data-theme="artbox"][data-art="chalk"] .actions { gap: .5rem; margin: 0; }
+[data-theme="artbox"][data-art="chalk"] #calculate { --at: var(--at-calc); min-height: 3.625rem; padding: 0 0 0 .55rem; font-size: 1.375rem; white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] #calculate::before { left: -15.2%; top: -25.9%; width: 155.1%; height: 258.6%; }
+[data-theme="artbox"][data-art="chalk"] #reset { --at: var(--at-clear); min-height: 3.625rem; padding: 0; font-size: 1.25rem; }
+[data-theme="artbox"][data-art="chalk"] #reset::before { left: -25%; top: -25.9%; width: 192.3%; height: 258.6%; }
+[data-theme="artbox"][data-art="chalk"] .actions :is(kbd, .icon) { display: none; }
+
+
+/* ---------- The answer ---------- */
+
+[data-theme="artbox"][data-art="chalk"] .crt { margin: 0; border: 0; background: none; color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .screen { padding: 0; container-type: normal; }
+[data-theme="artbox"][data-art="chalk"] .screen h2 { font-size: 1.5625rem; line-height: 1.2; white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] .hero { position: relative; }
+[data-theme="artbox"][data-art="chalk"] .hero h2 { width: fit-content; transform: rotate(-.4deg); transform-origin: 0 50%; }
+/* js/art/chalk.js puts drawn letters under the date and says how large they are. The real date lies on top of them, unseen,
+   so it can still be selected. Until the letters are here it is simply shown, in the same place */
+[data-theme="artbox"][data-art="chalk"] .rdd { font: 400 min(5.5rem, 9vw)/1.1 var(--font-hand); color: var(--date); }
+[data-theme="artbox"][data-art="chalk"] .hero[data-laid] .rdd span { position: absolute; z-index: 1; line-height: 1; white-space: nowrap; transform-origin: 0 0; }
+[data-theme="artbox"][data-art="chalk"] .hero[data-laid] .rdd-weekday { left: .3rem; top: var(--weekday-at); font-size: var(--weekday-size); transform: scaleX(var(--weekday-wide, 1)); color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .hero[data-laid] .rdd-date { left: .25rem; top: var(--date-at); font-size: var(--date-size); transform: scaleX(var(--date-wide, 1)); }
+[data-theme="artbox"][data-art="chalk"] .hero[data-laid] .rdd-year { position: absolute; left: var(--year-left); top: var(--year-at); font-size: var(--year-size); transform: scaleX(var(--year-wide, 1)); transform-origin: 0 0; color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .hero[data-drawn] .rdd :is(span, b) { color: transparent; }
+[data-theme="artbox"][data-art="chalk"] .letters { position: absolute; left: 0; top: 0; }
+[data-theme="artbox"][data-art="chalk"] .hero:not([data-drawn]) .letters { display: none; }
+[data-theme="artbox"][data-art="chalk"] .letters i { position: absolute; display: block; background-repeat: no-repeat; background-image: var(--p-small); }
+[data-theme="artbox"][data-art="chalk"] .letters i.big { background-image: var(--p-big); }
+[data-theme="artbox"][data-art="chalk"] [data-state="empty"] .rdd { display: none; }
+
+[data-theme="artbox"][data-art="chalk"] .stats { margin: 0; gap: 0; color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .stats div { position: relative; }
+[data-theme="artbox"][data-art="chalk"] .stats :is(dt, small) { font-size: 1em; line-height: 1.25; color: var(--chalk); white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] .stats dd { font-size: 1.34em; line-height: 1.3; white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] .stats small { display: block; font-size: max(12px, .62em); line-height: 1.1; }
+[data-theme="artbox"][data-art="chalk"] .stats div + div::before { content: ""; position: absolute; left: -1.1em; top: -.4em; width: .75em; height: 3.75em; background: var(--p-drawn) var(--at-v1) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .stats div + div + div::before { background: var(--p-drawn) var(--at-v2) no-repeat; }
+
+[data-theme="artbox"][data-art="chalk"] .notes { margin: 0; font-size: 1.0625rem; line-height: 1.3; color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .notes li { gap: .2rem .5rem; line-height: 1.3; }
+[data-theme="artbox"][data-art="chalk"] .notes .icon { display: none; }
+[data-theme="artbox"][data-art="chalk"] .notes li:has([href="#i-warn"]) .icon { display: block; width: 1.1rem; height: 1.1rem; color: var(--orange); stroke-width: 2.4; }
+[data-theme="artbox"][data-art="chalk"] .notes .glass-button { min-height: 1.5rem; padding: 0 .7rem; font-size: .9375rem; }
+
+/* The court. js/art/chalk.js gives every square its place; this row of small squares is what there is without it */
+[data-theme="artbox"][data-art="chalk"] .route { margin: 0; font-size: 1rem; line-height: 1.25; color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .route-days { height: 2.5rem; }
+[data-theme="artbox"][data-art="chalk"] .route-days i { position: relative; isolation: isolate; display: grid; place-items: center; overflow: visible; font: 400 max(12px, .8125rem)/1 var(--font-hand); color: var(--chalk) !important; border: 0 !important; box-shadow: none !important; --under: transparent; --patch: 70% 70%; }
+/* Behind the number: what kind of day it is. Around it: the square, drawn six ways */
+[data-theme="artbox"][data-art="chalk"] .route-days i::before, [data-theme="artbox"][data-art="chalk"] .route-key i::before { content: ""; position: absolute; z-index: -1; inset: -14.6% -14.6% -15.2%; background: var(--ring, linear-gradient(transparent, transparent)), var(--line), var(--fill, linear-gradient(transparent, transparent)); }
+[data-theme="artbox"][data-art="chalk"] .route-days i { --line: var(--p-drawn) var(--at-q1) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n+2) { --line: var(--p-drawn) var(--at-q2) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n+3) { --line: var(--p-drawn) var(--at-q3) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n+4) { --line: var(--p-drawn) var(--at-q4) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n+5) { --line: var(--p-drawn) var(--at-q5) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n) { --line: var(--p-drawn) var(--at-q6) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] :is(.route-days, .route-key) i.off { --fill: var(--p-drawn) var(--at-w1) no-repeat; --under: var(--violet); color: var(--ink) !important; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.off:nth-child(3n) { --fill: var(--p-drawn) var(--at-w2) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.off:nth-child(3n+1) { --fill: var(--p-drawn) var(--at-w3) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] :is(.route-days, .route-key) i.port:not(.off) { --fill: var(--p-drawn) var(--at-a1) no-repeat; --under: var(--green); color: var(--ink) !important; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.port:not(.off):nth-child(3n) { --fill: var(--p-drawn) var(--at-a2) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.port:not(.off):nth-child(3n+1) { --fill: var(--p-drawn) var(--at-a3) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] :is(.route-days, .route-key) i.spread { --fill: var(--p-drawn) var(--at-b1) no-repeat; --under: var(--blue); color: var(--ink) !important; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.spread:nth-child(3n) { --fill: var(--p-drawn) var(--at-b2) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.spread:nth-child(3n+1) { --fill: var(--p-drawn) var(--at-b3) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.load.load.load { --fill: var(--p-drawn) var(--at-p1) no-repeat; --under: var(--chalk); }
+/* A day the RDD moved over: its lines are worn to dashes */
+[data-theme="artbox"][data-art="chalk"] :is(.route-days, .route-key) i.moved { --line: var(--p-drawn) var(--at-m1) no-repeat !important; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.pack { --ring: var(--p-drawn) var(--at-pk) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.pack:not(.spread, .off) { color: var(--chalk) !important; }
+/* The RDD is a house */
+[data-theme="artbox"][data-art="chalk"] .route-days i.due.due.due { --fill: var(--p-drawn) var(--at-home) no-repeat; --under: var(--yellow); --patch: 60% 36%; --patch-at: 42% 86%; color: var(--ink) !important; z-index: 1; }
+[data-theme="artbox"][data-art="chalk"] .route-days i.due.due::before { inset: 0; background: var(--fill); }
+
+/* With the script every square has its place, --s wide */
+[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days { display: block; }
+[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days i { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * .985); height: calc(var(--s) * .95); rotate: var(--turn); font-size: var(--figure); }
+[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days i.due { width: var(--house); height: calc(var(--house) * 1.1795); padding-top: calc(var(--house) * .54); padding-right: calc(var(--house) * .015); rotate: none; font-size: calc(var(--house) * .4); }
+[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days i[data-month]::after { content: attr(data-month); position: absolute; left: 50%; bottom: calc(100% + .28rem); translate: -50% 0; font: 400 max(12px, .875rem)/1 var(--font-hand); color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-top .month { display: none; }
+[data-theme="artbox"][data-art="chalk"] .route-key span[data-short] { font-size: 0; }
+[data-theme="artbox"][data-art="chalk"] .route-key span[data-short]::after { content: attr(data-short); font-size: .875rem; }
+
+[data-theme="artbox"][data-art="chalk"] .route-top { color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .route :is(.route-top span, .route-ends span) { white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] .route-key { margin: 0; gap: .2rem 1rem; font-size: .875rem; color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .route-key span { gap: .4rem; }
+[data-theme="artbox"][data-art="chalk"] .route-key i { position: relative; isolation: isolate; width: 1.05rem; height: 1rem; border: 0 !important; background: none !important; box-shadow: none !important; overflow: visible; --line: var(--p-drawn) var(--at-q1) no-repeat; }
+
+/* Before there is a date: what is still needed, in three boxes, and an empty court */
+[data-theme="artbox"][data-art="chalk"] .lead { font-size: 1.5rem; line-height: 1.25; margin: 0; min-height: 0; }
+[data-theme="artbox"][data-art="chalk"] .lead.warn { color: var(--chalk); text-decoration: underline wavy var(--wrong) .1em; text-underline-offset: .3em; }
+[data-theme="artbox"][data-art="chalk"] .lead .glass-button { min-height: 2.25rem; padding: .1rem 1rem; font-size: 1.125rem; }
+[data-theme="artbox"][data-art="chalk"] .checklist li { position: relative; isolation: isolate; padding: .8rem 1rem; border: 0; font-size: 1.375rem; line-height: 1.15; column-gap: .5rem; }
+[data-theme="artbox"][data-art="chalk"] .checklist li::before { content: ""; position: absolute; z-index: -1; inset: -.1rem; border: 0 solid transparent; border-image: var(--p-box) 40 / 1.25rem stretch; }
+[data-theme="artbox"][data-art="chalk"] .checklist b { font: 600 1rem/1.25 var(--font); color: var(--chalk) !important; }
+[data-theme="artbox"][data-art="chalk"] .checklist i { width: 2.25rem; height: 2.25rem; border: 0 !important; box-shadow: none !important; background: var(--p-drawn) var(--at-off1) no-repeat !important; }
+[data-theme="artbox"][data-art="chalk"] .checklist [data-status="ok"] i { background: var(--p-drawn) var(--at-tick) no-repeat !important; }
+[data-theme="artbox"][data-art="chalk"] .checklist [data-status="check"] i { background: var(--p-drawn) var(--at-warn) no-repeat !important; }
+
+/* The message: white chalk rubbed flat, with a rim in the color of the chosen stick. At night only the rim is drawn */
+[data-theme="artbox"][data-art="chalk"] .message { position: relative; isolation: isolate; margin: 0; padding: 0; border: 0; min-height: 0; color: var(--chalk); background: linear-gradient(var(--sheet-color) 0 0) 50% calc(100% - .4rem) / calc(100% - 1.75rem) calc(100% - 3.4rem) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .message-head { gap: .5rem; min-height: 1.75rem; padding: 0 1.1rem 0 .75rem; }
+[data-theme="artbox"][data-art="chalk"] .message-head h2 { font-size: 1.375rem; line-height: 1.4; }
+[data-theme="artbox"][data-art="chalk"] .text-button { min-height: 1.6rem; padding: 0; margin: 0; font-size: 1.0625rem; text-decoration: none; }
+[data-theme="artbox"][data-art="chalk"] .text-button .icon { display: none; }
+[data-theme="artbox"][data-art="chalk"] .text-button::before { content: ""; position: absolute; left: 0; right: 0; bottom: -.15rem; height: .5rem; background: var(--p-drawn) var(--at-ul) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .text-button::after { content: ""; position: absolute; inset: -.6rem -.5rem; }      /* easier to hit */
+[data-theme="artbox"][data-art="chalk"] .message-text { position: relative; margin: .35rem 0 0; padding: 1.1rem 1.35rem .9rem 1.5rem; font-weight: 600; font-size: var(--message-size, 1rem); line-height: 1.45; color: var(--on-message); }
+[data-theme="artbox"][data-art="chalk"] .message::before, [data-theme="artbox"][data-art="chalk"] .message::after { content: ""; position: absolute; z-index: -1; inset: 1.9rem 0 -.2rem; border: 0 solid transparent; border-image: var(--p-message, none) 44 fill / 1.72rem stretch; }
+[data-theme="artbox"][data-art="chalk"] .message::after { border-image-source: var(--p-rim); }
+[data-theme="artbox"][data-art="chalk"] .message-text b { color: var(--on-mark); font-weight: 700; background: linear-gradient(100deg, transparent .1em, var(--mark) .25em calc(100% - .25em), transparent calc(100% - .1em)) 0 60% / 100% 88% no-repeat; padding: 0 .28em; margin: 0 -.28em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-theme="artbox"][data-art="chalk"] .message-text[style*="max-height"] { overflow-y: auto; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
+[data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .message-text b { background: linear-gradient(var(--mark) 0 0) 0 96% / 100% .11em no-repeat; padding: 0; margin: 0; }
+[data-theme="artbox"][data-art="chalk"] [data-state="empty"] .message-text b { background: none; color: var(--on-message); font-weight: 600; }
+[data-theme="artbox"][data-art="chalk"] .stamp { position: absolute; right: .7rem; bottom: -.3rem; z-index: 2; display: grid; place-items: center; width: 9.4rem; height: 3.4rem; margin: 0; padding: 0; border: 0; font-size: 1.5rem; letter-spacing: .03em; text-transform: none; color: var(--ink); background: var(--p-drawn) var(--at-stamp) no-repeat; transform: rotate(-3deg); }
+
+
+/* ---------- The sticks: one for each message, and the large one that copies ---------- */
+
+[data-theme="artbox"][data-art="chalk"] .deck { padding: 0; margin: 0; background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="chalk"] .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="artbox"][data-art="chalk"] .type-keys { gap: 0; }
+[data-theme="artbox"][data-art="chalk"] .type-key { justify-content: center; }
+[data-theme="artbox"][data-art="chalk"] .type-key span { flex: 0 1 8.25rem; min-width: 0; min-height: 0; height: 2.875rem; padding: 0; font-size: 1.3125rem; transform: none; }
+[data-theme="artbox"][data-art="chalk"] .type-key span::before { left: -25.8%; top: -50%; width: 178.8%; height: 308.7%; }
+/* The chosen one has a ring drawn round it */
+[data-theme="artbox"][data-art="chalk"] .type-key span::after { content: ""; position: absolute; z-index: -2; inset: -47.8% -19.7%; background: var(--p-drawn) var(--at-ring) no-repeat; visibility: hidden; }
+[data-theme="artbox"][data-art="chalk"] .type-key input:checked + span { transform: none; }
+[data-theme="artbox"][data-art="chalk"] .type-key input:checked + span::after { visibility: visible; }
+[data-theme="artbox"][data-art="chalk"] .type-key { --at: var(--at-basic); --under: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .type-key:nth-child(6n+2) { --at: var(--at-osnp); --under: var(--pink); }
+[data-theme="artbox"][data-art="chalk"] .type-key:nth-child(6n+3) { --at: var(--at-osp); --under: var(--orange); }
+[data-theme="artbox"][data-art="chalk"] .type-key:nth-child(6n+4) { --at: var(--at-isp); --under: var(--green); --patch: 60% 60%; }
+[data-theme="artbox"][data-art="chalk"] .type-key:nth-child(6n+5) { --at: var(--at-isnp); --under: var(--blue); }
+[data-theme="artbox"][data-art="chalk"] .type-key:nth-child(6n) { --at: var(--at-dpsr); --under: var(--violet); }
+/* Copy and the message's rim have the same color as the chosen stick. Only that color's two pictures are loaded */
+[data-theme="artbox"][data-art="chalk"]:has(.type-key:nth-child(6n+2) input:checked) { --p-rim: var(--p-rim-pink); --p-copy: var(--p-copy-pink); --stick: var(--pink); }
+[data-theme="artbox"][data-art="chalk"]:has(.type-key:nth-child(6n+3) input:checked) { --p-rim: var(--p-rim-orange); --p-copy: var(--p-copy-orange); --stick: var(--orange); }
+[data-theme="artbox"][data-art="chalk"]:has(.type-key:nth-child(6n+4) input:checked) { --p-rim: var(--p-rim-green); --p-copy: var(--p-copy-green); --stick: var(--green); }
+[data-theme="artbox"][data-art="chalk"]:has(.type-key:nth-child(6n+5) input:checked) { --p-rim: var(--p-rim-blue); --p-copy: var(--p-copy-blue); --stick: var(--blue); }
+[data-theme="artbox"][data-art="chalk"]:has(.type-key:nth-child(6n) input:checked) { --p-rim: var(--p-rim-violet); --p-copy: var(--p-copy-violet); --stick: var(--violet); }
+
+[data-theme="artbox"][data-art="chalk"] .copy { --under: var(--stick, var(--chalk)); min-height: 0; height: 4.875rem; margin: 0; padding: 0 .5rem 0 1rem; justify-content: flex-start; gap: .85rem; transform: none; }
+[data-theme="artbox"][data-art="chalk"] .copy::before { content: ""; position: absolute; z-index: -1; left: -9.4%; top: -14.1%; width: 146.9%; height: 235.9%; background: var(--p-copy) 0 0 / 100% 100% no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .copy[aria-disabled="true"] { --under: var(--off-stick); }
+[data-theme="artbox"][data-art="chalk"] .copy[aria-disabled="true"]::before { background-image: var(--p-copy-off); }
+[data-theme="artbox"][data-art="chalk"] .copy .icon { width: 1.6rem; height: 1.6rem; stroke-width: 1.6; }
+[data-theme="artbox"][data-art="chalk"] .copy-words { font-size: 1.4375rem; line-height: 1.12; white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] .copy-words small { font-family: var(--font-hand); font-size: 1rem; line-height: 1.15; }
+[data-theme="artbox"][data-art="chalk"] .source { padding: 0; font-size: .8125rem; font-weight: 600; line-height: 1.35; color: var(--chalk); }
+
+
+/* ---------- Start-up, calendar and Settings ---------- */
+
+[data-theme="artbox"][data-art="chalk"] .booting .screen { visibility: visible; }
+[data-theme="artbox"][data-art="chalk"] .booting .screen > *, [data-theme="artbox"][data-art="chalk"] .booting .hero, [data-theme="artbox"][data-art="chalk"] .booting .order > * { visibility: hidden; }
+[data-theme="artbox"][data-art="chalk"] .boot-sequence { inset: auto; padding: 0; overflow: visible; color: var(--chalk); font-size: 1.125rem; line-height: 1.6; }
+[data-theme="artbox"][data-art="chalk"] .boot-title { font: 400 min(5.4rem, 15vh, 12vw)/1.08 var(--font-hand); color: var(--date); white-space: nowrap; }
+[data-theme="artbox"][data-art="chalk"] .boot-title span { display: block; }
+[data-theme="artbox"][data-art="chalk"] .boot-title span:first-child { color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .skip-hint { color: var(--chalk); }
+
+/* The calendar is a sheet of white chalk on the ground, with a blue rim */
+[data-theme="artbox"][data-art="chalk"] .calendar { overflow: visible; width: 20.5rem; padding: 1rem 1.1rem 1rem; border-radius: 0; color: var(--ink); background: linear-gradient(var(--paper) 0 0) 50% 50% / calc(100% - 1rem) calc(100% - 1rem) no-repeat; box-shadow: 0 0 0 100vmax transparent; font-weight: 600; }
+[data-theme="artbox"][data-art="chalk"] .calendar::before { content: ""; position: absolute; z-index: -1; inset: -.3rem; background: linear-gradient(var(--paper) 0 0) 50% 50% / calc(100% - .9rem) calc(100% - .9rem) no-repeat, var(--ground); border-radius: .2rem; box-shadow: 0 0 1rem .4rem rgb(0 0 0 / .4); }
+[data-theme="artbox"][data-art="chalk"] .calendar::after { content: ""; position: absolute; z-index: -1; inset: -.3rem; border: 0 solid transparent; border-image: var(--p-rim-blue) 44 / 1.72rem stretch; pointer-events: none; }
+[data-theme="artbox"][data-art="chalk"] .cal-head strong { font-size: 1.375rem; }
+[data-theme="artbox"][data-art="chalk"] .cal-head .key { min-height: 2.5rem; color: var(--ink) !important; }
+[data-theme="artbox"][data-art="chalk"] .calendar .key::before { content: none; }
+[data-theme="artbox"][data-art="chalk"] .calendar .key { color: var(--ink); }
+[data-theme="artbox"][data-art="chalk"] .calendar .cal-bottom .key { border-radius: .35rem; box-shadow: inset 0 0 0 2px var(--ink); }
+[data-theme="artbox"][data-art="chalk"] .cal-grid span { color: var(--ink); font: 400 .875rem/1.3 var(--font-hand); }
+[data-theme="artbox"][data-art="chalk"] .cal-day { color: var(--ink) !important; border-radius: .3rem; font: 400 1.125rem/1 var(--font-hand); }
+[data-theme="artbox"][data-art="chalk"] .cal-day:is(.weekend, .holiday) { background: linear-gradient(var(--day-off) 0 0) 50% 50% / calc(100% - .3rem) calc(100% - .3rem) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .cal-day.today { box-shadow: inset 0 0 0 2px var(--ink); }
+[data-theme="artbox"][data-art="chalk"] .cal-day.other { box-shadow: inset 0 -.2rem 0 var(--ink); }
+[data-theme="artbox"][data-art="chalk"] .cal-day:hover { background: #fff0a8; box-shadow: inset 0 0 0 2px var(--ink); }
+[data-theme="artbox"][data-art="chalk"] .cal-day[aria-pressed="true"] { color: #fff !important; background: var(--ink); }
+[data-theme="artbox"][data-art="chalk"] .cal-foot { font-size: .875rem; }
+
+/* Settings is one more slab, laid over the others */
+[data-theme="artbox"][data-art="chalk"] .hatch { --case-text: var(--chalk); --case-text-soft: var(--chalk); --text-soft: var(--chalk); border-radius: .3rem; color: var(--chalk); font-weight: 600; background: var(--slab, none), var(--p-ground) 0 0 / 50rem 50rem, var(--ground); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .12), 0 0 0 .3rem #1d1f24, 0 .6rem 2rem .5rem rgb(0 0 0 / .5); }
+[data-theme="artbox"][data-art="chalk"] .hatch h2 { font-size: 1.875rem; }
+[data-theme="artbox"][data-art="chalk"] .hatch h3 { font-size: 1.1875rem; }
+[data-theme="artbox"][data-art="chalk"] .sorted h4 { font-size: 1rem; }
+[data-theme="artbox"][data-art="chalk"] .hatch .key { font-size: 1.0625rem; }
+[data-theme="artbox"][data-art="chalk"] .tabs { gap: .5rem; }
+[data-theme="artbox"][data-art="chalk"] .tabs .key { transform: none; }
+[data-theme="artbox"][data-art="chalk"] :is(.theme-card, .choice-key, .flip) { font-size: 1rem; }
+[data-theme="artbox"][data-art="chalk"] :is(.themes, .pictures, .presets) { gap: .6rem .7rem; }
+[data-theme="artbox"][data-art="chalk"] :is(.text-button, .glass-button) { position: relative; }
+[data-theme="artbox"][data-art="chalk"] .theme-card { padding: .55rem .5rem .4rem; }
+[data-theme="artbox"][data-art="chalk"] .pictures .choice-key { padding: .5rem .5rem .4rem; font-size: .9375rem; }
+[data-theme="artbox"][data-art="chalk"] .sorted { gap: .5rem .9rem; }
+[data-theme="artbox"][data-art="chalk"] .sorted .choice-key { padding: .2rem .5rem; font-size: .9375rem; line-height: 1.1; }
+[data-theme="artbox"][data-art="chalk"] :is(.theme-card, .pictures, .preset, .swatches) i { border-radius: .1rem; box-shadow: 0 0 0 1px rgb(0 0 0 / .35); }
+[data-theme="artbox"][data-art="chalk"] .nested { border-radius: 0; background: rgb(0 0 0 / .16); box-shadow: none; }
+[data-theme="artbox"][data-art="chalk"] .choice { border-color: rgb(255 255 255 / .35); }
+[data-theme="artbox"][data-art="chalk"] .hatch-foot { border-top: 2px solid rgb(255 255 255 / .35); }
+[data-theme="artbox"][data-art="chalk"] textarea { border-radius: 0; color: var(--ink); background: var(--paper); box-shadow: 0 0 0 .2rem var(--blue); font-weight: 600; }
+[data-theme="artbox"][data-art="chalk"] textarea::placeholder { color: #56505c; }
+[data-theme="artbox"][data-art="chalk"] .hint { color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .hint.warn { padding-left: .6rem; color: var(--ink); background: var(--orange); }
+[data-theme="artbox"][data-art="chalk"] .chip { font-size: .9375rem; }
+
+
+/* ---------- Motion ---------- */
+
+/* All of this stops with motion off (css/theme-artbox.css). A new date: each letter that changed gets the last of its chalk,
+   one after another within a third of a second, and can be read all the while */
+[data-theme="artbox"][data-art="chalk"] .draw .letters .new { animation: chalk-letter .14s steps(4) backwards; animation-delay: calc(var(--i) * 9ms); }
+@keyframes chalk-letter { from { transform: translate(-.2rem, .14rem) rotate(-2deg) scale(.95); } }
+/* One small thing never stops, in small steps: a branch that sways, the ring of a drop, or a moth. js/art/chalk.js adds it */
+[data-theme="artbox"][data-art="chalk"] .sway { position: absolute; z-index: 0; background: var(--p-sway) 0 0 / 100% 100% no-repeat; will-change: transform; }
+@keyframes chalk-branch { from { transform: translate(-.35rem, -.2rem) rotate(-1.4deg); } to { transform: translate(.4rem, .25rem) rotate(1.6deg); } }
+@keyframes chalk-drop { 0% { transform: scale(.05); opacity: 1; } 34%, 100% { transform: scale(1); opacity: 0; } }
+@keyframes chalk-moth { 0% { transform: translate(0, 0) rotate(-8deg); } 22% { transform: translate(1.4rem, -.7rem) rotate(14deg); } 45% { transform: translate(3rem, .3rem) rotate(38deg); } 63% { transform: translate(2.1rem, 1.1rem) rotate(5deg); } 82% { transform: translate(.5rem, .8rem) rotate(-24deg); } 100% { transform: translate(0, 0) rotate(-8deg); } }
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 60rem) {
+    /* The whole picture grows with the window. --left and --right are the outer slabs; the middle one takes the rest.
+       --head, --court and --deck are the heights of the header, of the row with the hopscotch court and of the sticks */
+    [data-theme="artbox"][data-art="chalk"] { font-size: calc(clamp(100%, min(1.111vw, 1.975vh), 200%) * var(--text-size)); --left: 20.4rem; --right: 22.1rem; --sunk: 2.4rem; --mid-tall: 7rem; --head: 5.3rem; --court: 9.4rem; --deck: 6.7rem; --copy-room: 9.3rem; --spare: 5.6rem; --light-at: 4.4rem; }
+    [data-theme="artbox"][data-art="chalk"] .device { width: auto; max-width: none; min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); margin: 0; padding: 0; border-radius: 0; overflow: clip; box-shadow: none; }
+    /* Lights: over the letters, behind the sticks and behind Copy. The one above the court is cut in two at the gap, because notes can take its right part */
+    [data-theme="artbox"][data-art="chalk"] .wear { background:
+        var(--p-light-top, none) calc(100% - var(--right)) var(--light-at) / var(--top-size, 27.5rem 11rem) no-repeat,
+        var(--p-light-keys, none) -.375rem 100% / var(--beam) calc(var(--deck) + var(--keys-over, .2rem)) no-repeat,
+        var(--p-light-copy, none) 100% calc(100% - 3.75rem) / 22.75rem 10.625rem no-repeat,
+        var(--p-joint) calc(var(--left) - 3.75rem) 0 / 7.5rem 50rem repeat-y, var(--p-joint) calc(100% - var(--right) + 3.75rem) 0 / 7.5rem 50rem repeat-y; --beam: calc(100cqw - var(--right) + .75rem); }
+    [data-theme="artbox"][data-art="chalk"] .wear::before, [data-theme="artbox"][data-art="chalk"] .wear::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--deck) + var(--court) - var(--sunk)); height: var(--mid-tall); background: var(--p-light-mid, none) -.375rem 0 / var(--beam) 100% no-repeat; clip-path: inset(0 calc(100% - var(--left)) 0 0); }
+    [data-theme="artbox"][data-art="chalk"] .wear::after { clip-path: inset(0 0 0 var(--left)); }
+    [data-theme="artbox"][data-art="chalk"]:has(.notes li:nth-child(2)) .wear::after, [data-theme="artbox"][data-art="chalk"]:has(.hero:not([data-laid]) .rdd-date) .wear::before, [data-theme="artbox"][data-art="chalk"]:has(.hero:not([data-laid]) .rdd-date) .wear::after, [data-theme="artbox"][data-art="chalk"]:has([data-rows]) .wear::before, [data-theme="artbox"][data-art="chalk"]:has([data-rows]) .wear::after, [data-theme="artbox"][data-art="chalk"] [data-low-note] .wear::after { content: none; }
+    /* No puddle, no drop on it */
+    [data-theme="artbox"][data-art="chalk"][data-color="rain"]:is(:has(.notes li:nth-child(2)), :has([data-rows]), :has([data-low-note]), :has(.field.bad)) .sway { display: none; }
+
+    [data-theme="artbox"][data-art="chalk"] .top { align-items: flex-start; gap: 0; min-height: var(--head); padding: 2.55rem 1.25rem 0 1.5rem; }
+    [data-theme="artbox"][data-art="chalk"] .nameplate { flex-direction: column-reverse; align-items: flex-start; gap: .1rem; width: calc(var(--left) - 1.5rem); margin-bottom: -1rem; }
+    [data-theme="artbox"][data-art="chalk"] .maker { margin-left: .25rem; }
+    [data-theme="artbox"][data-art="chalk"] .lamps { gap: 1.1rem; margin: 0 auto 0 1.4rem; }
+    [data-theme="artbox"][data-art="chalk"] .settings-button { margin-top: -.55rem; }
+
+    /* .output, .crt, .screen and .order leave their boxes out, so everything on the page lies on one grid */
+    [data-theme="artbox"][data-art="chalk"] .body { display: grid; grid-template: minmax(var(--hero-least, 14rem), 1fr) auto auto var(--court) var(--deck) / var(--left) minmax(0, 1fr) var(--right); gap: 0; }
+    [data-theme="artbox"][data-art="chalk"] :is(.output, .crt, .screen) { display: contents; }
+    [data-theme="artbox"][data-art="chalk"] .controls { grid-area: 1 / 1 / 4 / 2; padding: 1.5rem 1.25rem 0 1.625rem; margin-bottom: -.75rem; }
+    [data-theme="artbox"][data-art="chalk"] .fields { grid-template-columns: 8.125rem 8.125rem; gap: .4375rem .75rem; align-items: start; }
+    [data-theme="artbox"][data-art="chalk"] .fields > .field:is([data-field="packDate"], [data-field="loadDate"]) { grid-column: 1 / 3; }
+    [data-theme="artbox"][data-art="chalk"] .label-row { margin-right: 3.6rem; }
+    [data-theme="artbox"][data-art="chalk"] .day-rest { display: none; }
+    /* With error lines the buttons move down over the empty court, so the page does not get taller */
+    [data-theme="artbox"][data-art="chalk"]:has(.field.bad) .controls { margin-bottom: calc(var(--court) * -1); }
+    [data-theme="artbox"][data-art="chalk"]:has(.field.bad) .wear::before, [data-theme="artbox"][data-art="chalk"]:has(.field.bad) [data-state] .order::before { content: none; }
+    [data-theme="artbox"][data-art="chalk"] .alaska { margin-top: .95rem; }
+    [data-theme="artbox"][data-art="chalk"] .regions { margin: .35rem -.75rem 0 -.375rem; }
+    [data-theme="artbox"][data-art="chalk"] .actions { grid-template-columns: 11.125rem 6.5rem; margin: 1.1rem 0 0; }
+
+    [data-theme="artbox"][data-art="chalk"] .hero { grid-area: 1 / 2 / 3 / 3; margin: .2rem 1.1rem 0 1.625rem; }
+    [data-theme="artbox"][data-art="chalk"] .stats { grid-area: 2 / 2; flex-wrap: nowrap; gap: 0 2.05em; margin: 0 0 0 calc(1.625rem + var(--year-room, 0rem)); font-size: clamp(12px, calc((100cqw - var(--left) - var(--right)) * .0211), 1.125rem); }
+    [data-theme="artbox"][data-art="chalk"] .notes { grid-area: 3 / 2; margin: .7rem 1.1rem 0 1.625rem; gap: .15rem 1.6rem; min-height: var(--spare); align-content: flex-start; }
+    /* One note stands under the facts. More of them take the whole width and may be smaller. The house stands at the right */
+    [data-theme="artbox"][data-art="chalk"] .notes:not(:has(li:nth-child(2))) { margin-left: calc(1.625rem + var(--year-room, 0rem)); }
+    [data-theme="artbox"][data-art="chalk"] .notes:has(li:nth-child(2)) { padding-right: 8rem; font-size: .9375rem; }
+    [data-theme="artbox"][data-art="chalk"] .screen:not(:has(.notes:not([hidden]))) .stats { margin-bottom: calc(var(--spare) - .7rem); }
+    [data-theme="artbox"][data-art="chalk"] .message { grid-area: 1 / 3 / 5 / 4; display: grid; grid-template-rows: auto minmax(0, 1fr); margin: .75rem .9rem calc(var(--copy-room) - var(--deck)) .95rem; }
+
+    [data-theme="artbox"][data-art="chalk"] .route { position: relative; grid-area: 4 / 1 / 5 / 3; z-index: 1; }
+    [data-theme="artbox"][data-art="chalk"] .route:not([data-court]) { margin: auto 1.5rem; }
+    /* With the script every square has its place, --s wide */
+    [data-theme="artbox"][data-art="chalk"] .route[data-court] :is(.route-top, .route-ends) { position: static; height: 0; }
+    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days { height: 100%; }
+    [data-theme="artbox"][data-art="chalk"] .route[data-court] :is(.route-top, .route-ends) span { position: absolute; left: var(--at-x, 0) !important; top: var(--at-y, 100%); margin: 0 !important; line-height: 1.25rem; font-size: 1rem; rotate: -.5deg; }
+    [data-theme="artbox"][data-art="chalk"] .route[data-tight] :is(.route-top, .route-ends) span { font-size: max(12px, .875rem); }
+    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-key { position: absolute; left: var(--at-x, 0); top: var(--at-y, 100%); flex-wrap: nowrap; height: 1.25rem; white-space: nowrap; font-size: .875rem; visibility: hidden; }
+    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-key[data-fits] { visibility: visible; }
+    /* In two or more rows the names stand in line at the bottom, each with its own square */
+    [data-theme="artbox"][data-art="chalk"] .route[data-rows] :is(.route-top span:not(.month), #route-load) { padding-left: 1.45rem; }
+    [data-theme="artbox"][data-art="chalk"] .route[data-rows] :is(.route-top span:not(.month), #route-load)::before { content: ""; position: absolute; left: 0; top: .08rem; width: 1.1rem; height: 1.06rem; background: var(--p-drawn) var(--at-pk) no-repeat; }
+    [data-theme="artbox"][data-art="chalk"] .route[data-rows] #route-load::before { background: var(--p-drawn) var(--at-p1) no-repeat; }
+
+    [data-theme="artbox"][data-art="chalk"] .lead { grid-area: 1 / 2; align-self: start; margin: 3.6rem 1.2rem 0 1.75rem; }
+    [data-theme="artbox"][data-art="chalk"] .checklist { grid-area: 1 / 2; align-self: start; margin: 7.4rem 3.5rem 0 1.75rem; gap: 1.1rem; max-width: 46rem; }
+    [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::before { content: ""; grid-area: 4 / 1 / 5 / 3; align-self: end; margin-bottom: .4rem; height: 11.875rem; margin-top: -4rem; background: var(--p-blank) 0 100% / 63.125rem 11.875rem no-repeat; }
+
+    /* The sticks. Copy lies on the right slab, above the small print */
+    [data-theme="artbox"][data-art="chalk"] .deck { position: sticky; bottom: 0; z-index: 3; grid-area: 1 / 1 / 6 / 4; align-self: end; display: block; height: var(--deck); pointer-events: none; }
+    [data-theme="artbox"][data-art="chalk"] .deck :is(.key, .type-key) { pointer-events: auto; }
+    [data-theme="artbox"][data-art="chalk"] .types { position: absolute; left: .5rem; right: calc(var(--right) + 1.2rem); bottom: 2.1rem; }
+    [data-theme="artbox"][data-art="chalk"] .copy { position: absolute; right: 2.5rem; bottom: 3.95rem; width: 17.875rem; justify-content: flex-start; }
+    /* A page taller than the window: the sticks and Copy stay in view, on a strip of the same ground */
+    [data-theme="artbox"][data-art="chalk"][data-tall="true"] .deck { background: linear-gradient(var(--strip, transparent) 0 0), var(--p-ground) 0 0 / 50rem 50rem, var(--ground); box-shadow: 0 -.1rem .5rem rgb(0 0 0 / .45); }
+    [data-theme="artbox"][data-art="chalk"][data-tall="true"] .copy { bottom: 1.3rem; }
+    [data-theme="artbox"][data-art="chalk"][data-tall="true"] .message { margin-bottom: 1.4rem; }
+    [data-theme="artbox"][data-art="chalk"] .source { position: absolute; z-index: 4; left: calc(100% - var(--right) + 1.4rem); right: 1rem; bottom: .75rem; margin: 0; display: block; }
+    [data-theme="artbox"][data-art="chalk"] .source span { display: block; }
+    [data-theme="artbox"][data-art="chalk"][data-tall="true"] .source { display: none; }
+
+    [data-theme="artbox"][data-art="chalk"] .booting .wear, [data-theme="artbox"][data-art="chalk"]:has(.hero:not([data-laid]) .rdd-date) .wear { --top-size: 0 0 !important; }
+
+    [data-theme="artbox"][data-art="chalk"] .sway { right: calc(var(--right) - .6rem); top: calc(var(--light-at) + .4rem); width: 13rem; height: 8.05rem; transform-origin: 100% 30%; animation: chalk-branch 14s steps(28) infinite alternate; }
+    [data-theme="artbox"][data-art="chalk"][data-color="rain"] .sway { right: calc(var(--right) + 14rem); top: auto; bottom: calc(var(--deck) + var(--court) - .2rem); width: 5rem; height: 3rem; animation: chalk-drop 9s steps(45) infinite; }
+    [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .sway { right: calc(var(--right) + 1.1rem); top: calc(var(--light-at) + .1rem); width: 3.6rem; height: 3.43rem; transform-origin: 40% 36%; animation: chalk-moth 11s steps(9) infinite; }
+    /* The puddle stays clear of the names under the court */
+    [data-theme="artbox"][data-art="chalk"][data-color="rain"] { --keys-over: -.6rem; }
+    /* Two wet leaves */
+    [data-theme="artbox"][data-art="chalk"][data-color="rain"] .s2 { background: var(--p-leaves) calc(100% - var(--right) + .3rem) calc(var(--light-at) - .3rem) / 7.4rem 5.23rem no-repeat, var(--p-grass) 50% var(--lawn, 0) / 90rem 5.25rem repeat-x; }
+
+    [data-theme="artbox"][data-art="chalk"] .boot-sequence { grid-area: 1 / 2 / 4 / 4; position: relative; z-index: 4; margin: 2.4rem 1rem 0 1.75rem; }
+    [data-theme="artbox"][data-art="chalk"] .hatch { inset: 1rem 1.2rem 1rem auto; width: 28.5rem; }
+    [data-theme="artbox"][data-art="chalk"] .message-text { font-size: var(--message-size, 1rem); }
+}
+
+/* ---------- Phones and tablets: the slabs lie one after another, and the page goes along the walk ---------- */
+
+@media (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="chalk"] { --side: 1rem; --lawn: -1.7rem; --pool: 34rem 30rem; --pool-at: 50% 31rem; }
+    [data-theme="artbox"][data-art="chalk"] .device { width: auto; max-width: none; margin: 0; padding: 0; border-radius: 0; overflow: clip; }
+    [data-theme="artbox"][data-art="chalk"] :is(.wear, .s1) { display: none; }
+    [data-theme="artbox"][data-art="chalk"] .top { min-height: 0; padding: 2.2rem var(--side) .2rem; }
+    [data-theme="artbox"][data-art="chalk"] .nameplate { flex-direction: column-reverse; gap: 0; }
+    [data-theme="artbox"][data-art="chalk"] .maker { margin-left: .15rem; font-size: .75rem; }
+    [data-theme="artbox"][data-art="chalk"] h1 { font-size: 1.75rem; }
+    [data-theme="artbox"][data-art="chalk"] .settings-button { margin-top: -1.3rem; }
+
+    /* The gap between two slabs, with its grass. The pictures are of upright gaps, so they lie on their side here */
+    [data-theme="artbox"][data-art="chalk"] .body { display: flex; flex-direction: column; gap: 0; padding: 0; }
+    [data-theme="artbox"][data-art="chalk"] :is(.output, .route:not([hidden]) + .notes + .message) { position: relative; }
+    [data-theme="artbox"][data-art="chalk"] .output::before, [data-theme="artbox"][data-art="chalk"] .route::after { content: ""; position: absolute; z-index: -1; left: calc(var(--side) * var(--in, 0) * -1); top: 0; width: 7.5rem; height: 100vw; transform-origin: 0 0; rotate: -90deg; translate: 0 3.75rem; pointer-events: none;
+        background: var(--p-tufts) 50% -1.5rem / 5.5rem 50rem repeat-y, var(--p-joint) 0 0 / 7.5rem 50rem repeat-y; }
+
+    [data-theme="artbox"][data-art="chalk"] .controls { padding: .5rem var(--side) 2.9rem; isolation: isolate; position: relative; }
+    /* Sun, or a puddle, under the buttons */
+    [data-theme="artbox"][data-art="chalk"] .actions { position: relative; }
+    [data-theme="artbox"][data-art="chalk"] .actions::before { content: ""; position: absolute; z-index: -1; inset: -.75rem calc(var(--side) * -1) auto; height: 7.6rem; background: var(--p-light-copy, none) 70% 0 / 25rem 7.6rem no-repeat; }
+    [data-theme="artbox"][data-art="chalk"] .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1.1rem; }
+    [data-theme="artbox"][data-art="chalk"] .label-row, [data-theme="artbox"][data-art="chalk"] .field > label { margin-inline: .15rem; }
+    [data-theme="artbox"][data-art="chalk"] .label-row { justify-content: space-between; }
+    [data-theme="artbox"][data-art="chalk"] .field label { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="chalk"] .field label .optional { font-size: max(12px, .75rem); margin-left: .1rem; }
+    [data-theme="artbox"][data-art="chalk"] .day { font-size: .9375rem; }
+    [data-theme="artbox"][data-art="chalk"] .well { height: 2.75rem; }
+    [data-theme="artbox"][data-art="chalk"] .well input { padding-left: .55rem; font-size: 1.1875rem; letter-spacing: 0; }
+    [data-theme="artbox"][data-art="chalk"] .fields :is([data-field="weight"], [data-field="distance"]) input { padding-left: .55rem; font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="chalk"] .fields .well input::placeholder { font-size: .9375rem; letter-spacing: -.01em; }
+    /* The blue block lies on the end of the box */
+    [data-theme="artbox"][data-art="chalk"] .fields > .field:is([data-field="packDate"], [data-field="loadDate"]) .well { margin-right: 0; padding-right: 2.2rem; }
+    [data-theme="artbox"][data-art="chalk"] .pick { left: auto; right: -.35rem; top: .3rem; }
+    /* The lamp stands to the right, so the block's shadow would fall on the last figures of the date */
+    [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .pick::before { -webkit-mask: linear-gradient(90deg, transparent 9%, #000 17%); mask: linear-gradient(90deg, transparent 9%, #000 17%); }
+    [data-theme="artbox"][data-art="chalk"] .alaska { margin-top: 1rem; }
+    [data-theme="artbox"][data-art="chalk"] .alaska-label { width: auto; }
+    [data-theme="artbox"][data-art="chalk"] .lever { gap: .5rem; min-height: 2.9rem; }
+    [data-theme="artbox"][data-art="chalk"] .regions { margin: .5rem -.3rem 0; gap: .5rem; }
+    [data-theme="artbox"][data-art="chalk"] .region-key { min-height: 3.25rem; grid-template-columns: 5rem minmax(0, 1fr); }
+    [data-theme="artbox"][data-art="chalk"] .actions { grid-template-columns: minmax(0, 1fr) 7.4rem; gap: .8rem; margin-top: 1.1rem; }
+    [data-theme="artbox"][data-art="chalk"] #calculate { padding: 0; font-size: 1.5rem; }
+
+    [data-theme="artbox"][data-art="chalk"] .output { flex: 1; gap: 0; }
+    [data-theme="artbox"][data-art="chalk"] .crt { flex: 1 0 auto; margin: 0; scroll-margin-top: -.5rem; }
+    [data-theme="artbox"][data-art="chalk"] .screen { padding: 1.7rem var(--side) 1.4rem; }
+    [data-theme="artbox"][data-art="chalk"] .screen h2 { font-size: 1.375rem; }
+    [data-theme="artbox"][data-art="chalk"] .order { display: flex; flex-direction: column; }
+    [data-theme="artbox"][data-art="chalk"] .hero[data-laid] { min-height: var(--tall); }
+    /* The year is under the date, and the facts beside and below it */
+    [data-theme="artbox"][data-art="chalk"] .stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: .8rem 1rem; margin-top: .4rem; font-size: 1rem; }
+    [data-theme="artbox"][data-art="chalk"] .stats div { display: block; }
+    [data-theme="artbox"][data-art="chalk"] .stats dd { font-size: 1.25em; white-space: normal; text-wrap: balance; }
+    [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(1) { grid-column: 1 / 3; min-height: 3.1rem; }
+    [data-theme="artbox"][data-art="chalk"] .hero[data-laid] + .stats div:nth-child(1) { margin-left: calc(var(--year-room) + 1rem); }
+    [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(1)::before { content: ""; position: absolute; left: -1em; top: -.2em; width: .75em; height: 3.4em; background: var(--p-drawn) var(--at-v2) no-repeat; }
+    [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(2)::before { content: none; }
+    [data-theme="artbox"][data-art="chalk"] .hero:not([data-laid]) + .stats div:nth-child(1)::before { content: none; }
+    [data-theme="artbox"][data-art="chalk"] .notes { margin: .9rem 0 0; gap: .35rem; font-size: 1rem; }
+
+    /* The court has as many rows as it needs, below a patch of sun with an old drawing in it */
+    [data-theme="artbox"][data-art="chalk"] .route { --in: 1; position: relative; margin: 8.4rem 0 0; padding-bottom: 3.2rem; }
+    [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .route { margin-top: 1.6rem; }
+    [data-theme="artbox"][data-art="chalk"] .route::before { content: ""; position: absolute; z-index: -1; left: calc(var(--side) * -1); right: calc(var(--side) * -1); top: -8rem; height: 8rem; background: var(--p-light-mid, none) calc(50vw - 40rem) 0 / 68.75rem 8rem no-repeat; }
+    [data-theme="artbox"][data-art="chalk"][data-color="rain"] .route::before { background-position-x: calc(50vw - 43.9rem); }
+    [data-theme="artbox"][data-art="chalk"] .route::after { top: 100%; translate: 0 2rem; }
+    [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .output::before, [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .route::after { background: var(--p-tufts) 50% -1.5rem / 5.5rem 50rem repeat-y, var(--p-gap) 50% 0 / 1.375rem 50rem repeat-y; }     /* in the dark only the gap itself shows */
+    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days { position: relative; height: var(--court-tall); margin-top: .3rem; }
+    [data-theme="artbox"][data-art="chalk"] .route :is(.route-top, .route-ends) { position: static; height: auto; margin: 0; }
+    [data-theme="artbox"][data-art="chalk"] .route :is(.route-top, .route-ends) span { position: relative; left: 0 !important; margin: 0 !important; font-size: 1rem; }
+    [data-theme="artbox"][data-art="chalk"] .route .route-top .month { display: none; }
+    [data-theme="artbox"][data-art="chalk"] .route .route-top span { padding-left: 1.6rem; white-space: normal; }
+    [data-theme="artbox"][data-art="chalk"] .route .route-top span::before { content: ""; position: absolute; left: -.1rem; top: .05rem; width: 1.4rem; height: 1.35rem; background: var(--p-drawn) var(--at-pk) no-repeat; }
+    [data-theme="artbox"][data-art="chalk"] .route .route-ends { display: flex; margin-top: .5rem; }
+    [data-theme="artbox"][data-art="chalk"] .route #route-rdd { margin-left: auto !important; }
+    [data-theme="artbox"][data-art="chalk"] .route-key { display: flex; justify-content: center; margin-top: .5rem; }
+
+    [data-theme="artbox"][data-art="chalk"] .message { margin-top: .6rem; }
+    [data-theme="artbox"][data-art="chalk"] .message-head { flex-wrap: nowrap; padding-inline: .3rem; }
+    [data-theme="artbox"][data-art="chalk"] .text-button { min-height: 1.9rem; }
+    [data-theme="artbox"][data-art="chalk"] .message-text { padding: 1.3rem 1.2rem 1.4rem 1.45rem; font-size: 1.0625rem; }
+
+    [data-theme="artbox"][data-art="chalk"] .lead { margin: 0; padding-top: .3rem; font-size: 1.4375rem; }
+    [data-theme="artbox"][data-art="chalk"] .checklist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: 1.2rem 0 0; }
+    [data-theme="artbox"][data-art="chalk"] .checklist li { padding: .7rem .2rem .7rem .45rem; font-size: 1.0625rem; column-gap: .15rem; }
+    [data-theme="artbox"][data-art="chalk"] .checklist b { font-size: .8125rem; }
+    [data-theme="artbox"][data-art="chalk"] .checklist i { width: 1.75rem; height: 1.75rem; margin-left: .1rem; }
+    [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::after { content: ""; height: 9rem; margin: 1rem calc(var(--side) * -1) .8rem; background: var(--p-blank) calc(100% + 5rem) 0 / 47.8rem 9rem no-repeat; order: 9; }
+
+    /* The sticks and Copy lie on a slab of their own at the bottom of the screen, in the sun */
+    [data-theme="artbox"][data-art="chalk"] .deck { gap: .55rem; margin: 0; padding: 1.1rem calc(var(--side) * .75) calc(1.1rem + env(safe-area-inset-bottom)); box-shadow: 0 -.25rem .7rem rgb(0 0 0 / .4); isolation: isolate; background: var(--p-light-keys, none) 78% 100% / 68.75rem 9.6rem no-repeat, linear-gradient(var(--strip, transparent) 0 0), var(--p-ground) 0 0 / 50rem 50rem, var(--ground); }
+    [data-theme="artbox"][data-art="chalk"] .type-key span { flex: 1 1 0; height: 2.75rem; min-height: 0; margin: 0 .15rem; font-size: 1.0625rem; --patch: calc(100% - .5rem) calc(100% - 1rem); }
+    [data-theme="artbox"][data-art="chalk"] .type-key span::after { inset: -32% -13%; }
+    [data-theme="artbox"][data-art="chalk"] .copy { width: auto; height: 4rem; margin: 0 .3rem; padding-left: 1.2rem; }
+    [data-theme="artbox"][data-art="chalk"] .copy-words { font-size: 1.375rem; }
+    [data-theme="artbox"][data-art="chalk"] .copy-words small { font-size: .9375rem; }
+
+    /* Settings: the four colors have to be in sight below eight styles */
+    [data-theme="artbox"][data-art="chalk"] .hatch { width: 100%; border-radius: .3rem .3rem 0 0; container: hatch / inline-size; }
+    [data-theme="artbox"][data-art="chalk"] .hatch h2 { font-size: 1.5rem; }
+    [data-theme="artbox"][data-art="chalk"] #edit-text { height: 10.5rem; }
+    [data-theme="artbox"][data-art="chalk"] .hatch .key { min-height: 2.5rem; }
+    [data-theme="artbox"][data-art="chalk"] .tabs { margin-bottom: .5rem; }
+    [data-theme="artbox"][data-art="chalk"] :is(.themes, .pictures) { gap: .45rem .5rem; }
+    [data-theme="artbox"][data-art="chalk"] .themes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    [data-theme="artbox"][data-art="chalk"] .theme-card { min-height: 0; padding: .35rem .2rem .45rem; font-size: max(12px, .75rem); white-space: nowrap; }
+    [data-theme="artbox"][data-art="chalk"] .nested { padding: .5rem .6rem .6rem; }
+    [data-theme="artbox"][data-art="chalk"] .nested > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* the chosen card above says it */
+    [data-theme="artbox"][data-art="chalk"] .sorted { gap: .4rem .5rem; }
+    [data-theme="artbox"][data-art="chalk"] .sorted > div { min-width: 0; }
+    [data-theme="artbox"][data-art="chalk"] .sorted h4 { margin-bottom: .2rem; font-size: .9375rem; }
+    [data-theme="artbox"][data-art="chalk"] .sorted .choice-key { min-height: 2.15rem; padding: .1rem .3rem; gap: .3rem; font-size: max(12px, .84rem); line-height: 1; }
+    [data-theme="artbox"][data-art="chalk"] .sorted .choice-key i { width: 2.4rem; height: 1.55rem; }
+    [data-theme="artbox"][data-art="chalk"] .pictures:not(.sorted) .choice-key { padding: .35rem .2rem .45rem; font-size: max(12px, .8125rem); line-height: 1.05; }
+
+    [data-theme="artbox"][data-art="chalk"] .sway { display: none; }
+    [data-theme="artbox"][data-art="chalk"] .boot-sequence { padding: 1.4rem var(--side); }
+}
+/* Narrow phones, and larger text. These go by the room there is in letters */
+@media (max-width: 59.99rem) {
+    @container walk (max-width: 23.4rem) {
+        [data-theme="artbox"][data-art="chalk"] .device > * { --side: .8rem; }
+        [data-theme="artbox"][data-art="chalk"] .fields { gap: .5rem .8rem; }
+        [data-theme="artbox"][data-art="chalk"] .field label { font-size: max(12px, .9375rem); }
+        [data-theme="artbox"][data-art="chalk"] .day { font-size: max(12px, .8125rem); }
+        [data-theme="artbox"][data-art="chalk"] .well input, [data-theme="artbox"][data-art="chalk"] .fields :is([data-field="weight"], [data-field="distance"]) input { padding-left: .55rem; font-size: 1.0625rem; }
+        [data-theme="artbox"][data-art="chalk"] .fields .well input::placeholder { font-size: .8125rem; }
+        [data-theme="artbox"][data-art="chalk"] .pick { width: 2rem; height: 2rem; top: .4rem; }
+        [data-theme="artbox"][data-art="chalk"] .fields > .field:is([data-field="packDate"], [data-field="loadDate"]) .well { padding-right: 1.8rem; }
+        [data-theme="artbox"][data-art="chalk"] .settings-button { width: 6.7rem; padding: 0; gap: .25rem; font-size: .9375rem; }
+        [data-theme="artbox"][data-art="chalk"] .stats { font-size: max(12px, .9375rem); column-gap: .9rem; }
+        [data-theme="artbox"][data-art="chalk"] .stats dt { white-space: normal; text-wrap: balance; }
+        [data-theme="artbox"][data-art="chalk"] .type-key span { font-size: .9375rem; margin-inline: .08rem; }
+        [data-theme="artbox"][data-art="chalk"] .actions { grid-template-columns: minmax(0, 1fr) 6.2rem; }
+        [data-theme="artbox"][data-art="chalk"] #calculate { font-size: 1.3125rem; }
+        [data-theme="artbox"][data-art="chalk"] .checklist { gap: .45rem; }
+        [data-theme="artbox"][data-art="chalk"] .checklist li { padding-inline: .3rem .1rem; column-gap: 0; font-size: .875rem; }
+        [data-theme="artbox"][data-art="chalk"] .checklist li::before { border-image-width: .8rem; }
+        [data-theme="artbox"][data-art="chalk"] .checklist i { margin-left: -.1rem; }
+    }
+    @container walk (max-width: 19.9rem) {
+        [data-theme="artbox"][data-art="chalk"] h1 { font-size: 1.4375rem; }
+        [data-theme="artbox"][data-art="chalk"] .settings-button { width: 5rem; }
+        [data-theme="artbox"][data-art="chalk"] .settings-button .icon { display: none; }
+        [data-theme="artbox"][data-art="chalk"] .fields > .field:is([data-field="packDate"], [data-field="loadDate"]) { grid-column: 1 / 3; }
+        [data-theme="artbox"][data-art="chalk"] .screen h2 { font-size: 1.1875rem; }
+        [data-theme="artbox"][data-art="chalk"] .alaska-label { width: 5rem; }
+        [data-theme="artbox"][data-art="chalk"] .lever { gap: .2rem; }
+        [data-theme="artbox"][data-art="chalk"] .region-key { grid-template-columns: 4.4rem minmax(0, 1fr); padding-inline: .8rem .6rem; }
+        [data-theme="artbox"][data-art="chalk"] .actions { grid-template-columns: minmax(0, 1fr) 4.6rem; gap: .5rem; }
+        [data-theme="artbox"][data-art="chalk"] #calculate { font-size: 1.125rem; }
+        [data-theme="artbox"][data-art="chalk"] #reset { font-size: 1.0625rem; }
+        [data-theme="artbox"][data-art="chalk"] .checklist { grid-template-columns: 1fr; }
+        [data-theme="artbox"][data-art="chalk"] .checklist li { padding: .5rem .7rem; }
+        [data-theme="artbox"][data-art="chalk"] .type-key span { font-size: max(12px, .8125rem); }
+        [data-theme="artbox"][data-art="chalk"] .copy { padding-left: .8rem; gap: .5rem; }
+        [data-theme="artbox"][data-art="chalk"] .copy-words { font-size: 1.1875rem; }
+        [data-theme="artbox"][data-art="chalk"] .copy-words small { font-size: .8125rem; }
+        [data-theme="artbox"][data-art="chalk"] .text-button { font-size: .9375rem; }
+    }
+    @container walk (max-width: 17.2rem) {
+        [data-theme="artbox"][data-art="chalk"] .copy .icon { display: none; }
+        [data-theme="artbox"][data-art="chalk"] .type-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: row; row-gap: .5rem; }
+    }
+    /* Settings stands outside the walk, so it has its own */
+    @container hatch (max-width: 23.4rem) {
+        [data-theme="artbox"][data-art="chalk"] :is(.themes, .pictures:not(.sorted), #edit-types) button::before { border-image-width: .8rem; }       /* a thinner line leaves room for the names */
+        [data-theme="artbox"][data-art="chalk"] #edit-types .choice-key { padding-inline: .1rem; font-size: max(12px, .8125rem); }
+        [data-theme="artbox"][data-art="chalk"] .theme-card { padding-inline: 0; letter-spacing: -.02em; }
+        [data-theme="artbox"][data-art="chalk"] .pictures:not(.sorted) .choice-key { padding: .2rem .25rem .3rem; font-size: 12px; letter-spacing: -.02em; line-height: 1; }
+        [data-theme="artbox"][data-art="chalk"] .themes, [data-theme="artbox"][data-art="chalk"] .pictures:not(.sorted) { gap: .5rem .2rem; }
+        [data-theme="artbox"][data-art="chalk"] .nested { padding-inline: .15rem; }
+        [data-theme="artbox"][data-art="chalk"] #edit-types { grid-auto-flow: row; row-gap: .5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @container hatch (max-width: 17.2rem) {
+        [data-theme="artbox"][data-art="chalk"] .themes, [data-theme="artbox"][data-art="chalk"] .pictures:not(.sorted) { grid-template-columns: 1fr 1fr; }
+        [data-theme="artbox"][data-art="chalk"] .tabs .key { padding-inline: .1rem; font-size: .875rem; }
+        [data-theme="artbox"][data-art="chalk"] .choice:has(.segments) { display: block; padding-block: .4rem; }
+        [data-theme="artbox"][data-art="chalk"] .choice .segments { margin-top: .4rem; }
+    }
+}
+@media (max-width: 23.4rem) { [data-theme="artbox"][data-art="chalk"] .calendar { padding-inline: .7rem; } }
+/* Tablets: larger, and what is short stands side by side */
+@media (min-width: 37rem) and (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="chalk"] { font-size: calc(clamp(106%, 2.3vw, 135%) * var(--text-size)); --side: 1.5rem; --pool: 38rem 30rem; --pool-at: 50% 24rem; }
+    @container walk (min-width: 42rem) {
+        [data-theme="artbox"][data-art="chalk"] .controls { display: grid; grid-template-columns: minmax(0, 1fr) 18.6rem; gap: 1.1rem 2rem; align-items: start; }
+        [data-theme="artbox"][data-art="chalk"] .fields { grid-column: 1 / 3; grid-template-columns: 1.2fr 1.2fr minmax(0, 1fr) minmax(0, 1fr); gap: .8rem 1.1rem; }
+        [data-theme="artbox"][data-art="chalk"] .day-rest { display: none; }
+        [data-theme="artbox"][data-art="chalk"] .alaska { margin: .2rem 0 0; }
+        [data-theme="artbox"][data-art="chalk"] .actions { grid-template-columns: minmax(0, 1fr) 7rem; margin: 0; }
+        [data-theme="artbox"][data-art="chalk"] .actions::before { left: -1rem; right: calc(var(--side) * -1); background-position-x: 0; background-size: 30rem 7.6rem; }
+        [data-theme="artbox"][data-art="chalk"] .stats { display: flex; flex-flow: row nowrap; justify-content: flex-start; gap: 0 1.9rem; font-size: .9375rem; }
+        [data-theme="artbox"][data-art="chalk"] .hero[data-laid] + .stats div:nth-child(1) { margin-left: calc(var(--year-room) + .6rem); }
+        [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(2)::before { content: ""; }
+        [data-theme="artbox"][data-art="chalk"] .stats dd { font-size: 1.16em; }
+        [data-theme="artbox"][data-art="chalk"] .stats div:not(:last-child) dd { white-space: nowrap; }
+        /* The sticks and Copy side by side */
+        [data-theme="artbox"][data-art="chalk"] .deck { grid-template-columns: minmax(0, 1fr) 16.5rem; align-items: center; gap: 1rem; }
+        [data-theme="artbox"][data-art="chalk"] .copy { margin: 0; }
+}
+}
+
+
+/* ---------- Window sizes ---------- */
+
+@media (min-width: 60rem) and (max-height: 50rem) {
+    [data-theme="artbox"][data-art="chalk"] { --head: 4.9rem; --court: 8.6rem; --deck: 6.1rem; --copy-room: 8.8rem; --spare: 5.2rem; --light-at: 4rem; --sunk: 2.8rem; }
+    [data-theme="artbox"][data-art="chalk"] .top { padding-top: 2.2rem; }
+    [data-theme="artbox"][data-art="chalk"] .types { bottom: 1.8rem; }
+    [data-theme="artbox"][data-art="chalk"] .copy { bottom: 3.6rem; }
+    [data-theme="artbox"][data-art="chalk"] .source { bottom: .5rem; }
+    [data-theme="artbox"][data-art="chalk"] .controls { padding-top: 1.1rem; }
+    [data-theme="artbox"][data-art="chalk"] .alaska { margin-top: .6rem; }
+    [data-theme="artbox"][data-art="chalk"] .actions { margin-top: 1rem; }
+}
+@media (min-width: 60rem) and (max-height: 47rem) {
+    [data-theme="artbox"][data-art="chalk"] { --head: 4.5rem; --court: 8rem; --deck: 5.6rem; --spare: 1.6rem; --copy-room: 8.2rem; --hero-least: 11rem; --light-at: 3.8rem; --sunk: 2.4rem; }
+    [data-theme="artbox"][data-art="chalk"] .top { padding-top: 1.95rem; }
+    [data-theme="artbox"][data-art="chalk"] h1 { font-size: 2rem; }
+    [data-theme="artbox"][data-art="chalk"] .wear::after, [data-theme="artbox"][data-art="chalk"][data-color="rain"] .sway { content: none; display: none; }
+    [data-theme="artbox"][data-art="chalk"] .controls { padding-top: 1.1rem; }
+    [data-theme="artbox"][data-art="chalk"] .fields { row-gap: .3rem; }
+    [data-theme="artbox"][data-art="chalk"] .alaska { margin-top: .6rem; }
+    [data-theme="artbox"][data-art="chalk"] .region-key { min-height: 2.8rem; }
+    [data-theme="artbox"][data-art="chalk"] .actions { margin-top: .8rem; }
+    [data-theme="artbox"][data-art="chalk"] :is(#calculate, #reset) { min-height: 3.3rem; }
+    [data-theme="artbox"][data-art="chalk"] .screen h2 { font-size: 1.375rem; }
+    [data-theme="artbox"][data-art="chalk"] .stats div { display: block; }
+    [data-theme="artbox"][data-art="chalk"] .stats dd { font-size: 1.34em; }
+    [data-theme="artbox"][data-art="chalk"] .message { margin-top: .5rem; }
+    [data-theme="artbox"][data-art="chalk"] .copy { height: 4.4rem; bottom: 3.4rem; }
+    [data-theme="artbox"][data-art="chalk"] .types { bottom: 1.5rem; }
+    [data-theme="artbox"][data-art="chalk"] .notes { margin-top: .4rem; }
+    [data-theme="artbox"][data-art="chalk"] #edit-text { height: 10.5rem; }
+}
+/* Short windows, such as a laptop with a lot of browser toolbar */
+@media (min-width: 60rem) and (max-height: 42rem) {
+    [data-theme="artbox"][data-art="chalk"] { --head: 3.4rem; --court: 7rem; --deck: 4.6rem; --spare: 1.35rem; --copy-room: 7.2rem; --sunk: .7rem; --mid-tall: 5.1rem; --lawn: -.75rem; --light-at: 3.3rem; }
+    [data-theme="artbox"][data-art="chalk"] .top { padding-top: 1.45rem; }
+    [data-theme="artbox"][data-art="chalk"] .nameplate { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: .5rem; }
+    [data-theme="artbox"][data-art="chalk"] h1 { font-size: 1.65rem; }
+    [data-theme="artbox"][data-art="chalk"] .maker { margin: 0; font-size: max(12px, .72rem); letter-spacing: 0; }
+    [data-theme="artbox"][data-art="chalk"] .lamp { font-size: 1rem; }
+    [data-theme="artbox"][data-art="chalk"] .lamp i { width: 2.1rem; height: 2.1rem; }
+    [data-theme="artbox"][data-art="chalk"] .settings-button { min-height: 2.2rem; margin-top: -.35rem; }
+    [data-theme="artbox"][data-art="chalk"] .controls { padding-top: .75rem; }
+    [data-theme="artbox"][data-art="chalk"] .fields { row-gap: .2rem; }
+    [data-theme="artbox"][data-art="chalk"] .label-row, [data-theme="artbox"][data-art="chalk"] .field > label { height: 1.2rem; }
+    [data-theme="artbox"][data-art="chalk"] :is(.field label, .day) { line-height: 1.2rem; font-size: 1rem; }
+    [data-theme="artbox"][data-art="chalk"] .well { height: 2.125rem; }
+    [data-theme="artbox"][data-art="chalk"] .pick { top: 0; width: 2.1rem; height: 2.1rem; }
+    [data-theme="artbox"][data-art="chalk"] .well input { font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="chalk"] .alaska { margin-top: .5rem; }
+    [data-theme="artbox"][data-art="chalk"] .alaska-label { font-size: 1rem; line-height: 1.1; }
+    [data-theme="artbox"][data-art="chalk"] .lever { min-height: 2.4rem; }
+    [data-theme="artbox"][data-art="chalk"] .lever-body { scale: .88; }
+    [data-theme="artbox"][data-art="chalk"] .regions { margin-top: .1rem; gap: 0; }
+    [data-theme="artbox"][data-art="chalk"] .region-key { min-height: 2.5rem; font-size: .75rem; line-height: 1.12; }
+    [data-theme="artbox"][data-art="chalk"] .actions { margin-top: .75rem; }
+    [data-theme="artbox"][data-art="chalk"] :is(#calculate, #reset) { min-height: 2.8rem; }
+    [data-theme="artbox"][data-art="chalk"] #calculate { font-size: 1.25rem; }
+    [data-theme="artbox"][data-art="chalk"] #reset { font-size: 1.125rem; }
+    [data-theme="artbox"][data-art="chalk"] .hero { margin-top: 0; }
+    [data-theme="artbox"][data-art="chalk"] .screen h2 { font-size: 1.25rem; }
+    [data-theme="artbox"][data-art="chalk"] .message { margin-top: .15rem; }
+    [data-theme="artbox"][data-art="chalk"] .message-head { min-height: 1.5rem; }
+    [data-theme="artbox"][data-art="chalk"] .message::before, [data-theme="artbox"][data-art="chalk"] .message::after { inset-block-start: 1.65rem; }
+    [data-theme="artbox"][data-art="chalk"] .message-text { padding-top: .95rem; line-height: 1.35; }
+    [data-theme="artbox"][data-art="chalk"] .type-key span { height: 2.5rem; font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="chalk"] .types { bottom: 1.05rem; }
+    [data-theme="artbox"][data-art="chalk"] .copy { height: 3.9rem; width: 16.5rem; right: 3.2rem; bottom: 2.85rem; }
+    [data-theme="artbox"][data-art="chalk"] .copy-words { font-size: 1.3125rem; }
+    [data-theme="artbox"][data-art="chalk"] .copy-words small { font-size: .9375rem; }
+    [data-theme="artbox"][data-art="chalk"] .source { bottom: .3rem; line-height: 1.25; }
+    [data-theme="artbox"][data-art="chalk"] .notes { margin-top: .25rem; font-size: 1rem; }
+    [data-theme="artbox"][data-art="chalk"] .lead { margin-top: 2.6rem; font-size: 1.3125rem; }
+    [data-theme="artbox"][data-art="chalk"] .checklist { margin-top: 5.4rem; }
+    /* Settings: all four colors in sight without scrolling */
+    [data-theme="artbox"][data-art="chalk"] #edit-text { height: 8.6rem; }
+    [data-theme="artbox"][data-art="chalk"] .sorted { gap: .4rem .7rem; }
+    [data-theme="artbox"][data-art="chalk"] .pictures:not(.sorted) .choice-key { padding: .35rem .4rem .2rem; line-height: 1.05; }
+    [data-theme="artbox"][data-art="chalk"] .sorted .choice-key { min-height: 1.75rem; white-space: nowrap; }
+    [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::before { height: 9.5rem; background-size: 50.5rem 9.5rem; }
+}
+/* Shorter still: the light over the court would reach the Alaska areas */
+@media (min-width: 60rem) and (max-height: 38.9rem) {
+    [data-theme="artbox"][data-art="chalk"] { --head: 3.1rem; --court: 6.6rem; --deck: 4.4rem; --hero-least: 10rem; }
+    [data-theme="artbox"][data-art="chalk"] .wear::before { content: none; }
+    [data-theme="artbox"][data-art="chalk"] .controls { padding-top: .6rem; }
+    [data-theme="artbox"][data-art="chalk"] .well { height: 2rem; }
+    [data-theme="artbox"][data-art="chalk"] .alaska { margin-top: .3rem; }
+    [data-theme="artbox"][data-art="chalk"] .regions { margin-top: 0; }
+    [data-theme="artbox"][data-art="chalk"] .region-key { min-height: 2.35rem; }
+    [data-theme="artbox"][data-art="chalk"] .actions { margin-top: .4rem; }
+    [data-theme="artbox"][data-art="chalk"] :is(#calculate, #reset) { min-height: 2.6rem; }
+}
+/* These go by the room the page has in letters, so they also cover larger text */
+@media (min-width: 60rem) {
+    @container walk (max-width: 82rem) {
+        [data-theme="artbox"][data-art="chalk"] .lamps { gap: .7rem; margin-left: 1rem; }
+        [data-theme="artbox"][data-art="chalk"] .lamp { font-size: .9375rem; }
+    }
+    /* A narrow middle slab has no room for the third fact beside the others, nor for things next to the heading, and its notes get two lines */
+    @container walk (max-width: 70rem) {
+        [data-theme="artbox"][data-art="chalk"] .lead { margin-top: 2.9rem; font-size: 1.1875rem; }
+        [data-theme="artbox"][data-art="chalk"] .checklist { grid-template-columns: 1fr; gap: .4rem; max-width: 15rem; margin-top: 6.6rem; }
+        [data-theme="artbox"][data-art="chalk"] .checklist li { padding-block: .35rem .6rem; }
+        [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::before { background-size: 100% auto; }
+        [data-theme="artbox"][data-art="chalk"] .notes:has(li:nth-child(2)) { padding-right: 0; }
+        [data-theme="artbox"][data-art="chalk"] .stats { flex-wrap: wrap; row-gap: .35rem; font-size: max(12px, .9375rem); }
+        [data-theme="artbox"][data-art="chalk"] .wear::after { content: none; }
+        [data-theme="artbox"][data-art="chalk"] .sway { display: none; }
+        [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(3)::before { content: none; }
+        [data-theme="artbox"][data-art="chalk"][data-color="rain"] .s2 { background: var(--p-grass) 50% var(--lawn, 0) / 90rem 5.25rem repeat-x; }
+    }
+    /* Large text in a narrow window: two slabs, and the message lies under the court */
+    @container walk (max-width: 61rem) {
+        [data-theme="artbox"][data-art="chalk"] .device > * { --right: 0rem; }
+        [data-theme="artbox"][data-art="chalk"] .wear { background: var(--p-joint) calc(var(--left) - 3.75rem) 0 / 7.5rem 50rem repeat-y; }
+        [data-theme="artbox"][data-art="chalk"] .wear::before { content: none; }
+        [data-theme="artbox"][data-art="chalk"] .s1 { background: var(--p-gap) calc(var(--left) - .6875rem) 0 / 1.375rem 50rem repeat-y; }
+        [data-theme="artbox"][data-art="chalk"] .s1::before { content: none; }
+        [data-theme="artbox"][data-art="chalk"] .body { grid-template: minmax(14rem, 1fr) auto auto var(--court) auto 11.5rem / var(--left) minmax(0, 1fr) 0; }
+        [data-theme="artbox"][data-art="chalk"] .message { grid-area: 5 / 1 / 6 / 4; margin: 1rem 1.2rem .6rem; }
+        [data-theme="artbox"][data-art="chalk"] .deck, [data-theme="artbox"][data-art="chalk"][data-tall="true"] .deck { position: relative; grid-area: 6 / 1 / 7 / 4; height: 11.5rem; background: none; box-shadow: none; }
+        [data-theme="artbox"][data-art="chalk"] .types { top: 0; bottom: auto; right: 1rem; }
+        [data-theme="artbox"][data-art="chalk"] .copy, [data-theme="artbox"][data-art="chalk"][data-tall="true"] .copy { left: 1.2rem; right: auto; bottom: 1.4rem; }
+        [data-theme="artbox"][data-art="chalk"] .settings-button { margin-left: auto; }
+        [data-theme="artbox"][data-art="chalk"] .boot-sequence { grid-column: 2 / 3; }
+    }
+}
+

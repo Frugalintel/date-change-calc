@@ -58,6 +58,48 @@ const ART_STYLES = [
         pictures: color => ['letters-big', 'letters-small', 'sky', 'land', 'head', 'entry', 'message', 'grass', 'keys', 'copy'].map(name => `${color}/${name}`)
     },
     {
+        id: 'chalk',
+        name: 'Sidewalk chalk',
+        heading: "Kids' art",
+        colors: [
+            { id: 'shade', name: 'Shade', bar: '#4d6a2c' },
+            { id: 'golden', name: 'Golden hour', bar: '#7d6430' },
+            { id: 'rain', name: 'After rain', bar: '#1f4a30' },
+            { id: 'streetlight', name: 'Streetlight', bar: '#10131f' }
+        ],
+        script: true,
+        fonts: ['400 1em "Darumadrop One"', '600 1em "Mali"', '700 1em "Mali"'],
+        pictures: color => ['letters-big', 'letters-small', 'ground', 'drawn', 'things', ...(color === 'streetlight' ? [] : ['message'])].map(name => `${color}/${name}`)
+    },
+    {
+        id: 'paint',
+        name: 'Paint project',
+        heading: "Kids' art",
+        colors: [
+            { id: 'primary', name: 'Primary', bar: '#c39b6b' },
+            { id: 'garden', name: 'Garden', bar: '#e3b3ad' },
+            { id: 'ocean', name: 'Ocean', bar: '#e2cda4' },
+            { id: 'night', name: 'Black paper', bar: '#34323c' }
+        ],
+        script: true,
+        fonts: ['400 1em "Caveat Brush"', '400 1em "Andika"', '700 1em "Andika"'],
+        pictures: color => ['letters-big', 'letters-small', 'table', 'entry', 'foot', 'easel', 'msg', 'well', 'calc', 'tin', 'pans', 'tags', 'dabs', 'spread'].map(name => `${color}/${name}`)
+    },
+    {
+        id: 'table',
+        name: 'Art table',
+        heading: "Kids' art",
+        colors: [
+            { id: 'teal', name: 'Teal table', bar: '#2f7577' },
+            { id: 'oak', name: 'Oak desk', bar: '#a86f38' },
+            { id: 'picnic', name: 'Picnic', bar: '#b0483f' },
+            { id: 'lamp', name: 'Lamplight', bar: '#22140e' }
+        ],
+        script: true,
+        fonts: ['400 1em "Londrina Solid"', '900 1em "Londrina Heavy"', '500 1em "Mali Table"', '700 1em "Mali Table"'],
+        pictures: color => ['letters', 'ground', 'sheet', 'board', 'floor', 'frame', 'lid', 'field1', 'field2', 'field3', 'field4', 'alaska', 'tray', 'crayons', 'days'].map(name => `${color}/${name}`)
+    },
+    {
         id: 'watercolor',
         name: 'Watercolor',
         heading: 'Studio art',

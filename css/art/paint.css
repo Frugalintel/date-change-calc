@@ -1,0 +1,938 @@
+/* PAINT PROJECT
+   A table with an art lesson on it, lit from the upper left: a painted sheet to type on, the date painted large, a letter,
+   and a tin of six paints with a brush. Each color setting is another day's painting by the same child.
+   js/art/paint.js paints the date and lays out the day strip.
+   Everything is sized in rem, so the whole table grows with the window. The large sheets are cut in nine: their edges and
+   tapes keep their size, and plain paper stretches between them. The tin and what is in it are sized in --t. */
+
+/* ==========================================================================
+   COLORS. The pictures and plain colors of each color setting.
+   ========================================================================== */
+[data-theme="artbox"][data-art="paint"] {
+    --p-table: url("../../images/art/paint/primary/table.webp?v=2.3.0");
+    --p-entry: url("../../images/art/paint/primary/entry.webp?v=2.3.0");
+    --p-foot: url("../../images/art/paint/primary/foot.webp?v=2.3.0");
+    --p-hand: url("../../images/art/paint/primary/hand.webp?v=2.3.0");
+    --p-well: url("../../images/art/paint/primary/well.webp?v=2.3.0");
+    --p-well-half: url("../../images/art/paint/primary/well-half.webp?v=2.3.0");
+    --p-wrong: url("../../images/art/paint/primary/wrong.webp?v=2.3.0");
+    --p-slip: url("../../images/art/paint/primary/slip.webp?v=2.3.0");
+    --p-cals: url("../../images/art/paint/primary/cals.webp?v=2.3.0");
+    --p-switch: url("../../images/art/paint/primary/switch.webp?v=2.3.0");
+    --p-area: url("../../images/art/paint/primary/area.webp?v=2.3.0");
+    --p-area-off: url("../../images/art/paint/primary/area-off.webp?v=2.3.0");
+    --p-pick: url("../../images/art/paint/primary/pick.webp?v=2.3.0");
+    --p-calc: url("../../images/art/paint/primary/calc.webp?v=2.3.0");
+    --p-clear: url("../../images/art/paint/primary/clear.webp?v=2.3.0");
+    --p-name: url("../../images/art/paint/primary/name.webp?v=2.3.0");
+    --p-lamps: url("../../images/art/paint/primary/lamps.webp?v=2.3.0");
+    --p-stick: url("../../images/art/paint/primary/stick.webp?v=2.3.0");
+    --p-easel: url("../../images/art/paint/primary/easel.webp?v=2.3.0");
+    --p-corner: url("../../images/art/paint/primary/corner.webp?v=2.3.0");
+    --p-big: url("../../images/art/paint/primary/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/paint/primary/letters-small.webp?v=2.3.0");
+    --p-dabs: url("../../images/art/paint/primary/dabs.webp?v=2.3.0");
+    --p-days-off: url("../../images/art/paint/primary/days-off.webp?v=2.3.0");
+    --p-spread: url("../../images/art/paint/primary/spread.webp?v=2.3.0");
+    --p-doodle: url("../../images/art/paint/primary/doodle.webp?v=2.3.0");
+    --p-msg: url("../../images/art/paint/primary/msg.webp?v=2.3.0");
+    --p-tin: url("../../images/art/paint/primary/tin.webp?v=2.3.0");
+    --p-pans: url("../../images/art/paint/primary/pans.webp?v=2.3.0");
+    --p-pans-wet: url("../../images/art/paint/primary/pans-wet.webp?v=2.3.0");
+    --p-tags: url("../../images/art/paint/primary/tags.webp?v=2.3.0");
+    --p-tags-on: url("../../images/art/paint/primary/tags-on.webp?v=2.3.0");
+    --p-brush: url("../../images/art/paint/primary/brush.webp?v=2.3.0");
+    --p-tips: url("../../images/art/paint/primary/tips.webp?v=2.3.0");
+    --p-copy0: url("../../images/art/paint/primary/copy0.webp?v=2.3.0");
+    --p-copy1: url("../../images/art/paint/primary/copy1.webp?v=2.3.0");
+    --p-copy2: url("../../images/art/paint/primary/copy2.webp?v=2.3.0");
+    --p-copy3: url("../../images/art/paint/primary/copy3.webp?v=2.3.0");
+    --p-copy4: url("../../images/art/paint/primary/copy4.webp?v=2.3.0");
+    --p-copy5: url("../../images/art/paint/primary/copy5.webp?v=2.3.0");
+    --p-copy6: url("../../images/art/paint/primary/copy6.webp?v=2.3.0");
+    --p-sheet: url("../../images/art/paint/primary/sheet.webp?v=2.3.0");
+    --p-scrap: url("../../images/art/paint/primary/scrap.webp?v=2.3.0");
+    --p-scrap-on: url("../../images/art/paint/primary/scrap-on.webp?v=2.3.0");
+    --paint-1: #c01c16; --paint-2: #f7bf14; --paint-3: #1f4fb8; --paint-4: #1e7034; --paint-5: #ffab55; --paint-6: #6b3a86;     /* the six paints, under Copy and the chosen label */
+    --table: #c39b6b;           /* each picture's own color, seen where the picture is late or missing */
+    --entry: #2050b4;
+    --box: #f5f0e4;
+    --washed: #b6c8ea;
+    --easel: #f7f4ec;
+    --letter: #f8f1d9;
+    --tape: #dccb9e;
+    --sheet: #fbf6ea;           /* the plain sheet of the calendar and Settings, and small scraps */
+    --calc: #b81a15;
+    --copy-off: #d5cfc8;
+    --marked: #1d4bb0;          /* chosen, in Settings and the calendar */
+    --thin: #dfe6f3;            /* weekends in the calendar */
+    --text: #1d1a2b;
+    --text-soft: #4a4452;
+    /* Words, by what they are on */
+    --title: #1b2f6e;
+    --on-tape: #4b3a1c;
+    --on-table: #1f1208;
+    --on-wash: #1c2f66;
+    --on-calc: #fff;
+    --on-easel: #1d1a2b;
+    --on-easel-soft: #4a4452;
+    --on-letter: #1d1a2b;
+    --on-letter-soft: #55505c;
+    --link: #2a3f8a;
+    --rule: rgb(124 151 199 / .42);
+    --stamp: #b51a16;
+    --plain-date: #b51a16;      /* the date before its letters are here */
+    --label-pack: #8a3a05; --label-load: #1f4fb8; --label-due: #b51a16;     /* the three words at the day strip */
+    --on-day: #0f0c1a; --on-washed-day: #0f0c1a; --on-spread: #0f0c1a; --on-pack: #0f0c1a; --on-load: #fff; --on-due: #fff;       /* the numbers in it */
+    --ink-1: #fff; --ink-2: #17131f; --ink-3: #fff; --ink-4: #fff; --ink-5: #17131f; --ink-6: #fff;     /* on each of the six paints */
+    /* How large the painted corner is, and what it takes up of the top right of the sheet */
+    --corner: 1; --clear-wide: 10rem; --clear-tall: 7rem; --clear-head: 11.8rem;
+}
+[data-theme="artbox"][data-art="paint"][data-color="garden"] {
+    --p-table: url("../../images/art/paint/garden/table.webp?v=2.3.0");
+    --p-entry: url("../../images/art/paint/garden/entry.webp?v=2.3.0");
+    --p-foot: url("../../images/art/paint/garden/foot.webp?v=2.3.0");
+    --p-hand: url("../../images/art/paint/garden/hand.webp?v=2.3.0");
+    --p-well: url("../../images/art/paint/garden/well.webp?v=2.3.0");
+    --p-well-half: url("../../images/art/paint/garden/well-half.webp?v=2.3.0");
+    --p-wrong: url("../../images/art/paint/garden/wrong.webp?v=2.3.0");
+    --p-slip: url("../../images/art/paint/garden/slip.webp?v=2.3.0");
+    --p-cals: url("../../images/art/paint/garden/cals.webp?v=2.3.0");
+    --p-switch: url("../../images/art/paint/garden/switch.webp?v=2.3.0");
+    --p-area: url("../../images/art/paint/garden/area.webp?v=2.3.0");
+    --p-area-off: url("../../images/art/paint/garden/area-off.webp?v=2.3.0");
+    --p-pick: url("../../images/art/paint/garden/pick.webp?v=2.3.0");
+    --p-calc: url("../../images/art/paint/garden/calc.webp?v=2.3.0");
+    --p-clear: url("../../images/art/paint/garden/clear.webp?v=2.3.0");
+    --p-name: url("../../images/art/paint/garden/name.webp?v=2.3.0");
+    --p-lamps: url("../../images/art/paint/garden/lamps.webp?v=2.3.0");
+    --p-stick: url("../../images/art/paint/garden/stick.webp?v=2.3.0");
+    --p-easel: url("../../images/art/paint/garden/easel.webp?v=2.3.0");
+    --p-corner: url("../../images/art/paint/garden/corner.webp?v=2.3.0");
+    --p-big: url("../../images/art/paint/garden/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/paint/garden/letters-small.webp?v=2.3.0");
+    --p-dabs: url("../../images/art/paint/garden/dabs.webp?v=2.3.0");
+    --p-days-off: url("../../images/art/paint/garden/days-off.webp?v=2.3.0");
+    --p-spread: url("../../images/art/paint/garden/spread.webp?v=2.3.0");
+    --p-doodle: url("../../images/art/paint/garden/doodle.webp?v=2.3.0");
+    --p-msg: url("../../images/art/paint/garden/msg.webp?v=2.3.0");
+    --p-tin: url("../../images/art/paint/garden/tin.webp?v=2.3.0");
+    --p-pans: url("../../images/art/paint/garden/pans.webp?v=2.3.0");
+    --p-pans-wet: url("../../images/art/paint/garden/pans-wet.webp?v=2.3.0");
+    --p-tags: url("../../images/art/paint/garden/tags.webp?v=2.3.0");
+    --p-tags-on: url("../../images/art/paint/garden/tags-on.webp?v=2.3.0");
+    --p-brush: url("../../images/art/paint/garden/brush.webp?v=2.3.0");
+    --p-tips: url("../../images/art/paint/garden/tips.webp?v=2.3.0");
+    --p-copy0: url("../../images/art/paint/garden/copy0.webp?v=2.3.0");
+    --p-copy1: url("../../images/art/paint/garden/copy1.webp?v=2.3.0");
+    --p-copy2: url("../../images/art/paint/garden/copy2.webp?v=2.3.0");
+    --p-copy3: url("../../images/art/paint/garden/copy3.webp?v=2.3.0");
+    --p-copy4: url("../../images/art/paint/garden/copy4.webp?v=2.3.0");
+    --p-copy5: url("../../images/art/paint/garden/copy5.webp?v=2.3.0");
+    --p-copy6: url("../../images/art/paint/garden/copy6.webp?v=2.3.0");
+    --p-sheet: url("../../images/art/paint/garden/sheet.webp?v=2.3.0");
+    --p-scrap: url("../../images/art/paint/garden/scrap.webp?v=2.3.0");
+    --p-scrap-on: url("../../images/art/paint/garden/scrap-on.webp?v=2.3.0");
+    --paint-1: #b81d6c; --paint-2: #86c6ea; --paint-3: #277232; --paint-4: #f6c21a; --paint-5: #f9a3b8; --paint-6: #6e429c;
+    --table: #e3b3ad; --entry: #246430; --box: #fbf6ec; --washed: #c3e2c5; --easel: #fbf8f0; --letter: #dbeede; --tape: #dfcd9f; --sheet: #fbf6ea; --calc: #b81a6b; --copy-off: #d9d1cc;
+    --marked: #24692e; --thin: #dcebd9; --title: #8a1058; --on-table: #2a0f16; --on-wash: #17421f; --link: #1b5a28; --rule: rgb(70 140 92 / .38); --stamp: #a3125f; --plain-date: #a3125f;
+    --label-pack: #8f3f0c; --label-load: #1f6a2b; --label-due: #a3125f;
+    --ink-1: #fff; --ink-2: #17131f; --ink-3: #fff; --ink-4: #17131f; --ink-5: #17131f; --ink-6: #fff;
+    --corner: .92; --clear-wide: 12.4rem; --clear-tall: 13rem;
+}
+[data-theme="artbox"][data-art="paint"][data-color="ocean"] {
+    --p-table: url("../../images/art/paint/ocean/table.webp?v=2.3.0");
+    --p-entry: url("../../images/art/paint/ocean/entry.webp?v=2.3.0");
+    --p-foot: url("../../images/art/paint/ocean/foot.webp?v=2.3.0");
+    --p-hand: url("../../images/art/paint/ocean/hand.webp?v=2.3.0");
+    --p-well: url("../../images/art/paint/ocean/well.webp?v=2.3.0");
+    --p-well-half: url("../../images/art/paint/ocean/well-half.webp?v=2.3.0");
+    --p-wrong: url("../../images/art/paint/ocean/wrong.webp?v=2.3.0");
+    --p-slip: url("../../images/art/paint/ocean/slip.webp?v=2.3.0");
+    --p-cals: url("../../images/art/paint/ocean/cals.webp?v=2.3.0");
+    --p-switch: url("../../images/art/paint/ocean/switch.webp?v=2.3.0");
+    --p-area: url("../../images/art/paint/ocean/area.webp?v=2.3.0");
+    --p-area-off: url("../../images/art/paint/ocean/area-off.webp?v=2.3.0");
+    --p-pick: url("../../images/art/paint/ocean/pick.webp?v=2.3.0");
+    --p-calc: url("../../images/art/paint/ocean/calc.webp?v=2.3.0");
+    --p-clear: url("../../images/art/paint/ocean/clear.webp?v=2.3.0");
+    --p-name: url("../../images/art/paint/ocean/name.webp?v=2.3.0");
+    --p-lamps: url("../../images/art/paint/ocean/lamps.webp?v=2.3.0");
+    --p-stick: url("../../images/art/paint/ocean/stick.webp?v=2.3.0");
+    --p-easel: url("../../images/art/paint/ocean/easel.webp?v=2.3.0");
+    --p-corner: url("../../images/art/paint/ocean/corner.webp?v=2.3.0");
+    --p-big: url("../../images/art/paint/ocean/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/paint/ocean/letters-small.webp?v=2.3.0");
+    --p-dabs: url("../../images/art/paint/ocean/dabs.webp?v=2.3.0");
+    --p-days-off: url("../../images/art/paint/ocean/days-off.webp?v=2.3.0");
+    --p-spread: url("../../images/art/paint/ocean/spread.webp?v=2.3.0");
+    --p-doodle: url("../../images/art/paint/ocean/doodle.webp?v=2.3.0");
+    --p-msg: url("../../images/art/paint/ocean/msg.webp?v=2.3.0");
+    --p-tin: url("../../images/art/paint/ocean/tin.webp?v=2.3.0");
+    --p-pans: url("../../images/art/paint/ocean/pans.webp?v=2.3.0");
+    --p-pans-wet: url("../../images/art/paint/ocean/pans-wet.webp?v=2.3.0");
+    --p-tags: url("../../images/art/paint/ocean/tags.webp?v=2.3.0");
+    --p-tags-on: url("../../images/art/paint/ocean/tags-on.webp?v=2.3.0");
+    --p-brush: url("../../images/art/paint/ocean/brush.webp?v=2.3.0");
+    --p-tips: url("../../images/art/paint/ocean/tips.webp?v=2.3.0");
+    --p-copy0: url("../../images/art/paint/ocean/copy0.webp?v=2.3.0");
+    --p-copy1: url("../../images/art/paint/ocean/copy1.webp?v=2.3.0");
+    --p-copy2: url("../../images/art/paint/ocean/copy2.webp?v=2.3.0");
+    --p-copy3: url("../../images/art/paint/ocean/copy3.webp?v=2.3.0");
+    --p-copy4: url("../../images/art/paint/ocean/copy4.webp?v=2.3.0");
+    --p-copy5: url("../../images/art/paint/ocean/copy5.webp?v=2.3.0");
+    --p-copy6: url("../../images/art/paint/ocean/copy6.webp?v=2.3.0");
+    --p-sheet: url("../../images/art/paint/ocean/sheet.webp?v=2.3.0");
+    --p-scrap: url("../../images/art/paint/ocean/scrap.webp?v=2.3.0");
+    --p-scrap-on: url("../../images/art/paint/ocean/scrap-on.webp?v=2.3.0");
+    --paint-1: #f08a74; --paint-2: #9adcc8; --paint-3: #1d3b78; --paint-4: #0f6c72; --paint-5: #f3cd62; --paint-6: #1f66a6;
+    --table: #e2cda4; --entry: #0d5e6b; --box: #f8f4e8; --washed: #bfe0df; --easel: #f4f8f5; --letter: #f7eedb; --tape: #a4c8d3; --on-tape: #16333f; --sheet: #fbf6ea; --calc: #ad3619; --copy-off: #d6d2c8;
+    --marked: #1c3a78; --thin: #dceaea; --title: #16336b; --on-table: #231804; --on-wash: #123f4a; --link: #16508a; --rule: rgb(64 140 156 / .38); --stamp: #ad3313; --plain-date: #ad3313;
+    --label-pack: #8a4406; --label-load: #1c3a78; --label-due: #ad3313;
+    --ink-1: #17131f; --ink-2: #17131f; --ink-3: #fff; --ink-4: #fff; --ink-5: #17131f; --ink-6: #fff;
+    --corner: .86; --clear-wide: 13.4rem; --clear-tall: 12rem;
+}
+[data-theme="artbox"][data-art="paint"][data-color="night"] {
+    --p-table: url("../../images/art/paint/night/table.webp?v=2.3.0");
+    --p-entry: url("../../images/art/paint/night/entry.webp?v=2.3.0");
+    --p-foot: url("../../images/art/paint/night/foot.webp?v=2.3.0");
+    --p-hand: url("../../images/art/paint/night/hand.webp?v=2.3.0");
+    --p-well: url("../../images/art/paint/night/well.webp?v=2.3.0");
+    --p-well-half: url("../../images/art/paint/night/well-half.webp?v=2.3.0");
+    --p-wrong: url("../../images/art/paint/night/wrong.webp?v=2.3.0");
+    --p-slip: url("../../images/art/paint/night/slip.webp?v=2.3.0");
+    --p-cals: url("../../images/art/paint/night/cals.webp?v=2.3.0");
+    --p-switch: url("../../images/art/paint/night/switch.webp?v=2.3.0");
+    --p-area: url("../../images/art/paint/night/area.webp?v=2.3.0");
+    --p-area-off: url("../../images/art/paint/night/area-off.webp?v=2.3.0");
+    --p-pick: url("../../images/art/paint/night/pick.webp?v=2.3.0");
+    --p-calc: url("../../images/art/paint/night/calc.webp?v=2.3.0");
+    --p-clear: url("../../images/art/paint/night/clear.webp?v=2.3.0");
+    --p-name: url("../../images/art/paint/night/name.webp?v=2.3.0");
+    --p-lamps: url("../../images/art/paint/night/lamps.webp?v=2.3.0");
+    --p-stick: url("../../images/art/paint/night/stick.webp?v=2.3.0");
+    --p-easel: url("../../images/art/paint/night/easel.webp?v=2.3.0");
+    --p-corner: url("../../images/art/paint/night/corner.webp?v=2.3.0");
+    --p-big: url("../../images/art/paint/night/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/paint/night/letters-small.webp?v=2.3.0");
+    --p-dabs: url("../../images/art/paint/night/dabs.webp?v=2.3.0");
+    --p-days-off: url("../../images/art/paint/night/days-off.webp?v=2.3.0");
+    --p-spread: url("../../images/art/paint/night/spread.webp?v=2.3.0");
+    --p-doodle: url("../../images/art/paint/night/doodle.webp?v=2.3.0");
+    --p-msg: url("../../images/art/paint/night/msg.webp?v=2.3.0");
+    --p-tin: url("../../images/art/paint/night/tin.webp?v=2.3.0");
+    --p-pans: url("../../images/art/paint/night/pans.webp?v=2.3.0");
+    --p-pans-wet: url("../../images/art/paint/night/pans-wet.webp?v=2.3.0");
+    --p-tags: url("../../images/art/paint/night/tags.webp?v=2.3.0");
+    --p-tags-on: url("../../images/art/paint/night/tags-on.webp?v=2.3.0");
+    --p-brush: url("../../images/art/paint/night/brush.webp?v=2.3.0");
+    --p-tips: url("../../images/art/paint/night/tips.webp?v=2.3.0");
+    --p-copy0: url("../../images/art/paint/night/copy0.webp?v=2.3.0");
+    --p-copy1: url("../../images/art/paint/night/copy1.webp?v=2.3.0");
+    --p-copy2: url("../../images/art/paint/night/copy2.webp?v=2.3.0");
+    --p-copy3: url("../../images/art/paint/night/copy3.webp?v=2.3.0");
+    --p-copy4: url("../../images/art/paint/night/copy4.webp?v=2.3.0");
+    --p-copy5: url("../../images/art/paint/night/copy5.webp?v=2.3.0");
+    --p-copy6: url("../../images/art/paint/night/copy6.webp?v=2.3.0");
+    --p-sheet: url("../../images/art/paint/night/sheet.webp?v=2.3.0");
+    --p-scrap: url("../../images/art/paint/night/scrap.webp?v=2.3.0");
+    --p-scrap-on: url("../../images/art/paint/night/scrap-on.webp?v=2.3.0");
+    --paint-1: #f28dbb; --paint-2: #3cc8bc; --paint-3: #f7d04a; --paint-4: #f3e6c6; --paint-5: #f7a058; --paint-6: #b79cf0;
+    --table: #34323c; --entry: #42297c; --box: #f3ecd9; --washed: #cfc2e8; --easel: #1c1b20; --letter: #25264a; --tape: #c3b387; --sheet: #f6efdf; --calc: #f0c53f; --copy-off: #a49fae;
+    --marked: #5a3cae; --thin: #e4dbea; --title: #35206e; --on-tape: #3a2d12; --on-table: #f3ead2; --on-wash: #34215f; --on-calc: #17131f;
+    --on-easel: #f6eed8; --on-easel-soft: #cbc4d2; --on-letter: #f6eed8; --on-letter-soft: #c6c2d6; --link: #ffd966; --rule: rgb(160 160 220 / .30); --stamp: #ffd966; --plain-date: #f8dc78;
+    --label-pack: #ffb070; --label-load: #f6eed8; --label-due: #ff94c2; --on-washed-day: #f6eed8; --on-load: #17131f; --on-due: #17131f;
+    --broad: 1.12;              /* dark numbers need more paint under them */
+    --ink-1: #17131f; --ink-2: #17131f; --ink-3: #17131f; --ink-4: #17131f; --ink-5: #17131f; --ink-6: #17131f;
+    --corner: .92; --clear-wide: 12.4rem; --clear-tall: 12.2rem;
+}
+
+@font-face { font-family: "Caveat Brush"; font-weight: 400; src: url("../../Fonts/ArtBox/CaveatBrush.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Andika"; font-weight: 400; src: url("../../Fonts/ArtBox/Andika-400.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Andika"; font-weight: 700; src: url("../../Fonts/ArtBox/Andika-700.woff2") format("woff2"); font-display: block; }
+
+[data-theme="artbox"][data-art="paint"] {
+    --font: "Andika", Verdana, sans-serif;
+    --font-brush: "Caveat Brush", "Segoe Print", cursive;
+    --size-small: .8125rem;
+    --size-label: .9375rem;
+    --size-text: 1.0625rem;
+    --size-key: 1rem;
+    --size-field: 1.5rem;
+    --key-face: none;
+    --key-rim: none;
+    --smaller: 1;                           /* the painted corner, in narrow windows */
+    --u: 1;                                 /* how large the tin is */
+    --t: calc(var(--u) * .0625rem);         /* one of the 178 parts it is high */
+    background: var(--table);
+}
+[data-theme="artbox"][data-art="paint"] body { background: none; }
+[data-theme="artbox"][data-art="paint"] :is(h1, h2, h3, h4, .key, .theme-card, .cal-head strong) { font-family: var(--font-brush); font-weight: 400; }
+
+
+/* ---------- The table ---------- */
+
+/* Higher than wide windows need. They show its upper part */
+[data-theme="artbox"][data-art="paint"] .scene { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: var(--p-table) center top / cover, var(--table); }
+/* The picture is plain where a wide window has its sheets. In a tall window that would show, so there its lower part is repeated */
+@media (max-aspect-ratio: 5/4) {
+    [data-theme="artbox"][data-art="paint"] .scene::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% - 1037px); width: 2074px; border: 0 solid transparent; border-image: var(--p-table) 900 0 4 0 fill / 0 stretch round; }
+}
+[data-theme="artbox"][data-art="paint"] .scene > * { display: none; }
+
+
+/* ---------- Pieces that several things are made of ---------- */
+
+/* A scrap of paper behind small keys, painted over when it is the chosen one */
+[data-theme="artbox"][data-art="paint"] :is(.choice-key, .flip, .chip, .preset, .theme-card, .hatch .key, .calendar .key, .glass-button)::before {
+    content: ""; position: absolute; z-index: -1; inset: -.625rem; border: 0 solid transparent;
+    border-image: var(--p-scrap) 36 fill / 1.5625rem stretch;
+}
+[data-theme="artbox"][data-art="paint"] :is(.choice-key, .preset, .theme-card):is([aria-pressed="true"])::before,
+[data-theme="artbox"][data-art="paint"] :is(.flip[aria-checked="true"], .hatch .key[aria-selected="true"])::before { inset: -.4375rem -.625rem; border-image: var(--p-scrap-on) 42 fill / 1.4rem stretch; }
+[data-theme="artbox"][data-art="paint"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button) { isolation: isolate; position: relative; border: 0; color: var(--text); background: none !important; box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] :is(.choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .flip[aria-checked="true"], .hatch .key[aria-selected="true"]) { color: #fff; }
+/* What can be pressed lifts a little under the pointer and is pushed down by a press */
+[data-theme="artbox"][data-art="paint"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button) { transition: transform .1s; }
+[data-theme="artbox"][data-art="paint"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button):hover:not(:disabled, [aria-selected="true"], [aria-disabled="true"]) { transform: rotate(-.6deg) translate(-1px, -1px); }
+[data-theme="artbox"][data-art="paint"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button):active:not(:disabled, [aria-selected="true"], [aria-disabled="true"]) { transform: translate(1px, 2px) scale(.985); box-shadow: none; }
+
+/* Under every picture that has words on it lies a patch of its color, a little smaller than the picture. It is seen only
+   where the picture is late or missing, and then the words can still be read */
+[data-theme="artbox"][data-art="paint"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .region-key, .type-key span, .well, .error, .controls, .order, .message, .calendar, .hatch, .nameplate) { background: linear-gradient(var(--under, var(--sheet)) 0 0) center / calc(100% - 1.4rem) calc(100% - 1rem) no-repeat !important; }
+[data-theme="artbox"][data-art="paint"] :is(.choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .flip[aria-checked="true"], .hatch .key[aria-selected="true"]) { --under: var(--marked); }
+[data-theme="artbox"][data-art="paint"] .controls { --under: var(--entry); }
+[data-theme="artbox"][data-art="paint"] .order { --under: var(--easel); }
+[data-theme="artbox"][data-art="paint"] .message { --under: var(--letter); }
+[data-theme="artbox"][data-art="paint"] .nameplate { --under: var(--tape); }
+[data-theme="artbox"][data-art="paint"] :is(.settings-button, #reset, .hatch .key, .calendar .key) { background-size: calc(100% - 2rem) calc(100% - 1.4rem) !important; }
+[data-theme="artbox"][data-art="paint"] #copy-dates { background-size: 74% 64% !important; }
+
+
+/* ---------- Header ---------- */
+
+[data-theme="artbox"][data-art="paint"] .device { background: none; }
+[data-theme="artbox"][data-art="paint"] .top { color: var(--on-table); }
+[data-theme="artbox"][data-art="paint"] .nameplate { position: relative; isolation: isolate; }
+[data-theme="artbox"][data-art="paint"] .nameplate::before { content: ""; position: absolute; z-index: -1; inset: -.3rem -.4rem -.35rem; background: var(--p-name) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] h1 { font-size: 2rem; line-height: 1.1; color: var(--title); white-space: nowrap; letter-spacing: 0; text-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .maker { padding: 0; font-size: .75rem; font-weight: 700; letter-spacing: 0; color: var(--on-tape); transform: none; white-space: nowrap; }
+/* A wet dab when a lamp is on, the ring a dry one left when it is off */
+[data-theme="artbox"][data-art="paint"] .lamp { gap: .05rem; font-size: .9375rem; font-weight: 700; color: var(--on-table); }
+[data-theme="artbox"][data-art="paint"] .lamp i { width: 1.875rem; height: 1.875rem; border-radius: 0; box-shadow: none; background: var(--p-lamps) 80% 0 / 600% 100%; }
+[data-theme="artbox"][data-art="paint"] .lamp:nth-child(even) i { background-position-x: 100%; }
+[data-theme="artbox"][data-art="paint"] .lamp[data-on="true"] i { background: var(--p-lamps) 0 0 / 600% 100%; }
+[data-theme="artbox"][data-art="paint"] #lamp-ready[data-on="true"] i { background-position-x: 20%; }
+[data-theme="artbox"][data-art="paint"] #lamp-alaska[data-on="true"] i { background-position-x: 40%; }
+[data-theme="artbox"][data-art="paint"] :is(#lamp-peak, #lamp-check)[data-on="true"] i { background-position-x: 60%; }
+[data-theme="artbox"][data-art="paint"] #lamp-check[data-on="true"] { text-decoration: underline; text-decoration-thickness: .15em; text-underline-offset: .2em; }
+/* A craft stick that was dipped in paint */
+[data-theme="artbox"][data-art="paint"] .settings-button { min-width: 8.25rem; min-height: 2.125rem; padding: .1rem 2rem .1rem 1rem; font-size: 1.4375rem; line-height: 1; color: #1d1a2b; rotate: .9deg; }
+[data-theme="artbox"][data-art="paint"] :is(.settings-button, .actions, .text-button) .icon { display: none; }
+[data-theme="artbox"][data-art="paint"] .settings-button { background: linear-gradient(#e0bd86 0 0) 30% 50% / 55% 60% no-repeat !important; }
+[data-theme="artbox"][data-art="paint"] .settings-button::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--p-stick) 0 0 / 100% 100%; }
+
+
+/* ---------- What you type: clean paper where strips of tape came off the paint ---------- */
+
+[data-theme="artbox"][data-art="paint"] .controls { position: relative; isolation: isolate; color: #fff; --case-text: #fff; --case-text-soft: #fff; }
+/* The sheet is cut off above its foot, and the last strokes are laid over the cut. So it can have any height */
+[data-theme="artbox"][data-art="paint"] .controls::before { content: ""; position: absolute; z-index: -3; inset: -1.5rem -1.5rem 8rem; background: var(--p-entry) 0 0 / 100% auto no-repeat; }
+[data-theme="artbox"][data-art="paint"] .controls::after { content: ""; position: absolute; z-index: -3; left: -1.5rem; right: -1.5rem; bottom: -1.5rem; height: 15.875rem; background: var(--p-foot) 0 0 / 100% 100%; pointer-events: none; }
+[data-theme="artbox"][data-art="paint"] .hand { position: absolute; z-index: -2; left: -1.5rem; bottom: -1.875rem; width: 14.375rem; height: 11.875rem; background: var(--p-hand) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] .field label { font-size: 1.125rem; font-weight: 700; line-height: 1.55; }
+[data-theme="artbox"][data-art="paint"] .label-row, [data-theme="artbox"][data-art="paint"] .field > label { position: relative; z-index: 1; }
+[data-theme="artbox"][data-art="paint"] .day { font-size: 1.125rem; line-height: 1.55; }
+[data-theme="artbox"][data-art="paint"] .optional { font-size: .875rem; font-weight: 400; }
+[data-theme="artbox"][data-art="paint"] .day-rest, [data-theme="artbox"][data-art="paint"] .dated .optional { display: none; }
+[data-theme="artbox"][data-art="paint"] .label-row, [data-theme="artbox"][data-art="paint"] .field > label { margin-bottom: .1rem; }
+[data-theme="artbox"][data-art="paint"] .well { position: relative; isolation: isolate; height: 3.375rem; border-radius: 0; color: var(--text); background-color: transparent; box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .well::before { content: ""; position: absolute; z-index: -1; inset: -.6875rem; background: var(--p-well) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] :is([data-field="weight"], [data-field="distance"]) .well::before { background-image: var(--p-well-half); }
+[data-theme="artbox"][data-art="paint"] [data-field="distance"] .well::before { transform: scaleY(-1); }
+[data-theme="artbox"][data-art="paint"] .well input { padding: 0 0 0 .875rem; font-size: var(--size-field); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+[data-theme="artbox"][data-art="paint"] .well input::placeholder { color: #5b5560; }
+[data-theme="artbox"][data-art="paint"] .unit { padding-right: .7rem; font-size: 1rem; color: #4a4452; }
+/* Two daubs of paint with a calendar on them */
+[data-theme="artbox"][data-art="paint"] .pick { position: relative; isolation: isolate; width: 3.6rem; margin-right: .3rem; color: #241d18; background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .pick::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 3.625rem; height: 3.125rem; margin: -1.5625rem -1.8125rem; background: var(--p-cals) 0 0 / 200% 100%; transition: transform .1s; }
+[data-theme="artbox"][data-art="paint"] [data-field="loadDate"] .pick::before { background-position-x: 100%; }
+[data-theme="artbox"][data-art="paint"] .pick:hover::before { transform: rotate(-3deg) scale(1.05); }
+[data-theme="artbox"][data-art="paint"] .pick:active::before { transform: scale(.96); }
+[data-theme="artbox"][data-art="paint"] .pick .icon { width: 1.5rem; height: 1.5rem; stroke-width: 1.8; }
+[data-theme="artbox"][data-art="paint"] .well:focus-within { outline-offset: -2px !important; box-shadow: inset 0 0 0 4px var(--focus-gap), 0 0 0 3px var(--focus-gap) !important; }     /* closer, clear of the label */
+/* A box with a mistake: a frame of loud yellow, and what is wrong on a strip of tape */
+[data-theme="artbox"][data-art="paint"] .field.bad .well { box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .field.bad .well::after { content: ""; position: absolute; inset: -.6rem; border: 0 solid transparent; border-image: var(--p-wrong) 32 / 1.35rem stretch; pointer-events: none; }
+[data-theme="artbox"][data-art="paint"] .error { position: relative; isolation: isolate; margin: .35rem 0 0; padding: .15rem .5rem .2rem .55rem; font-size: .875rem; font-weight: 700; line-height: 1.25; color: #1d1a2b; }
+[data-theme="artbox"][data-art="paint"] .error { --under: #f0e2b8; }
+[data-theme="artbox"][data-art="paint"] .error::before { content: ""; position: absolute; z-index: -1; inset: -.2rem -.35rem -.25rem; background: var(--p-slip) 0 0 / 100% 100%; }
+
+[data-theme="artbox"][data-art="paint"] .alaska { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+[data-theme="artbox"][data-art="paint"] .alaska-label { font-size: 1rem; font-weight: 700; white-space: nowrap; }
+[data-theme="artbox"][data-art="paint"] .lever { gap: .5rem; min-height: 2.625rem; padding: 0; font-size: 1rem; }
+[data-theme="artbox"][data-art="paint"] .lever :is(.lever-off, .lever-on) { padding: 0; color: #fff; background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .lever[aria-checked="true"] .lever-on, [data-theme="artbox"][data-art="paint"] .lever[aria-checked="false"] .lever-off { font-weight: 700; color: #fff; }
+[data-theme="artbox"][data-art="paint"] .lever-body { width: 4.625rem; height: 2.625rem; border-radius: 0; background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .lever-body::before { content: ""; position: absolute; inset: -.875rem; background: var(--p-switch) 0 0 / 200% 100%; }
+[data-theme="artbox"][data-art="paint"] .lever[aria-checked="true"] .lever-body::before { background-position-x: 100%; }
+[data-theme="artbox"][data-art="paint"] .lever-bat { display: none; }
+[data-theme="artbox"][data-art="paint"] .regions { grid-template-columns: 1fr; gap: .5rem; margin: .8rem 0 0; }
+[data-theme="artbox"][data-art="paint"] .region-key { position: relative; isolation: isolate; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; min-height: 3.125rem; padding: 0 .4rem 0 2.5rem; font-size: .8125rem; line-height: 1.25; border-radius: 0; color: var(--text) !important; box-shadow: none !important; }
+[data-theme="artbox"][data-art="paint"] .region-key { --under: var(--box); }
+[data-theme="artbox"][data-art="paint"] [data-alaska="off"] .region-key { --under: var(--washed); color: var(--on-wash) !important; }
+[data-theme="artbox"][data-art="paint"] .region-key span { text-wrap: balance; }
+[data-theme="artbox"][data-art="paint"] .region-key b { font-size: .9375rem; font-weight: 700; line-height: 1; white-space: nowrap; }
+/* Painted over with a thin wash while Alaska is off */
+[data-theme="artbox"][data-art="paint"] .region-key::before { content: ""; position: absolute; z-index: -1; inset: -.6875rem; background: var(--p-area) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] .region + .region .region-key::before { transform: scaleX(-1); }
+[data-theme="artbox"][data-art="paint"] [data-alaska="off"] .region-key::before { background-image: var(--p-area-off); }
+[data-theme="artbox"][data-art="paint"] .region-key::after { content: ""; position: absolute; left: .5rem; top: 50%; width: 1.625rem; height: 1.625rem; margin-top: -.8125rem; background: var(--p-pick) 100% 0 / 200% 100%; }
+[data-theme="artbox"][data-art="paint"] [data-alaska="on"] .region input:checked + .region-key::after { background-position-x: 0; }
+[data-theme="artbox"][data-art="paint"] [data-alaska="on"] .region input:checked + .region-key b { text-decoration: underline; text-decoration-thickness: .14em; text-underline-offset: .2em; }
+[data-theme="artbox"][data-art="paint"] .region:hover .region-key b { text-decoration: underline; text-underline-offset: .2em; }
+
+[data-theme="artbox"][data-art="paint"] #calculate { --under: var(--calc); min-height: 4.375rem; padding: 0 .3rem; font-size: 1.8125rem; line-height: 1; color: var(--on-calc); white-space: nowrap; }
+[data-theme="artbox"][data-art="paint"] #calculate::before { content: ""; position: absolute; z-index: -1; inset: -.875rem; background: var(--p-calc) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] :is([data-state="empty"], [data-state="ready"]) #calculate { color: var(--on-calc); }
+/* A paper towel for wiping it all off */
+[data-theme="artbox"][data-art="paint"] #reset { --under: #fbf9f3; min-height: 5.25rem; padding: 0 .3rem .5rem 0; font-size: 1.6875rem; line-height: 1; color: #1d1a2b; rotate: 2.4deg; }
+[data-theme="artbox"][data-art="paint"] #reset::before { content: ""; position: absolute; z-index: -1; inset: -.5rem; background: var(--p-clear) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] .actions kbd { display: none; }
+[data-theme="artbox"][data-art="paint"] .source { font-size: .8125rem; line-height: 1.45; color: var(--on-table); }
+
+
+/* ---------- The painting ---------- */
+
+[data-theme="artbox"][data-art="paint"] .crt { margin: 0; border: 0; background: none; color: var(--on-easel); }
+[data-theme="artbox"][data-art="paint"] .screen { padding: 0; container-type: normal; }
+[data-theme="artbox"][data-art="paint"] .order { position: relative; isolation: isolate; display: flex; flex-direction: column; --dim: var(--on-easel-soft); }
+[data-theme="artbox"][data-art="paint"] .order::before { content: ""; position: absolute; z-index: -2; inset: -1.5rem; border: 0 solid transparent; border-image: var(--p-easel) 132 90 90 132 fill / 5.5rem 3.75rem 3.75rem 5.5rem stretch; }
+/* What was painted in its corner that day, under the tape */
+[data-theme="artbox"][data-art="paint"] .order::after { content: ""; --at-corner: calc(var(--smaller) * var(--shrink, 1)); position: absolute; z-index: -1; right: calc(-1.5rem * var(--at-corner)); top: calc(-1.5rem * var(--at-corner)); width: calc(18.375rem * var(--corner) * var(--at-corner)); height: calc(16.25rem * var(--corner) * var(--at-corner)); background: var(--p-corner) 0 0 / 100% 100%; pointer-events: none; }
+[data-theme="artbox"][data-art="paint"] .screen h2 { font-size: 1.875rem; line-height: 1; white-space: nowrap; color: inherit; }
+[data-theme="artbox"][data-art="paint"] .hero { position: relative; }
+/* js/art/paint.js paints the letters and says how large they are. The real date lies on top of them, unseen,
+   so it can still be selected. Without the script the date is simply shown */
+[data-theme="artbox"][data-art="paint"] .rdd { font-family: var(--font-brush); font-weight: 400; line-height: 1; color: var(--plain-date); }
+[data-theme="artbox"][data-art="paint"] .hero[data-laid] .rdd span { position: absolute; z-index: 1; left: 0; line-height: 1; white-space: nowrap; }
+[data-theme="artbox"][data-art="paint"] .hero[data-painted] .rdd span { color: transparent; }
+[data-theme="artbox"][data-art="paint"] .hero[data-laid] .rdd-weekday { top: var(--weekday-at); font-size: calc(var(--weekday-size) * 1.35); margin-top: -.12em; }
+[data-theme="artbox"][data-art="paint"] .hero[data-laid] .rdd-date { top: var(--date-at); font-size: calc(var(--date-size) * 1.35); margin-top: -.12em; }
+[data-theme="artbox"][data-art="paint"] .rdd-year { font-size: .5em; font-weight: 400; }
+[data-theme="artbox"][data-art="paint"] .hero[data-year="below"] .rdd-year { display: block; margin-top: -.2em; font-size: .65em; }
+[data-theme="artbox"][data-art="paint"] .letters { position: absolute; left: 0; top: 0; }
+[data-theme="artbox"][data-art="paint"] .hero:not([data-painted]) .letters { display: none; }     /* their pictures are not here yet */
+[data-theme="artbox"][data-art="paint"] .letters i { position: absolute; display: block; background: var(--p-small) no-repeat; }
+[data-theme="artbox"][data-art="paint"] .letters i.big { background-image: var(--p-big); }
+[data-theme="artbox"][data-art="paint"] [data-state="empty"] .rdd { display: none; }
+
+[data-theme="artbox"][data-art="paint"] .stats { margin: 0; gap: .2rem 2.75rem; }
+[data-theme="artbox"][data-art="paint"] .stats dt { font-size: .875rem; line-height: 1.35; color: var(--on-easel-soft); }
+[data-theme="artbox"][data-art="paint"] .stats dd { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+[data-theme="artbox"][data-art="paint"] .stats small { font-size: .875rem; font-weight: 400; color: var(--on-easel-soft); }
+
+/* The day strip: a dab for each day, thin watery paint on days off, one long stroke under the pickup spread */
+[data-theme="artbox"][data-art="paint"] .route { position: relative; isolation: isolate; margin: 0; font-size: 1rem; line-height: 1.25; --over: 1.25rem; --below: 1.3rem; }
+[data-theme="artbox"][data-art="paint"] .route-days { display: grid; grid-auto-flow: row; grid-template-columns: repeat(var(--cols, 7), var(--cell, minmax(0, 1fr))); grid-auto-rows: var(--row, 3.875rem); height: auto; padding: var(--over) 0 var(--below); }
+[data-theme="artbox"][data-art="paint"] .route-days i { position: relative; isolation: isolate; display: grid; place-items: center; overflow: visible; border: 0; box-shadow: none; background: none; font-size: var(--number, max(12px, .8125rem)); font-weight: 700; line-height: 1; color: var(--on-day); }
+[data-theme="artbox"][data-art="paint"] .route-days i.before:not(.spread, .pack) { color: var(--on-easel); }
+/* Every dab in one picture, 18 side by side: 6 days, 4 days off, 3 port days, 2 port days off, then pack, pickup and RDD */
+[data-theme="artbox"][data-art="paint"] .route-days i::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: calc(var(--dab, 5.5rem) * .4545); height: var(--dab, 5.5rem); transform: translate(-50%, calc(-50% + var(--shift, 0rem))) scaleX(calc(var(--squeeze, 1) * var(--broad, 1))); background: var(--p-dabs) calc(var(--piece, 0) / 17 * 100%) 0 / 1800% 100%; }
+[data-theme="artbox"][data-art="paint"] .route-days i:nth-child(6n+2) { --piece: 1; --shift: -.15rem; }
+[data-theme="artbox"][data-art="paint"] .route-days i:nth-child(6n+3) { --piece: 2; --shift: .1rem; }
+[data-theme="artbox"][data-art="paint"] .route-days i:nth-child(6n+4) { --piece: 3; }
+[data-theme="artbox"][data-art="paint"] .route-days i:nth-child(6n+5) { --piece: 4; --shift: .15rem; }
+[data-theme="artbox"][data-art="paint"] .route-days i:nth-child(6n) { --piece: 5; --shift: -.05rem; }
+[data-theme="artbox"][data-art="paint"] .route-days i.port { --piece: 10; }
+[data-theme="artbox"][data-art="paint"] .route-days i.port:nth-child(3n+1) { --piece: 11; }
+[data-theme="artbox"][data-art="paint"] .route-days i.port:nth-child(3n) { --piece: 12; }
+[data-theme="artbox"][data-art="paint"] .route-days i:is(.off, .moved) { --piece: 6; color: var(--on-washed-day); }
+[data-theme="artbox"][data-art="paint"] .route-days i:is(.off, .moved):nth-child(4n+1) { --piece: 7; }
+[data-theme="artbox"][data-art="paint"] .route-days i:is(.off, .moved):nth-child(4n+2) { --piece: 8; }
+[data-theme="artbox"][data-art="paint"] .route-days i:is(.off, .moved):nth-child(4n+3) { --piece: 9; }
+[data-theme="artbox"][data-art="paint"] .route-days i.port.off { --piece: 13; }
+[data-theme="artbox"][data-art="paint"] .route-days i.port.off:nth-child(even) { --piece: 14; }
+[data-theme="artbox"][data-art="paint"] .route-days i:is(.before, .spread):not(.pack, .load, .due)::before { content: none; }
+[data-theme="artbox"][data-art="paint"] .route-days i.before.off:not(.pack, .load) { color: var(--on-easel); }
+/* A day off in the spread is painted over in a lighter color */
+[data-theme="artbox"][data-art="paint"] .route-days i.spread.off:not(.pack, .load) { color: var(--on-spread); }
+[data-theme="artbox"][data-art="paint"] .route-days i.spread.off:not(.pack, .load, .due)::before { content: ""; background: var(--p-days-off) 0 0 / 200% 100%; }
+[data-theme="artbox"][data-art="paint"] .route-days i.spread.off:nth-child(even):not(.pack, .load)::before { background-position-x: 100%; }
+[data-theme="artbox"][data-art="paint"] .route-days i.spread:not(.off, .pack, .load) { color: var(--on-spread); }
+[data-theme="artbox"][data-art="paint"] .route-days i.pack.pack:nth-child(n) { --piece: 15; --shift: 0rem; color: var(--on-pack); }
+[data-theme="artbox"][data-art="paint"] .route-days i.load.load:nth-child(n) { --piece: 16; --shift: 0rem; color: var(--on-load); }
+[data-theme="artbox"][data-art="paint"] .route-days i.due.due:nth-child(n) { --broad: 1; --piece: 17; --shift: 0rem; color: var(--on-due); }
+/* js/art/paint.js places the stroke */
+[data-theme="artbox"][data-art="paint"] .sweep { position: absolute; z-index: -1; box-shadow: none; background: var(--p-spread) 0 0 / 100% 100%; }
+/* The name of a month over its first day */
+[data-theme="artbox"][data-art="paint"] .route-days i[data-month]::after { content: attr(data-month); position: absolute; left: 50%; bottom: calc(50% + var(--dab, 5.5rem) * .39); transform: translateX(-50%); font: 700 max(12px, .8125rem)/1 var(--font); color: var(--on-easel-soft); }
+/* Between two rows there is paint all around it, so it is written on a bit of tape */
+[data-theme="artbox"][data-art="paint"] .route:not([data-rows="1"]) i[data-month]::after { top: calc(var(--row) / -2 + 50%); bottom: auto; padding: 0 .2rem .05rem; transform: translate(-50%, -50%); color: var(--on-tape); background: var(--tape); }
+[data-theme="artbox"][data-art="paint"] :is(.route-top, .route-ends) { position: static; height: auto; margin: 0; }
+[data-theme="artbox"][data-art="paint"] :is(.route-top span:not(.month), .route-ends span) { position: absolute; left: var(--at, 0) !important; margin: 0 !important; font-weight: 700; white-space: nowrap; }
+[data-theme="artbox"][data-art="paint"] .route-top span:not(.month) { top: 0; color: var(--label-pack); }
+[data-theme="artbox"][data-art="paint"] .route-top .month { display: none; }
+[data-theme="artbox"][data-art="paint"] .route-ends span { bottom: var(--key-room, 0rem); color: var(--label-load); }
+[data-theme="artbox"][data-art="paint"] .route-ends #route-load[data-over] { top: 0; bottom: auto; }
+[data-theme="artbox"][data-art="paint"] .route-ends #route-rdd { color: var(--label-due); }
+/* What the kinds of paint mean, where there is room */
+[data-theme="artbox"][data-art="paint"] .route-key { display: none; gap: 0 1.2rem; height: 1.3rem; margin: .3rem 0 0; overflow: hidden; font-size: .8125rem; line-height: 1.3rem; color: var(--on-easel-soft); white-space: nowrap; }
+[data-theme="artbox"][data-art="paint"] .route-key span { gap: .25rem; }
+[data-theme="artbox"][data-art="paint"] .route-key span:has(.moved) { display: none; }
+[data-theme="artbox"][data-art="paint"] .route-key span[data-short] { font-size: 0; }          /* without the names of the holidays */
+[data-theme="artbox"][data-art="paint"] .route-key span[data-short]::after { content: attr(data-short); font-size: .8125rem; }
+[data-theme="artbox"][data-art="paint"] .route-key i { position: relative; width: 1.1rem; height: 1.3rem; background: none !important; border: 0; box-shadow: none; overflow: hidden; }
+[data-theme="artbox"][data-art="paint"] .route-key i::before { content: ""; position: absolute; left: -.15rem; top: -.8rem; width: 1.35rem; height: 2.95rem; background: var(--p-dabs) calc(var(--piece, 6) / 17 * 100%) 0 / 1800% 100%; }
+[data-theme="artbox"][data-art="paint"] .route-key i.port { --piece: 10; }
+[data-theme="artbox"][data-art="paint"] .route-key i.spread::before { left: -.1rem; top: -.75rem; width: 7rem; height: 2.8rem; background: var(--p-spread) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] .route[data-key] .route-key { display: flex; }
+[data-theme="artbox"][data-art="paint"] .route[data-key] { --key-room: 1.6rem; }     /* js/art/paint.js measures it */
+
+[data-theme="artbox"][data-art="paint"] .notes { justify-content: flex-end; gap: .1rem 1.6rem; margin: 0; font-size: 1rem; line-height: 1.3; color: var(--on-easel); }
+[data-theme="artbox"][data-art="paint"] .notes .icon { display: none; }
+[data-theme="artbox"][data-art="paint"] .notes li:has([href="#i-warn"]) { font-weight: 700; }
+[data-theme="artbox"][data-art="paint"] .notes li:has([href="#i-warn"]) .icon { display: block; color: var(--label-due); }
+[data-theme="artbox"][data-art="paint"] .notes .glass-button { min-height: 1.5rem; padding: 0 .2rem; font-size: 1rem; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+[data-theme="artbox"][data-art="paint"] .notes .glass-button { background: none !important; }
+[data-theme="artbox"][data-art="paint"] .notes .glass-button::before { content: none; }
+[data-theme="artbox"][data-art="paint"] .notes .glass-button::after { content: ""; position: absolute; inset: -.5rem -.3rem; }        /* easier to hit */
+
+/* Before there is a date: what is still needed, and what the painter made meanwhile */
+[data-theme="artbox"][data-art="paint"] .lead { margin: 0; font: 400 1.5rem/1.2 var(--font-brush); }
+[data-theme="artbox"][data-art="paint"] .lead.warn { color: var(--label-due); }
+[data-theme="artbox"][data-art="paint"] .lead .glass-button { min-height: 2.25rem; padding: .2rem .9rem; font: 400 1.25rem/1 var(--font-brush); color: var(--text); }
+[data-theme="artbox"][data-art="paint"] .checklist { margin: 0; gap: 1rem; }
+[data-theme="artbox"][data-art="paint"] .checklist li { padding: 0; border: 0; column-gap: .5rem; font: 400 1.75rem/1.05 var(--font-brush); }
+[data-theme="artbox"][data-art="paint"] .checklist b { font: 400 1rem/1.3 var(--font); color: var(--on-easel-soft) !important; }
+[data-theme="artbox"][data-art="paint"] .checklist i { width: 2.75rem; height: 2.75rem; border: 0 !important; box-shadow: none !important; background: var(--p-lamps) 80% 0 / 600% 100% !important; }
+[data-theme="artbox"][data-art="paint"] .checklist li:nth-child(2) i { background-position-x: 100% !important; }
+[data-theme="artbox"][data-art="paint"] .checklist li[data-status="ok"] i { background-position-x: 20% !important; }
+[data-theme="artbox"][data-art="paint"] .checklist li[data-status="check"] i { background-position-x: 60% !important; }
+[data-theme="artbox"][data-art="paint"] .checklist li[data-status="check"] b { font-weight: 700; color: var(--label-due) !important; text-decoration: underline; text-underline-offset: .2em; }
+[data-theme="artbox"][data-art="paint"] .doodle { background: var(--p-doodle) center bottom / contain no-repeat; }
+
+
+/* ---------- The message, on a page from a writing pad ---------- */
+
+[data-theme="artbox"][data-art="paint"] .message { position: relative; isolation: isolate; margin: 0; padding: 1.4rem 1.1rem 1rem 1.75rem; border: 0; min-height: 0; color: var(--on-letter); }
+[data-theme="artbox"][data-art="paint"] .message::before { content: ""; position: absolute; z-index: -1; inset: -1.5rem; border: 0 solid transparent; border-image: var(--p-msg) 118 100 100 100 fill / 5.25rem 4.45rem 4.45rem stretch; }
+[data-theme="artbox"][data-art="paint"] .message-head { gap: .5rem; align-items: baseline; }
+[data-theme="artbox"][data-art="paint"] .text-button { min-height: 1.6875rem; padding: 0 .1rem; font-size: .875rem; color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
+[data-theme="artbox"][data-art="paint"] .text-button { background: none !important; }
+[data-theme="artbox"][data-art="paint"] .text-button:hover { text-decoration-thickness: .14em; }
+[data-theme="artbox"][data-art="paint"] .text-button::after { content: ""; position: absolute; inset: -.6rem -.5rem; }        /* easier to hit */
+/* Its lines run along with the text */
+[data-theme="artbox"][data-art="paint"] .message-text { --line: 1.75rem; flex: none; margin-top: .35rem; font-size: var(--size-text); line-height: var(--line); color: var(--on-letter); background: repeating-linear-gradient(transparent 0 calc(var(--line) - .22rem), var(--rule) 0 calc(var(--line) - .22rem + 1px), transparent 0 var(--line)) local; }
+[data-theme="artbox"][data-art="paint"] .message-text b { font-weight: 700; color: inherit; }
+[data-theme="artbox"][data-art="paint"] .message-text[style*="max-height"] { overflow-y: auto; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
+[data-theme="artbox"][data-art="paint"] [data-state="empty"] .message-text { flex: 1; }
+[data-theme="artbox"][data-art="paint"] [data-state="empty"] .message .doodle { display: none; }      /* there is a larger one on the painting */
+[data-theme="artbox"][data-art="paint"] [data-state="empty"] .message-text, [data-theme="artbox"][data-art="paint"] [data-state="empty"] .message-text b { color: var(--on-letter-soft); font-weight: 400; }
+[data-theme="artbox"][data-art="paint"] .message .doodle { flex: 1; margin: .8rem 0 .2rem; min-height: 0; }
+[data-theme="artbox"][data-art="paint"] .message:not([data-room]) .doodle { display: none; }
+[data-theme="artbox"][data-art="paint"] .stamp { position: absolute; right: 1.4rem; top: 42%; margin: 0; padding: .1rem .8rem .15rem; font: 400 2.1rem/1.1 var(--font-brush); letter-spacing: 0; color: var(--stamp); border: .2rem solid; border-radius: .5rem .9rem .6rem 1rem; background: var(--letter); }
+
+
+/* ---------- The tin, the brush and Copy ---------- */
+
+[data-theme="artbox"][data-art="paint"] .deck { background: none; }
+/* Which paint is chosen, for the brush and for Copy */
+[data-theme="artbox"][data-art="paint"] .deck { --p-slab: var(--p-copy1); --ink-now: var(--ink-1); --paint-now: var(--paint-1); }
+[data-theme="artbox"][data-art="paint"] .deck:has(.type-key:nth-child(6n+2) input:checked) { --picked: 1; --p-slab: var(--p-copy2); --ink-now: var(--ink-2); --paint-now: var(--paint-2); }
+[data-theme="artbox"][data-art="paint"] .deck:has(.type-key:nth-child(6n+3) input:checked) { --picked: 2; --p-slab: var(--p-copy3); --ink-now: var(--ink-3); --paint-now: var(--paint-3); }
+[data-theme="artbox"][data-art="paint"] .deck:has(.type-key:nth-child(6n+4) input:checked) { --picked: 3; --p-slab: var(--p-copy4); --ink-now: var(--ink-4); --paint-now: var(--paint-4); }
+[data-theme="artbox"][data-art="paint"] .deck:has(.type-key:nth-child(6n+5) input:checked) { --picked: 4; --p-slab: var(--p-copy5); --ink-now: var(--ink-5); --paint-now: var(--paint-5); }
+[data-theme="artbox"][data-art="paint"] .deck:has(.type-key:nth-child(6n) input:checked) { --picked: 5; --p-slab: var(--p-copy6); --ink-now: var(--ink-6); --paint-now: var(--paint-6); }
+[data-theme="artbox"][data-art="paint"] .types { position: relative; isolation: isolate; height: calc(178 * var(--t)); container-type: inline-size; }
+[data-theme="artbox"][data-art="paint"] .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="artbox"][data-art="paint"] .types::before { content: ""; position: absolute; z-index: -2; inset: calc(-12 * var(--t)); border: 0 solid transparent; border-image: var(--p-tin) 78 fill / calc(52 * var(--t)) stretch; }
+[data-theme="artbox"][data-art="paint"] .type-keys { height: 100%; gap: 0; padding: 0 calc(14 * var(--t)); background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .type-key { position: relative; }
+/* A pan of paint, dry with the drips it left on the tin, and a wet one over it for the chosen message */
+[data-theme="artbox"][data-art="paint"] .type-key::before, [data-theme="artbox"][data-art="paint"] .type-key::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 88 * var(--t)); top: 0; width: calc(176 * var(--t)); height: 100%; background: var(--p-pans) calc(var(--which, 0) * 20%) 0 / 600% 100%; pointer-events: none; }
+[data-theme="artbox"][data-art="paint"] .type-key::after { background-image: var(--p-pans-wet); opacity: 0; transition: opacity .15s; }
+[data-theme="artbox"][data-art="paint"] .type-key:has(input:checked)::after { opacity: 1; }
+[data-theme="artbox"][data-art="paint"] .type-key:nth-child(6n+2) { --which: 1; --tag: 1; --on-mine: var(--ink-2); --mine: var(--paint-2); }
+[data-theme="artbox"][data-art="paint"] .type-key:nth-child(6n+3) { --which: 2; --tag: 2; --on-mine: var(--ink-3); --mine: var(--paint-3); }
+[data-theme="artbox"][data-art="paint"] .type-key:nth-child(6n+4) { --which: 3; --on-mine: var(--ink-4); --mine: var(--paint-4); }
+[data-theme="artbox"][data-art="paint"] .type-key:nth-child(6n+5) { --which: 4; --tag: 1; --on-mine: var(--ink-5); --mine: var(--paint-5); }
+[data-theme="artbox"][data-art="paint"] .type-key:nth-child(6n) { --which: 5; --tag: 2; --on-mine: var(--ink-6); --mine: var(--paint-6); }
+[data-theme="artbox"][data-art="paint"] .type-key span { --under: var(--tape); position: absolute; isolation: isolate; left: 50%; bottom: calc(15 * var(--t)); display: grid; place-items: center; width: 4.75rem; height: 2.1rem; min-height: 0; margin-left: -2.375rem; padding: 0; border-radius: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1; color: #22180c; box-shadow: none; transform: none; }
+[data-theme="artbox"][data-art="paint"] .type-key span::before { content: ""; position: absolute; z-index: -2; inset: -.1rem -.25rem -.15rem; background: var(--p-tags) calc(var(--tag, 0) * 50%) 0 / 300% 100%; }
+[data-theme="artbox"][data-art="paint"] .type-key input:checked + span { --under: var(--mine, var(--paint-1)); color: var(--on-mine, var(--ink-1)); box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .type-key input:checked + span::after { content: ""; position: absolute; z-index: -1; inset: -.35rem -.35rem; background: var(--p-tags-on) calc(var(--which, 0) * 20%) 0 / 600% 100%; }
+[data-theme="artbox"][data-art="paint"] .type-key:nth-child(odd) span { rotate: -1.4deg; }
+[data-theme="artbox"][data-art="paint"] .type-key:nth-child(even) span { rotate: 1.3deg; }
+[data-theme="artbox"][data-art="paint"] .type-key:hover input:not(:checked) + span { transform: translateY(-.1rem) scale(1.04); }
+[data-theme="artbox"][data-art="paint"] .type-key input:focus-visible + span { outline-offset: 1px; }
+/* The brush stands in the chosen pan. Its bristles carry that paint */
+[data-theme="artbox"][data-art="paint"] .brush { position: absolute; z-index: 3; left: 0; top: calc(54 * var(--t)); width: calc(190 * var(--t)); height: calc(240 * var(--t)); background: var(--p-brush) 0 0 / 100% 100%; transform: translateX(calc(14 * var(--t) + (100cqw - 28 * var(--t)) * (var(--picked, 0) + .5) / 6 - 6 * var(--t))) rotate(var(--turn, 0deg)); transform-origin: calc(12 * var(--t)) calc(12 * var(--t)); transition: transform .3s cubic-bezier(.3, .9, .4, 1); }
+[data-theme="artbox"][data-art="paint"] .brush::before { content: ""; position: absolute; left: calc(4 * var(--t)); top: calc(4 * var(--t)); width: calc(58 * var(--t)); height: calc(58 * var(--t)); background: var(--p-tips) calc(var(--picked, 0) * 20%) 0 / 600% 100%; }
+
+[data-theme="artbox"][data-art="paint"] .copy { --under: var(--copy-off); z-index: 1; padding: 0 1rem; gap: .8rem; text-align: left; color: var(--text); }
+[data-theme="artbox"][data-art="paint"] .copy::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--p-copy0) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] [data-state="ready"] #copy-dates[aria-disabled="false"] { color: var(--ink-now); }
+[data-theme="artbox"][data-art="paint"] #copy-dates[aria-disabled="false"] { --under: var(--paint-now); }
+[data-theme="artbox"][data-art="paint"] #copy-dates[aria-disabled="false"]::before { background-image: var(--p-slab); }
+[data-theme="artbox"][data-art="paint"] .copy .icon { flex: none; width: 1.9rem; height: 1.9rem; }
+[data-theme="artbox"][data-art="paint"] .copy-words { font-size: 1.875rem; line-height: 1.05; white-space: nowrap; }
+[data-theme="artbox"][data-art="paint"] .copy-words small { font: 700 .875rem/1.3 var(--font); }
+[data-theme="artbox"][data-art="paint"] [data-copied="true"] .copy .icon { width: 2.4rem; height: 2.4rem; stroke-width: 2.4; }
+
+
+/* Painted keys grow a little under the pointer and give way when pressed */
+[data-theme="artbox"][data-art="paint"] :is(#calculate, #reset, #copy-dates[aria-disabled="false"], .settings-button):hover::before { transform: scale(1.035); }
+[data-theme="artbox"][data-art="paint"] :is(#calculate, #reset, #copy-dates[aria-disabled="false"], .settings-button):active::before { transform: scale(.96); }
+
+
+/* ---------- Start-up, calendar and Settings ---------- */
+
+/* The table stays in sight while the start-up words show on the painting */
+[data-theme="artbox"][data-art="paint"] .booting .screen { visibility: visible; }
+[data-theme="artbox"][data-art="paint"] .booting .screen > .message, [data-theme="artbox"][data-art="paint"] .booting .order > * { visibility: hidden; }
+[data-theme="artbox"][data-art="paint"] .booting .message::before { visibility: visible; }
+[data-theme="artbox"][data-art="paint"] .boot-sequence { z-index: 4; inset: 1.6rem auto auto 2rem; width: fit-content; max-width: calc(100% - 3rem); padding: 0; overflow: visible; color: var(--on-easel); font-size: 1.0625rem; line-height: 1.7; background: none !important; }
+[data-theme="artbox"][data-art="paint"] .skip-hint { color: var(--on-easel-soft); }
+[data-theme="artbox"][data-art="paint"] .boot-title { font: 400 min(6rem, 15vh, 13vw)/.95 var(--font-brush); white-space: nowrap; }
+[data-theme="artbox"][data-art="paint"] .boot-title span { display: block; }
+[data-theme="artbox"][data-art="paint"] .boot-title span:first-child { color: var(--label-due); }
+[data-theme="artbox"][data-art="paint"] .boot-title span:last-child { color: var(--label-load); }
+
+[data-theme="artbox"][data-art="paint"] .calendar { overflow: visible; border-radius: 0; color: var(--text); box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] :is(.calendar, .hatch)::before { content: ""; position: absolute; z-index: -1; inset: -1.5rem; border: 0 solid transparent; border-image: var(--p-sheet) 60 fill / 2.7rem stretch; }
+[data-theme="artbox"][data-art="paint"] .cal-head { font-size: 1.5rem; }
+[data-theme="artbox"][data-art="paint"] .cal-head .key { min-height: 2.5rem; }
+[data-theme="artbox"][data-art="paint"] .cal-grid span { color: var(--text-soft); }
+[data-theme="artbox"][data-art="paint"] .cal-day { border-radius: 0; font-size: 1rem; color: var(--text); }
+[data-theme="artbox"][data-art="paint"] .cal-day:is(.weekend, .holiday) { background: var(--thin); background-clip: content-box; padding: .15rem; }
+[data-theme="artbox"][data-art="paint"] .cal-day.today { box-shadow: inset 0 0 0 2px var(--text-soft); }
+[data-theme="artbox"][data-art="paint"] .cal-day.other { box-shadow: inset 0 -3px 0 var(--text-soft); }
+[data-theme="artbox"][data-art="paint"] .cal-day:hover { background: #f9dc7c; box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .cal-day[aria-pressed="true"] { isolation: isolate; color: #fff; font-weight: 700; background: linear-gradient(var(--marked) 0 0) center / 70% 65% no-repeat; }
+[data-theme="artbox"][data-art="paint"] .cal-day[aria-pressed="true"]::before { content: ""; position: absolute; z-index: -1; inset: -.1rem; border: 0 solid transparent; border-image: var(--p-scrap-on) 42 fill / 1rem stretch; }
+[data-theme="artbox"][data-art="paint"] .cal-bottom { font-size: .875rem; }
+[data-theme="artbox"][data-art="paint"] .cal-bottom .key { font-size: 1.1875rem; }
+
+[data-theme="artbox"][data-art="paint"] .hatch { overflow: visible; border-radius: 0; color: var(--text); box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .hatch h2 { font-size: 2rem; color: var(--title); }
+[data-theme="artbox"][data-art="paint"] .hatch h3 { font-size: 1.375rem; }
+[data-theme="artbox"][data-art="paint"] .sorted h4 { font-size: 1.1875rem; }
+[data-theme="artbox"][data-art="paint"] .hatch .key { font-size: 1.25rem; }
+[data-theme="artbox"][data-art="paint"] .tabs { gap: .6rem; margin-top: .3rem; }
+[data-theme="artbox"][data-art="paint"] .tabs .key { transform: none; }
+[data-theme="artbox"][data-art="paint"] .theme-card { font-size: 1.125rem; }
+[data-theme="artbox"][data-art="paint"] :is(.themes, .pictures, .presets) { gap: .7rem .8rem; }
+[data-theme="artbox"][data-art="paint"] :is(.theme-card, .pictures, .preset, .swatches) i { border-radius: 0; box-shadow: 0 0 0 1px rgb(31 29 27 / .35); }
+[data-theme="artbox"][data-art="paint"] .nested { border-radius: 0; background: rgb(31 29 27 / .05); box-shadow: none; }
+[data-theme="artbox"][data-art="paint"] .choice { border-color: rgb(31 29 27 / .2); }
+[data-theme="artbox"][data-art="paint"] .hatch-foot { border-top: 1px solid rgb(31 29 27 / .3); }
+[data-theme="artbox"][data-art="paint"] textarea { border-radius: 0; color: var(--text); background: #fff; box-shadow: inset 0 0 0 1px rgb(31 29 27 / .6), inset .15rem .2rem .3rem rgb(31 29 27 / .15); }
+[data-theme="artbox"][data-art="paint"] .hint { color: var(--text-soft); }
+
+
+/* ---------- Motion ---------- */
+
+/* All of this stops with motion off (css/theme-artbox.css). A new date: the letters that changed are pressed on one after
+   another, and can be read all the while. It takes a third of a second. The brush goes to the chosen paint. Nothing else moves */
+[data-theme="artbox"][data-art="paint"] .arrive .letters .new { animation: paint-letter .15s ease-out backwards; animation-delay: calc(var(--i) * 9ms); }
+@keyframes paint-letter { from { transform: translate(-.1rem, -.3rem) scale(1.07); } }
+
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 60rem) {
+    /* The whole table grows with the window, up to about two thirds larger */
+    [data-theme="artbox"][data-art="paint"] { font-size: calc(clamp(100%, min(1.111vw, 1.975vh), 165%) * var(--text-size)); }
+    [data-theme="artbox"][data-art="paint"] .device { display: flex; flex-direction: column; width: auto; max-width: none; min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); margin: 0; padding: 0; border-radius: 0; overflow: clip; }
+    [data-theme="artbox"][data-art="paint"] .top { position: relative; z-index: 4; display: flex; align-items: center; min-height: 0; height: var(--head, 3.75rem); padding: 0 .9rem 0 1.4rem; }
+    [data-theme="artbox"][data-art="paint"] .nameplate { display: flex; flex-direction: row-reverse; align-items: baseline; gap: .8rem; padding: .25rem .9rem .1rem; margin-right: auto; rotate: -.7deg; }
+    [data-theme="artbox"][data-art="paint"] .lamps { gap: .9rem; margin: 0 5.2rem 0 0; }
+
+    [data-theme="artbox"][data-art="paint"] .body { position: relative; flex: 1; display: grid; grid-template-columns: 21.25rem minmax(0, 1fr); gap: 0; padding: 0 .6rem 0 1rem; max-height: 60rem; }
+    [data-theme="artbox"][data-art="paint"] .controls { z-index: 1; margin: var(--drop, .9rem) 0 var(--foot, 1.9rem); padding: 1rem 2.1rem 1rem 1.125rem; }
+    [data-theme="artbox"][data-art="paint"] .fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--apart, 1.2rem) 2rem; }
+    [data-theme="artbox"][data-art="paint"] [data-field$="Date"] { grid-column: 1 / -1; }
+    [data-theme="artbox"][data-art="paint"] .day { padding-right: .4rem; }        /* clear of the painting's tape */
+    [data-theme="artbox"][data-art="paint"] [data-field="weight"] { margin-right: -.6rem; }
+    [data-theme="artbox"][data-art="paint"] [data-field="distance"] { margin-left: -.5rem; }
+    [data-theme="artbox"][data-art="paint"] .well { height: var(--box-tall, 3.375rem); }
+    [data-theme="artbox"][data-art="paint"] :is([data-field="weight"], [data-field="distance"]) .error .icon { display: none; }
+    [data-theme="artbox"][data-art="paint"] .alaska { margin-top: calc(var(--apart, 1.2rem) * .95); }
+    [data-theme="artbox"][data-art="paint"] .alaska-row { min-height: 0; justify-content: space-between; }
+    [data-theme="artbox"][data-art="paint"] .actions { display: grid; grid-template-columns: minmax(0, 1fr) 6.2rem; gap: 1.1rem; align-items: center; margin: calc(var(--apart, 1.2rem) * .95) -.8rem 0 -.1rem; }
+    /* The small print is on the table, under Copy */
+    [data-theme="artbox"][data-art="paint"] .source { position: absolute; left: calc(100vw - 20.6rem); bottom: calc(.7rem - var(--foot, 1.9rem)); display: block; margin: 0; padding: 0; }
+    [data-theme="artbox"][data-art="paint"] .source span { display: block; white-space: nowrap; }
+
+    [data-theme="artbox"][data-art="paint"] .output { gap: 0; margin-left: -1.35rem; }
+    [data-theme="artbox"][data-art="paint"] .crt { z-index: 3; }
+    [data-theme="artbox"][data-art="paint"] .screen { display: grid; grid-template-columns: minmax(0, 1fr) var(--letter-wide, 21.1rem); }
+    [data-theme="artbox"][data-art="paint"] .order { z-index: 1; padding: 1.1rem 1.9rem 1.4rem 2rem; }
+    /* Taped on a little askew. Its picture is drawn that way, because a picture cut in nine shows its cuts when it is turned */
+    [data-theme="artbox"][data-art="paint"] .order > * { rotate: -.5deg; }
+    [data-theme="artbox"][data-art="paint"] .order::after { transform: translateY(-.2rem) rotate(-.5deg); }
+    [data-theme="artbox"][data-art="paint"] .message { margin: 1.5rem 0 .7rem -.7rem; }
+    [data-theme="artbox"][data-art="paint"] .hero { flex: 1; min-height: 6rem; margin-bottom: .5rem; }
+    [data-theme="artbox"][data-art="paint"] .stats div { display: block; }
+    [data-theme="artbox"][data-art="paint"] .route { margin-top: .7rem; }
+    [data-theme="artbox"][data-art="paint"] .notes { padding: .2rem .2rem 0 0; min-height: 1.5rem; }
+    /* Empty: the painting has more room, so it is painted larger */
+    [data-theme="artbox"][data-art="paint"] [data-state="empty"] .hero { flex: none; min-height: 0; margin-bottom: 1.4rem; }
+    [data-theme="artbox"][data-art="paint"] [data-state="empty"] .checklist { margin: 1.3rem calc(var(--clear-wide) * var(--smaller) - 1.2rem) 0 0; max-width: 34rem; }
+    [data-theme="artbox"][data-art="paint"] [data-state="empty"] .order .doodle { flex: 1; min-height: 0; margin: 1.6rem 3rem .6rem; }
+    [data-theme="artbox"][data-art="paint"] [data-state="ready"] .order .doodle, [data-theme="artbox"][data-art="paint"] .booting .order .doodle { display: none; }
+
+    [data-theme="artbox"][data-art="paint"] .deck { position: relative; z-index: 2; bottom: auto; display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 0 .35rem; align-items: start; margin: -.4rem 0 0; padding: 0 0 .55rem 1.6rem; }
+    [data-theme="artbox"][data-art="paint"] .copy { height: var(--slab-tall, 7.25rem); min-height: 0; margin: .45rem -.35rem 0 0; }
+    /* Taller than the window: the tin and Copy stay in view, on a strip of the same table */
+    [data-theme="artbox"][data-art="paint"][data-tall="true"] .deck { position: sticky; bottom: 0; z-index: 5; }
+    [data-theme="artbox"][data-art="paint"][data-tall="true"] .deck::before { content: ""; position: absolute; z-index: -3; inset: -.5rem -1rem 0 .1rem; background: var(--p-table) 50% 100% / 90rem auto; }
+
+    [data-theme="artbox"][data-art="paint"] .hatch { inset: 1.4rem 1.6rem 1.6rem auto; }
+}
+
+
+/* ---------- Window sizes ---------- */
+
+/* Room to spare */
+@media (min-width: 60rem) and (min-height: 50.01rem) {
+    [data-theme="artbox"][data-art="paint"] .stats dt { font-size: 1rem; }
+    [data-theme="artbox"][data-art="paint"] .stats dd { font-size: 1.375rem; }
+    [data-theme="artbox"][data-art="paint"] .notes { font-size: 1.0625rem; }
+}
+/* Laptop height, about 768 pixels */
+@media (min-width: 60rem) and (max-height: 50rem) {
+    [data-theme="artbox"][data-art="paint"] { --u: .86; --head: 3.4rem; --drop: .6rem; --foot: 1.6rem; --apart: 1rem; --box-tall: 3.1rem; --slab-tall: 6.1rem; }
+    [data-theme="artbox"][data-art="paint"] .message { margin-top: 1.1rem; padding-top: 1.2rem; }
+    [data-theme="artbox"][data-art="paint"] .controls { padding-top: .8rem; }
+    [data-theme="artbox"][data-art="paint"] .hand { width: 12.5rem; height: 10.33rem; }
+    [data-theme="artbox"][data-art="paint"] .order { padding-top: 1rem; padding-bottom: 1.1rem; }
+}
+@media (min-width: 60rem) and (max-height: 46rem) {
+    [data-theme="artbox"][data-art="paint"] { --apart: .75rem; --foot: 1.3rem; }
+    [data-theme="artbox"][data-art="paint"] .error { margin-top: .25rem; padding-block: .05rem .1rem; font-size: .8125rem; line-height: 1.15; }
+    [data-theme="artbox"][data-art="paint"] .regions { margin-top: .6rem; }
+    [data-theme="artbox"][data-art="paint"] .notes { padding-top: 0; }
+}
+/* Short windows, such as a laptop with a lot of browser toolbar */
+@media (min-width: 60rem) and (max-height: 42rem) {
+    [data-theme="artbox"][data-art="paint"] { --u: .64; --head: 2.75rem; --drop: .45rem; --foot: 1.05rem; --apart: .6rem; --box-tall: 2.6rem; --slab-tall: 4.6rem; --size-field: 1.3125rem; --size-text: 1rem; }
+    [data-theme="artbox"][data-art="paint"] h1 { font-size: 1.6875rem; }
+    [data-theme="artbox"][data-art="paint"] .settings-button { min-height: 1.9rem; min-width: 7.6rem; font-size: 1.3125rem; }
+    [data-theme="artbox"][data-art="paint"] .controls { padding-top: .6rem; }
+    [data-theme="artbox"][data-art="paint"] .hand { width: 10.5rem; height: 8.67rem; bottom: -1.5rem; }
+    [data-theme="artbox"][data-art="paint"] .field label, [data-theme="artbox"][data-art="paint"] .day { font-size: 1.0625rem; line-height: 1.4; }
+    [data-theme="artbox"][data-art="paint"] .pick::before { width: 3.1rem; height: 2.65rem; margin: -1.325rem -1.55rem; }
+    [data-theme="artbox"][data-art="paint"] .regions { margin-top: .55rem; gap: .35rem; }
+    [data-theme="artbox"][data-art="paint"] .region-key { min-height: 2.65rem; line-height: 1.18; }
+    [data-theme="artbox"][data-art="paint"] .lever { min-height: 2.3rem; }
+    [data-theme="artbox"][data-art="paint"] #calculate { min-height: 3.6rem; }
+    [data-theme="artbox"][data-art="paint"] #reset { min-height: 4rem; }
+    [data-theme="artbox"][data-art="paint"] .order { padding: .8rem 1.7rem .8rem 1.8rem; }
+    [data-theme="artbox"][data-art="paint"] .screen h2 { font-size: 1.5625rem; }
+    [data-theme="artbox"][data-art="paint"] .stats dt { font-size: .8125rem; }
+    [data-theme="artbox"][data-art="paint"] .stats dd { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paint"] .route { margin-top: .4rem; }
+    [data-theme="artbox"][data-art="paint"] .notes { font-size: .9375rem; min-height: 1.3rem; padding-top: 0; }
+    [data-theme="artbox"][data-art="paint"] .message { margin-top: .8rem; margin-bottom: .5rem; padding: 1rem 1rem .5rem 1.6rem; }
+    [data-theme="artbox"][data-art="paint"] .message-text { margin-top: .15rem; }
+    [data-theme="artbox"][data-art="paint"] .type-key span { bottom: calc(10 * var(--t)); height: 1.8rem; }
+    [data-theme="artbox"][data-art="paint"] .copy-words { font-size: 1.625rem; }
+    [data-theme="artbox"][data-art="paint"] .copy-words small { font-size: .8125rem; line-height: 1.15; }
+    [data-theme="artbox"][data-art="paint"] .copy .icon { width: 1.6rem; height: 1.6rem; }
+    [data-theme="artbox"][data-art="paint"] .source { font-size: .75rem; line-height: 1.3; bottom: calc(.25rem - var(--foot)); }
+    [data-theme="artbox"][data-art="paint"] .deck { padding-bottom: .4rem; }
+    [data-theme="artbox"][data-art="paint"] .checklist li { font-size: 1.5rem; }
+}
+
+/* Large text, or a window that isn't wide (js/art/paint.js) */
+@media (min-width: 60rem) {
+    [data-theme="artbox"][data-art="paint"][data-size="1.12"] { --turn: -49deg; }          /* the brush lies across the pans, clear of the larger labels */
+    [data-theme="artbox"][data-art="paint"][data-narrow] { --turn: -49deg; --u: .6; --smaller: .56; --letter-wide: 17rem; --slab-tall: 4.1rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .maker { display: none; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .lamps { gap: .65rem; margin-right: .9rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .screen h2 { font-size: 1.5rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .checklist { margin-right: 0; gap: .4rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .checklist li { column-gap: .25rem; font-size: 1.25rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .checklist i { width: 1.75rem; height: 1.75rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow][data-state="empty"] .order .doodle { margin-inline: 0; min-height: 8rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .stats { gap: .2rem 1.4rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .message { padding-left: 1.6rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .deck { grid-template-columns: minmax(0, 1fr) 17rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .type-key span { width: 3.5rem; height: 1.6rem; margin-left: -1.75rem; bottom: calc(11 * var(--t)); font-size: .9375rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .copy { gap: .5rem; padding: 0 .4rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .copy-words { font-size: 1.5rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow] .source { left: calc(100vw - 18.2rem); font-size: .75rem; }
+
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] { --foot: 3.4rem; --letter-wide: 1fr; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .lamps { display: none; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .screen { grid-template-columns: minmax(0, 1fr); }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .hero { min-height: 13rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .message { margin: 1.6rem 0 1.2rem 1.6rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .deck { grid-template-columns: minmax(0, 1fr); }
+    /* The small print is under the hand, whose paint and spots would run through it: it stands on a strip of tape */
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .source { left: 0; z-index: 2; padding: .15rem 1rem .1rem; color: var(--on-tape); background: linear-gradient(var(--tape) 0 0) center / calc(100% - 1rem) calc(100% - .3rem) no-repeat, var(--p-slip) 0 0 / 100% 100%; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .checklist li { font-size: 1.4rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] [data-state="empty"] .hero, [data-theme="artbox"][data-art="paint"][data-narrow="much"][data-state="empty"] .hero { min-height: 0; }
+}
+/* Held upright: as tall as the window, with a larger painting and the letter with its small one */
+@media (min-width: 60rem) and (max-aspect-ratio: 10/11) {
+    [data-theme="artbox"][data-art="paint"] .body { max-height: 84rem; }
+    [data-theme="artbox"][data-art="paint"] .controls::before { background-size: 100% 100%; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] { --u: .92; --smaller: .8; --slab-tall: 5rem; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .screen { grid-template-rows: minmax(0, 1fr) auto; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .message .doodle { display: block; }
+    [data-theme="artbox"][data-art="paint"][data-narrow="much"] .type-key span { width: 4.4rem; height: 1.8rem; margin-left: -2.2rem; font-size: 1.0625rem; }
+}
+
+
+/* ---------- Phones and tablets held upright: the same things on the table, one under the other ---------- */
+
+@media (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="paint"] { --smaller: .6; --u: .5; --turn: -49deg; }          /* the brush lies across the pans, clear of the labels */
+    [data-theme="artbox"][data-art="paint"] .device { display: flex; flex-direction: column; min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); padding: 0 .75rem; overflow: clip; }
+    [data-theme="artbox"][data-art="paint"] .body { flex: 1; gap: 0; }
+    [data-theme="artbox"][data-art="paint"] .top { min-height: 4rem; padding: .5rem 0 .3rem; }
+    [data-theme="artbox"][data-art="paint"] .nameplate { gap: 0; padding: .3rem 1rem .1rem .7rem; rotate: -.9deg; }
+    [data-theme="artbox"][data-art="paint"] .maker { line-height: 1.2; }
+    [data-theme="artbox"][data-art="paint"] h1 { font-size: min(1.75rem, 7.2vw); }
+    [data-theme="artbox"][data-art="paint"] .settings-button { min-width: 0; min-height: 2.75rem; font-size: min(1.4375rem, 6vw); }
+
+    /* The painted sheet, with what was painted low on it and the hand that leaned there */
+    [data-theme="artbox"][data-art="paint"] .controls { margin: .35rem 0 0; padding: .75rem 1rem var(--foot, 4.6rem); }
+    [data-theme="artbox"][data-art="paint"] .controls::before { bottom: 5.5rem; }
+    [data-theme="artbox"][data-art="paint"] .controls::after { height: 11.5rem; }
+    [data-theme="artbox"][data-art="paint"] .hand { width: 8.75rem; height: 7.2rem; left: -1.35rem; bottom: -1.7rem; }
+    [data-theme="artbox"][data-art="paint"] .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem 1rem; }
+    [data-theme="artbox"][data-art="paint"] .field label, [data-theme="artbox"][data-art="paint"] .day { font-size: min(1rem, 3.9vw); }
+    [data-theme="artbox"][data-art="paint"] .label-row { gap: .25rem; }
+    [data-theme="artbox"][data-art="paint"] .label-row .optional { display: none; }
+    [data-theme="artbox"][data-art="paint"] .well { height: 3rem; }
+    [data-theme="artbox"][data-art="paint"] .well input { padding-left: .55rem; font-size: min(1.125rem, 4.6vw); }
+    [data-theme="artbox"][data-art="paint"] .well input::placeholder { font-size: clamp(12px, 3.55vw, 1rem); }
+    [data-theme="artbox"][data-art="paint"] .unit { padding-right: .55rem; font-size: 1rem; }
+    [data-theme="artbox"][data-art="paint"] .pick { width: 2.6rem; margin-right: 0; }
+    [data-theme="artbox"][data-art="paint"] .pick::before { width: 2.7rem; height: 2.33rem; margin: -1.165rem -1.35rem; }
+    [data-theme="artbox"][data-art="paint"] .pick .icon { width: 1.3rem; height: 1.3rem; }
+    [data-theme="artbox"][data-art="paint"] .error { padding-inline: .3rem; }
+    [data-theme="artbox"][data-art="paint"] .error .icon { display: none; }
+    /* The sheet has less room around the words here, so they lie on more paint */
+    [data-theme="artbox"][data-art="paint"] :is(.day, .alaska-label, .lever .lever-off, .lever .lever-on) { background: color-mix(in srgb, var(--entry) 75%, transparent); box-shadow: 0 0 .25rem .15rem color-mix(in srgb, var(--entry) 75%, transparent); }
+    [data-theme="artbox"][data-art="paint"] .alaska { margin-top: .75rem; }
+    [data-theme="artbox"][data-art="paint"] .alaska-row { flex-wrap: wrap; justify-content: space-between; row-gap: .5rem; }
+    [data-theme="artbox"][data-art="paint"] .regions { margin: .7rem 0 .4rem; }
+    [data-theme="artbox"][data-art="paint"] .actions { display: grid; grid-template-columns: minmax(0, 1fr) 5.6rem; gap: 1rem; align-items: center; margin: .8rem -.2rem 0; }
+    [data-theme="artbox"][data-art="paint"] #calculate { min-height: 3.75rem; font-size: min(1.8125rem, 7.6vw); }
+    [data-theme="artbox"][data-art="paint"] #reset { min-height: 4.1rem; font-size: 1.5rem; }
+
+    /* The painting is taped over the foot of that sheet */
+    [data-theme="artbox"][data-art="paint"] .output { gap: 0; }
+    [data-theme="artbox"][data-art="paint"] .crt { margin: -1.4rem 0 0; }
+    [data-theme="artbox"][data-art="paint"] .screen { display: flex; flex-direction: column; gap: 0; }
+    [data-theme="artbox"][data-art="paint"] .order { padding: 1.35rem 1rem 1.5rem 1.1rem; }
+    [data-theme="artbox"][data-art="paint"] .order::before { border-image-width: 4.4rem 3rem 3rem 4.4rem; }
+    [data-theme="artbox"][data-art="paint"] .booting .order::after { visibility: hidden; }
+    [data-theme="artbox"][data-art="paint"] .booting .order { min-height: 17rem; }
+    [data-theme="artbox"][data-art="paint"] .boot-title span { display: inline; }          /* on one line, so that all of it is above the tin */
+    [data-theme="artbox"][data-art="paint"] .screen h2 { font-size: min(1.4375rem, 6vw); }
+    [data-theme="artbox"][data-art="paint"] .hero[data-laid] { min-height: var(--tall, 0); }
+    [data-theme="artbox"][data-art="paint"] .stats { flex-flow: row wrap; gap: .1rem 1.6rem; margin-top: .4rem; }
+    [data-theme="artbox"][data-art="paint"] .stats div { display: block; }
+    [data-theme="artbox"][data-art="paint"] .stats dd { font-size: min(1.25rem, 5.6vw); }
+    [data-theme="artbox"][data-art="paint"] .notes { flex-direction: column; justify-content: flex-start; gap: .55rem; margin: .7rem 0 .2rem; }
+    /* Each on its own strip of tape */
+    [data-theme="artbox"][data-art="paint"] .notes li { position: relative; isolation: isolate; flex-wrap: wrap; padding: .35rem .8rem .4rem; line-height: 1.3; color: var(--on-tape); background: linear-gradient(var(--tape) 0 0) center / calc(100% - 1.4rem) calc(100% - .6rem) no-repeat; }
+    [data-theme="artbox"][data-art="paint"] .notes li::before { content: ""; position: absolute; z-index: -1; inset: -.2rem -.35rem -.25rem; background: var(--p-name) 0 0 / 100% 100%; }
+    [data-theme="artbox"][data-art="paint"] .notes li:has([href="#i-warn"]) .icon { align-self: flex-start; color: inherit; }
+    [data-theme="artbox"][data-art="paint"] .notes li > span { flex: 1 1 60%; }
+    [data-theme="artbox"][data-art="paint"] .notes .glass-button { font-size: min(1rem, 4.6vw); white-space: nowrap; }
+    [data-theme="artbox"][data-art="paint"] .route { margin-top: .8rem; }
+    [data-theme="artbox"][data-art="paint"] .route[data-key] .route-key { flex-wrap: wrap; height: auto; max-height: 4rem; }
+    [data-theme="artbox"][data-art="paint"] .checklist { gap: .3rem; margin: .9rem 0 .4rem; }
+    [data-theme="artbox"][data-art="paint"] .checklist li { column-gap: .25rem; font-size: min(1.375rem, 5.4vw); }
+    [data-theme="artbox"][data-art="paint"] .checklist b { font-size: min(1rem, 4.4vw); }
+    [data-theme="artbox"][data-art="paint"] .checklist i { width: 1.75rem; height: 1.75rem; }
+    [data-theme="artbox"][data-art="paint"] .lead { min-height: 3.4rem; margin-top: .5rem; padding-right: calc(var(--clear-wide) * var(--smaller) * var(--shrink, 1) - 1rem); font-size: min(1.375rem, 5.8vw); }
+    [data-theme="artbox"][data-art="paint"] .order .doodle { display: none; }
+
+    /* The letter, half under the painting, with a smaller painting at its foot */
+    [data-theme="artbox"][data-art="paint"] .message { z-index: -1; margin: -.3rem .1rem 0 .25rem; padding: 1.9rem 1rem 1.2rem; }
+    [data-theme="artbox"][data-art="paint"] .message::before { border-image-width: 4.2rem 3.4rem 3.4rem; }
+    [data-theme="artbox"][data-art="paint"] .message.message .doodle { display: block; flex: none; height: 6.5rem; margin: .9rem 0 0; }
+    [data-theme="artbox"][data-art="paint"] .booting .message .doodle { visibility: hidden; }
+
+    /* The tin and Copy stay under the thumb. The table begins softly, so the letter seems to slide under the tin */
+    [data-theme="artbox"][data-art="paint"] .deck { gap: .45rem; margin: 0 -.75rem; padding: 1.1rem .75rem calc(.55rem + env(safe-area-inset-bottom)); box-shadow: none; background: linear-gradient(transparent, var(--table) 1rem); }
+    [data-theme="artbox"][data-art="paint"] .deck::before { content: ""; position: absolute; z-index: -1; inset: 1rem 0 0; background: var(--p-table) 50% 100% / 90rem auto; }
+    [data-theme="artbox"][data-art="paint"] .types { height: calc(178 * var(--t)); padding: 0; margin: 0 -.1rem; }
+    [data-theme="artbox"][data-art="paint"] .type-keys { padding: 0 calc(6 * var(--t)); }
+    [data-theme="artbox"][data-art="paint"] .type-key span { bottom: calc(9 * var(--t)); width: min(3.35rem, 100%); height: 1.6rem; margin: 0; translate: -50%; font-size: min(1rem, 3.9vw); }
+    [data-theme="artbox"][data-art="paint"] .type-key span::before { inset: -.1rem 0 -.15rem; }
+    [data-theme="artbox"][data-art="paint"] .type-key input:checked + span::after { inset: -.3rem -.05rem; }
+    [data-theme="artbox"][data-art="paint"] .copy { height: 4.1rem; min-height: 0; margin: 0; padding: 0 .6rem; }
+    [data-theme="artbox"][data-art="paint"] .copy-words { font-size: min(1.8125rem, 7vw); }
+    [data-theme="artbox"][data-art="paint"] .copy-words small { font-size: min(.9375rem, 4vw); }
+}
+/* Very narrow, or large text: a row for each date, and so room for larger words. Weight and distance still fit side by side */
+@media (max-width: 21.5rem) {
+    [data-theme="artbox"][data-art="paint"] [data-field$="Date"] { grid-column: 1 / -1; }
+    [data-theme="artbox"][data-art="paint"] .field label, [data-theme="artbox"][data-art="paint"] .day { font-size: 1rem; }
+    [data-theme="artbox"][data-art="paint"] .well input { font-size: 4.6vw; }
+    [data-theme="artbox"][data-art="paint"] [data-field$="Date"] .well input, [data-theme="artbox"][data-art="paint"] .well input::placeholder { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paint"] .region-key { grid-template-columns: 4.4rem minmax(0, 1fr); min-height: 4rem; padding: .45rem .3rem .45rem 2.2rem; }
+    [data-theme="artbox"][data-art="paint"] .checklist { gap: .3rem .1rem; }
+    [data-theme="artbox"][data-art="paint"] .checklist i { width: 1.4rem; height: 1.4rem; }
+}
+@media (max-width: 30rem) {
+    [data-theme="artbox"][data-art="paint"]:is([data-size="1.12"], [data-size="1.25"]) [data-field$="Date"] { grid-column: 1 / -1; }
+    [data-theme="artbox"][data-art="paint"]:is([data-size="1.12"], [data-size="1.25"]) :is(.field label, .day) { font-size: 1rem; }
+    [data-theme="artbox"][data-art="paint"]:is([data-size="1.12"], [data-size="1.25"]) [data-field$="Date"] .well input, [data-theme="artbox"][data-art="paint"]:is([data-size="1.12"], [data-size="1.25"]) .well input::placeholder { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paint"][data-size="1.25"] .region-key { min-height: 4rem; padding-block: .45rem; }
+}
+/* Between a phone and a tablet, which is also a desktop window at 200%: the boxes are long, and the pans have more room */
+@media (min-width: 30.01rem) and (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="paint"] { --u: .62; --smaller: .75; }
+    [data-theme="artbox"][data-art="paint"] :is([data-field="weight"], [data-field="distance"]) .well::before { background-image: var(--p-well); }
+    [data-theme="artbox"][data-art="paint"] .controls { padding-inline: 1.5rem; }
+    [data-theme="artbox"][data-art="paint"] .region-key { padding-left: 3.4rem; }
+    [data-theme="artbox"][data-art="paint"] .error { padding-inline: .7rem; }
+    [data-theme="artbox"][data-art="paint"] .region-key::after { left: 1.25rem; }
+    [data-theme="artbox"][data-art="paint"] .checklist { margin-right: calc(var(--clear-wide) * var(--smaller) * var(--shrink, 1) - 2.5rem); }
+    [data-theme="artbox"][data-art="paint"] .order { padding-inline: 1.5rem; }
+    [data-theme="artbox"][data-art="paint"] .message { padding-inline: 1.5rem; }
+    [data-theme="artbox"][data-art="paint"] .types { margin-inline: 0; }
+    [data-theme="artbox"][data-art="paint"] .booting .order { min-height: 20rem; }
+}
+/* A tablet held upright: wide enough for the boxes in one row, and for the tin next to Copy, unless the text is at its largest */
+@media (min-width: 46rem) and (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) { --smaller: .95; --u: .62; --foot: 5.6rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .controls::before { bottom: 8.6rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .controls::after { height: 17rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .device { padding: 0 1.25rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .top { min-height: 4.6rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .controls { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 0 2rem; align-items: start; padding: 1rem 1.5rem var(--foot); }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .fields { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1.5fr)) repeat(2, minmax(0, 1fr)); gap: .8rem 1.1rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .field label, [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .day { font-size: 1rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) [data-field$="Date"] { grid-column: auto; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .well { height: 3.25rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .well input { font-size: 1.1875rem; padding-left: .65rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .hand { width: 11.5rem; height: 9.5rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .crt { margin-top: -2rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .order { padding: 1.8rem 1.8rem 1.9rem 2rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .screen h2 { font-size: 1.75rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .stats { gap: .2rem 2.75rem; margin-top: .6rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .notes li { width: fit-content; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) :is([data-field="weight"], [data-field="distance"]) .well::before { background-image: var(--p-well-half); }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .region-key { padding-left: 2.5rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .region-key::after { left: .5rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .checklist { margin-right: 0; max-width: calc(100% - var(--clear-wide) * var(--smaller) * var(--shrink, 1) + 2.5rem); }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .message { display: grid; grid-template: auto 1fr / minmax(0, 1fr) 15rem; gap: 0 2rem; margin-inline: 1rem .3rem; padding: 2.4rem 1.6rem 1.8rem 1.8rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .message-head { grid-column: 1; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .message-text { grid-column: 1; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .message.message .doodle { grid-area: 1 / 2 / span 2; align-self: end; height: 11rem; margin: 0; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .deck { grid-template-columns: minmax(0, 1fr) 19rem; gap: .6rem; align-items: center; margin: 0 -1.25rem; padding-inline: 1.25rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .type-key span { width: 3.9rem; height: 1.75rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .copy { height: 5.4rem; padding: 0 .4rem; }
+    [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .copy-words small { font-size: .875rem; }
+}
