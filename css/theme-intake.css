@@ -223,7 +223,10 @@
 @container (max-width: 15rem) { [data-theme="intake"] .route-top .month { display: none; } }
 [data-theme="intake"] .route-days { border: 1px solid var(--black); }
 @container (max-width: 37rem) { [data-theme="intake"] .stats div { padding-left: .6rem; padding-right: .6rem; } [data-theme="intake"] .stats dd { font-size: 1rem; } [data-theme="intake"] .stats :is(dt, small) { font-size: .8125rem; } }
-@container (min-width: 27rem) { [data-theme="intake"] [data-long="false"] .route-days i { font-size: var(--size-small); } }
+/* Day numbers show once each one has room at 12px or more */
+@container (min-width: 27.5rem) { [data-theme="intake"] [data-long="false"][data-dense="no"] .route-days i { font-size: min(var(--size-small), calc(74cqw / var(--days, 38))); } }
+@container (min-width: 34rem) { [data-theme="intake"] [data-long="false"][data-dense="yes"] .route-days i { font-size: min(var(--size-small), calc(74cqw / var(--days, 38))); } }
+@container (min-width: 39rem) { [data-theme="intake"] [data-long="false"][data-dense="very"] .route-days i { font-size: min(var(--size-small), calc(74cqw / var(--days, 38))); } }
 [data-theme="intake"] .route i { color: var(--black); box-shadow: inset 1px 0 0 rgb(21 24 26 / .3); font-weight: 600; }
 [data-theme="intake"] .route-days i.pack { box-shadow: inset 0 0 0 2px var(--black); }
 [data-theme="intake"] .route i.moved { box-shadow: none; outline: 2px dashed var(--black); outline-offset: -2px; }
@@ -296,6 +299,7 @@
 /* ---------- Window sizes ---------- */
 
 @media (min-width: 60rem) {
+    [data-theme="intake"] { scroll-padding-bottom: 12rem; }      /* keeps a tabbed-to key from hiding behind the counter */
     [data-theme="intake"] .device { width: auto; max-width: none; margin: 0; min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); padding: .9rem 1.1rem 0 calc(var(--hall) + 1.1rem); }
     [data-theme="intake"] .top { min-height: 2.875rem; margin-bottom: .8rem; padding: .25rem .4rem .25rem 1rem; }
     [data-theme="intake"] .top .key { min-height: 2.25rem; }
@@ -370,6 +374,14 @@
     [data-theme="intake"] .order:has(#notes li:nth-child(3)) { --date-tall: 8.5vh; }
     [data-theme="intake"] .order:has(#notes li:nth-child(4)) { --date-tall: 7vh; }
 }
+@media (min-width: 60rem) and (min-height: 53rem) and (max-height: 57.5rem) {
+    [data-theme="intake"] .device { padding-top: 1.75rem; }
+    [data-theme="intake"] .order { --date-tall: 15.5vh; }
+    [data-theme="intake"] .order:has(#notes li) { --date-tall: 11.7vh; }
+    [data-theme="intake"] .order:has(#notes li:nth-child(2)) { --date-tall: 8.8vh; }
+    [data-theme="intake"] .order:has(#notes li:nth-child(3)) { --date-tall: 8vh; }
+    [data-theme="intake"] .order:has(#notes li:nth-child(4)) { --date-tall: 7vh; }
+}
 /* Laptop height, about 768 pixels */
 @media (min-width: 60rem) and (max-height: 50rem) {
     [data-theme="intake"] .screen h2 { font-size: 1.25rem; }
@@ -378,8 +390,8 @@
 }
 @media (min-width: 60rem) and (min-height: 46.01rem) and (max-height: 50rem) {
     [data-theme="intake"] .order { --date-tall: 16vh; }
-    [data-theme="intake"] .order:has(#notes li) { --date-tall: 12.8vh; }
-    [data-theme="intake"] .order:has(#notes li:nth-child(2)) { --date-tall: 9vh; }
+    [data-theme="intake"] .order:has(#notes li) { --date-tall: 12.5vh; }
+    [data-theme="intake"] .order:has(#notes li:nth-child(2)) { --date-tall: 8.6vh; }
     [data-theme="intake"] .order:has(#notes li:nth-child(3)) { --date-tall: 7vh; }
     [data-theme="intake"] .order:has(#notes li:nth-child(4)) { --date-tall: 5.5vh; }
     @container desk (max-width: 68.9rem) {
@@ -440,6 +452,7 @@
     [data-theme="intake"] .message-head { flex-wrap: wrap; }
     [data-theme="intake"] .deck { grid-template-columns: 1fr; }
 }
+@media (max-width: 24rem) { [data-theme="intake"] .well input::placeholder { font-size: .875rem; } }
 @media (max-width: 24rem) { [data-theme="intake"] #calculate { white-space: normal; } [data-theme="intake"] .key.big { font-size: 1.25rem; } }
 @media (max-width: 30rem) { [data-theme="intake"][data-size="1.12"] .fields { grid-template-columns: 1fr; } }
 @media (max-width: 59.99rem) {
@@ -463,12 +476,18 @@
     [data-theme="intake"] .figure::before { transform-origin: 50% 35%; }
     [data-theme="intake"] .order { padding: .8rem .9rem .6rem; }
     [data-theme="intake"] .message { padding: .6rem .9rem .8rem; }
-    [data-theme="intake"] .stamp { top: 2.9rem; bottom: auto; right: .9rem; }
+    [data-theme="intake"] .stamp { position: static; font-size: .875rem; }
     [data-theme="intake"] .stats div { padding: .1rem 0; border: 0; white-space: normal; }
     [data-theme="intake"] .segments { gap: .3rem; }
     [data-theme="intake"] .segments .choice-key { padding: .25rem .15rem; font-size: 1rem; }
     [data-theme="intake"] .boot-sequence { inset: .5rem; place-content: start center; padding-top: .8rem; }
     [data-theme="intake"] .deck { margin: 0 -.75rem; padding: .6rem .75rem calc(.75rem + env(safe-area-inset-bottom)); }
+}
+/* Largest text on phones: a key inside a note goes under its text */
+@media (max-width: 30rem) {
+    [data-theme="intake"][data-size="1.25"] .notes li { flex-wrap: wrap; }
+    [data-theme="intake"][data-size="1.25"] .notes li > span { flex: 1 1 60%; }
+    [data-theme="intake"][data-size="1.25"] .notes .glass-button { margin-left: 1.9rem; }
 }
 /* Short phones: less hall and less glass, so the date shows above the keys */
 @media (max-width: 59.99rem) and (max-height: 45rem) {
@@ -488,9 +507,11 @@
     [data-theme="intake"] :is(.top, .controls, .screen, .order, .message, .deck) { box-shadow: none; }
     [data-theme="intake"] .screen { padding-top: .6rem; }
     [data-theme="intake"] :is(.nameplate, .maker, .source) { color: var(--black); }
-    [data-theme="intake"] :is(.route-days, .route-key i, .type-key span) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    [data-theme="intake"] :is(.route-days, .route-key i, .type-key span, .region-key, .lever-on, .key) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 @media (forced-colors: active) {
+    [data-theme="intake"][data-theme] :is(.type-key input:focus-visible + span, .region input:focus-visible + .region-key, .calendar .cal-day[aria-pressed="true"]:focus-visible), [data-theme="intake"][data-theme] :is(.choice-key, .preset, .theme-card, .key, .flip):focus-visible { outline-color: CanvasText !important; }
+    [data-theme="intake"] [data-state="empty"] .rdd { forced-color-adjust: none; border-color: CanvasText; }
     [data-theme="intake"] :is(.scene, .figure) { display: none; }
     [data-theme="intake"] :is(.top, .controls, .crt, .deck, .hatch) { background: Canvas; }
     [data-theme="intake"] :is(.order, .message, .controls, .deck) { border: 1px solid; }

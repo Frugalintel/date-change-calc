@@ -12,6 +12,7 @@
         button.append(make('i'), make('span', '', name));
         button.addEventListener('click', () => {
             Look.change({ theme: id });
+            App.refreshLead();
             build();
             draw();
         });

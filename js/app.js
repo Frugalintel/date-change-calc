@@ -229,7 +229,9 @@ const App = (() => {
     const missing = () => Object.keys(NAMES).filter(id => !$(id).value.trim()).map(id => NAMES[id]);
     const listed = words => words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words[0];
 
-    function renderChecklist(errors) {
+    let lastErrors = {};
+    function renderChecklist(errors = lastErrors) {
+        lastErrors = errors;
         const needed = missing();
         // The real problem first: a wrong pack date blocks the answer even when everything else is fine
         const packWrong = errors.packDate && !$('packDate-error').hidden;
@@ -288,6 +290,8 @@ const App = (() => {
         }
         $('route').dataset.top = Boolean(top.children.length);
         $('route').dataset.long = total > 38;
+        $('route').dataset.dense = total > 33 ? 'very' : total > 27 ? 'yes' : 'no';     // how much room the day numbers need
+        $('route').style.setProperty('--days', total);
         $('route-days').replaceChildren(...cells);
         $('route-load').textContent = `Pickup ${shortDate(r.load)}`;
         $('route-load').style.marginLeft = `min(${at(r.load)}%, 45%)`;
@@ -605,6 +609,7 @@ const App = (() => {
     return {
         BLANKS, ownWording, loadWording, messageFor, chooseType, renderMessage, readForm, setDate, start,
         type: () => type,
+        refreshLead: () => { if (!result) renderChecklist(); },      // the line's wording can differ by theme
         isTouch: () => touch.matches
     };
 })();
