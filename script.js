@@ -51,6 +51,10 @@ window.addEventListener('DOMContentLoaded', function() {
     
     if (urlParams.has('loadDate') && urlParams.has('weight') && urlParams.has('distance')) {
         calculateTransitTime();
+        // Scroll again once fonts and layout have settled
+        window.addEventListener('load', () => {
+            document.getElementById('result').scrollIntoView({ block: 'nearest' });
+        });
     }
 
     // Read a typed two-digit year as 20YY (07/15/26 -> 2026)
@@ -68,6 +72,7 @@ window.addEventListener('DOMContentLoaded', function() {
         // YYYY-MM-DD strings compare in date order
         if (packDateInput.value && loadDateInput.value && loadDateInput.value < packDateInput.value) {
             loadDateInput.value = packDateInput.value;
+            clearResult();
         }
         updateDateInputColor(packDateInput);
         updateDateInputColor(loadDateInput);
@@ -76,6 +81,12 @@ window.addEventListener('DOMContentLoaded', function() {
     // Check dates on leaving the field, not on 'change', which fires while the year is still being typed
     [packDateInput, loadDateInput].forEach(input => {
         if (input) input.addEventListener('blur', finalizeDates);
+    });
+
+    // Clear the result when an input behind it changes, so an old RDD can't be copied with new details.
+    // Pack date isn't included because it doesn't affect the RDD.
+    ['loadDate', 'weight', 'distance'].forEach(id => {
+        document.getElementById(id).addEventListener('input', clearResult);
     });
 
     // Enter calculates from anywhere on the calculator, including the Alaska toggle.
@@ -520,6 +531,15 @@ function resetSeasonStatus() {
     seasonStatusElement.classList.remove('peak', 'non-peak');
     seasonStatusElement.classList.add('placeholder');
     seasonStatusElement.textContent = '--';
+}
+
+function clearResult() {
+    currentRDD = null;
+    document.getElementById('transit-days').textContent = '--';
+    document.getElementById('transit-note').textContent = '';
+    document.getElementById('delivery-date').textContent = '--';
+    document.getElementById('load-spread').textContent = '--';
+    resetSeasonStatus();
 }
 
 function getWeightIndex(weight) {
