@@ -64,7 +64,7 @@
         },
         choice(o) {
             const [box, row] = titled(o.name);
-            row.className = o.paint ? 'finishes' : 'segments';
+            row.className = o.paint ? 'finishes' : o.picture ? 'pictures' : 'segments';
             o.list.forEach(([value, name], i) => {
                 const button = makeButton('choice-key', name);
                 if (o.paint) {
@@ -72,10 +72,16 @@
                     if (i) paint.dataset[o.data] = value; else paint.style.setProperty('--case', Look.defaultPaint);
                     button.prepend(paint);
                 }
+                if (o.picture) {
+                    const picture = make('i');
+                    picture.style.backgroundImage = `url("${o.picture(value)}")`;
+                    button.prepend(picture);
+                }
                 button.addEventListener('click', () => choose({ [o.key]: value }));
                 redraw.push(now => press(button, now[o.key] === value));
                 row.append(button);
             });
+            if (o.hint) box.append(make('p', 'hint', o.hint));
             return box;
         },
         switch(o) {

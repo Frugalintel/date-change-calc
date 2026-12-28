@@ -1,0 +1,417 @@
+/* ==========================================================================
+   INTAKE: CHANGE THE LOOK HERE
+   What a visitor picks in Settings wins over the values marked (Settings).
+   ========================================================================== */
+/* Keep this under :root. It is read before a theme is chosen */
+:root {
+    --haze: .4;                 /* 0 clear, 1 thick (Settings) */
+}
+[data-theme="intake"] {
+    --black: #15181a;           /* printing, black keys and the hanging sign */
+    --grey-ink: #3a4043;        /* small print */
+    --red: #a3130d;             /* the RDD, and the next key to press */
+    --enamel: #eceeea;          /* white keys */
+
+    --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --font-sign: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    --size-small: .8125rem;
+    --size-label: 1.0625rem;
+    --size-text: .9375rem;
+    --size-key: 1.1875rem;
+    --size-field: 1.25rem;
+    --size-date: 9.5rem;
+    --round: .1875rem;
+}
+
+/* What the light does to the paper, the steel and the wall at each time of day */
+[data-hour="morning"] { --paper: #eef2f5; --paper-low: #dfe6eb; --steel: 166 178 187; --wall: #6d767c; --air: 205 220 235; --shade-cast: rgb(20 30 42 / .5); --outage: .3; --glass-hi: #e4edf2; --glass-lo: #93a3ad; --lamp: 240 250 255; --lamp-glow: .25; --wall-text: #e9eef2; }
+[data-hour="midday"]  { --paper: #f3f4ef; --paper-low: #e6e8e2; --steel: 176 183 182; --wall: #747b79; --air: 226 233 232; --shade-cast: rgb(18 24 24 / .5); --outage: .26; --glass-hi: #e3e9e6; --glass-lo: #98a5a3; --lamp: 246 252 250; --lamp-glow: .2; --wall-text: #eef1ef; }
+[data-hour="evening"] { --paper: #f8ead6; --paper-low: #ecd8bd; --steel: 190 166 141; --wall: #6f4f3b; --air: 240 178 118; --shade-cast: rgb(38 16 4 / .55); --outage: .4; --glass-hi: #dfe6da; --glass-lo: #9c9880; --lamp: 240 250 246; --lamp-glow: .25; --wall-text: #f8e9da; }
+[data-hour="night"]   { --paper: #dde2de; --paper-low: #bfc7c4; --steel: 150 161 165; --wall: #161b1c; --air: 120 142 150; --shade-cast: rgb(0 0 0 / .8); --outage: .62; --glass-hi: #dcece9; --glass-lo: #5d7475; --lamp: 226 246 244; --lamp-glow: .32; --wall-text: #b9c4c5; }
+
+
+/* ==========================================================================
+   Worked out from the blocks above. No need to edit below this line.
+   Everything here only takes effect in the Intake theme.
+   ========================================================================== */
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url("../Fonts/Intake/BarlowCondensed-600.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("../Fonts/Intake/BarlowCondensed-700.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("../Fonts/Intake/BarlowCondensed-800.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Archivo"; font-weight: 500; src: url("../Fonts/Intake/Archivo-500.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Archivo"; font-weight: 600; src: url("../Fonts/Intake/Archivo-600.woff2") format("woff2"); font-display: block; }
+
+[data-theme="intake"] {
+    /* The names the shared layout uses */
+    --case-text: var(--black);
+    --case-text-soft: #191d1f;
+    --case-light: rgb(255 255 255 / .35);
+    --key-text: var(--black);
+    --warning: #8f0f0a;
+    --warning-back: #fbe9e4;
+    --lit: var(--black);
+    --dim: var(--grey-ink);
+    --soft: var(--black);
+    --line: rgb(21 24 26 / .45);
+    --mid: rgb(21 24 26 / .24);
+    --shade: rgb(21 24 26 / .06);
+    --hatch: rgb(21 24 26 / .3);
+    --tint: rgb(21 24 26 / .08);
+    --glass: var(--paper);
+    --glass-lit: var(--paper);
+    --ink: #f4f5f1;
+    --halo: transparent;
+    --glow: 0;
+    --text-glow: none;
+    --groove: none;
+
+    --plate: linear-gradient(180deg, rgb(255 255 255 / .2), transparent 30%, rgb(0 0 0 / .08)), linear-gradient(rgb(var(--steel) / .84), rgb(var(--steel) / .84)), url("../images/intake/steel.webp") 0 0 / 48rem 12rem, rgb(var(--steel));
+    --plate-edge: inset 0 1px 0 rgb(255 255 255 / .55), inset 0 -1px 0 rgb(0 0 0 / .4), inset 1px 0 0 rgb(255 255 255 / .2), inset -1px 0 0 rgb(0 0 0 / .2);
+    --sheet: linear-gradient(180deg, var(--paper), var(--paper) 40%, var(--paper-low));
+    --cast: 0 .15rem .3rem var(--shade-cast), 0 .9rem 1.6rem var(--shade-cast);
+    --key-face: linear-gradient(180deg, #fff, var(--enamel) 12%, #d5d9d5);
+    --key-rim: inset 0 -1px 0 rgb(0 0 0 / .25), 0 0 0 1px #22272a, 0 2px 0 1px rgb(20 24 26 / .75);
+    --red-face: linear-gradient(180deg, #c93a2e, var(--red) 14%, #8b0f0a);
+    --black-face: linear-gradient(180deg, #4a5155, #23282b 12%, #15181a);
+
+    /* The picture is 2600 x 1000. The hall is its left 37%, and the plain wall is the rest */
+    --tall: max(112vh, 38vw);
+    --lift: .0714;                      /* how far the picture is moved up */
+    --hall: min(37vh, 16.5vw);          /* how much hall shows beside the page */
+    --gap: 8.5rem;                      /* bare glass between the two sheets, where the figure stands */
+    --slip: 21rem;                      /* the message sheet */
+    background: var(--wall);
+}
+[data-theme="intake"] body { font-weight: 500; background: var(--wall); }
+
+
+/* ---------- The room ---------- */
+
+[data-theme="intake"] .scene {
+    display: block;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--view) calc(var(--hall) - var(--tall) * .37) calc(var(--tall) * var(--lift) * -1) / auto var(--tall) no-repeat var(--wall);
+}
+[data-theme="intake"] .scene > :not(.haze, .outage) { display: none; }
+/* Haze hangs in the hall only, never over the page */
+[data-theme="intake"] .haze { position: absolute; inset: 0 auto 0 0; width: var(--hall); overflow: hidden; }
+[data-theme="intake"] .haze::before { content: ""; position: absolute; inset: 0 -70%; background:
+    radial-gradient(38% 30% at 44% 56%, rgb(var(--air) / calc(.85 * var(--haze))), transparent),
+    radial-gradient(30% 16% at 22% 68%, rgb(var(--air) / calc(.6 * var(--haze))), transparent),
+    radial-gradient(34% 14% at 74% 74%, rgb(var(--air) / calc(.5 * var(--haze))), transparent),
+    linear-gradient(180deg, transparent 25%, rgb(var(--air) / calc(.28 * var(--haze))) 58%, rgb(var(--air) / calc(.12 * var(--haze)))); }
+/* The lights dropping out: a shadow over the hall, and over the ceiling where it shows */
+[data-theme="intake"] .outage { position: absolute; inset: 0 auto 0 0; width: var(--hall); background: #05080a; opacity: 0; }
+
+
+/* ---------- The hanging sign, the steel panel and the paper ---------- */
+
+[data-theme="intake"] :is(.wear, .screw, .tube, .grille, .scanlines, .beam, .flicker) { display: none; }
+[data-theme="intake"] .device { background: none; box-shadow: none; border-radius: 0; }
+[data-theme="intake"] :is(h1, h2, h3, legend, label, .alaska-label, .key, .type-key span, .choice-key, .flip, .chip, .preset, .theme-card, .lamp, .maker, .region-key b, .lever, .cal-head) { font-family: var(--font-sign); font-weight: 600; letter-spacing: .015em; }
+
+[data-theme="intake"] .top { position: relative; color: #f1f4f2; background: linear-gradient(180deg, #2b3033, #1b1f21 10%, #15181a); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 .5rem 1rem var(--shade-cast); --case-text: #fff; --case-text-soft: #c6cccc; }
+/* Rods up to the ceiling */
+[data-theme="intake"] .top::before { content: ""; position: absolute; left: 1.5rem; right: 1.5rem; bottom: 100%; height: 4rem; border: solid #15181a; border-width: 0 .2rem; }
+[data-theme="intake"] h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+[data-theme="intake"] .maker { order: 2; padding: 0; color: var(--case-text-soft); background: none; box-shadow: none; transform: none; font-size: .9375rem; letter-spacing: .14em; }
+[data-theme="intake"] .lamp { font-size: 1rem; }
+[data-theme="intake"] .lamp i { width: .65rem; height: .65rem; background: #0b0d0e; box-shadow: 0 0 0 1.5px #6d7577; }
+[data-theme="intake"] .lamp[data-on="true"] i { background: #f4fbf8; box-shadow: 0 0 0 1.5px #f4fbf8, 0 0 .6rem rgb(226 240 238 / .6); }
+[data-theme="intake"] .lamp.warn[data-on="true"] i { background: #ff5b45; box-shadow: 0 0 0 1.5px #ff5b45, 0 0 .6rem rgb(255 91 69 / .7); }
+
+[data-theme="intake"] .controls { position: relative; padding: .8rem 1.25rem; background: var(--plate); box-shadow: var(--plate-edge), var(--cast); }
+/* Four bolts */
+[data-theme="intake"] .controls::before { content: ""; position: absolute; inset: .3rem; pointer-events: none; --bolt: radial-gradient(circle at 50% 40%, rgb(255 255 255 / .7) 0 .06rem, rgb(40 46 48 / .75) .1rem .2rem, transparent .23rem); background: var(--bolt) 0 0, var(--bolt) 100% 0, var(--bolt) 0 100%, var(--bolt) 100% 100%; background-size: .5rem .5rem; background-repeat: no-repeat; }
+
+/* The window: a steel frame, a light along the top, and frosted glass with someone behind it */
+[data-theme="intake"] .crt { margin: 0; border: solid rgb(var(--steel)); border-width: .7rem .5rem .5rem; background: radial-gradient(60% 80% at calc(100% - var(--slip) - var(--gap) / 2) 26%, var(--glass-hi), transparent), linear-gradient(180deg, var(--glass-hi), var(--glass-lo)); box-shadow: 0 0 0 1px rgb(20 24 26 / .7), inset 0 0 0 1px rgb(20 24 26 / .55), inset 0 .6rem 1.4rem rgb(0 0 0 / .28), var(--cast), 0 -.6rem 3rem rgb(var(--lamp) / var(--lamp-glow)); }
+[data-theme="intake"] .crt::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: -.6rem; height: .3rem; background: rgb(var(--lamp)); box-shadow: 0 0 .5rem rgb(var(--lamp) / .8); }
+[data-theme="intake"] .figure { display: block; position: absolute; bottom: 0; right: calc(var(--slip) + var(--gap) / 2 + .6rem); height: min(94%, 34rem); aspect-ratio: 560 / 760; translate: 50% 0; pointer-events: none; }
+[data-theme="intake"][data-figure="off"] .figure { display: none; }
+[data-theme="intake"] .figure::before, [data-theme="intake"] .figure::after { content: ""; position: absolute; inset: 0; background: center / contain no-repeat; }
+[data-theme="intake"] .figure::before { background-image: url("../images/intake/figure-far.webp"); }
+/* Once there is a date, the figure has come up to the glass */
+[data-theme="intake"] .figure::after { background-image: url("../images/intake/figure-near.webp"); opacity: 0; }
+[data-theme="intake"] [data-state="ready"] .figure::before { opacity: 0; }
+[data-theme="intake"] [data-state="ready"] .figure::after { opacity: 1; }
+
+/* Two sheets hang on the glass, with the figure between them */
+[data-theme="intake"] .screen { display: grid; grid-template-columns: minmax(0, 1fr) var(--slip); gap: 0 var(--gap); padding: 0 .6rem .7rem; container-type: normal; }
+[data-theme="intake"] .order { display: flex; flex-direction: column; min-width: 0; container-type: inline-size; }
+[data-theme="intake"] :is(.order, .message), [data-theme="intake"] .boot-sequence { background: linear-gradient(180deg, rgb(0 0 0 / .2), transparent .5rem), var(--sheet); box-shadow: 0 .2rem .4rem rgb(0 0 0 / .3), 0 .7rem 1.2rem rgb(0 0 0 / .28); }
+[data-theme="intake"] .order { padding: .9rem 1.4rem .7rem; }
+[data-theme="intake"] .message { margin: 0; padding: .9rem 1.2rem .7rem; border: 0; min-height: 0; }
+
+/* ---------- Boxes and keys ---------- */
+
+[data-theme="intake"] .field label { font-size: 1.125rem; }
+[data-theme="intake"] .label-row { align-items: baseline; }
+[data-theme="intake"] :is(.day, .optional) { font-family: var(--font); font-weight: 500; letter-spacing: 0; font-size: .875rem; }
+[data-theme="intake"] .well { height: 2.75rem; color: var(--black); background: linear-gradient(180deg, var(--paper-low), var(--paper) 25%); box-shadow: inset 0 2px 3px rgb(0 0 0 / .35), 0 0 0 1px #22272a, 0 1px 0 1px rgb(255 255 255 / .45); }
+[data-theme="intake"] .well input { font-weight: 600; font-variant-numeric: tabular-nums; }
+[data-theme="intake"] .well input::placeholder { font-weight: 500; color: #596063; }
+[data-theme="intake"] .well:focus-within { outline-color: var(--black); }
+[data-theme="intake"] .field.bad .well { box-shadow: 0 0 0 3px var(--red); }
+[data-theme="intake"] .error { font-size: .9375rem; font-weight: 600; box-shadow: none; }
+[data-theme="intake"] :is(.alaska, .hatch-foot, .choice) { border-top: 1px solid rgb(0 0 0 / .4); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3); }
+
+[data-theme="intake"] :is(.key, .choice-key, .flip, .chip, .theme-card, .region-key):hover { filter: none; }
+[data-theme="intake"] :is(.key:hover:not(:disabled, [aria-selected="true"]), .choice-key:hover, .preset:hover, .chip:hover, .flip:hover, .theme-card:hover, .type-key:hover input:not(:checked) + span, .region:hover .region-key) { background: #fff; }
+[data-theme="intake"] :is(.key, .choice-key, .preset, .chip, .flip):active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 1px 2px rgb(0 0 0 / .35), 0 0 0 1px #22272a; }
+[data-theme="intake"] :is(.key:disabled, .key[aria-disabled="true"]) { color: #4c5356; }
+/* Chosen: black. The next thing to press: red */
+[data-theme="intake"] :is(.type-key input:checked + span, .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .key[aria-selected="true"], .flip[aria-checked="true"]),
+[data-theme="intake"][data-theme] [data-alaska="on"] .region input:checked + .region-key { color: #fff; background: var(--black-face); box-shadow: 0 0 0 1px #0a0c0d; }
+[data-theme="intake"] [data-state="empty"] #calculate,
+[data-theme="intake"] [data-state="ready"] #copy-dates { color: #fff; background: var(--red-face); box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25), 0 0 0 1px #2a0705, 0 3px 0 1px rgb(40 6 4 / .8); }
+[data-theme="intake"] [data-state="empty"] #calculate:hover,
+[data-theme="intake"] [data-state="ready"] #copy-dates:hover { background: #b9211a; }
+[data-theme="intake"] .key.big { font-size: 1.5rem; font-weight: 700; }
+[data-theme="intake"] #calculate { padding: .25rem .6rem; white-space: nowrap; }
+[data-theme="intake"] .copy-words small, [data-theme="intake"] kbd { font-family: var(--font); font-weight: 500; letter-spacing: 0; }
+[data-theme="intake"] .top .key { min-height: 2.25rem; }
+
+/* The Alaska switch: a breaker handle in a slot */
+[data-theme="intake"] .lever-off, [data-theme="intake"] .lever-on { padding: .1rem .35rem; }
+[data-theme="intake"] .lever[aria-checked="true"] .lever-on { color: #fff; background: var(--red); }
+[data-theme="intake"] .lever-body { width: 4rem; height: 2.125rem; border-radius: .2rem; background: linear-gradient(180deg, #0d1011, #2a3033); box-shadow: inset 0 2px 4px #000, 0 0 0 1px #15181a, 0 1px 0 1px rgb(255 255 255 / .4); }
+[data-theme="intake"] .lever-nut { display: none; }
+[data-theme="intake"] .lever-bat { left: .25rem; top: .25rem; width: 1.75rem; height: 1.625rem; margin: 0; border-radius: .125rem; transform: none; background: linear-gradient(90deg, transparent 42%, rgb(0 0 0 / .35) 42% 46%, transparent 46% 54%, rgb(0 0 0 / .35) 54% 58%, transparent 58%), linear-gradient(180deg, #ff8a4a, #d8480f 20%, #a83206); box-shadow: 0 2px 3px #000; }
+[data-theme="intake"] .lever[aria-checked="true"] .lever-bat { transform: translateX(1.75rem); }
+[data-theme="intake"] .region-key { font-family: var(--font-sign); font-weight: 600; font-size: .9375rem; }
+[data-theme="intake"] [data-alaska="off"] .region input + .region-key { color: #373e41; background: rgb(255 255 255 / .3); box-shadow: inset 0 0 0 1px rgb(21 24 26 / .5); }
+
+
+/* ---------- The sheet ---------- */
+
+[data-theme="intake"] .screen h2 { font-size: 1.375rem; font-weight: 700; }
+[data-theme="intake"] :is(.hero h2, .message-head) { padding-bottom: .25rem; border-bottom: 3px solid var(--black); }
+[data-theme="intake"] .message-head { align-items: baseline; gap: .5rem; white-space: nowrap; }
+[data-theme="intake"] .message-head .icon { display: none; }
+[data-theme="intake"] .message { position: relative; }
+[data-theme="intake"] .stamp { position: absolute; right: 1.2rem; bottom: 1rem; font-size: 1.625rem; }
+[data-theme="intake"] .text-button { position: relative; }
+[data-theme="intake"] .text-button::after { content: ""; position: absolute; inset: -.75rem -.5rem; }   /* easier to hit with a finger */
+[data-theme="intake"] .text-button { min-height: 0; padding: 0; font-size: 1.0625rem; line-height: 1; font-family: var(--font-sign); font-weight: 600; }
+[data-theme="intake"] .rdd { font-family: var(--font-sign); font-weight: 800; text-transform: uppercase; /* the month and day fill the sheet, whatever their length */ font-size: min(11rem, var(--date-tall, 19vh), calc(98cqw / (var(--letters, 9) * .44 + .75))); line-height: .86; letter-spacing: -.005em; margin: .12em 0 .06em; text-shadow: none; color: var(--red); }
+[data-theme="intake"] .rdd-year { font-size: .4em; font-weight: 800; }
+/* Worn printing: specks of paper show through the ink */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    [data-theme="intake"] [data-state="ready"] .rdd-date { padding-bottom: .12em; margin-bottom: -.12em; color: transparent; background: url("../images/intake/ink.webp") 0 0 / 14rem, var(--red); -webkit-background-clip: text; background-clip: text; }
+}
+[data-theme="intake"] .rdd-weekday { font-size: max(.34em, .8125rem); line-height: 1.15; letter-spacing: .01em; }
+[data-theme="intake"] [data-state="empty"] .rdd { color: var(--grey-ink); }
+[data-theme="intake"] .stats { gap: 0; border: solid var(--line); border-width: 1px 0; }
+[data-theme="intake"] .stats div { padding: .25rem 1rem .3rem .9rem; white-space: nowrap; border-left: 1px solid var(--line); }
+[data-theme="intake"] .stats div:first-child { padding-left: 0; border-left: 0; }
+[data-theme="intake"] :is(.stats dt, .stats small, .route-top, .route-key) { font-size: .875rem; }
+[data-theme="intake"] .stats dd { font-size: 1.0625rem; font-weight: 600; }
+[data-theme="intake"] .lead { font-weight: 600; }
+[data-theme="intake"] .checklist i { border-radius: 0; }
+[data-theme="intake"] .route-days { border: 1px solid var(--black); }
+@container (max-width: 37rem) { [data-theme="intake"] .stats div { padding-left: .6rem; padding-right: .6rem; } [data-theme="intake"] .stats dd { font-size: 1rem; } [data-theme="intake"] .stats :is(dt, small) { font-size: .8125rem; } }
+@container (max-width: 27rem) { [data-theme="intake"] .stats div:last-child { padding-left: 0; border-left: 0; } }
+@container (min-width: 27rem) { [data-theme="intake"] [data-long="false"] .route-days i { font-size: var(--size-small); } }
+[data-theme="intake"] .route i { color: var(--black); box-shadow: inset 1px 0 0 rgb(21 24 26 / .3); font-weight: 600; }
+[data-theme="intake"] .route-days i.pack, [data-theme="intake"] .route i.moved { box-shadow: inset 0 0 0 2px var(--black); }
+[data-theme="intake"] .route-days i.load { color: #fff; background: var(--black); }
+[data-theme="intake"] .route-days i.due { color: #fff; background: var(--red); border-color: var(--red); box-shadow: none; }
+[data-theme="intake"] .route-key i { border: 1px solid var(--line); }
+[data-theme="intake"] #route-load { font-weight: 600; }
+[data-theme="intake"] #route-rdd { font-weight: 600; color: var(--red); }
+[data-theme="intake"] .message-text { margin-top: .5rem; line-height: 1.26; }
+[data-theme="intake"] .message-text b { font-weight: 600; background: rgb(21 24 26 / .1); }
+[data-theme="intake"] .stamp { font-family: var(--font-sign); font-weight: 800; color: var(--red); border-width: 3px; font-size: 1.25rem; letter-spacing: .06em; }
+[data-theme="intake"] .glass-button { font-weight: 600; }
+
+/* The console: message keys and Copy */
+[data-theme="intake"] .deck { padding: .7rem .9rem .8rem; background: var(--plate); box-shadow: var(--plate-edge), var(--cast); }
+[data-theme="intake"] .types legend { font-size: 1.125rem; }
+[data-theme="intake"] .type-keys { gap: 2px; padding: 3px; border-radius: .25rem; background: #15181a; box-shadow: 0 1px 0 rgb(255 255 255 / .45); }
+[data-theme="intake"] .type-key span { border-radius: .125rem; font-size: 1.25rem; background: var(--key-face); box-shadow: inset 0 -2px 0 rgb(0 0 0 / .22); }
+[data-theme="intake"] .type-key input:checked + span { transform: none; box-shadow: inset 0 0 0 2px #fff; }
+[data-theme="intake"] .copy { margin-bottom: 3px; }
+
+/* Start-up: the ticket counter */
+[data-theme="intake"] .boot-sequence { inset: 0 calc(var(--slip) + var(--gap) + .6rem) .7rem .6rem; container-type: inline-size; display: grid; place-content: center; text-align: center; font-size: 1.25rem; font-weight: 600; line-height: 1.5; color: var(--black); }
+[data-theme="intake"] .boot-sequence[hidden] { display: none; }
+[data-theme="intake"] .boot-serving { font: 700 2.25rem/1.1 var(--font-sign); }
+[data-theme="intake"] .boot-title { font: 800 min(9rem, 17cqw, 24vh)/1.05 var(--font-sign); white-space: nowrap; color: var(--red); }
+
+
+/* ---------- Calendar and Settings ---------- */
+
+[data-theme="intake"] .calendar { color: var(--black); border-radius: .125rem; background: var(--paper); box-shadow: 0 0 0 1px #22272a, 0 1rem 2.5rem rgb(0 0 0 / .6); }
+[data-theme="intake"] .cal-day { font-weight: 600; }
+[data-theme="intake"] .cal-day[aria-pressed="true"] { color: #fff; background: var(--red); }
+[data-theme="intake"] .hatch { border-radius: 0; background: var(--plate); box-shadow: var(--plate-edge), 1rem 0 3rem rgb(0 0 0 / .6); }
+[data-theme="intake"] .hatch h2 { font-size: 1.625rem; font-weight: 700; }
+[data-theme="intake"] .tabs { padding: 3px; border-radius: .25rem; background: #15181a; }
+[data-theme="intake"] .tabs .key { border-radius: .125rem; box-shadow: none; }
+[data-theme="intake"] .tabs [aria-selected="true"] { transform: none; box-shadow: inset 0 0 0 2px #fff; }
+[data-theme="intake"] .nested { background: rgb(255 255 255 / .2); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .3); }
+[data-theme="intake"] :is(.pictures .choice-key, .theme-card) { font-size: 1.0625rem; }
+[data-theme="intake"] textarea { background: var(--paper); box-shadow: inset 0 2px 3px rgb(0 0 0 / .3), 0 0 0 1px #22272a; }
+[data-theme="intake"] input[type="range"]::-webkit-slider-runnable-track { height: .4rem; border-radius: 0; background: #15181a; box-shadow: 0 1px 0 rgb(255 255 255 / .45); }
+[data-theme="intake"] input[type="range"]::-moz-range-track { height: .4rem; border-radius: 0; background: #15181a; box-shadow: 0 1px 0 rgb(255 255 255 / .45); }
+[data-theme="intake"] input[type="range"]::-webkit-slider-thumb { width: 1.1rem; height: 1.9rem; margin-top: -.75rem; border-radius: .125rem; background: linear-gradient(90deg, transparent 44%, var(--black) 44% 56%, transparent 56%), var(--key-face); }
+[data-theme="intake"] input[type="range"]::-moz-range-thumb { width: 1.1rem; height: 1.9rem; border-radius: .125rem; background: linear-gradient(90deg, transparent 44%, var(--black) 44% 56%, transparent 56%), var(--key-face); }
+
+
+/* ---------- Motion ----------
+   Three small repeating animations: the haze drifts and the figure shifts its weight
+   (transform), and the lights drop out now and then (opacity). The text never moves. The figure moves in steps too small to see, so the browser
+   redraws only the hall between them. */
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-theme="intake"][data-motion="on"] .haze::before { animation: intake-drift 46s ease-in-out infinite alternate; }
+    [data-theme="intake"][data-motion="on"]:not([data-lights]) .outage { animation: intake-outage 23s steps(1) infinite; }
+    [data-theme="intake"][data-motion="on"] .figure { animation: intake-sway 17s steps(24) infinite alternate; }
+    [data-theme="intake"][data-motion="on"] .figure::before, [data-theme="intake"][data-motion="on"] .figure::after { transition: opacity 2.6s ease-in-out .4s; }
+    [data-theme="intake"][data-motion="on"] #lamp-power i::after { animation: none; }
+    [data-theme="intake"][data-motion="on"] .reveal .rdd { animation: none; }
+}
+@keyframes intake-drift { from { transform: translateX(-22%); } to { transform: translateX(22%); } }
+@keyframes intake-sway { from { transform: translateX(-.25rem); } 45% { transform: translateX(.05rem); } to { transform: translateX(.3rem); } }
+@keyframes intake-outage { 0%, 100% { opacity: 0; } 58% { opacity: var(--outage); } 58.4% { opacity: 0; } 59% { opacity: var(--outage); } 59.9% { opacity: 0; } 60.2% { opacity: calc(var(--outage) * .6); } 60.6% { opacity: 0; } 91% { opacity: var(--outage); } 91.3% { opacity: 0; } }
+
+
+/* ---------- Window sizes ---------- */
+
+@media (min-width: 60rem) {
+    [data-theme="intake"] .device { width: auto; max-width: none; margin: 0; min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); padding: .9rem 1.1rem 1.75rem calc(var(--hall) + 1.1rem); }
+    [data-theme="intake"] .top { min-height: 2.875rem; margin-bottom: .8rem; padding: .25rem .4rem .25rem 1rem; }
+    [data-theme="intake"] .nameplate { gap: 1.1rem; }
+    [data-theme="intake"] .body { display: flex; flex-direction: column; gap: .8rem; }
+    [data-theme="intake"] .output { flex: 1; gap: 0; }
+
+    /* What you type runs along the top, so it comes before the answer */
+    [data-theme="intake"] .controls { display: grid; grid-template-columns: 32.5rem minmax(0, 1fr) 8.25rem; gap: 0 1.1rem; align-items: start; }
+    [data-theme="intake"] .fields { grid-template-columns: 1.35fr 1.35fr .95fr 1.05fr; gap: 0 .7rem; }
+    [data-theme="intake"] .field label { font-size: 1.0625rem; margin-bottom: .25rem; }
+    [data-theme="intake"] .label-row, [data-theme="intake"] .field > label { height: 1.5rem; margin: 0; line-height: 1.3; }
+    [data-theme="intake"] .label-row label { line-height: 1.3; }
+    [data-theme="intake"] .day-rest, [data-theme="intake"] .label-row:has(.day:not(:empty)) .optional { display: none; }
+    [data-theme="intake"] .well { height: 2.625rem; }
+    [data-theme="intake"] .well input { font-size: 1.0625rem; padding: 0 0 0 .6rem; }
+    [data-theme="intake"] .well input::placeholder { font-size: .875rem; }
+    [data-theme="intake"] .pick { width: 2rem; }
+    [data-theme="intake"] .unit { padding-right: .6rem; }
+    [data-theme="intake"] .error { font-size: .875rem; padding: .2rem .4rem; }
+    [data-theme="intake"] .error .icon { display: none; }
+    [data-theme="intake"] .alaska { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 .8rem; margin: 0; padding: 0 0 0 1.1rem; border: 0; border-left: 1px solid rgb(0 0 0 / .4); box-shadow: inset 1px 0 0 rgb(255 255 255 / .3); }
+    [data-theme="intake"] .alaska-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 0; }
+    [data-theme="intake"] .alaska-label { font-size: 1.0625rem; line-height: 1.3; }
+    [data-theme="intake"] .lever { min-height: 2.625rem; margin-top: .2rem; padding: 0; gap: .35rem; font-size: 1rem; }
+    [data-theme="intake"] .regions { grid-template-columns: 1fr; gap: .3rem; margin: 0; }
+    [data-theme="intake"] .region-key { display: flex; align-items: center; gap: .4rem; min-height: 2rem; padding: .1rem .5rem; line-height: 1.02; }
+    [data-theme="intake"] .region-key b { flex: none; min-width: 3.2rem; font-size: 1.0625rem; }
+    [data-theme="intake"] .actions { grid-template-columns: 1fr; gap: .4rem; margin: 0; }
+    [data-theme="intake"] .actions .key { min-height: 1.75rem; font-size: 1.0625rem; }
+    [data-theme="intake"] .actions .key.big { min-height: 2.35rem; font-size: 1.3125rem; }
+    [data-theme="intake"] .actions kbd { display: none; }
+    [data-theme="intake"] .source { position: absolute; right: 1.2rem; bottom: .35rem; margin: 0; padding: 0; color: var(--wall-text); }
+    [data-theme="intake"] .controls { position: static; }
+    [data-theme="intake"] .controls::before { display: none; }
+
+    /* The counter under the window */
+    [data-theme="intake"] .deck { position: sticky; bottom: 1.75rem; grid-template-columns: minmax(0, 1fr) calc(var(--slip) + .6rem); gap: var(--gap); margin: 0 -.35rem; padding: .85rem .85rem .7rem; }
+    [data-theme="intake"] .deck::before { content: ""; position: absolute; inset: 0 0 auto; height: .35rem; background: linear-gradient(180deg, rgb(255 255 255 / .75), rgb(255 255 255 / .2) 60%, rgb(0 0 0 / .3)); }
+    [data-theme="intake"] .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    [data-theme="intake"] .copy { min-height: 3.25rem; margin-bottom: 2px; }
+    /* Settings opens over the message, so the room stays in view while you choose */
+    [data-theme="intake"] .hatch { inset: 1rem 1.1rem 1rem auto; }
+}
+/* Tall windows show more of the ceiling */
+@media (min-width: 60rem) and (min-height: 53rem) {
+    [data-theme="intake"] { --lift: .035; }
+    [data-theme="intake"] .device { padding-top: min(6.5vh, 4.5rem); }
+    [data-theme="intake"] .outage::before { content: ""; position: absolute; left: 100%; top: 0; width: calc(100vw - var(--hall)); height: calc(var(--tall) * (.126 - var(--lift))); background: inherit; }
+}
+/* Laptop height, about 768 pixels */
+@media (min-width: 60rem) and (max-height: 50rem) {
+    [data-theme="intake"] .screen h2 { font-size: 1.25rem; }
+    [data-theme="intake"] .stats div { padding-top: .15rem; padding-bottom: .15rem; }
+    [data-theme="intake"] .stats :is(dt, dd) { line-height: 1.2; }
+}
+/* Short windows */
+@media (min-width: 60rem) and (max-height: 46rem) {
+    [data-theme="intake"] { --size-text: .875rem; --date-tall: 14vh; }
+    [data-theme="intake"] .device { padding-top: .5rem; padding-bottom: 1.5rem; }
+    [data-theme="intake"] .top { min-height: 2.6rem; margin-bottom: .5rem; }
+    [data-theme="intake"] .body { gap: .5rem; }
+    [data-theme="intake"] .controls { padding-top: .5rem; padding-bottom: .55rem; }
+    [data-theme="intake"] .screen h2 { font-size: 1.125rem; }
+    [data-theme="intake"] :is(.hero h2, .message-head) { padding-bottom: .1rem; border-bottom-width: 2px; }
+    [data-theme="intake"] .order { padding: .6rem 1.2rem .4rem; }
+    [data-theme="intake"] .message { padding: .6rem 1rem .4rem; }
+    [data-theme="intake"] .rdd span { display: block; }
+    [data-theme="intake"] .stats { margin-top: 0; }
+    [data-theme="intake"] .stats div { display: block; padding: .05rem 1rem .1rem .8rem; }
+    [data-theme="intake"] .stats dd { font-size: .9375rem; }
+    [data-theme="intake"] .message-text { line-height: 1.2; }
+    [data-theme="intake"] .deck { padding: .6rem .85rem .45rem; bottom: 1.5rem; }
+    [data-theme="intake"] .type-key span { min-height: 2.5rem; }
+    [data-theme="intake"] .copy { min-height: 2.9rem; }
+    [data-theme="intake"] .source { bottom: .2rem; }
+}
+/* Medium windows: Alaska moves to a second row */
+@media (min-width: 60rem) and (max-width: 82rem) {
+    [data-theme="intake"] { --hall: min(30vh, 12vw); --gap: 6.5rem; --slip: 18.5rem; }
+    [data-theme="intake"] .controls { grid-template-columns: minmax(0, 1fr) 8rem; gap: .45rem 1rem; }
+    [data-theme="intake"] .fields { grid-column: 1; }
+    [data-theme="intake"] .alaska { grid-area: 2 / 1; grid-template-columns: auto auto minmax(0, 1fr); padding: 0; border: 0; box-shadow: none; }
+    [data-theme="intake"] .alaska-row { flex-direction: row; align-items: center; gap: .8rem; }
+    [data-theme="intake"] .lever { margin: 0; min-height: 2rem; }
+    [data-theme="intake"] .lever-body { height: 1.875rem; }
+    [data-theme="intake"] .lever-bat { height: 1.375rem; }
+    [data-theme="intake"] .regions { grid-column: 2 / 4; grid-template-columns: 1fr 1.3fr; align-items: stretch; }
+    [data-theme="intake"] .actions { grid-area: 1 / 2 / 3; }
+    [data-theme="intake"] .actions .key.big { min-height: 3.2rem; }
+}
+/* Larger text: Copy goes under the message keys */
+@media (min-width: 60rem) and (max-width: 88rem) { [data-theme="intake"][data-size="1.25"] .deck { grid-template-columns: 1fr; gap: .5rem; } }
+@media (min-width: 60rem) and (max-width: 74rem) {
+    [data-theme="intake"][data-size="1.25"] { --hall: 7vw; --gap: 5rem; --slip: 15.5rem; }
+    [data-theme="intake"][data-size="1.25"] .fields { grid-template-columns: 1fr 1fr; }
+    [data-theme="intake"][data-size="1.25"] .regions { grid-area: 2 / 1 / 3 / -1; margin-top: .4rem; }
+    [data-theme="intake"][data-size="1.25"] .message-head { flex-wrap: wrap; }
+}
+@media (min-width: 60rem) and (max-width: 78rem) { [data-theme="intake"][data-size="1.12"] .deck { grid-template-columns: 1fr; gap: .5rem; } }
+@media (max-width: 24rem) { [data-theme="intake"] #calculate { white-space: normal; } [data-theme="intake"] .key.big { font-size: 1.25rem; } }
+@media (max-width: 30rem) { [data-theme="intake"][data-size="1.12"] .fields { grid-template-columns: 1fr; } }
+@media (max-width: 59.99rem) {
+    /* One column. The hall is the top of the page, and everything scrolls together */
+    [data-theme="intake"] { --tall: 270vw; --hall: 100vw; --gap: 9rem; --slip: 0rem; }
+    [data-theme="intake"] .device { padding: 0 .75rem; }
+    [data-theme="intake"] .top { margin: 0 -.75rem 5rem; padding: .4rem .75rem; }
+    [data-theme="intake"] .top::before { display: none; }
+    [data-theme="intake"] .maker { order: 0; font-size: .8125rem; }
+    [data-theme="intake"] h1 { font-size: min(1.5rem, calc((100vw - 10.5rem) / 6.2)); }
+    [data-theme="intake"] .scene { position: absolute; height: 100vw; inset: 0 0 auto; background-position: 0 calc(7rem - 151vw); }
+    [data-theme="intake"] .scene::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, var(--wall)); }
+    [data-theme="intake"] .well input { font-size: 1rem; padding-left: .55rem; }
+    [data-theme="intake"] .pick { width: 2.25rem; }
+    [data-theme="intake"] .controls { padding: 1rem .9rem .8rem; }
+    /* The figure stands above the order, looking over it */
+    [data-theme="intake"] .crt { margin: .25rem 0 0; scroll-margin-top: -4rem; background: linear-gradient(180deg, var(--glass-hi), var(--glass-lo) 16rem); }
+    [data-theme="intake"] .screen { display: flex; gap: .7rem; padding: 5.5rem .5rem .6rem; }
+    [data-theme="intake"] .figure { top: .3rem; bottom: auto; right: 50%; height: 15rem; }
+    [data-theme="intake"] .order { padding: .8rem .9rem .6rem; }
+    [data-theme="intake"] .message { padding: .6rem .9rem .8rem; }
+    [data-theme="intake"] .stamp { top: 2.9rem; bottom: auto; right: .9rem; }
+    [data-theme="intake"] .stats div { padding: .1rem 0; border: 0; }
+    [data-theme="intake"] .boot-sequence { inset: 5.5rem .5rem .6rem; }
+    [data-theme="intake"] .deck { margin: 0 -.75rem; padding: .6rem .75rem calc(.75rem + env(safe-area-inset-bottom)); }
+}
+@media (forced-colors: active) {
+    [data-theme="intake"] :is(.scene, .figure) { display: none; }
+    [data-theme="intake"] :is(.top, .controls, .crt, .deck, .hatch) { background: Canvas; }
+    [data-theme="intake"] :is(.order, .message, .controls, .deck) { border: 1px solid; }
+    [data-theme="intake"] .lamp i { background: Canvas; border: 1.5px solid CanvasText; }
+    [data-theme="intake"] .lamp[data-on="true"] i { background: CanvasText; }
+    [data-theme="intake"][data-theme] [data-state="ready"] .rdd-date { color: CanvasText; background: none; }
+}

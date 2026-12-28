@@ -28,6 +28,9 @@ Open Settings and pick a theme. Its own options appear underneath, and each them
 | --- | --- |
 | Wasteland | Screen color, housing paint, glow, scan lines |
 | Neon 80s | Two neon colors, sky, grid speed, glow, flickering sign |
+| Intake | Four rooms (hall, records, dock, corridor), time of day, haze, the figure at the window, failing lights |
+
+In Intake, the Auto time of day follows your computer's clock: morning from 5, midday from 10, evening from 4 PM, night from 8 PM.
 
 Text size, motion, the start-up screen and your own message wording are shared by every theme. Everything is saved in your browser only.
 
@@ -64,6 +67,8 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | One-time closures (federal holidays are automatic) | `data/holidays.js` |
 | Wasteland colors, sizes, spacing | the block at the top of `css/styles.css` |
 | Neon 80s colors and sizes | the block at the top of `css/theme-neon.css` |
+| Intake colors and what each time of day does to them | the blocks at the top of `css/theme-intake.css` |
+| Intake pictures | `images/intake`, one per room and time of day, such as `hall-evening.webp` |
 | Theme names, their options and one-click colors | `js/themes.js` |
 
 After changing a file, raise its `?v=` number in `index.html` so browsers load the new copy.
@@ -74,4 +79,4 @@ To try changes on your own computer, download the project and double-click `inde
 
 ## License
 
-MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`.
+MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake fonts use the same license, in `Fonts/Intake`.

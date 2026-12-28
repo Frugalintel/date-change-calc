@@ -11,14 +11,20 @@
      presets   one-click combinations that set several options at once
      slider    a number. Its starting value comes from the `css` variable,
                which has to be under :root in the stylesheet
-     choice    pick one. The first is the default; the others put data-<data>="value" on the page
+     choice    pick one. The first is the default; the others put data-<data>="value" on the page.
+               With `picture`, a function that names an image for each value, it shows small pictures.
+               `hint` is a line of help under the buttons
      switch    on or off. On is the default; off puts data-<data>="off" on the page
      group     options tucked under a heading that opens and closes
 
-   Optional: finish(now, set, tools) works out extra CSS variables from the chosen values, and
-   `still` is the note Settings shows when motion is off and some options have nothing to move. */
+   Optional: finish(now, set, tools) works out extra CSS variables from the chosen values,
+   `still` is the note Settings shows when motion is off and some options have nothing to move,
+   and `clock: true` runs finish again every few minutes, for a theme that follows the time of day. */
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
+
+// The Intake theme's time of day, from the visitor's own clock
+const timeOfDay = (hour = new Date().getHours()) => hour < 5 ? 'night' : hour < 10 ? 'morning' : hour < 16 ? 'midday' : hour < 20 ? 'evening' : 'night';
 
 const THEMES = [
     {
@@ -105,6 +111,26 @@ const THEMES = [
             // 30 moves a second: half the work of 60, and still smooth
             set('--grid-steps', Math.round(seconds * 30));
             root.dataset.grid = now.speed > 0 ? 'moving' : 'parked';
+        }
+    },
+    {
+        id: 'intake',               // theme-intake.css
+        name: 'Intake',
+        browserColor: '#17191a',
+        still: 'Motion is off, so the lights and the haze stay still.',
+        clock: true,
+        options: [
+            // Each room has four pictures in images/intake, one per time of day: hall-morning.webp and so on
+            { type: 'choice', key: 'room', name: 'Room', data: 'room', picture: value => `images/intake/${value}-small.webp`, list: [['hall', 'Hall'], ['records', 'Records'], ['dock', 'Dock'], ['corridor', 'Corridor']] },
+            { type: 'choice', key: 'time', name: 'Time of day', data: 'time', hint: 'Auto follows your clock.', list: [['auto', 'Auto'], ['morning', 'Morning'], ['midday', 'Midday'], ['evening', 'Evening'], ['night', 'Night']] },
+            { ...PERCENT, key: 'haze', name: 'Haze', css: '--haze', scale: 100 },
+            { type: 'switch', key: 'figure', name: 'Figure at the window', data: 'figure' },
+            { type: 'switch', key: 'lights', name: 'Failing lights', data: 'lights' }
+        ],
+        finish(now, set, { root }) {
+            const hour = now.time === 'auto' ? timeOfDay() : now.time;
+            root.dataset.hour = hour;
+            set('--view', `url("${new URL(`images/intake/${now.room}-${hour}.webp?v=2.2.0`, document.baseURI)}")`);
         }
     }
 ];

@@ -164,7 +164,13 @@ const App = (() => {
         }
 
         const [weekday, ...rest] = Calc.toLong(r.rdd).split(' ');
-        if ($('delivery-date').textContent !== Calc.toLong(r.rdd)) $('delivery-date').replaceChildren(make('span', 'rdd-weekday', weekday), ' ', make('span', 'rdd-date', rest.join(' ')));
+        if ($('delivery-date').textContent !== Calc.toLong(r.rdd)) {
+            const [month, day, year] = rest;
+            const date = make('span', 'rdd-date', `${month} ${day}`);
+            date.append(make('b', 'rdd-year', ` ${year}`));
+            $('delivery-date').replaceChildren(make('span', 'rdd-weekday', weekday), ' ', date);
+            $('delivery-date').style.setProperty('--letters', month.length + day.length + 1);   // lets a theme fill the line
+        }
         put($('transit-days'), String(r.days));
         put($('transit-note'), r.portDays ? `(${r.baseDays} + ${r.portDays} Alaska)` : '');
         put($('season'), r.peak ? 'Peak season' : 'Non-peak season');

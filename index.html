@@ -8,10 +8,11 @@
     <meta name="theme-color" content="#15170f">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d4332'/%3E%3Crect x='4' y='5' width='24' height='17' rx='4' fill='%23050a07'/%3E%3Cpath d='M8 13.5h12m-4-4 4 4-4 4M24 9v9' fill='none' stroke='%231ef297' stroke-width='2.5'/%3E%3Cpath d='M6 26.5h9m3 0h8' stroke='%23d9dcc8' stroke-width='2.5'/%3E%3C/svg%3E">
     <link rel="preload" href="Fonts/MonofontoRegular/font.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=2.1.0">
-    <link rel="stylesheet" href="css/theme-neon.css?v=2.1.0">
-    <script src="js/themes.js?v=2.1.0"></script>
-    <script src="js/look.js?v=2.1.0"></script>
+    <link rel="stylesheet" href="css/styles.css?v=2.2.0">
+    <link rel="stylesheet" href="css/theme-neon.css?v=2.2.0">
+    <link rel="stylesheet" href="css/theme-intake.css?v=2.2.0">
+    <script src="js/themes.js?v=2.2.0"></script>
+    <script src="js/look.js?v=2.2.0"></script>
 </head>
 <body data-alaska="off" data-state="empty">
 
@@ -30,7 +31,7 @@
     <symbol id="i-right" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></symbol>
 </svg>
 
-<!-- The view behind the Neon theme. The shapes are drawn here; their colours are in css/theme-neon.css -->
+<!-- The view behind the Neon and Intake themes. Neon's shapes are drawn here, and Intake's pictures are in images/intake -->
 <div class="scene" aria-hidden="true">
     <i class="stars"></i>
     <i class="sun"></i>
@@ -40,6 +41,8 @@
         <g class="ridge-city"><path class="far" d="M0,240V141L49,157V150h28v-26h2v26H107V158h17v-14h35v14H177V156h18v-14h37v14H251V143h18v-14h36v14H323V166H372V145H428V106H470V111H504V117h19v-14h39v14H582V128H618V126H685V89h19v-14h39v14H763V125h30v-26h2v26H825V132H859V120h28v-26h2v26H918V126H952V90h37v-26h2v26H1028V137H1062V81h16v-14h32v14H1127V71H1205V115h13v-14h27v14H1260V123h27v-26h2v26H1317V87H1383V110L1431,126V145h14v-14h29v14H1489V122h12v-14h25v14H1539V142H1595V132H1657V240z"/><path class="face" d="M0,240V167h30v-26h2v26H62V172h9v-14h19v14H101V206H139V172h28v-26h2v26H197V169h19v-26h2v26H238V173h18v-14h36v14H311V177h28v-26h2v26H370V191h10v-14h21v14H412V132H484V127h22v-26h2v26H530V194H600V164H664V178H739V116H804V175h31v-26h2v26H869V157H915V182H955V171L1032,187V146h13v-14h27v14H1087V124h24v-26h2v26H1137V107H1186V173L1250,189V170L1327,186V182h33v-26h2v26H1395V126L1457,142V157h32v-26h2v26H1524V191h21v-26h2v26H1569V180h14v-14h29v14H1628V240z"/><path class="windows" d="M25,189h4v5h-4zM7,200h4v5h-4zM25,200h4v5h-4zM16,222h4v5h-4zM25,222h4v5h-4zM25,233h4v5h-4zM34,233h4v5h-4zM52,233h4v5h-4zM69,205h4v5h-4zM78,205h4v5h-4zM78,216h4v5h-4zM69,227h4v5h-4zM78,227h4v5h-4zM108,228h4v5h-4zM126,228h4v5h-4zM146,194h4v5h-4zM182,194h4v5h-4zM173,205h4v5h-4zM182,205h4v5h-4zM146,216h4v5h-4zM155,216h4v5h-4zM173,216h4v5h-4zM155,227h4v5h-4zM173,227h4v5h-4zM213,191h4v5h-4zM204,213h4v5h-4zM213,213h4v5h-4zM222,224h4v5h-4zM204,235h4v5h-4zM222,235h4v5h-4zM254,195h4v5h-4zM263,195h4v5h-4zM281,195h4v5h-4zM245,206h4v5h-4zM272,206h4v5h-4zM245,217h4v5h-4zM272,217h4v5h-4zM263,228h4v5h-4zM272,228h4v5h-4zM281,228h4v5h-4zM299,228h4v5h-4zM345,199h4v5h-4zM318,210h4v5h-4zM327,210h4v5h-4zM336,221h4v5h-4zM345,221h4v5h-4zM327,232h4v5h-4zM336,232h4v5h-4zM377,213h4v5h-4zM404,235h4v5h-4zM455,154h4v5h-4zM446,187h4v5h-4zM473,198h4v5h-4zM428,209h4v5h-4zM455,209h4v5h-4zM437,220h4v5h-4zM446,220h4v5h-4zM473,220h4v5h-4zM419,231h4v5h-4zM509,149h4v5h-4zM518,149h4v5h-4zM491,160h4v5h-4zM509,160h4v5h-4zM518,160h4v5h-4zM509,171h4v5h-4zM518,171h4v5h-4zM509,182h4v5h-4zM546,216h4v5h-4zM537,227h4v5h-4zM546,227h4v5h-4zM582,227h4v5h-4zM591,227h4v5h-4zM634,186h4v5h-4zM643,186h4v5h-4zM643,197h4v5h-4zM616,208h4v5h-4zM607,219h4v5h-4zM625,219h4v5h-4zM643,230h4v5h-4zM671,200h4v5h-4zM689,200h4v5h-4zM680,211h4v5h-4zM698,211h4v5h-4zM680,222h4v5h-4zM707,222h4v5h-4zM791,138h4v5h-4zM764,149h4v5h-4zM764,160h4v5h-4zM755,171h4v5h-4zM764,171h4v5h-4zM791,171h4v5h-4zM773,182h4v5h-4zM782,182h4v5h-4zM791,182h4v5h-4zM791,193h4v5h-4zM746,215h4v5h-4zM764,215h4v5h-4zM746,226h4v5h-4zM755,226h4v5h-4zM764,226h4v5h-4zM791,226h4v5h-4zM820,197h4v5h-4zM838,197h4v5h-4zM847,197h4v5h-4zM847,208h4v5h-4zM856,208h4v5h-4zM811,230h4v5h-4zM885,179h4v5h-4zM894,179h4v5h-4zM876,190h4v5h-4zM885,190h4v5h-4zM885,201h4v5h-4zM876,212h4v5h-4zM885,212h4v5h-4zM885,223h4v5h-4zM894,234h4v5h-4zM903,234h4v5h-4zM931,215h4v5h-4zM940,215h4v5h-4zM922,226h4v5h-4zM931,226h4v5h-4zM962,193h4v5h-4zM980,204h4v5h-4zM1007,204h4v5h-4zM980,215h4v5h-4zM989,215h4v5h-4zM1007,215h4v5h-4zM1057,190h4v5h-4zM1039,201h4v5h-4zM1075,201h4v5h-4zM1057,234h4v5h-4zM1121,146h4v5h-4zM1094,157h4v5h-4zM1121,168h4v5h-4zM1121,234h4v5h-4zM1171,129h4v5h-4zM1162,151h4v5h-4zM1144,162h4v5h-4zM1162,162h4v5h-4zM1171,162h4v5h-4zM1162,173h4v5h-4zM1144,184h4v5h-4zM1162,184h4v5h-4zM1144,195h4v5h-4zM1171,195h4v5h-4zM1153,206h4v5h-4zM1153,228h4v5h-4zM1171,228h4v5h-4zM1229,206h4v5h-4zM1238,206h4v5h-4zM1220,217h4v5h-4zM1229,217h4v5h-4zM1211,228h4v5h-4zM1229,228h4v5h-4zM1238,228h4v5h-4zM1257,192h4v5h-4zM1311,192h4v5h-4zM1275,214h4v5h-4zM1284,214h4v5h-4zM1275,225h4v5h-4zM1379,204h4v5h-4zM1334,215h4v5h-4zM1352,215h4v5h-4zM1343,226h4v5h-4zM1379,226h4v5h-4zM1438,159h4v5h-4zM1438,170h4v5h-4zM1438,181h4v5h-4zM1420,192h4v5h-4zM1429,203h4v5h-4zM1402,214h4v5h-4zM1411,214h4v5h-4zM1438,214h4v5h-4zM1402,225h4v5h-4zM1429,225h4v5h-4zM1438,225h4v5h-4zM1509,212h4v5h-4zM1491,223h4v5h-4zM1500,223h4v5h-4zM1482,234h4v5h-4zM1500,234h4v5h-4zM1531,213h4v5h-4zM1531,224h4v5h-4zM1612,213h4v5h-4zM1594,224h4v5h-4zM1603,224h4v5h-4zM1612,235h4v5h-4z"/></g>
     </svg>
     <div class="floor"><i></i></div>
+    <i class="haze"></i>
+    <i class="outage"></i>
 </div>
 
 <div class="device">
@@ -129,7 +132,7 @@
             </div>
 
             <div class="grille" aria-hidden="true"></div>
-            <p class="source"><span id="source"></span><span>Version 2.1.0</span></p>
+            <p class="source"><span id="source"></span><span>Version 2.2.0</span></p>
         </section>
 
         <!-- RIGHT: the answer -->
@@ -150,7 +153,11 @@
                     <path class="tube-shine" d="M3,1.5Q50,0 97,1.5Q99,1.8 99.1,5L99.2,14Q48,20 22,99.2L3,98.5Q1,98.2 .9,95Q0,50 .9,5Q1,1.8 3,1.5Z"/>
                 </svg>
 
+                <!-- Someone behind the glass, in the Intake theme -->
+                <i class="figure" aria-hidden="true"></i>
+
                 <div class="screen">
+                    <div class="order">
                     <div class="hero">
                         <h2>Required delivery date <span class="abbr">(RDD)</span></h2>
                         <p class="rdd" id="delivery-date">--</p>
@@ -177,6 +184,7 @@
                     </div>
 
                     <ul class="notes" id="notes" hidden></ul>
+                    </div>
 
                     <div class="message">
                         <div class="message-head"><h2 id="message-title">Message</h2><span class="stamp" aria-hidden="true">Copied</span><button type="button" class="text-button" id="edit-wording"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit wording</button></div>
@@ -205,6 +213,12 @@
                         <p>TRACKING: AUTO</p>
                         <p>CLOCK: [815 MST]</p>
                         <p>TRANSIT TAPE LOADED</p>
+                    </div>
+                    <div data-for="intake">
+                        <p class="boot-serving">Now serving</p>
+                        <p class="boot-title"><span>[815</span> <span>MST]</span></p>
+                        <p>Window 9</p>
+                        <p>Have the pickup date, weight and mileage ready.</p>
                     </div>
                     <p class="skip-hint">Click or press any key to skip</p>
                 </div>
@@ -272,12 +286,12 @@
     </div>
 </dialog>
 
-<script src="data/transit.js?v=2.1.0"></script>
-<script src="data/holidays.js?v=2.1.0"></script>
-<script src="data/messages.js?v=2.1.0"></script>
-<script src="js/calc.js?v=2.1.0"></script>
-<script src="js/app.js?v=2.1.0"></script>
-<script src="js/calendar.js?v=2.1.0"></script>
-<script src="js/settings.js?v=2.1.0"></script>
+<script src="data/transit.js?v=2.2.0"></script>
+<script src="data/holidays.js?v=2.2.0"></script>
+<script src="data/messages.js?v=2.2.0"></script>
+<script src="js/calc.js?v=2.2.0"></script>
+<script src="js/app.js?v=2.2.0"></script>
+<script src="js/calendar.js?v=2.2.0"></script>
+<script src="js/settings.js?v=2.2.0"></script>
 </body>
 </html>

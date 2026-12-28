@@ -124,6 +124,7 @@ const Look = (() => {
         THEMES.forEach(t => optionsOf(t).forEach(o => { if (o.data) delete root.dataset[o.data]; }));
         delete root.dataset.redScreen;
         delete root.dataset.grid;
+        delete root.dataset.hour;
 
         root.dataset.theme = active.id;
         root.dataset.size = now.size;
@@ -138,6 +139,10 @@ const Look = (() => {
         if (bar) bar.content = active.browserColor;
     }
     apply();
+    // Themes that follow the time of day catch up every few minutes, and when the tab is opened again
+    const tick = () => { if (theme().clock && !document.hidden) apply(); };
+    setInterval(tick, 5 * 60 * 1000);
+    document.addEventListener('visibilitychange', tick);
 
     // A typing mistake in a data file stops the page from working, so say which file it is
     document.addEventListener('DOMContentLoaded', () => {
