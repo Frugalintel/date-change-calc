@@ -350,13 +350,21 @@ const transitGuide = {
     ]
 };
 
+// Peak season per the 400NG tariff: May 15 - September 30 of each calendar year (MM-DD)
 const peakSeason = {
-    start: new Date('2025-05-15'),
-    end: new Date('2025-09-30')
+    start: '05-15',
+    end: '09-30'
+};
+
+// Extra port days for Alaska shipments (DP3 transit time tables, Appendix L-Domestic, Note 2)
+const alaskaPortDays = {
+    standard: 5,
+    remote: 16
 };
 
 let currentRDD = null;
 
+// Observed dates: Saturday holidays move to Friday, Sunday holidays to Monday
 const federalHolidays = [
     '2024-01-01', '2024-01-15', '2024-02-19', '2024-05-27', '2024-06-19',
     '2024-07-04', '2024-09-02', '2024-10-14', '2024-11-11', '2024-11-28',
@@ -368,25 +376,28 @@ const federalHolidays = [
     '2026-07-03', '2026-09-07', '2026-10-12', '2026-11-11', '2026-11-26',
     '2026-12-25',
     // 2027
-    '2027-01-01', '2027-01-18', '2027-02-15', '2027-05-31', '2027-06-19',
+    '2027-01-01', '2027-01-18', '2027-02-15', '2027-05-31', '2027-06-18',
     '2027-07-05', '2027-09-06', '2027-10-11', '2027-11-11', '2027-11-25',
-    '2027-12-24',
+    '2027-12-24', '2027-12-31',
     // 2028
-    '2028-01-01', '2028-01-17', '2028-02-21', '2028-05-29', '2028-06-19',
+    '2028-01-17', '2028-02-21', '2028-05-29', '2028-06-19',
     '2028-07-04', '2028-09-04', '2028-10-09', '2028-11-10', '2028-11-23',
     '2028-12-25',
     // 2029
     '2029-01-01', '2029-01-15', '2029-02-19', '2029-05-28', '2029-06-19',
-    '2029-07-04', '2029-09-03', '2029-10-08', '2029-11-11', '2029-11-22',
+    '2029-07-04', '2029-09-03', '2029-10-08', '2029-11-12', '2029-11-22',
     '2029-12-25',
     // 2030
-    '2030-01-01', '2030-01-15', '2030-02-18', '2030-05-27', '2030-06-19',
+    '2030-01-01', '2030-01-21', '2030-02-18', '2030-05-27', '2030-06-19',
     '2030-07-04', '2030-09-02', '2030-10-14', '2030-11-11', '2030-11-28',
     '2030-12-25'
 ];
 
 function isFederalHoliday(date) {
-    const dateString = date.toISOString().split('T')[0];
+    // Use the local date; toISOString() would shift the day for users east of UTC
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    const dateString = `${date.getFullYear()}-${month}-${day}`;
     return federalHolidays.includes(dateString);
 }
 
@@ -490,9 +501,10 @@ async function copyDates() {
     }
 }
 
-function isInPeakSeason(date) {
-    const checkDate = new Date(date);
-    return checkDate >= peakSeason.start && checkDate <= peakSeason.end;
+// Expects a YYYY-MM-DD string
+function isInPeakSeason(dateString) {
+    const monthDay = dateString.slice(5);
+    return monthDay >= peakSeason.start && monthDay <= peakSeason.end;
 }
 
 function updateSeasonStatus(date) {
@@ -568,6 +580,34 @@ function calculateLoadSpread(loadDate) {
     return { earliest, latest };
 }
 
+function getAlaskaPortDays() {
+    const toggle = document.getElementById('alaska-toggle');
+    if (toggle.getAttribute('aria-checked') !== 'true') return 0;
+    const region = document.querySelector('input[name="alaska-region"]:checked').value;
+    return alaskaPortDays[region];
+}
+
+function setAlaska(isOn) {
+    const toggle = document.getElementById('alaska-toggle');
+    toggle.setAttribute('aria-checked', isOn);
+    toggle.textContent = isOn ? 'ON' : 'OFF';
+    document.getElementById('alaska-group').classList.toggle('active', isOn);
+    document.getElementById('alaska-regions').hidden = !isOn;
+    refreshResult();
+}
+
+// Keep a displayed RDD in step with the Alaska options so stale dates can't be copied
+function refreshResult() {
+    if (currentRDD) calculateTransitTime();
+}
+
+document.getElementById('alaska-toggle').addEventListener('click', event => {
+    setAlaska(event.currentTarget.getAttribute('aria-checked') !== 'true');
+});
+document.querySelectorAll('input[name="alaska-region"]').forEach(radio => {
+    radio.addEventListener('change', refreshResult);
+});
+
 function calculateTransitTime() {
     const weight = parseFloat(document.getElementById('weight').value);
     const distance = parseFloat(document.getElementById('distance').value);
@@ -576,7 +616,10 @@ function calculateTransitTime() {
     const deliveryDateElement = document.getElementById('delivery-date');
     const loadSpreadElement = document.getElementById('load-spread');
 
+    const transitNoteElement = document.getElementById('transit-note');
+
     currentRDD = null;
+    transitNoteElement.textContent = '';
 
     if (!weight || weight <= 0) {
         resultElement.textContent = 'Weight must be positive';
@@ -615,8 +658,13 @@ function calculateTransitTime() {
         return;
     }
 
-    const transitTime = transitGuide.times[weightIndex][distanceIndex];
+    const baseTransitTime = transitGuide.times[weightIndex][distanceIndex];
+    const portDays = getAlaskaPortDays();
+    const transitTime = baseTransitTime + portDays;
     resultElement.textContent = transitTime;
+    if (portDays) {
+        transitNoteElement.textContent = `(${baseTransitTime} + ${portDays} Alaska port)`;
+    }
 
     const startDate = createDateFromInput(loadDateStr);
     
@@ -632,6 +680,9 @@ function calculateTransitTime() {
 
     const loadSpread = calculateLoadSpread(startDate);
     loadSpreadElement.textContent = `Earliest Pickup Date ${formatDateForCopy(loadSpread.earliest)} - Latest Pickup Date ${formatDateForCopy(loadSpread.latest)}`;
+
+    // On short screens, scroll just enough to show the RDD
+    document.getElementById('result').scrollIntoView({ block: 'nearest' });
 }
 
 const root = document.documentElement;

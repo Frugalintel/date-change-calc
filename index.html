@@ -43,6 +43,24 @@
                 <label for="distance">DISTANCE (MILES):</label>
                 <input type="number" id="distance" min="1" placeholder="ENTER DISTANCE">
             </div>
+            <div class="input-group alaska-group" id="alaska-group">
+                <div class="alaska-row">
+                    <span class="alaska-label" id="alaska-label">TO OR FROM ALASKA?</span>
+                    <button type="button" id="alaska-toggle" class="alaska-toggle" role="switch" aria-checked="false" aria-labelledby="alaska-label">OFF</button>
+                </div>
+                <div class="alaska-regions" id="alaska-regions" role="radiogroup" aria-label="Alaska location" hidden>
+                    <label class="alaska-region">
+                        <input type="radio" name="alaska-region" value="standard" autocomplete="off" checked>
+                        <span class="alaska-days">+5 DAYS</span>
+                        <span>ANCHORAGE, FAIRBANKS, ALL OTHER AREAS</span>
+                    </label>
+                    <label class="alaska-region">
+                        <input type="radio" name="alaska-region" value="remote" autocomplete="off">
+                        <span class="alaska-days">+16 DAYS</span>
+                        <span>ADAK, KODIAK, JUNEAU, KETCHIKAN, SITKA &amp; NEARBY</span>
+                    </label>
+                </div>
+            </div>
             <button onclick="calculateTransitTime()">CALCULATE RDD</button>
             <div class="result" id="result">
                 <div class="result-item">
@@ -53,7 +71,7 @@
                 </div>
                 <div class="result-item">
                     <h3>TRANSIT TIME:</h3>
-                    <p><span id="transit-days">--</span> DAYS</p>
+                    <p><span id="transit-days">--</span> DAYS <span id="transit-note" class="transit-note"></span></p>
                 </div>
                 <div class="result-item">
                     <h3>REQUIRED DELIVERY DATE (RDD):</h3>

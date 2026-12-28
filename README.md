@@ -5,7 +5,8 @@ A sleek, terminal-themed web application for calculating transit times and Requi
 ## Features
 
 - Calculate Required Delivery Dates (RDD) based on pickup date, weight, and distance
-- Automatic peak season detection
+- Automatic peak season detection (May 15 - September 30, every year)
+- Alaska toggle that adds the DP3 port days (+5 or +16) to the transit time
 - Fallout terminal-inspired design with authentic boot sequence
 - Realistic typewriter text effect with blinking square cursor
 - Customizable terminal color schemes
@@ -33,6 +34,7 @@ The application features an authentic Fallout-style boot sequence:
    - Pickup Date
    - Shipment Weight (lbs)
    - Distance (miles)
+   - Alaska (off by default): turn it on for shipments to or from Alaska, then pick the location
 
 3. Click "Calculate RDD" to see the results
 
