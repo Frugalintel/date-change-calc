@@ -162,6 +162,7 @@ const App = (() => {
             $('route-days').replaceChildren();
             renderChecklist(errors);
             renderNotes(linkNote());
+            Art.date(null, false);
             return;
         }
 
@@ -186,6 +187,7 @@ const App = (() => {
             void crt.offsetWidth;       // restarts the animation
             crt.classList.add('reveal');
         }
+        Art.date(r, Boolean(reveal));
     }
 
     // A link can ask for Alaska in a way the page doesn't know, such as alaska=yes
@@ -481,7 +483,8 @@ const App = (() => {
     // On a phone the date or its warnings can be off screen or behind the Copy bar
     function showAnswer(smooth) {
         const top = document.querySelector('.hero').getBoundingClientRect().top;
-        const bottom = ($('notes').hidden ? document.querySelector('.hero') : $('notes')).getBoundingClientRect().bottom;
+        const needed = [$('notes').hidden ? document.querySelector('.hero') : $('notes'), ...(Look.theme().inView ? document.querySelectorAll(Look.theme().inView) : [])];
+        const bottom = Math.max(...needed.map(el => el.getBoundingClientRect().bottom));
         const limit = innerWidth < 960 ? document.querySelector('.deck').getBoundingClientRect().top : innerHeight;
         if (top < 0 || bottom > limit) document.querySelector('.crt').scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
     }
@@ -587,6 +590,7 @@ const App = (() => {
     }
 
     function start() {
+        Art.start();
         const linked = FIELDS.filter(id => params.has(id));
         linked.forEach(id => { $(id).value = params.get(id).trim(); });
         // What spreadsheets send for an empty pack date cell
@@ -609,6 +613,7 @@ const App = (() => {
     return {
         BLANKS, ownWording, loadWording, messageFor, chooseType, renderMessage, readForm, setDate, start,
         type: () => type,
+        answer: () => result,
         refreshLead: () => { if (!result) renderChecklist(); },      // the line's wording can differ by theme
         isTouch: () => touch.matches
     };

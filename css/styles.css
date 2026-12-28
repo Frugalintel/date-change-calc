@@ -1,6 +1,7 @@
 /* ==========================================================================
    CHANGE THE LOOK HERE
-   This file holds the layout and the Wasteland theme. Neon 80s is in theme-neon.css, Intake in theme-intake.css.
+   This file holds the layout and the Wasteland theme. Neon 80s is in theme-neon.css, Intake in theme-intake.css,
+   and Art Box in theme-artbox.css.
    Everything on the page takes its colours, glow, spacing and sizes from this
    block. Change a value, save, and refresh the page.
    What a visitor picks in Settings wins over the values marked (Settings).
@@ -446,7 +447,7 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 /* Start-up text covers the glass only, so every control already works */
 .boot-sequence { position: absolute; inset: 0; padding: 1.75rem 2rem; font-size: 1.125rem; line-height: 1.7; color: var(--lit); text-shadow: var(--text-glow); overflow: hidden; }
 /* A theme without its own start-up text uses the Wasteland one */
-:root:is([data-theme="neon"], [data-theme="intake"]) [data-for="wasteland"], :root:not([data-theme="neon"]) [data-for="neon"], :root:not([data-theme="intake"]) [data-for="intake"] { display: none; }
+:root:is([data-theme="neon"], [data-theme="intake"], [data-theme="artbox"]) [data-for="wasteland"], :root:not([data-theme="neon"]) [data-for="neon"], :root:not([data-theme="intake"]) [data-for="intake"], :root:not([data-theme="artbox"]) [data-for="artbox"] { display: none; }
 .boot-title { font-size: min(4rem, 9cqw); line-height: 1.2; }
 .booting .screen { visibility: hidden; }
 .cursor { display: inline-block; width: .6em; height: 1em; margin-left: .4em; background: var(--lit); vertical-align: -.12em; }
@@ -525,13 +526,24 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 .pictures { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem .6rem; }
 .pictures .choice-key { flex-direction: column; gap: .35rem; padding: .3rem .3rem .3rem; font-size: var(--size-small); }
 .pictures i { width: 100%; height: 5rem; border-radius: .2rem; background: #888 center / cover; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .6); }
+/* Pictures sorted under headings: a column for each heading, picture and name side by side.
+   Eight styles take little height this way, so the color choice under them stays in sight on a laptop */
+.sorted { grid-template-columns: 1fr 1fr; gap: .4rem .9rem; align-items: start; }
+.sorted > div { display: grid; gap: .4rem; }
+.sorted h4 { font-size: var(--size-small); font-weight: 400; }
+.sorted .choice-key { flex-direction: row; justify-content: flex-start; gap: .55rem; padding: .25rem .3rem; text-align: left; line-height: 1.1; min-height: 2.6rem; }
+.sorted i { flex: none; width: 3.4rem; height: 2.1rem; }
+/* Buttons with a strip of colors */
+.swatches .choice-key { flex-direction: column; gap: .3rem; padding: .35rem .3rem .3rem; }
+.swatches i { width: 100%; height: 1.1rem; border-radius: .2rem; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .6); }
 /* Theme cards, with the chosen theme's own options boxed underneath */
-.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
-.theme-card { position: relative; display: grid; gap: .35rem; padding: .4rem .4rem .3rem; border: 0; border-radius: var(--round); color: var(--key-text); font-size: var(--size-key); text-align: center; background: var(--key-face); box-shadow: var(--key-rim); }
+.themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.theme-card { position: relative; display: grid; gap: .35rem; padding: .4rem .4rem .3rem; border: 0; border-radius: var(--round); color: var(--key-text); font-size: var(--size-label); text-align: center; background: var(--key-face); box-shadow: var(--key-rim); }
 .theme-card[aria-pressed="true"] { color: var(--ink); background: var(--lit); }
 .theme-card i { height: 2.6rem; border-radius: .25rem; box-shadow: inset 0 0 0 1px #000; }
 [data-card="wasteland"] i { background: linear-gradient(#1ef297, #1ef297) 62% 38% / 34% 18% no-repeat, linear-gradient(#17905d, #17905d) 55% 62% / 26% 6% no-repeat, radial-gradient(ellipse at 62% 45%, #0f3a28, #04120c 60%) 85% 50% / 58% 74% no-repeat, linear-gradient(#0b1510, #0b1510) 10% 32% / 22% 14% no-repeat, linear-gradient(#0b1510, #0b1510) 10% 66% / 22% 14% no-repeat, linear-gradient(#5a614b, #33392a); }
 [data-card="intake"] i { background: url("../images/intake/card.webp") center / cover; }
+[data-card="artbox"] i { background: url("../images/art/card.webp") center / cover; }
 [data-card="neon"] i { background: repeating-linear-gradient(90deg, transparent 0 9px, #ff2fb0 9px 10px) 0 100% / 100% 34% no-repeat, linear-gradient(#ff2fb0, #ff2fb0) 0 66% / 100% 1px no-repeat, linear-gradient(#170433, #170433) 0 100% / 100% 34% no-repeat, radial-gradient(circle at 50% 66%, #ffd24a 0, #ff4f9a 1.35rem, transparent 1.4rem), linear-gradient(#0d0221, #5b1470); }
 .nested { margin-top: .8rem; padding: .6rem .8rem .4rem; border-radius: var(--round); background: rgb(0 0 0 / .16); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .35); }
 .nested > h3 { margin-bottom: .45rem; }
@@ -660,6 +672,9 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .group summary { min-height: 2.25rem; }
     .preset i, .finishes i { height: 1rem; }
     .pictures i { height: 3.5rem; }
+    .sorted > div { gap: .3rem; }
+    .sorted .choice-key { min-height: 2.1rem; padding: .15rem .25rem; }
+    .sorted i { height: 1.7rem; }
     .message { min-height: 7rem; margin-top: .3rem; padding-top: .15rem; }
 }
 /* Medium windows: narrower controls */
@@ -741,6 +756,7 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .hatch { inset: auto 0 0 0; width: 100%; max-width: 34rem; height: 66vh; height: 66dvh; margin: 0 auto; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); border-radius: 1.25rem 1.25rem 0 0; box-shadow: inset 0 2px 1px -1px rgb(255 255 255 / .45), 0 0 0 2px #0a0b08, 0 -1rem 2.5rem rgb(0 0 0 / .7); }
 }
 @media (max-width: 40rem) { .day-rest { display: none; } }
+@media (max-width: 26rem) { .themes { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 24rem) {
     .stamp { display: none; }
     .optional { display: none; }
@@ -763,6 +779,6 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     input[type="range"]::-webkit-slider-runnable-track, input[type="range"]::-webkit-slider-thumb { -webkit-appearance: auto; }
     .tube-glass { fill: Canvas; }
     .field.bad .well { border-width: 3px; }
-    .route-days i, .route-key i, .preset i, .finishes i, .pictures i, .theme-card i, .lever-bat, .lever-nut, .lamp i { forced-color-adjust: none; }
+    .route-days i, .route-key i, .preset i, .finishes i, .pictures i, .swatches i, .theme-card i, .lever-bat, .lever-nut, .lamp i { forced-color-adjust: none; }
     .scanlines, .beam, .flicker, .wear, .tube-shine { display: none !important; }
 }

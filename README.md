@@ -29,6 +29,7 @@ Open Settings and pick a theme. Its own options appear underneath, and each them
 | Wasteland | Screen color, housing paint, glow, scan lines |
 | Neon 80s | Two neon colors, sky, grid speed, glow, flickering sign |
 | Intake | Four rooms (hall, records, dock, corridor), time of day, haze, the figure at the window, failing lights |
+| Art Box | A style of art, and a color setting for each style |
 
 In Intake, the Auto time of day follows your computer's clock: morning from 5, midday from 10, evening from 4 PM, night from 8 PM.
 
@@ -69,9 +70,13 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | Neon 80s colors and sizes | the block at the top of `css/theme-neon.css` |
 | Intake colors and what each time of day does to them | the blocks at the top of `css/theme-intake.css` |
 | Intake pictures | `images/intake`, one per room and time of day, such as `hall-evening.webp` |
+| Art Box styles and their colors | `ART_STYLES` in `js/themes.js`. How to add a style is at the top of `css/theme-artbox.css` |
+| Art Box pictures | `images/art`, one folder per style and color, such as `paper/day`. `small.webp` in each is the picture on its button in Settings |
 | Theme names, their options and one-click colors | `js/themes.js` |
 
 After changing a file, raise its `?v=` number in `index.html` so browsers load the new copy.
+
+For Art Box, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. The three have to match, because a style's script knows where each letter is in its pictures.
 
 The rules are in `js/calc.js`. The other files in `js` run the page, the calendar and Settings.
 
@@ -79,4 +84,4 @@ To try changes on your own computer, download the project and double-click `inde
 
 ## License
 
-MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake fonts use the same license, in `Fonts/Intake`.
+MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake and Art Box fonts use the same license, in `Fonts/Intake` and `Fonts/ArtBox`.

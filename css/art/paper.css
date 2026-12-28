@@ -1,0 +1,928 @@
+/* CUT PAPER
+   Everything is a piece of paper, cut or torn by hand and lit from the upper left. Each piece is a picture with its
+   own shadow, so it can lie on any other piece. js/art/paper.js adds the cut out letters and bends the day strip.
+   Text and pieces with text on them are sized in rem. Scenery is sized in --px, one 1440th of the window,
+   so hills, road and houses keep their places whatever the window's width. */
+
+/* ==========================================================================
+   COLORS. The pictures and paper colors of each color setting.
+   ========================================================================== */
+[data-theme="artbox"][data-art="paper"] {
+    --p-sky: url("../../images/art/paper/day/sky.webp?v=2.3.0");
+    --p-clouds: url("../../images/art/paper/day/clouds.webp?v=2.3.0");
+    --p-land: url("../../images/art/paper/day/land.webp?v=2.3.0");
+    --p-grass: url("../../images/art/paper/day/grass.webp?v=2.3.0");
+    --p-head: url("../../images/art/paper/day/head.webp?v=2.3.0");
+    --p-name: url("../../images/art/paper/day/name.webp?v=2.3.0");
+    --p-lamps: url("../../images/art/paper/day/lamps.webp?v=2.3.0");
+    --p-entry: url("../../images/art/paper/day/entry.webp?v=2.3.0");
+    --p-well: url("../../images/art/paper/day/well.webp?v=2.3.0");
+    --p-cals: url("../../images/art/paper/day/cals.webp?v=2.3.0");
+    --p-alaska: url("../../images/art/paper/day/alaska.webp?v=2.3.0");
+    --p-flake: url("../../images/art/paper/day/flake.webp?v=2.3.0");
+    --p-slot: url("../../images/art/paper/day/slot.webp?v=2.3.0");
+    --p-knob: url("../../images/art/paper/day/knob.webp?v=2.3.0");
+    --p-tickets: url("../../images/art/paper/day/tickets.webp?v=2.3.0");
+    --p-calculate: url("../../images/art/paper/day/calc.webp?v=2.3.0");
+    --p-clear: url("../../images/art/paper/day/clear.webp?v=2.3.0");
+    --p-settings: url("../../images/art/paper/day/settings.webp?v=2.3.0");
+    --p-edit: url("../../images/art/paper/day/edit.webp?v=2.3.0");
+    --p-big: url("../../images/art/paper/day/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/paper/day/letters-small.webp?v=2.3.0");
+    --p-rays: url("../../images/art/paper/day/rays.webp?v=2.3.0");
+    --p-disc: url("../../images/art/paper/day/disc.webp?v=2.3.0");
+    --p-spread: url("../../images/art/paper/day/spread.webp?v=2.3.0");
+    --p-truck: url("../../images/art/paper/day/truck.webp?v=2.3.0");
+    --p-days: url("../../images/art/paper/day/days.webp?v=2.3.0");
+    --p-lane: url("../../images/art/paper/day/lane.webp?v=2.3.0");
+    --p-marks: url("../../images/art/paper/day/marks.webp?v=2.3.0");
+    --p-tag-pack: url("../../images/art/paper/day/tagk.webp?v=2.3.0");
+    --p-tag-load: url("../../images/art/paper/day/tagp.webp?v=2.3.0");
+    --p-tag-rdd: url("../../images/art/paper/day/tagr.webp?v=2.3.0");
+    --p-note: url("../../images/art/paper/day/note.webp?v=2.3.0");
+    --p-message: url("../../images/art/paper/day/message.webp?v=2.3.0");
+    --p-keys: url("../../images/art/paper/day/keys.webp?v=2.3.0");
+    --p-copy: url("../../images/art/paper/day/copy.webp?v=2.3.0");
+    --p-copy-off: url("../../images/art/paper/day/copy-off.webp?v=2.3.0");
+    --p-sheet: url("../../images/art/paper/day/sheet.webp?v=2.3.0");
+    --p-scrap: url("../../images/art/paper/day/scrap.webp?v=2.3.0");
+    --p-scrap-on: url("../../images/art/paper/day/scrap-on.webp?v=2.3.0");
+    --p-slip: url("../../images/art/paper/day/slip.webp?v=2.3.0");
+
+    --sky: #b9d9ea;             /* the paper behind each picture, seen where a picture runs out */
+    --sky-top: #b7d7e8;         /* and above the sky, on phones */
+    --ground: #2f7d4c;
+    --lawn: #6cac55;            /* the lower edge of the grass picture, and what goes on under it */
+    --head: #2b292a;
+    --entry: #2355a2;
+    --sheet: #fcf9ef;
+    --cream: #fffaea;           /* words on dark paper */
+    --text: #1f1d1b;
+    --text-soft: #4b463e;
+    --accent: #93190f;
+    --strip: #b93424;           /* along the top of the calendar */
+    --marked: #2355a2;          /* the chosen day in it */
+    --title-two: #1d4186;       /* the start-up title */
+    /* Words that lie straight on the scene, or on the message sheet. Night turns them light */
+    --on-sky: var(--text);
+    --on-sky-warn: var(--accent);
+    --on-message: var(--text);
+    --on-message-soft: var(--text-soft);
+    --small-print: var(--text);
+    --on-ground: var(--cream);  /* small words straight on the ground */
+    --letter: var(--sheet);     /* the sheet the message is on */
+    --road: #555459;
+}
+[data-theme="artbox"][data-art="paper"][data-color="sunset"] {
+    --p-sky: url("../../images/art/paper/sunset/sky.webp?v=2.3.0");
+    --p-clouds: url("../../images/art/paper/sunset/clouds.webp?v=2.3.0");
+    --p-land: url("../../images/art/paper/sunset/land.webp?v=2.3.0");
+    --p-grass: url("../../images/art/paper/sunset/grass.webp?v=2.3.0");
+    --p-head: url("../../images/art/paper/sunset/head.webp?v=2.3.0");
+    --p-name: url("../../images/art/paper/sunset/name.webp?v=2.3.0");
+    --p-lamps: url("../../images/art/paper/sunset/lamps.webp?v=2.3.0");
+    --p-entry: url("../../images/art/paper/sunset/entry.webp?v=2.3.0");
+    --p-well: url("../../images/art/paper/sunset/well.webp?v=2.3.0");
+    --p-cals: url("../../images/art/paper/sunset/cals.webp?v=2.3.0");
+    --p-alaska: url("../../images/art/paper/sunset/alaska.webp?v=2.3.0");
+    --p-flake: url("../../images/art/paper/sunset/flake.webp?v=2.3.0");
+    --p-slot: url("../../images/art/paper/sunset/slot.webp?v=2.3.0");
+    --p-knob: url("../../images/art/paper/sunset/knob.webp?v=2.3.0");
+    --p-tickets: url("../../images/art/paper/sunset/tickets.webp?v=2.3.0");
+    --p-calculate: url("../../images/art/paper/sunset/calc.webp?v=2.3.0");
+    --p-clear: url("../../images/art/paper/sunset/clear.webp?v=2.3.0");
+    --p-settings: url("../../images/art/paper/sunset/settings.webp?v=2.3.0");
+    --p-edit: url("../../images/art/paper/sunset/edit.webp?v=2.3.0");
+    --p-big: url("../../images/art/paper/sunset/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/paper/sunset/letters-small.webp?v=2.3.0");
+    --p-rays: url("../../images/art/paper/sunset/rays.webp?v=2.3.0");
+    --p-disc: url("../../images/art/paper/sunset/disc.webp?v=2.3.0");
+    --p-spread: url("../../images/art/paper/sunset/spread.webp?v=2.3.0");
+    --p-truck: url("../../images/art/paper/sunset/truck.webp?v=2.3.0");
+    --p-days: url("../../images/art/paper/sunset/days.webp?v=2.3.0");
+    --p-lane: url("../../images/art/paper/sunset/lane.webp?v=2.3.0");
+    --p-marks: url("../../images/art/paper/sunset/marks.webp?v=2.3.0");
+    --p-tag-pack: url("../../images/art/paper/sunset/tagk.webp?v=2.3.0");
+    --p-tag-load: url("../../images/art/paper/sunset/tagp.webp?v=2.3.0");
+    --p-tag-rdd: url("../../images/art/paper/sunset/tagr.webp?v=2.3.0");
+    --p-note: url("../../images/art/paper/sunset/note.webp?v=2.3.0");
+    --p-message: url("../../images/art/paper/sunset/message.webp?v=2.3.0");
+    --p-keys: url("../../images/art/paper/sunset/keys.webp?v=2.3.0");
+    --p-copy: url("../../images/art/paper/sunset/copy.webp?v=2.3.0");
+    --p-copy-off: url("../../images/art/paper/sunset/copy-off.webp?v=2.3.0");
+    --p-sheet: url("../../images/art/paper/sunset/sheet.webp?v=2.3.0");
+    --p-scrap: url("../../images/art/paper/sunset/scrap.webp?v=2.3.0");
+    --p-scrap-on: url("../../images/art/paper/sunset/scrap-on.webp?v=2.3.0");
+    --p-slip: url("../../images/art/paper/sunset/slip.webp?v=2.3.0");
+    --road: #564451; --sky: #f3a58c; --sky-top: #efaa97; --ground: #5d3352; --lawn: #db9b46; --head: #2f2034; --entry: #6b2a50; --sheet: #fff8ea; --cream: #fdf0d8;
+    --text: #2a2028; --text-soft: #54434a; --accent: #8d1710; --title-two: #6b2a50; --strip: #8e2f2a; --marked: #6b2a50;
+}
+[data-theme="artbox"][data-art="paper"][data-color="night"] {
+    --p-sky: url("../../images/art/paper/night/sky.webp?v=2.3.0");
+    --p-clouds: url("../../images/art/paper/night/clouds.webp?v=2.3.0");
+    --p-land: url("../../images/art/paper/night/land.webp?v=2.3.0");
+    --p-grass: url("../../images/art/paper/night/grass.webp?v=2.3.0");
+    --p-head: url("../../images/art/paper/night/head.webp?v=2.3.0");
+    --p-name: url("../../images/art/paper/night/name.webp?v=2.3.0");
+    --p-lamps: url("../../images/art/paper/night/lamps.webp?v=2.3.0");
+    --p-entry: url("../../images/art/paper/night/entry.webp?v=2.3.0");
+    --p-well: url("../../images/art/paper/night/well.webp?v=2.3.0");
+    --p-cals: url("../../images/art/paper/night/cals.webp?v=2.3.0");
+    --p-alaska: url("../../images/art/paper/night/alaska.webp?v=2.3.0");
+    --p-flake: url("../../images/art/paper/night/flake.webp?v=2.3.0");
+    --p-slot: url("../../images/art/paper/night/slot.webp?v=2.3.0");
+    --p-knob: url("../../images/art/paper/night/knob.webp?v=2.3.0");
+    --p-tickets: url("../../images/art/paper/night/tickets.webp?v=2.3.0");
+    --p-calculate: url("../../images/art/paper/night/calc.webp?v=2.3.0");
+    --p-clear: url("../../images/art/paper/night/clear.webp?v=2.3.0");
+    --p-settings: url("../../images/art/paper/night/settings.webp?v=2.3.0");
+    --p-edit: url("../../images/art/paper/night/edit.webp?v=2.3.0");
+    --p-big: url("../../images/art/paper/night/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/paper/night/letters-small.webp?v=2.3.0");
+    --p-rays: url("../../images/art/paper/night/rays.webp?v=2.3.0");
+    --p-disc: url("../../images/art/paper/night/disc.webp?v=2.3.0");
+    --p-spread: url("../../images/art/paper/night/spread.webp?v=2.3.0");
+    --p-truck: url("../../images/art/paper/night/truck.webp?v=2.3.0");
+    --p-days: url("../../images/art/paper/night/days.webp?v=2.3.0");
+    --p-lane: url("../../images/art/paper/night/lane.webp?v=2.3.0");
+    --p-marks: url("../../images/art/paper/night/marks.webp?v=2.3.0");
+    --p-tag-pack: url("../../images/art/paper/night/tagk.webp?v=2.3.0");
+    --p-tag-load: url("../../images/art/paper/night/tagp.webp?v=2.3.0");
+    --p-tag-rdd: url("../../images/art/paper/night/tagr.webp?v=2.3.0");
+    --p-note: url("../../images/art/paper/night/note.webp?v=2.3.0");
+    --p-message: url("../../images/art/paper/night/message.webp?v=2.3.0");
+    --p-keys: url("../../images/art/paper/night/keys.webp?v=2.3.0");
+    --p-copy: url("../../images/art/paper/night/copy.webp?v=2.3.0");
+    --p-copy-off: url("../../images/art/paper/night/copy-off.webp?v=2.3.0");
+    --p-sheet: url("../../images/art/paper/night/sheet.webp?v=2.3.0");
+    --p-scrap: url("../../images/art/paper/night/scrap.webp?v=2.3.0");
+    --p-scrap-on: url("../../images/art/paper/night/scrap-on.webp?v=2.3.0");
+    --p-slip: url("../../images/art/paper/night/slip.webp?v=2.3.0");
+    --road: #43435c; --letter: #1e2238; --sky: #1f2e5f; --sky-top: #1c274f; --ground: #184038; --lawn: #2d6c50; --head: #171a2c; --entry: #4a3068; --sheet: #efe8d5; --cream: #f6edd3;
+    --text: #1b1a24; --text-soft: #47444c; --accent: #93190f; --title-two: #4a3068; --strip: #8e2a1c; --marked: #4a3068;
+    /* Light words on the dark sky, the dark message sheet and the dark grass */
+    --on-sky: #f6edd3; --on-sky-warn: #ffc27a; --on-message: #f3ead2; --on-message-soft: #c9c6cf; --small-print: #f6edd3;
+    --p-beam: url("../../images/art/paper/night/beam.webp?v=2.3.0");
+}
+[data-theme="artbox"][data-art="paper"][data-color="snow"] {
+    --p-sky: url("../../images/art/paper/snow/sky.webp?v=2.3.0");
+    --p-clouds: url("../../images/art/paper/snow/clouds.webp?v=2.3.0");
+    --p-land: url("../../images/art/paper/snow/land.webp?v=2.3.0");
+    --p-grass: url("../../images/art/paper/snow/grass.webp?v=2.3.0");
+    --p-head: url("../../images/art/paper/snow/head.webp?v=2.3.0");
+    --p-name: url("../../images/art/paper/snow/name.webp?v=2.3.0");
+    --p-lamps: url("../../images/art/paper/snow/lamps.webp?v=2.3.0");
+    --p-entry: url("../../images/art/paper/snow/entry.webp?v=2.3.0");
+    --p-well: url("../../images/art/paper/snow/well.webp?v=2.3.0");
+    --p-cals: url("../../images/art/paper/snow/cals.webp?v=2.3.0");
+    --p-alaska: url("../../images/art/paper/snow/alaska.webp?v=2.3.0");
+    --p-flake: url("../../images/art/paper/snow/flake.webp?v=2.3.0");
+    --p-slot: url("../../images/art/paper/snow/slot.webp?v=2.3.0");
+    --p-knob: url("../../images/art/paper/snow/knob.webp?v=2.3.0");
+    --p-tickets: url("../../images/art/paper/snow/tickets.webp?v=2.3.0");
+    --p-calculate: url("../../images/art/paper/snow/calc.webp?v=2.3.0");
+    --p-clear: url("../../images/art/paper/snow/clear.webp?v=2.3.0");
+    --p-settings: url("../../images/art/paper/snow/settings.webp?v=2.3.0");
+    --p-edit: url("../../images/art/paper/snow/edit.webp?v=2.3.0");
+    --p-big: url("../../images/art/paper/snow/letters-big.webp?v=2.3.0");
+    --p-small: url("../../images/art/paper/snow/letters-small.webp?v=2.3.0");
+    --p-rays: url("../../images/art/paper/snow/rays.webp?v=2.3.0");
+    --p-disc: url("../../images/art/paper/snow/disc.webp?v=2.3.0");
+    --p-spread: url("../../images/art/paper/snow/spread.webp?v=2.3.0");
+    --p-truck: url("../../images/art/paper/snow/truck.webp?v=2.3.0");
+    --p-days: url("../../images/art/paper/snow/days.webp?v=2.3.0");
+    --p-lane: url("../../images/art/paper/snow/lane.webp?v=2.3.0");
+    --p-marks: url("../../images/art/paper/snow/marks.webp?v=2.3.0");
+    --p-tag-pack: url("../../images/art/paper/snow/tagk.webp?v=2.3.0");
+    --p-tag-load: url("../../images/art/paper/snow/tagp.webp?v=2.3.0");
+    --p-tag-rdd: url("../../images/art/paper/snow/tagr.webp?v=2.3.0");
+    --p-note: url("../../images/art/paper/snow/note.webp?v=2.3.0");
+    --p-message: url("../../images/art/paper/snow/message.webp?v=2.3.0");
+    --p-keys: url("../../images/art/paper/snow/keys.webp?v=2.3.0");
+    --p-copy: url("../../images/art/paper/snow/copy.webp?v=2.3.0");
+    --p-copy-off: url("../../images/art/paper/snow/copy-off.webp?v=2.3.0");
+    --p-sheet: url("../../images/art/paper/snow/sheet.webp?v=2.3.0");
+    --p-scrap: url("../../images/art/paper/snow/scrap.webp?v=2.3.0");
+    --p-scrap-on: url("../../images/art/paper/snow/scrap-on.webp?v=2.3.0");
+    --p-slip: url("../../images/art/paper/snow/slip.webp?v=2.3.0");
+    --road: #5e697a; --sky: #c6dae6; --sky-top: #d2e0e7; --ground: #a3c4d6; --lawn: #f8f8f8; --head: #22344a; --entry: #1b574d; --sheet: #fcfdfb; --cream: #fffdf4;
+    --text: #1c2530; --text-soft: #414b56; --accent: #93190f; --title-two: #17594f; --strip: #a82b1d; --marked: #1b574d; --on-ground: var(--text);
+}
+
+
+@font-face { font-family: "Londrina Solid"; font-weight: 400; src: url("../../Fonts/ArtBox/LondrinaSolid.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Andika"; font-weight: 400; src: url("../../Fonts/ArtBox/Andika-400.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Andika"; font-weight: 700; src: url("../../Fonts/ArtBox/Andika-700.woff2") format("woff2"); font-display: block; }
+
+[data-theme="artbox"][data-art="paper"] {
+    --px: calc(100vw / 1440);
+    --font: "Andika", Verdana, sans-serif;
+    --font-cut: "Londrina Solid", "Arial Narrow", sans-serif;
+    --size-small: .8125rem;
+    --size-label: .9375rem;
+    --size-text: .9375rem;
+    --size-key: 1rem;
+    --size-field: 1.125rem;
+    --key-face: none;
+    --key-rim: none;
+    background: var(--sky);
+}
+[data-theme="artbox"][data-art="paper"] body { background: none; }
+[data-theme="artbox"][data-art="paper"] :is(h1, h2, h3, h4, .key, .type-key span, .region-key b, .theme-card, .cal-head strong) { font-family: var(--font-cut); font-weight: 400; }
+
+
+/* ---------- Sky and clouds ---------- */
+
+[data-theme="artbox"][data-art="paper"] .scene { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: var(--p-sky) center top / cover, var(--sky); box-shadow: inset 0 -2px var(--lawn); }
+[data-theme="artbox"][data-art="paper"] .scene > :not(.stars, .haze) { display: none; }
+/* The two clouds are halves of one picture */
+[data-theme="artbox"][data-art="paper"] .scene :is(.stars, .haze) { position: absolute; width: calc(176 * var(--px)); height: calc(96 * var(--px)); background: var(--p-clouds) 0 0 / 200% 100%; }
+[data-theme="artbox"][data-art="paper"] .scene .stars { left: 35.6%; top: 24.4%; }
+[data-theme="artbox"][data-art="paper"] [data-state="empty"] .scene .stars { left: 47%; }         /* clear of the longer line of text */
+[data-theme="artbox"][data-art="paper"] .scene .haze { left: 92%; top: 26%; background-position: 100% 0; }
+
+
+/* ---------- Pieces that several things are made of ---------- */
+
+/* A scrap of paper behind small keys. Its corners keep their size and its middle stretches */
+[data-theme="artbox"][data-art="paper"] :is(.choice-key, .flip, .chip, .preset, .theme-card, .hatch .key, .calendar .key, .glass-button)::before {
+    content: ""; position: absolute; z-index: -1; inset: -.5rem -.875rem -1rem -.5rem; border: 0 solid transparent;
+    border-image: var(--p-scrap) 36 48 52 36 fill / 1.125rem 1.5rem 1.625rem 1.125rem stretch;
+}
+[data-theme="artbox"][data-art="paper"] :is(.choice-key, .preset, .theme-card, .glass-button):is([aria-pressed="true"])::before,
+[data-theme="artbox"][data-art="paper"] :is(.flip[aria-checked="true"], .hatch .key[aria-selected="true"])::before { border-image-source: var(--p-scrap-on); }
+[data-theme="artbox"][data-art="paper"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button) { isolation: isolate; position: relative; border: 0; color: var(--text); background: none !important; box-shadow: none; }
+[data-theme="artbox"][data-art="paper"] :is(.choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .flip[aria-checked="true"], .hatch .key[aria-selected="true"]) { color: var(--cream); }
+/* A key lifts a little under the pointer and is pushed flat by a press */
+[data-theme="artbox"][data-art="paper"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button) { transition: transform .1s; }
+[data-theme="artbox"][data-art="paper"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button):hover:not(:disabled, [aria-selected="true"], [aria-disabled="true"]) { transform: rotate(-.7deg) translate(-1px, -1px); }
+[data-theme="artbox"][data-art="paper"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button):active:not(:disabled, [aria-selected="true"], [aria-disabled="true"]) { transform: translate(1px, 2px); box-shadow: none; }
+
+
+/* Under every piece that has words on it lies a patch of its color, a little smaller than the piece. It is seen only
+   where a picture is late or missing, and then the words can still be read */
+[data-theme="artbox"][data-art="paper"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button, .region-key, .type-key span, .route-days i, .well, .error, .alaska, .stats div, .notes li, .checklist li, .route-ends span, .route-top span, .message, .calendar, .hatch, .boot-sequence) { background: linear-gradient(var(--under, var(--sheet)) 0 0) center / calc(100% - 1.6rem) calc(100% - 1rem) no-repeat !important; }
+[data-theme="artbox"][data-art="paper"] :is(.choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .flip[aria-checked="true"], .hatch .key[aria-selected="true"], .route-days i.load, .route-ends span:first-child) { --under: var(--marked); }
+[data-theme="artbox"][data-art="paper"] :is(.type-key input:checked + span, #copy-dates[aria-disabled="false"], .route-days i.due, .route-ends span:last-child) { --under: var(--strip); }
+[data-theme="artbox"][data-art="paper"] :is(.settings-button, #reset, .hatch .key, .calendar .key) { background-size: calc(100% - 2rem) calc(100% - 1.2rem) !important; }
+[data-theme="artbox"][data-art="paper"] .message { --under: var(--letter); }
+[data-theme="artbox"][data-art="paper"] .message .text-button { --under: var(--sheet); }
+[data-theme="artbox"][data-art="paper"] .route-days i { background-size: 50% 45% !important; }
+[data-theme="artbox"][data-art="paper"] :is(.route-ends span, .route-top span) { background-size: calc(100% - 3.2rem) 55% !important; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { background-position: 1rem 1rem !important; background-size: 55% 55% !important; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { background-size: 36% 36% !important; }
+
+
+/* ---------- Header strip ---------- */
+
+[data-theme="artbox"][data-art="paper"] .device { background: none; }
+[data-theme="artbox"][data-art="paper"] .top { position: relative; z-index: 4; color: var(--cream); }
+[data-theme="artbox"][data-art="paper"] .top::before { content: ""; position: absolute; z-index: -1; inset: 0 0 calc(-18 * var(--px)); background: var(--p-head) 0 100% / 100% auto no-repeat, linear-gradient(var(--head) 0 0) 0 0 / 100% calc(100% - 50 * var(--px)) no-repeat; }
+/* The name is a picture of cut letters. The words are still there, unseen */
+[data-theme="artbox"][data-art="paper"] h1 { width: 14.9375rem; height: 3.875rem; margin: -.4rem 0 -.7rem -.5rem; color: transparent; background: var(--p-name) 0 0 / 100% 100% no-repeat; font-size: 2.1rem; line-height: 3.3rem; white-space: nowrap; overflow: hidden; }
+[data-theme="artbox"][data-art="paper"] .maker { padding: 0; color: var(--cream); transform: none; font-size: .8125rem; letter-spacing: .04em; white-space: nowrap; }
+[data-theme="artbox"][data-art="paper"] .lamp { gap: .15rem; font-size: .875rem; color: #cfc9b8; }
+[data-theme="artbox"][data-art="paper"] .lamp[data-on="true"] { color: var(--cream); }
+[data-theme="artbox"][data-art="paper"] .lamp i { width: 1.5rem; height: 1.5rem; border-radius: 0; box-shadow: none; background: var(--p-lamps) 0 0 / 200% 100%; }
+[data-theme="artbox"][data-art="paper"] .lamp[data-on="true"] i { background: var(--p-lamps) 100% 0 / 200% 100%; }
+[data-theme="artbox"][data-art="paper"] .settings-button { min-height: 2.125rem; min-width: 7rem; padding: .1rem 1rem; font-size: 1.25rem; }
+[data-theme="artbox"][data-art="paper"] :is(.settings-button, .actions, .deck, .text-button) .icon { display: none; }
+[data-theme="artbox"][data-art="paper"] .settings-button::before { content: ""; position: absolute; z-index: -1; inset: -.5rem -1rem -1.0625rem -.5rem; background: var(--p-settings) 0 0 / 100% 100%; }
+
+
+/* ---------- What you type: windows cut into blue paper ---------- */
+
+[data-theme="artbox"][data-art="paper"] .controls { color: var(--cream); --case-text: var(--cream); --case-text-soft: var(--cream); background: var(--p-entry) 0 100% / 100% auto no-repeat, linear-gradient(var(--entry) 0 0) 0 0 / 100% calc(100% - 120 * var(--px)) no-repeat; }
+[data-theme="artbox"][data-art="paper"] :is(.field label, .day) { font-size: 1rem; line-height: 1.4; }
+[data-theme="artbox"][data-art="paper"] .optional { font-size: .8125rem; }
+[data-theme="artbox"][data-art="paper"] .well { height: 2.875rem; border-radius: 0; color: var(--text); background: none; box-shadow: none; isolation: isolate; }
+[data-theme="artbox"][data-art="paper"] .well::before { content: ""; position: absolute; z-index: -1; inset: -.375rem; border: 0 solid transparent; border-image: var(--p-well) 40 40 32 40 fill / 1.25rem 1.25rem 1rem 1.25rem stretch; }
+[data-theme="artbox"][data-art="paper"] .well input { padding: .1rem 0 0 .75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-theme="artbox"][data-art="paper"] .well input::placeholder { font-weight: 400; color: #5a544a; }
+[data-theme="artbox"][data-art="paper"] .unit { padding-right: .7rem; font-size: .9375rem; }
+/* A little paper calendar, each glued on in its own way */
+[data-theme="artbox"][data-art="paper"] .pick { position: relative; width: 2.9rem; isolation: isolate; box-shadow: none; background: none; }
+[data-theme="artbox"][data-art="paper"] .pick .icon { display: none; }
+[data-theme="artbox"][data-art="paper"] .pick::before { content: ""; position: absolute; left: 0; top: 0; width: 3.25rem; height: 3.375rem; background: var(--p-cals) 0 0 / 200% 100%; transform: rotate(-5deg); transition: transform .1s; }
+[data-theme="artbox"][data-art="paper"] [data-field="loadDate"] .pick::before { background-position: 100% 0; transform: rotate(1.5deg); }
+[data-theme="artbox"][data-art="paper"] .pick:hover::before { transform: rotate(-1deg) translate(-1px, -2px); }
+[data-theme="artbox"][data-art="paper"] .well:focus-within { outline-offset: 0 !important; box-shadow: 0 0 0 5px var(--focus-gap) !important; }     /* closer, clear of the label */
+[data-theme="artbox"][data-art="paper"] .field.bad .well { box-shadow: 0 0 0 .1875rem #fbd662; }
+[data-theme="artbox"][data-art="paper"] .error { position: relative; isolation: isolate; margin-top: .45rem; padding: .3rem .5rem .35rem; font-size: .875rem; color: var(--text); background: none; }
+[data-theme="artbox"][data-art="paper"] .error::before { content: ""; position: absolute; z-index: -1; inset: -.35rem -.7rem -.8rem -.35rem; border: 0 solid transparent; border-image: var(--p-slip) 36 48 52 36 fill / 1.1rem 1.5rem 1.6rem 1.1rem stretch; }
+
+/* Alaska: a torn sheet, with a slot for the switch and two tickets.
+   While Alaska is off, only the ticket shaped holes show */
+[data-theme="artbox"][data-art="paper"] .alaska { position: relative; isolation: isolate; margin: 0; border: 0; box-shadow: none; color: var(--text); --case-text: var(--text); --case-text-soft: var(--text); }
+[data-theme="artbox"][data-art="paper"] .alaska::before { content: ""; position: absolute; z-index: -1; inset: -1.125rem -1.25rem -1.3rem -.875rem; border: 0 solid transparent; border-image: var(--p-alaska) 90 100 100 100 fill / 2.8rem 3.1rem 3.1rem 3.1rem stretch; }
+[data-theme="artbox"][data-art="paper"] .alaska::after { content: ""; position: absolute; background: var(--p-flake) 0 0 / 100% 100%; width: 5.25rem; height: 5.3125rem; }
+[data-theme="artbox"][data-art="paper"] .alaska-label { font-size: 1rem; line-height: 1.4; white-space: nowrap; }
+[data-theme="artbox"][data-art="paper"] .lever { gap: .5rem; padding: 0; font-size: 1rem; }
+[data-theme="artbox"][data-art="paper"] .lever :is(.lever-off, .lever-on) { padding: 0; color: var(--text); background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="paper"] .lever[aria-checked="true"] .lever-on, [data-theme="artbox"][data-art="paper"] .lever[aria-checked="false"] .lever-off { font-weight: 700; }
+[data-theme="artbox"][data-art="paper"] .lever-body { width: 5.375rem; height: 2.125rem; background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="paper"] .lever-body::before { content: ""; position: absolute; inset: -.375rem; background: var(--p-slot) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paper"] .lever-bat { left: -.125rem; top: -.3125rem; width: 3.25rem; height: 3.125rem; margin: 0; border-radius: 0; background: var(--p-knob) 0 0 / 100% 100%; transform: none; transition: transform .18s; }
+[data-theme="artbox"][data-art="paper"] .lever[aria-checked="true"] .lever-bat { transform: translateX(2.95rem); }
+[data-theme="artbox"][data-art="paper"] .region-key { position: relative; isolation: isolate; display: grid; grid-template-columns: 4.625rem minmax(0, 1fr); align-items: center; min-height: 2.7rem; padding: .1rem .4rem .1rem 1.875rem; font-size: .8125rem; line-height: 1.25; color: var(--text) !important; box-shadow: none !important; }
+[data-theme="artbox"][data-art="paper"] .region-key span { text-wrap: balance; }
+[data-theme="artbox"][data-art="paper"] .region-key b { font-size: 1.1875rem; line-height: 1; white-space: nowrap; }
+[data-theme="artbox"][data-art="paper"] .region-key::before { content: ""; position: absolute; z-index: -1; inset: -.625rem -6.67% -1.35rem -3.33%; background: var(--p-tickets) 0 0 / 300% 200%; }
+[data-theme="artbox"][data-art="paper"] .region + .region .region-key::before { background-position-y: 100%; }
+[data-theme="artbox"][data-art="paper"] [data-alaska="on"] .region-key::before { background-position-x: 50%; }
+[data-theme="artbox"][data-art="paper"] [data-alaska="on"] .region input:checked + .region-key::before { background-position-x: 100%; }
+[data-theme="artbox"][data-art="paper"] [data-alaska="off"] .region:hover .region-key b { text-decoration: underline; text-underline-offset: .15em; }
+
+[data-theme="artbox"][data-art="paper"] #calculate { min-height: 3rem; padding: 0 .5rem; font-size: 1.6875rem; white-space: nowrap; }
+[data-theme="artbox"][data-art="paper"] #calculate::before { content: ""; position: absolute; z-index: -1; inset: -.75rem -1.375rem -1.375rem -.75rem; background: var(--p-calculate) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paper"] :is([data-state="empty"], [data-state="ready"]) #calculate { color: var(--text); }
+[data-theme="artbox"][data-art="paper"] #reset { min-height: 2.3125rem; padding: 0 .5rem; font-size: 1.3125rem; }
+[data-theme="artbox"][data-art="paper"] #reset::before { content: ""; position: absolute; z-index: -1; inset: -.625rem -1.125rem -1.125rem -.625rem; background: var(--p-clear) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paper"] .actions kbd { display: none; }
+
+
+/* ---------- The answer ---------- */
+
+[data-theme="artbox"][data-art="paper"] .crt { margin: 0; border: 0; background: none; color: var(--on-sky); }
+[data-theme="artbox"][data-art="paper"] .screen { position: relative; padding: 0; container-type: normal; }
+[data-theme="artbox"][data-art="paper"] .screen h2 { font-size: 1.5625rem; line-height: 1.2; white-space: nowrap; }
+[data-theme="artbox"][data-art="paper"] .hero { position: relative; }
+/* js/art/paper.js cuts the letters out and says how large they are. The real date lies on top of them, unseen,
+   so it can still be selected. Without the script the date is simply shown */
+[data-theme="artbox"][data-art="paper"] .rdd { font-family: var(--font-cut); font-weight: 400; line-height: 1; color: var(--on-sky-warn); }
+[data-theme="artbox"][data-art="paper"] .hero[data-laid] .rdd span { position: absolute; z-index: 1; left: 0; line-height: 1; white-space: nowrap; }
+[data-theme="artbox"][data-art="paper"] .hero[data-cut] .rdd span { color: transparent; }
+[data-theme="artbox"][data-art="paper"] .hero[data-laid] .rdd-weekday { top: var(--weekday-at); font-size: calc(var(--weekday-size) * 1.25); margin-top: -.12em; }
+[data-theme="artbox"][data-art="paper"] .hero[data-laid] .rdd-date { top: var(--date-at); font-size: calc(var(--date-size) * 1.25); margin-top: -.12em; }
+[data-theme="artbox"][data-art="paper"] .rdd-year { font-size: .5em; font-weight: 400; }
+[data-theme="artbox"][data-art="paper"] .letters { position: absolute; left: 0; top: 0; }
+[data-theme="artbox"][data-art="paper"] .hero:not([data-cut]) .letters { display: none; }        /* their pictures are not here yet */
+[data-theme="artbox"][data-art="paper"] .letters i { position: absolute; display: block; background-repeat: no-repeat; background-image: var(--p-small); }
+[data-theme="artbox"][data-art="paper"] .letters i.big { background-image: var(--p-big); }
+[data-theme="artbox"][data-art="paper"] [data-state="empty"] .rdd { display: none; }
+
+/* The three facts lie around the scene: transit time on the truck, the season on the sun, the spread on a folded strip */
+[data-theme="artbox"][data-art="paper"] .stats { display: contents; }
+[data-theme="artbox"][data-art="paper"] .stats div { display: block; position: relative; isolation: isolate; text-align: center; color: var(--text); }
+[data-theme="artbox"][data-art="paper"] .stats :is(dt, small) { font-size: .9375rem; line-height: 1.3; color: var(--text); }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { width: 12.125rem; height: 5.625rem; padding: .5rem 3.75rem 0 .1rem; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(1)::before { content: ""; position: absolute; z-index: -1; inset: -.625rem -.375rem -.875rem -.625rem; background: var(--p-truck) 0 0 / 100% 100%; }
+/* At night its light is on: a sheet of tracing paper */
+[data-theme="artbox"][data-art="paper"][data-color="night"] .stats div:nth-child(1)::after { content: ""; position: absolute; z-index: -2; left: calc(100% - 1.1rem); top: 2.55rem; width: 8.5rem; height: 3.5rem; background: var(--p-beam) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) dd { font: 400 2rem/1 var(--font-cut); white-space: nowrap; }
+[data-theme="artbox"][data-art="paper"] .stats small { display: block; font: 400 .8125rem/1 var(--font); }
+/* With Alaska days there are three lines on the truck */
+[data-theme="artbox"][data-art="paper"] .stats div:has(small:not(:empty)) { padding-top: .3rem; }
+[data-theme="artbox"][data-art="paper"] .stats div:has(small:not(:empty)) dt { line-height: 1.1; font-size: .875rem; }
+[data-theme="artbox"][data-art="paper"] .stats div:has(small:not(:empty)) dd { font-size: 1.75rem; }
+
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { --sun: 15.875rem; width: var(--sun); height: var(--sun); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 0 calc(var(--sun) * .04); margin: 0; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(2)::before, [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2)::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--p-rays) 0 0 / 100% 100%; transform-origin: 48% 48%; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(2)::after { background-image: var(--p-disc); }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) :is(dt, dd) { max-width: calc(var(--sun) * .5); margin-right: calc(var(--sun) * .04); text-wrap: balance; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dt { font-size: .90625rem; line-height: 1.25; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dd { max-width: 4.6em; font: 400 1.5rem/1.02 var(--font-cut); }      /* the season on two lines, clear of the edge */
+
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) { width: 21rem; padding: .15rem 0 .25rem; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(3)::before { content: ""; position: absolute; z-index: -1; inset: -.5rem -1rem -1.25rem -.5rem; background: var(--p-spread) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) dt { font-size: .875rem; line-height: 1.2; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) dd { font-size: 1rem; font-weight: 700; line-height: 1.25; }
+
+/* The day strip: one piece of paper for each day, laid along the road */
+[data-theme="artbox"][data-art="paper"] .route { margin: 0; font-size: 1rem; line-height: 1.2; }
+[data-theme="artbox"][data-art="paper"] .route-days { container-type: inline-size; height: calc(64 * var(--px)); align-items: center; }
+[data-theme="artbox"][data-art="paper"] .route-days i { position: relative; isolation: isolate; justify-self: center; display: grid; place-items: center; width: min(2.5625rem, 94%); aspect-ratio: 41 / 38; border: 0; overflow: visible; color: var(--text) !important; box-shadow: none; line-height: 1; font-weight: 700; font-size: min(1.0625rem, calc(100cqw / var(--days, 38) * .55)); transform: translateY(calc(var(--bend, 0) * var(--px))) rotate(calc(var(--turn, 0deg) + var(--slope, 0deg))); }
+/* Longest shipments: the pieces are too small for numbers */
+[data-theme="artbox"][data-art="paper"] [data-numbers="off"] .route-days i { font-size: 0; }
+/* Every piece in one picture, 20 side by side: 5 days, 4 in the spread, 4 days off, 2 days off in the spread, 3 port days, 2 port days off */
+[data-theme="artbox"][data-art="paper"] .route-days i::before { content: ""; position: absolute; z-index: -1; left: -12.2%; top: -13.2%; width: 141.5%; height: 150%; background: var(--p-days) calc(var(--piece, 0) / 19 * 100%) 0 / 2000% 100%; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(7n+1) { --turn: .8deg; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(7n+2) { --turn: -1.6deg; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(7n+4) { --turn: 1.9deg; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(7n+5) { --turn: -.7deg; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(7n+6) { --turn: -2.1deg; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(7n) { --turn: 1.2deg; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(5n+2) { --piece: 1; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(5n+3) { --piece: 2; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(5n+4) { --piece: 3; }
+[data-theme="artbox"][data-art="paper"] .route-days i:nth-child(5n) { --piece: 4; }
+[data-theme="artbox"][data-art="paper"] .route-days i.spread { --piece: 5; }
+[data-theme="artbox"][data-art="paper"] .route-days i.spread:nth-child(4n+1) { --piece: 6; }
+[data-theme="artbox"][data-art="paper"] .route-days i.spread:nth-child(4n+2) { --piece: 7; }
+[data-theme="artbox"][data-art="paper"] .route-days i.spread:nth-child(4n+3) { --piece: 8; }
+[data-theme="artbox"][data-art="paper"] .route-days i:is(.off, .moved) { --piece: 9; }
+[data-theme="artbox"][data-art="paper"] .route-days i:is(.off, .moved):nth-child(3n) { --piece: 10; }
+[data-theme="artbox"][data-art="paper"] .route-days i:is(.off, .moved):nth-child(3n+1) { --piece: 12; }
+[data-theme="artbox"][data-art="paper"] .route-days i.spread.off { --piece: 13; }
+[data-theme="artbox"][data-art="paper"] .route-days i.spread.off:nth-child(even) { --piece: 14; }
+[data-theme="artbox"][data-art="paper"] .route-days i.port { --piece: 15; }
+[data-theme="artbox"][data-art="paper"] .route-days i.port:nth-child(3n) { --piece: 16; }
+[data-theme="artbox"][data-art="paper"] .route-days i.port:nth-child(3n+1) { --piece: 17; }
+[data-theme="artbox"][data-art="paper"] .route-days i.port.off { --piece: 18; }
+[data-theme="artbox"][data-art="paper"] .route-days i.port.off:nth-child(even) { --piece: 19; }
+/* An open box for packing, a blue piece for pickup and a little house for the RDD */
+[data-theme="artbox"][data-art="paper"] .route-days i:is(.pack, .load, .due) { z-index: 1; }
+[data-theme="artbox"][data-art="paper"] .route-days i:is(.pack, .load, .due)::before { left: -29.3%; top: -68.4%; width: 190.2%; height: 236.8%; background: var(--p-marks) 0 0 / 300% 100%; }
+[data-theme="artbox"][data-art="paper"] .route-days i.load::before { background-position-x: 50%; }
+[data-theme="artbox"][data-art="paper"] .route-days i.due::before { background-position-x: 100%; }
+[data-theme="artbox"][data-art="paper"] .route-days i:is(.load, .due) { color: var(--cream) !important; font-size: max(12px, min(1.3125rem, calc(100cqw / var(--days, 38) * .62))); }
+[data-theme="artbox"][data-art="paper"] .route-days i.pack { padding-top: .3em; }
+
+/* The name of the month on a tab behind its first piece */
+[data-theme="artbox"][data-art="paper"] .route-days i[data-month]::after { content: attr(data-month); position: absolute; z-index: -2; left: 0; bottom: calc(100% - .35rem); padding: .1rem .35rem .4rem; font: 700 max(12px, .8125rem)/1 var(--font); color: var(--text); background: var(--sheet); box-shadow: .06rem .06rem .15rem rgb(0 0 0 / .45); rotate: -1.5deg; }
+
+/* Tags and tape under the road */
+[data-theme="artbox"][data-art="paper"] :is(.route-ends span, .route-top span) { position: relative; isolation: isolate; height: 1.6875rem; line-height: 1.75rem; font-weight: 700; color: var(--cream); }
+[data-theme="artbox"][data-art="paper"] :is(.route-ends span, .route-top span)::before { content: ""; position: absolute; z-index: -1; inset: -.375rem -.75rem -.875rem -.375rem; background: var(--p-tag-load) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paper"] .route-ends span:first-child { padding: 0 1.7rem 0 .7rem; }
+[data-theme="artbox"][data-art="paper"] .route-ends span:last-child { padding: 0 .9rem 0 1.45rem; }
+[data-theme="artbox"][data-art="paper"] .route-ends span:last-child::before { background-image: var(--p-tag-rdd); }
+[data-theme="artbox"][data-art="paper"] .route-ends { margin: 0; }
+/* What the kinds of paper mean, where there is room. js/art/paper.js measures. Days the RDD moved over look like days off, and a note tells about them */
+[data-theme="artbox"][data-art="paper"] .route-key { display: none; margin: 0; gap: .2rem 1.3rem; font-size: .8125rem; line-height: 1.3; color: var(--on-ground); }
+[data-theme="artbox"][data-art="paper"] .route-key span:has(.moved) { display: none; }
+/* The names of the holidays only fit where the key has a wide line of its own */
+[data-theme="artbox"][data-art="paper"] .route:not([data-key="below"]) .route-key span[data-short] { font-size: 0; }
+[data-theme="artbox"][data-art="paper"] .route:not([data-key="below"]) .route-key span[data-short]::after { content: attr(data-short); font-size: .8125rem; }
+[data-theme="artbox"][data-art="paper"] .route-key i { --piece: 0; position: relative; width: 1.15rem; height: 1.066rem; border: 0; background: none !important; box-shadow: 0 0 0 .2rem var(--road); }
+[data-theme="artbox"][data-art="paper"] .route-key i::before { content: ""; position: absolute; left: -12.2%; top: -13.2%; width: 141.5%; height: 150%; background: var(--p-days) calc(var(--piece) / 19 * 100%) 0 / 2000% 100%; }
+[data-theme="artbox"][data-art="paper"] .route-key i.spread { --piece: 5; }
+[data-theme="artbox"][data-art="paper"] .route-key i.off { --piece: 9; }
+[data-theme="artbox"][data-art="paper"] .route-key i.port { --piece: 15; }
+[data-theme="artbox"][data-art="paper"] .notes { margin: 0; font-size: .90625rem; color: var(--text); }
+[data-theme="artbox"][data-art="paper"] .notes li { position: relative; isolation: isolate; min-height: 1.6875rem; padding: 0 1.2rem; line-height: 1.3; }
+[data-theme="artbox"][data-art="paper"] .notes li::before { content: ""; position: absolute; z-index: -1; inset: -.375rem -.375rem -.4375rem; border: 0 solid transparent; border-image: var(--p-note) 24 48 26 48 fill / .75rem 1.5rem .8125rem stretch; }
+[data-theme="artbox"][data-art="paper"] .notes .icon { display: none; }
+[data-theme="artbox"][data-art="paper"] .notes li:has([href="#i-warn"]) .icon { display: block; color: var(--accent); }
+[data-theme="artbox"][data-art="paper"] .notes .glass-button { min-height: 1.5rem; padding: 0 .5rem; font-size: .8125rem; font-weight: 700; text-decoration: underline; }
+[data-theme="artbox"][data-art="paper"] .notes .glass-button::before { content: none; }
+
+/* Before there is a date: what is still needed, on three cards */
+[data-theme="artbox"][data-art="paper"] .lead { font: 400 1.75rem/1.2 var(--font-cut); }
+[data-theme="artbox"][data-art="paper"] .lead.warn { color: var(--on-sky-warn); }
+[data-theme="artbox"][data-art="paper"] .checklist li { position: relative; isolation: isolate; padding: .8rem 1rem .75rem; border: 0; font: 400 1.5rem/1.1 var(--font-cut); color: var(--text); }
+[data-theme="artbox"][data-art="paper"] .checklist li::before { content: ""; position: absolute; z-index: -1; inset: -.75rem -1.375rem -1.5rem -.75rem; border: 0 solid transparent; border-image: var(--p-sheet) 48 90 100 48 fill / 1.5rem 2.8rem 3.1rem 1.5rem stretch; }
+[data-theme="artbox"][data-art="paper"] .checklist b { font: 400 .9375rem/1.3 var(--font); color: var(--text-soft) !important; }
+[data-theme="artbox"][data-art="paper"] .checklist i { width: 1.5rem; height: 1.5rem; border: 0 !important; background: var(--p-lamps) 0 0 / 200% 100% !important; box-shadow: none !important; }
+[data-theme="artbox"][data-art="paper"] .checklist [data-status="ok"] i { background-position: 100% 0 !important; }
+[data-theme="artbox"][data-art="paper"] .checklist [data-status="check"] b { font-weight: 700; color: var(--accent) !important; }
+[data-theme="artbox"][data-art="paper"] .lead .glass-button { min-height: 2.25rem; padding: .2rem .9rem; font: 400 1.125rem/1 var(--font-cut); color: var(--text); }
+
+/* The message: a white sheet taped to a woven mat */
+[data-theme="artbox"][data-art="paper"] .message { position: relative; isolation: isolate; margin: 0; border: 0; min-height: 0; padding: .8rem 1rem .6rem 1.5rem; color: var(--on-message); }
+[data-theme="artbox"][data-art="paper"] .message::before { content: ""; position: absolute; z-index: -1; inset: -2.06rem -1.625rem -2rem -2.3rem; border: 0 solid transparent; border-image: var(--p-message) 136 130 110 130 fill / 4.25rem 4.0625rem 3.4375rem stretch; }
+[data-theme="artbox"][data-art="paper"] .message-head { gap: .5rem; min-height: 1.9rem; }
+[data-theme="artbox"][data-art="paper"] .text-button { min-height: 1.6875rem; padding: 0 .8rem; margin-right: .4rem; font-size: .875rem; color: var(--text); text-decoration: none; }
+[data-theme="artbox"][data-art="paper"] .text-button::before { content: ""; position: absolute; z-index: -1; inset: -.375rem -.6875rem -.8125rem -.375rem; background: var(--p-edit) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paper"] .text-button::after { content: ""; position: absolute; inset: -.6rem -.5rem; }     /* easier to hit */
+[data-theme="artbox"][data-art="paper"] .message-text { margin-top: .4rem; line-height: 1.38; color: var(--on-message); }
+[data-theme="artbox"][data-art="paper"] .message-text b { color: inherit; }
+[data-theme="artbox"][data-art="paper"] .message-text[style*="max-height"] { overflow-y: auto; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
+[data-theme="artbox"][data-art="paper"] .message[data-short]::before { border-image-repeat: stretch repeat; }
+[data-theme="artbox"][data-art="paper"] [data-state="empty"] .message-text, [data-theme="artbox"][data-art="paper"] [data-state="empty"] .message-text b { color: var(--on-message-soft); font-weight: 400; }
+[data-theme="artbox"][data-art="paper"] .stamp { position: absolute; right: 1.6rem; top: 44%; margin: 0; padding: .1rem .7rem; font: 400 1.75rem/1.1 var(--font-cut); letter-spacing: .05em; color: var(--accent); border: .1875rem solid; background: var(--sheet); }
+
+
+/* ---------- Message keys and Copy, standing in the grass ---------- */
+
+[data-theme="artbox"][data-art="paper"] .deck { background: none; }
+[data-theme="artbox"][data-art="paper"] .deck::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(-6 * var(--px)); height: calc(88 * var(--px) * var(--grass, 1)); pointer-events: none; background: var(--p-grass) 0 0 / 100% 100% no-repeat; }
+[data-theme="artbox"][data-art="paper"] .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="artbox"][data-art="paper"] .type-keys { gap: .8125rem; background: none; box-shadow: none; padding: 0; }
+[data-theme="artbox"][data-art="paper"] .type-key span { position: relative; isolation: isolate; height: var(--key-tall, 6.5rem); padding: 0 0 calc(var(--key-tall, 6.5rem) * .44); font-size: 1.5625rem; color: var(--text); box-shadow: none; }
+[data-theme="artbox"][data-art="paper"] .type-key span::before { content: ""; position: absolute; z-index: -1; left: -8.2%; top: -.625rem; width: 129.5%; height: 8rem; background: var(--p-keys) calc(var(--which, 0) * 20%) 0 / 600% 200%; }
+[data-theme="artbox"][data-art="paper"] .type-key:nth-child(6n+1) { rotate: -.8deg; }
+[data-theme="artbox"][data-art="paper"] .type-key:nth-child(6n+2) { --which: 1; rotate: .7deg; }
+[data-theme="artbox"][data-art="paper"] .type-key:nth-child(6n+3) { --which: 2; rotate: -.3deg; }
+[data-theme="artbox"][data-art="paper"] .type-key:nth-child(6n+4) { --which: 3; rotate: 1deg; }
+[data-theme="artbox"][data-art="paper"] .type-key:nth-child(6n+5) { --which: 4; rotate: -1deg; }
+[data-theme="artbox"][data-art="paper"] .type-key:nth-child(6n) { --which: 5; rotate: .5deg; }
+[data-theme="artbox"][data-art="paper"] .type-key:hover input:not(:checked) + span { transform: translateY(-.2rem); }
+/* The chosen one is red and stands taller */
+[data-theme="artbox"][data-art="paper"] .type-key input:checked + span { margin-top: -.6875rem; height: calc(var(--key-tall, 6.5rem) + .6875rem); color: var(--cream); font-size: 1.8125rem; transform: none; }
+[data-theme="artbox"][data-art="paper"] .type-key input:checked + span::before { background-position-y: 100%; height: 8.7rem; }
+
+[data-theme="artbox"][data-art="paper"] .copy { z-index: 1; align-self: start; min-height: 4.875rem; margin: 0; padding: 0 1rem; }
+[data-theme="artbox"][data-art="paper"] .copy::before { content: ""; position: absolute; z-index: -1; inset: -1.5rem -2.25rem -2rem -1.625rem; background: var(--p-copy-off) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paper"] [data-state="ready"] #copy-dates[aria-disabled="false"] { color: var(--cream); }
+[data-theme="artbox"][data-art="paper"] #copy-dates[aria-disabled="false"]::before { background-image: var(--p-copy); }
+[data-theme="artbox"][data-art="paper"] .copy-words { text-align: center; font-size: 2.125rem; line-height: 1.12; white-space: nowrap; }
+[data-theme="artbox"][data-art="paper"] .copy-words small { font: 400 .9375rem/1.2 var(--font); }
+[data-theme="artbox"][data-art="paper"] .source { font-size: .8125rem; color: var(--small-print); }
+
+
+/* ---------- Start-up, calendar and Settings ---------- */
+
+/* The scene stays up while the start-up words show */
+[data-theme="artbox"][data-art="paper"] .booting .screen { visibility: visible; }
+[data-theme="artbox"][data-art="paper"] .booting .screen > * { visibility: hidden; }
+[data-theme="artbox"][data-art="paper"] .boot-sequence { isolation: isolate; inset: 2rem auto auto min(2.4rem, 6vw); width: fit-content; max-width: calc(100% - 3rem); padding: .9rem 2rem 1rem 1.6rem; overflow: visible; color: var(--text); font-size: 1rem; line-height: 1.55; }
+[data-theme="artbox"][data-art="paper"] .skip-hint { color: var(--text-soft); }
+[data-theme="artbox"][data-art="paper"] .boot-title { font: 400 min(5rem, 14vh, 11.8vw)/1.05 var(--font-cut); white-space: nowrap; }
+[data-theme="artbox"][data-art="paper"] .boot-title span:first-child { color: var(--accent); }
+[data-theme="artbox"][data-art="paper"] .boot-title span:last-child { color: var(--title-two); }
+
+[data-theme="artbox"][data-art="paper"] .calendar { overflow: visible; border-radius: 0; color: var(--text); background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="paper"] :is(.calendar, .hatch, .boot-sequence)::before { content: ""; position: absolute; z-index: -1; inset: -.75rem -1.375rem -1.5rem -.75rem; border: 0 solid transparent; border-image: var(--p-sheet) 48 90 100 48 fill / 1.5rem 2.8rem 3.1rem 1.5rem stretch; }
+/* A red strip along its top, like the little calendars that open it */
+[data-theme="artbox"][data-art="paper"] .cal-head { margin: -.75rem -.75rem 0; padding: .35rem .75rem .45rem; color: #fff; background: var(--strip); clip-path: polygon(0 .1rem, 30% 0, 70% .12rem, 100% 0, 99.7% 96%, 60% 100%, 25% 97%, .3% 100%); font-size: 1.5rem; }
+[data-theme="artbox"][data-art="paper"] .cal-head .key { min-height: 2.5rem; }
+[data-theme="artbox"][data-art="paper"] .cal-day { border-radius: 0; font-size: 1rem; }
+[data-theme="artbox"][data-art="paper"] .cal-day:is(.weekend, .holiday) { background: #e2ddcd; background-clip: content-box; padding: .15rem; }
+[data-theme="artbox"][data-art="paper"] .cal-day:hover { background: #fbe19a; box-shadow: none; }
+[data-theme="artbox"][data-art="paper"] .cal-day[aria-pressed="true"] { color: #fff; font-weight: 700; background: var(--marked); clip-path: polygon(4% 6%, 95% 3%, 97% 95%, 3% 97%); }
+[data-theme="artbox"][data-art="paper"] .cal-day[aria-pressed="true"]:focus-visible { clip-path: none; }
+[data-theme="artbox"][data-art="paper"] .cal-bottom { font-size: .875rem; }
+[data-theme="artbox"][data-art="paper"] .cal-bottom .key { font-size: 1.125rem; }
+
+[data-theme="artbox"][data-art="paper"] .hatch { overflow: visible; border-radius: 0; color: var(--text); background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="paper"] .hatch-top { position: relative; margin: -1rem -1.5rem 0; padding: .5rem 1.5rem 1.6rem; color: var(--cream); }
+[data-theme="artbox"][data-art="paper"] .hatch-top::before { content: ""; position: absolute; z-index: -1; inset: 0 .1rem -.6rem 0; background: var(--p-entry) 22% 100% / 74rem auto, linear-gradient(var(--entry) 0 0) 0 0 / 100% calc(100% - 1rem) no-repeat; }
+[data-theme="artbox"][data-art="paper"] .hatch h2 { font-size: 1.75rem; }
+[data-theme="artbox"][data-art="paper"] .hatch h3 { font-size: 1.25rem; }
+[data-theme="artbox"][data-art="paper"] .sorted h4 { font-size: 1.0625rem; }
+[data-theme="artbox"][data-art="paper"] .hatch .key { font-size: 1.1875rem; }
+[data-theme="artbox"][data-art="paper"] .tabs { gap: .6rem; margin-top: .5rem; }
+[data-theme="artbox"][data-art="paper"] .tabs .key { transform: none; }
+[data-theme="artbox"][data-art="paper"] .theme-card { font-size: 1.0625rem; }
+[data-theme="artbox"][data-art="paper"] :is(.themes, .pictures, .presets) { gap: .7rem .8rem; }
+[data-theme="artbox"][data-art="paper"] :is(.theme-card, .pictures, .preset, .swatches) i { border-radius: 0; box-shadow: 0 0 0 1px rgb(31 29 27 / .35); }
+[data-theme="artbox"][data-art="paper"] .nested { border-radius: 0; background: rgb(31 29 27 / .05); box-shadow: none; }
+[data-theme="artbox"][data-art="paper"] .choice { border-color: rgb(31 29 27 / .2); }
+[data-theme="artbox"][data-art="paper"] .hatch-foot { border-top: 1px solid rgb(31 29 27 / .3); }
+[data-theme="artbox"][data-art="paper"] textarea { border-radius: 0; background: #fff; box-shadow: inset 0 0 0 1px rgb(31 29 27 / .6), inset .15rem .2rem .3rem rgb(31 29 27 / .2); }
+[data-theme="artbox"][data-art="paper"] .hint { color: var(--text-soft); }
+
+
+/* ---------- Motion ---------- */
+
+/* All of this stops with motion off (css/theme-artbox.css). Two clouds and the sun never stop, in small steps like
+   a film made of paper cut-outs, which also leaves the computer little to do */
+[data-theme="artbox"][data-art="paper"] .scene :is(.stars, .haze) { animation: paper-cloud 80s steps(96) infinite alternate; }
+[data-theme="artbox"][data-art="paper"] .scene .haze { animation-duration: 110s; animation-direction: alternate-reverse; }
+[data-theme="artbox"][data-art="paper"] .stats div:nth-child(2)::before { animation: paper-sun 9s steps(18) infinite alternate; }
+/* A new date: the letters that changed drop the last bit into place, one after another, and can be read all the while.
+   It takes a third of a second. The truck drives up only when there was no date before */
+[data-theme="artbox"][data-art="paper"] .arrive .letters .new { animation: paper-letter .16s cubic-bezier(.2, .9, .3, 1.2) backwards; animation-delay: calc(var(--i) * 7ms); }
+[data-theme="artbox"][data-art="paper"] .drive .stats div:nth-child(1) { z-index: 1; animation: paper-truck 1.5s cubic-bezier(.2, .7, .3, 1); }
+@keyframes paper-cloud { from { transform: translateX(-34px); } to { transform: translateX(34px); } }
+@keyframes paper-sun { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes paper-letter { from { transform: translate(-.15rem, -.45rem) rotate(4deg) scale(1.06); } }
+@keyframes paper-truck { from { transform: translateX(-34vw); } }
+
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 60rem) {
+    /* The whole picture grows with the window, up to about two thirds larger */
+    [data-theme="artbox"][data-art="paper"] { font-size: calc(clamp(100%, min(1.111vw, 1.975vh), 165%) * var(--text-size)); --slip: 23.4rem; --side: calc(118 * var(--px) + 2.1rem); --band: 6rem; }
+    [data-theme="artbox"][data-art="paper"] .device { width: auto; max-width: none; min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); margin: 0; padding: 0; border-radius: 0; overflow: clip; }
+    [data-theme="artbox"][data-art="paper"] .top { min-height: 3.375rem; padding: 0 2rem; }
+    [data-theme="artbox"][data-art="paper"] .nameplate { flex-direction: row-reverse; align-items: center; gap: 1.1rem; margin-right: auto; }
+    [data-theme="artbox"][data-art="paper"] .maker { margin-top: .5rem; }
+    [data-theme="artbox"][data-art="paper"] .lamps { gap: 1.5rem; margin: 0 4rem 0 0; }
+    [data-theme="artbox"][data-art="paper"] .body { position: relative; display: flex; flex-direction: column; gap: 0; container: desk / inline-size; }
+    [data-theme="artbox"][data-art="paper"] .output { flex: 1; gap: 0; }
+
+    /* What you type runs along the top, so it comes before the answer */
+    [data-theme="artbox"][data-art="paper"] .controls { z-index: 3; display: grid; grid-template-columns: minmax(0, 38.5fr) minmax(0, 32.5fr) minmax(0, 12.6fr); gap: 0 .9rem; align-items: start; padding: 1rem 2rem calc(.2rem + 34 * var(--px)) 2.125rem; margin-bottom: calc(-24 * var(--px)); }
+    [data-theme="artbox"][data-art="paper"] .fields { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1.75fr) minmax(0, 1.02fr) minmax(0, 1.22fr); gap: 0 .875rem; margin-right: .5rem; }
+    [data-theme="artbox"][data-art="paper"] .well input::placeholder { font-size: .9375rem; }
+    [data-theme="artbox"][data-art="paper"] .label-row, [data-theme="artbox"][data-art="paper"] .field > label { height: 1.4rem; margin: 0 .2rem .5rem .1rem; }
+    [data-theme="artbox"][data-art="paper"] .label-row label { margin: 0; }
+    [data-theme="artbox"][data-art="paper"] .day-rest, [data-theme="artbox"][data-art="paper"] .dated .optional { display: none; }
+    [data-theme="artbox"][data-art="paper"] .error { font-size: .8125rem; line-height: 1.2; }
+    [data-theme="artbox"][data-art="paper"] .error .icon { display: none; }
+    [data-theme="artbox"][data-art="paper"] .alaska { grid-area: 1 / 2; display: grid; grid-template-columns: 8.9rem minmax(0, 1fr); gap: 0 .6rem; margin-top: -.55rem; padding: .3rem .7rem .3rem 3.7rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska::after { left: -1.8rem; top: 2.45rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 0; }
+    [data-theme="artbox"][data-art="paper"] .alaska-label { margin-top: .15rem; }
+    [data-theme="artbox"][data-art="paper"] .lever { min-height: 2.125rem; margin-top: .8rem; gap: .4rem; }
+    [data-theme="artbox"][data-art="paper"] .regions { grid-template-columns: 1fr; gap: .5rem; margin: 0; }
+    [data-theme="artbox"][data-art="paper"] .actions { grid-template-columns: 1fr; gap: .8rem; margin: -.5rem 0 0; }
+
+    /* The answer: date, truck and strip on the left, message on the right, and the road across both */
+    [data-theme="artbox"][data-art="paper"] .screen { display: grid; grid-template: minmax(var(--sky-least, 12rem), 1fr) var(--band) auto auto / minmax(0, 1fr) var(--slip) var(--side); }
+    [data-theme="artbox"][data-art="paper"] .hero { grid-area: 1 / 1; margin: .25rem 2.2rem 0 2.4rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { grid-area: 2 / 1; justify-self: end; align-self: end; margin: 0 6.4rem calc(-10 * var(--px)) 0; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { grid-area: 1 / 1; justify-self: end; margin: -.75rem .2rem -3rem 0; }     /* it may hang lower than its row, so it never makes the page taller */
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) { grid-area: 2 / 1; justify-self: start; align-self: end; margin: 0 0 1rem calc(125 * var(--px)); }
+    [data-theme="artbox"][data-art="paper"] .message { grid-area: 1 / 2 / 3 / 3; margin: 1.3rem 0 1.1rem; }
+    [data-theme="artbox"][data-art="paper"] .route { position: relative; grid-area: 3 / 1 / 4 / 4; padding: 0 calc(112 * var(--px)) 0 calc(121 * var(--px)); }
+    [data-theme="artbox"][data-art="paper"] .route-ends { margin-top: .6rem; }
+    [data-theme="artbox"][data-art="paper"] .notes { grid-area: 4 / 1 / 5 / 4; justify-content: center; gap: .55rem 1.2rem; padding: 0 2.5rem; margin-top: .45rem; }
+    /* One note fits between the two tags when there is room. js/art/paper.js measures */
+    [data-theme="artbox"][data-art="paper"] .notes[data-beside] { margin: -1.75rem 0 0; padding: 0; justify-self: start; position: relative; left: var(--beside); }
+    /* Three or more: small enough to share the line */
+    [data-theme="artbox"][data-art="paper"] .notes:has(li:nth-child(3)) { gap: .4rem .7rem; padding: 0 1.6rem; font-size: .8125rem; }
+    [data-theme="artbox"][data-art="paper"] .notes:has(li:nth-child(3)) li { padding: 0 .85rem; gap: .4rem; }
+    /* The pack date's tag and the key find their places in js/art/paper.js. The months are on the pieces */
+    [data-theme="artbox"][data-art="paper"] .route-top { display: none; }
+    [data-theme="artbox"][data-art="paper"] .route[data-pack] .route-top { display: block; position: absolute; height: auto; left: var(--pack-at, 2.4rem); bottom: 0; }
+    [data-theme="artbox"][data-art="paper"] .route[data-key] .route-key { display: flex; }
+    [data-theme="artbox"][data-art="paper"] .route[data-key="beside"] .route-key { position: absolute; left: var(--key-at, 0); bottom: 0; height: 1.6875rem; flex-wrap: nowrap; align-items: center; white-space: nowrap; }
+    [data-theme="artbox"][data-art="paper"] .route[data-key="below"] .route-key { justify-content: center; flex-wrap: nowrap; height: 1.1rem; margin-top: .5rem; white-space: nowrap; }
+    /* The tag and the note stay level with the other tags */
+    [data-theme="artbox"][data-art="paper"] .route[data-key="below"] .route-top { bottom: 1.6rem; }
+    [data-theme="artbox"][data-art="paper"] .route[data-key="below"] ~ .notes[data-beside] { margin: -3.35rem 0 1.6rem; }
+    [data-theme="artbox"][data-art="paper"] .route-top .month { display: none; }
+    [data-theme="artbox"][data-art="paper"] .route-top span { display: block; width: max-content; left: 0 !important; padding: 0 2.6rem 0 .8rem; color: var(--text); font-size: .875rem; }
+    [data-theme="artbox"][data-art="paper"] .route-top span::before { background-image: var(--p-tag-pack); }
+    /* Notes on a line of their own need room from somewhere */
+    [data-theme="artbox"][data-art="paper"] .screen:has(.notes:not([data-beside], [hidden])) { --band: 5.1rem; }
+    /* The hills, the road with a house at each end, and the ground, hung on the row the day strip is in */
+    [data-theme="artbox"][data-art="paper"] .screen::before { content: ""; position: absolute; z-index: -1; grid-area: 3 / 1 / 4 / 4; left: 0; right: 0; top: calc(-167 * var(--px)); height: calc(460 * var(--px) + 60rem); background: var(--p-land) 0 0 / 100% auto no-repeat, linear-gradient(var(--ground) 0 0) 0 calc(450 * var(--px)) / 100% 100% no-repeat; }
+    /* Without a date there is no strip, so its row is held open. The truck waits on the road and the sun is still behind the hills */
+    [data-theme="artbox"][data-art="paper"] [data-state="empty"] .screen { grid-template-rows: minmax(9rem, 1fr) var(--band) calc(64 * var(--px) + 2.3rem) auto; }
+    [data-theme="artbox"][data-art="paper"] [data-state="empty"] .order::before { content: ""; grid-area: 2 / 1; justify-self: end; align-self: end; width: 13.125rem; height: 7.125rem; margin: 0 5.7rem calc(-10 * var(--px) - .875rem) 0; background: var(--p-truck) 0 0 / 100% 100%; }
+    [data-theme="artbox"][data-art="paper"] [data-state="empty"] .order::after { content: ""; z-index: -2; grid-area: 2 / 1; justify-self: end; align-self: end; width: 13rem; height: 13rem; margin: 0 14rem 0 0; background: var(--p-disc) 0 0 / 100% 100%, var(--p-rays) 0 0 / 100% 100%; }
+    [data-theme="artbox"][data-art="paper"] .booting .order::before, [data-theme="artbox"][data-art="paper"] .booting .order::after { visibility: visible; }
+    [data-theme="artbox"][data-art="paper"] .lead { grid-area: 1 / 1; margin: 2.6rem 2.4rem 0; align-self: start; }
+    [data-theme="artbox"][data-art="paper"] .checklist { grid-area: 1 / 1; align-self: start; margin: 7rem 4.5rem 0 2.6rem; gap: 1.4rem; max-width: 42rem; }
+
+    /* Keys and Copy */
+    [data-theme="artbox"][data-art="paper"] .deck { position: relative; bottom: auto; grid-template-columns: minmax(0, 1fr) 31.25rem; gap: 3.6rem; align-items: start; margin: 0; padding: 1.45rem 2.6rem 0 2.5rem; height: calc(1.45rem + var(--key-tall, 6.5rem) + 1rem); }
+    /* Taller than the window: the keys stay in view, on a strip of the same ground */
+    [data-theme="artbox"][data-art="paper"][data-tall="true"] .deck { position: sticky; bottom: 0; background: var(--p-land) 0 100% / auto 64rem, var(--ground); }
+    [data-theme="artbox"][data-art="paper"] .source { position: absolute; right: 2.25rem; bottom: .2rem; margin: 0; padding: 0; gap: 0 1rem; line-height: 1.3; }
+
+    [data-theme="artbox"][data-art="paper"] .hatch { inset: 1.2rem 1.6rem 1.6rem auto; }
+}
+
+
+/* ---------- Window sizes ---------- */
+
+/* These go by the room the page has in letters, so they also cover larger text.
+   First: everything along the top moves a little closer */
+@container desk (max-width: 85.9rem) {
+    [data-theme="artbox"][data-art="paper"] .controls { grid-template-columns: minmax(0, 40fr) minmax(0, 31.5fr) minmax(0, 11.4fr); }
+    [data-theme="artbox"][data-art="paper"] .fields { gap: 0 .7rem; }
+    [data-theme="artbox"][data-art="paper"] .well input { padding-left: .55rem; font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paper"] .well input::placeholder { font-size: .875rem; }
+    [data-theme="artbox"][data-art="paper"] .unit { padding-right: .5rem; font-size: .875rem; }
+    [data-theme="artbox"][data-art="paper"] .pick { width: 2.6rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska { grid-template-columns: 8.6rem minmax(0, 1fr); gap: 0 .4rem; padding-left: 2.75rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska-label { font-size: .9375rem; line-height: 1.5; }
+    [data-theme="artbox"][data-art="paper"] .alaska::after { width: 4.4rem; height: 4.45rem; left: -1.5rem; top: 2.7rem; }
+    [data-theme="artbox"][data-art="paper"] .lever-body { width: 5rem; }
+    [data-theme="artbox"][data-art="paper"] .lever[aria-checked="true"] .lever-bat { transform: translateX(2.6rem); }
+    [data-theme="artbox"][data-art="paper"] .region-key { grid-template-columns: 4.125rem minmax(0, 1fr); padding: .1rem .3rem .1rem 1.7rem; font-size: .78125rem; }
+    [data-theme="artbox"][data-art="paper"] .region-key b { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paper"] .deck { grid-template-columns: minmax(0, 1fr) 27rem; gap: 3rem; }
+}
+/* Then: Alaska has a line of its own */
+@container desk (max-width: 76rem) {
+    [data-theme="artbox"][data-art="paper"] .controls { grid-template-columns: minmax(0, 1fr) 10.5rem; gap: .2rem 1.4rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska { grid-area: 2 / 1 / 3 / -1; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.4rem; align-items: center; margin: .9rem .6rem .9rem .6rem; padding: .1rem .3rem .1rem 2.6rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska::after { top: -.4rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska-row { flex-direction: row; align-items: center; gap: 1rem; }
+    [data-theme="artbox"][data-art="paper"] .lever { margin: 0; }
+    [data-theme="artbox"][data-art="paper"] .regions { grid-template-columns: 1fr 1.32fr; gap: 1rem; }
+    [data-theme="artbox"][data-art="paper"] .region-key { padding: .1rem 1.1rem .1rem 2.2rem; }      /* clear of the dot and the folded corner on a long ticket */
+    [data-theme="artbox"][data-art="paper"] .output { --slip: 20.5rem; }
+    [data-theme="artbox"][data-art="paper"] .hero { margin-right: .5rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { margin-right: 1.4rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { --sun: 13rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dt { font-size: .8125rem; line-height: 1.15; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dd { font-size: 1.25rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) { width: 15rem; }
+    [data-theme="artbox"][data-art="paper"] .checklist { gap: 1rem; margin-right: 1.6rem; }
+    [data-theme="artbox"][data-art="paper"] .deck { grid-template-columns: minmax(0, 1fr) 20rem; gap: 2.6rem; }
+    [data-theme="artbox"][data-art="paper"] .type-keys { gap: .5rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key span { font-size: 1.3125rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key input:checked + span { font-size: 1.5rem; }
+    [data-theme="artbox"][data-art="paper"] .copy-words { font-size: 1.75rem; }
+    /* The tag for a far pack date gets a line of its own */
+    [data-theme="artbox"][data-art="paper"] .route:not(:has(.route-days .pack)):has(.route-top span:not(.month)) { padding-bottom: 2.1rem; }
+}
+/* Last: the message goes under the road, and the keys and Copy get smaller */
+@container desk (max-width: 58rem) {
+    [data-theme="artbox"][data-art="paper"] .fields { grid-template-columns: 1fr 1fr; gap: .6rem 1rem; }
+    [data-theme="artbox"][data-art="paper"] .output { --slip: 0rem; --side: 0rem; }
+    [data-theme="artbox"][data-art="paper"] .regions { grid-template-columns: 1fr; gap: .5rem; }
+    [data-theme="artbox"][data-art="paper"] .screen { grid-template-columns: minmax(0, 1fr) 0 0; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { margin-right: calc(130 * var(--px)); }
+    [data-theme="artbox"][data-art="paper"] .message { grid-area: 5 / 1 / 6 / 4; margin: 2.6rem 4rem 2.4rem 3.4rem; }
+    [data-theme="artbox"][data-art="paper"] .region-key { padding-left: 2.5rem; }
+    [data-theme="artbox"][data-art="paper"] .deck { grid-template-columns: minmax(0, 1fr) 16.5rem; gap: 2.2rem; padding-inline: 1.8rem; }
+    [data-theme="artbox"][data-art="paper"] .type-keys { gap: .3rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key span { font-size: 1.125rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key input:checked + span { font-size: 1.25rem; }
+    [data-theme="artbox"][data-art="paper"] .copy-words { font-size: 1.4375rem; }
+}
+@media (min-width: 60rem) and (max-width: 78rem) { [data-theme="artbox"][data-art="paper"] .maker { display: none; } [data-theme="artbox"][data-art="paper"] .lamps { gap: 1rem; margin-right: 1.5rem; } }
+@media (min-width: 60rem) and (max-width: 74rem) { [data-theme="artbox"][data-art="paper"]:not([data-size="1"]) .lamps { display: none; } }
+@media (min-width: 60rem) { [data-theme="artbox"][data-art="paper"][data-size="1.25"] .maker { display: none; } [data-theme="artbox"][data-art="paper"][data-size="1.25"] .lamps { gap: .8rem; margin-right: 1.5rem; } }
+
+/* Laptop height, about 768 pixels, and every wide window, which has the same room in letters */
+@media (min-width: 60rem) and (max-height: 50.5rem), (min-width: 60rem) and (min-aspect-ratio: 16 / 9) {
+    [data-theme="artbox"][data-art="paper"] .message { margin-top: 1.1rem; margin-bottom: .9rem; padding-top: .65rem; padding-bottom: .4rem; }
+    [data-theme="artbox"][data-art="paper"] .message-text { margin-top: .2rem; line-height: 1.29; }
+    [data-theme="artbox"][data-art="paper"] .stats div { display: block; }
+}
+@media (min-width: 60rem) and (max-height: 47rem) {
+    [data-theme="artbox"][data-art="paper"] { --key-tall: 5.5rem; --band: 5.4rem; --grass: .85; }
+    [data-theme="artbox"][data-art="paper"] .top { min-height: 3rem; }
+    [data-theme="artbox"][data-art="paper"] .controls { padding-top: .75rem; }
+    [data-theme="artbox"][data-art="paper"] .region-key { min-height: 2.45rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { --sun: 13.5rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dt { font-size: .84375rem; line-height: 1.15; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dd { font-size: 1.3125rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) { margin-bottom: .7rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { margin-right: 3.9rem; }        /* clear of the snowman and the street lamp behind it */
+    [data-theme="artbox"][data-art="paper"] .message-text { font-size: .875rem; line-height: 1.27; }
+    [data-theme="artbox"][data-art="paper"] .copy { min-height: 4.1rem; }
+    [data-theme="artbox"][data-art="paper"] .copy::before { inset: -1.2rem -2.1rem -1.6rem -1.5rem; }
+    [data-theme="artbox"][data-art="paper"] .deck { padding-top: 1.25rem; height: calc(1.25rem + var(--key-tall) + .8rem); }
+    [data-theme="artbox"][data-art="paper"] .route-ends { margin-top: .4rem; }
+}
+/* Short windows, such as a laptop with a lot of browser toolbar */
+@media (min-width: 60rem) and (max-height: 42rem) {
+    [data-theme="artbox"][data-art="paper"] { --key-tall: 4.4rem; --band: 5rem; --sky-least: 11.2rem; --grass: .74; --slip: 24.5rem; }
+    [data-theme="artbox"][data-art="paper"] .top { min-height: 2.7rem; }
+    [data-theme="artbox"][data-art="paper"] .settings-button { min-height: 1.9rem; }
+    [data-theme="artbox"][data-art="paper"] .controls { padding-top: .6rem; padding-bottom: calc(32 * var(--px)); }
+    [data-theme="artbox"][data-art="paper"] .label-row, [data-theme="artbox"][data-art="paper"] .field > label { height: 1.3rem; margin-bottom: .35rem; line-height: 1.25; }
+    [data-theme="artbox"][data-art="paper"] .region-key { min-height: 2.25rem; line-height: 1.15; }
+    [data-theme="artbox"][data-art="paper"] .regions { gap: .4rem; }
+    [data-theme="artbox"][data-art="paper"] .lever { margin-top: .55rem; }
+    [data-theme="artbox"][data-art="paper"] #calculate { min-height: 2.6rem; }
+    [data-theme="artbox"][data-art="paper"] #reset { min-height: 2rem; }
+    [data-theme="artbox"][data-art="paper"] .actions { gap: .6rem; }
+    [data-theme="artbox"][data-art="paper"] .screen h2 { font-size: 1.375rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { --sun: 11.5rem; margin-top: -.3rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dt { font-size: .78125rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dd { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paper"] .message { margin-top: .95rem; margin-bottom: .65rem; padding-top: .4rem; padding-bottom: .2rem; }
+    [data-theme="artbox"][data-art="paper"] .message::before { inset: -1.7rem -1.4rem -1.6rem -2rem; border-image-width: 3.4rem 3.35rem 2.8rem; }
+    [data-theme="artbox"][data-art="paper"] .message-text { margin-top: 0; font-size: .84375rem; line-height: 1.2; }
+    [data-theme="artbox"][data-art="paper"] .type-key span { font-size: 1.375rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key input:checked + span { font-size: 1.625rem; }
+    [data-theme="artbox"][data-art="paper"] .copy { min-height: 3.3rem; margin-top: -.2rem; }
+    [data-theme="artbox"][data-art="paper"] .source { font-size: .75rem; bottom: .05rem; }
+    [data-theme="artbox"][data-art="paper"] .copy-words { font-size: 1.75rem; line-height: 1.05; }
+    [data-theme="artbox"][data-art="paper"] .copy-words small { font-size: .8125rem; line-height: 1.1; }
+    [data-theme="artbox"][data-art="paper"] .deck { padding-top: 1.05rem; height: calc(1.05rem + var(--key-tall) + .7rem); }
+    [data-theme="artbox"][data-art="paper"] .screen:has(.notes:not([data-beside], [hidden])) .message { margin-top: .8rem; margin-bottom: .45rem; }
+    [data-theme="artbox"][data-art="paper"] .screen:has(.notes:not([data-beside], [hidden])) .message-text { line-height: 1.16; }
+    [data-theme="artbox"][data-art="paper"] .lead { margin-top: 2.1rem; font-size: 1.5rem; }
+    [data-theme="artbox"][data-art="paper"] .checklist { margin-top: 5.2rem; }
+}
+
+
+/* ---------- Phones and narrow windows: one column, in the same order ---------- */
+
+@media (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="paper"] { --land: calc(100vw / 1440 * 2.5); --key-tall: 3.6rem; }
+    [data-theme="artbox"][data-art="paper"] .device { width: auto; max-width: none; margin: 0; padding: 0; border-radius: 0; overflow: clip; }
+    [data-theme="artbox"][data-art="paper"] .top { min-height: 0; padding: .6rem 1rem .5rem; container: page / inline-size; }
+    [data-theme="artbox"][data-art="paper"] .top::before { bottom: -.75rem; background: var(--p-head) 30% 100% / 90rem auto no-repeat, linear-gradient(var(--head) 0 0) 0 0 / 100% calc(100% - 3rem) no-repeat; }
+    [data-theme="artbox"][data-art="paper"] .nameplate { gap: 0; }
+    [data-theme="artbox"][data-art="paper"] .maker { margin: 0; font-size: .75rem; }
+    [data-theme="artbox"][data-art="paper"] h1 { max-width: 100%; margin: -.35rem 0 -.6rem -.5rem; background-size: 14.9375rem 3.875rem; }
+    [data-theme="artbox"][data-art="paper"] .body { display: flex; flex-direction: column; gap: 0; padding: 0; container: page / inline-size; }
+    /* It starts under the torn edge of the header, so its color shows through the tear */
+    [data-theme="artbox"][data-art="paper"] .controls { z-index: 1; margin-top: -1.2rem; padding: 2.6rem 1rem 3rem; background: var(--p-entry) 20% 100% / 90rem auto no-repeat, linear-gradient(var(--entry) 0 0) 0 0 / 100% calc(100% - 8rem) no-repeat; }
+    [data-theme="artbox"][data-art="paper"] .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem .9rem; }
+    [data-theme="artbox"][data-art="paper"] .well input { padding-left: .55rem; font-size: 1rem; }
+    [data-theme="artbox"][data-art="paper"] .pick { width: 2.6rem; }
+    [data-theme="artbox"][data-art="paper"] .label-row, [data-theme="artbox"][data-art="paper"] .field > label { margin-bottom: .3rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska { margin: 1.35rem .3rem 1.2rem .1rem; padding: .1rem .6rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska::after { content: none; }
+    [data-theme="artbox"][data-art="paper"] .regions { grid-template-columns: 1fr; gap: .8rem; }
+    [data-theme="artbox"][data-art="paper"] .region-key { padding-left: 2.15rem; font-size: .75rem; }
+    [data-theme="artbox"][data-art="paper"] .actions { gap: 1.1rem; margin-right: .4rem; }
+    [data-theme="artbox"][data-art="paper"] #calculate { font-size: 1.5rem; }
+
+    [data-theme="artbox"][data-art="paper"] .output { gap: 0; }
+    [data-theme="artbox"][data-art="paper"] .crt { margin-top: -1.4rem; }
+    [data-theme="artbox"][data-art="paper"] .screen { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: 0; padding: 1.6rem 1rem 1.6rem; }
+    [data-theme="artbox"][data-art="paper"] .screen > *, [data-theme="artbox"][data-art="paper"] .order > * { grid-column: 1 / -1; }
+    [data-theme="artbox"][data-art="paper"] .screen h2 { font-size: 1.375rem; }
+    [data-theme="artbox"][data-art="paper"] .hero { grid-row: 1; margin: 0 .5rem 0 0; }
+    [data-theme="artbox"][data-art="paper"] .hero[data-laid] { min-height: var(--tall, 0); }
+    /* The spread and the sun side by side, then the truck on the road, in front of the house */
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { --sun: 11.5rem; grid-area: 3 / 2; margin: 0 -.6rem -2.6rem 0; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dt { font-size: .75rem; line-height: 1.2; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dd { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) { grid-area: 3 / 1; width: auto; align-self: center; margin: 0 1rem 0 0; padding: .3rem .5rem .4rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { z-index: 1; grid-area: 4 / 1 / 5 / 3; margin: 0 0 0 calc(125 * var(--land)); }     /* in front of the sun, where they meet */
+    /* The road comes round again in lengths, with the days on it in rows, large enough to read */
+    [data-theme="artbox"][data-art="paper"] .route { --lane: 2.9rem; grid-row: 5; margin: calc(26 * var(--land) + .9rem) 0 0; }
+    [data-theme="artbox"][data-art="paper"] .route-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.15rem, 1fr)) !important; grid-auto-flow: row; grid-auto-rows: var(--lane); gap: 0 .1rem; height: auto; margin: 0 -1rem; padding: 0 1rem; background: var(--p-lane) 0 0 / 100% var(--lane); }
+    [data-theme="artbox"][data-art="paper"] .route-days i { flex: none; width: 2.05rem; font-size: .9375rem; transform: translateY(-.1rem) rotate(var(--turn, 0deg)); }
+    [data-theme="artbox"][data-art="paper"] .route-days i:is(.load, .due) { font-size: 1.125rem; }
+    /* Long shipments have smaller pieces and more in a row, so the message isn't pushed too far down */
+    [data-theme="artbox"][data-art="paper"] .route[data-long="true"] { --lane: 2.35rem; }
+    [data-theme="artbox"][data-art="paper"] .route[data-long="true"] .route-days { grid-template-columns: repeat(auto-fit, minmax(1.72rem, 1fr)) !important; }
+    [data-theme="artbox"][data-art="paper"] .route[data-long="true"] .route-days i { width: 1.66rem; font-size: max(12px, .78rem); }
+    [data-theme="artbox"][data-art="paper"] .route[data-long="true"] .route-days i:is(.load, .due) { font-size: .9375rem; }
+    [data-theme="artbox"][data-art="paper"] .route-top { display: none; }
+    [data-theme="artbox"][data-art="paper"] .route-key { display: flex; justify-content: center; margin-top: .7rem; }
+    [data-theme="artbox"][data-art="paper"] .route-ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 0; margin-top: .55rem; }
+    [data-theme="artbox"][data-art="paper"] .route-ends span { position: relative; left: 0 !important; right: auto !important; transform: none !important; margin: 0 !important; font-size: .875rem; }
+    [data-theme="artbox"][data-art="paper"] .route-ends span:first-child { padding: 0 1.5rem 0 .6rem; }
+    [data-theme="artbox"][data-art="paper"] .route-ends span:last-child { padding: 0 .6rem 0 1.3rem; margin-left: auto !important; }
+    [data-theme="artbox"][data-art="paper"] .notes { grid-row: 2; margin: .7rem 0 0; gap: .5rem; }       /* right under the date, so nobody has to scroll to a warning */
+    [data-theme="artbox"][data-art="paper"] .notes li { padding: .35rem 1.1rem .55rem; }
+    [data-theme="artbox"][data-art="paper"] .screen::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; grid-area: 4 / 1 / 5 / -1; margin: 0 -1rem; top: calc(100% - 212 * var(--land)); height: 400rem; width: 100vw; background: var(--p-land) 0 0 / auto calc(460 * var(--land)) no-repeat, linear-gradient(var(--ground) 0 0) 0 calc(450 * var(--land)) / 100% 100% no-repeat; }
+    /* The sky stands on the hills, at a size where its paper is sharp, and scrolls with the page */
+    [data-theme="artbox"][data-art="paper"] .scene { background: var(--sky-top); }
+    [data-theme="artbox"][data-art="paper"] .scene :is(.stars, .haze) { display: none; }
+    [data-theme="artbox"][data-art="paper"] .screen::after { content: ""; position: absolute; z-index: -2; left: 0; width: 100vw; margin: 0 -1rem; grid-area: 4 / 1 / 5 / -1; bottom: calc(112 * var(--land)); height: max(28.3rem, 41.66vw); background: var(--p-sky) 46% 0 / auto 100%; }
+    [data-theme="artbox"][data-art="paper"] .message { grid-row: 7; margin: 3rem .9rem 1.4rem .6rem; }
+    [data-theme="artbox"][data-art="paper"] .stamp { top: auto; right: 1.4rem; bottom: -2.1rem; }
+
+    [data-theme="artbox"][data-art="paper"] .lead { grid-row: 1; margin-top: 2.6rem; font-size: 1.5rem; }
+    [data-theme="artbox"][data-art="paper"] .checklist { grid-row: 2; margin: 1.3rem .6rem 0 .4rem; gap: .9rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-theme="artbox"][data-art="paper"] .checklist li { padding: .5rem .45rem; column-gap: .4rem; font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="paper"] .checklist b { font-size: .8125rem; }
+    [data-theme="artbox"][data-art="paper"] .checklist i { width: 1.25rem; height: 1.25rem; }
+    [data-theme="artbox"][data-art="paper"] [data-state="empty"] .order::before { content: ""; grid-area: 4 / 1 / 5 / 3; width: 13.125rem; height: 7.125rem; margin: 3.4rem 0 -.875rem calc(125 * var(--land)); background: var(--p-truck) 0 0 / 100% 100%; }
+    [data-theme="artbox"][data-art="paper"] [data-state="empty"] .message { margin-top: calc(26 * var(--land) + 4rem); }
+
+    /* The keys stand behind Copy. `contain` keeps the grass on the deck in short windows too, where it scrolls with the page */
+    [data-theme="artbox"][data-art="paper"] .deck { contain: layout; gap: 0; margin: 0; padding: .5rem 1rem calc(.85rem + env(safe-area-inset-bottom)); box-shadow: none; background: var(--lawn); }
+    [data-theme="artbox"][data-art="paper"] .deck::after { z-index: -1; top: -1.35rem; bottom: auto; height: 2.9rem; background-size: auto 100%; background-repeat: repeat-x; }
+    [data-theme="artbox"][data-art="paper"] .type-keys { gap: .4rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key span { min-width: 0; padding: 0 0 .7rem; font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key input:checked + span { font-size: 1.3125rem; margin-top: -.4rem; height: calc(var(--key-tall) + .4rem); }
+    [data-theme="artbox"][data-art="paper"] .type-key span::before { height: 5.4rem; background-size: 600% 16rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key input:checked + span::before { height: 5.7rem; background-size: 600% 17.4rem; background-position-y: -8.8rem; }
+    [data-theme="artbox"][data-art="paper"] .copy { min-height: 3.4rem; width: auto; margin: 0 .15rem 0 .3rem; }
+    [data-theme="artbox"][data-art="paper"] .copy::before { inset: -.95rem -1.3rem -1.35rem -1rem; }
+    [data-theme="artbox"][data-art="paper"] .copy-words { font-size: 1.625rem; }
+    [data-theme="artbox"][data-art="paper"] .copy-words small { font-size: .8125rem; line-height: 1.1; }
+}
+@media (min-width: 37rem) and (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="paper"] { --land: calc(100vw / 1440 * 1.7); }
+    [data-theme="artbox"][data-art="paper"] .regions { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    [data-theme="artbox"][data-art="paper"] .region-key { font-size: .8125rem; }
+    [data-theme="artbox"][data-art="paper"] .screen { padding-inline: 1.5rem; }
+    [data-theme="artbox"][data-art="paper"] .route-days, [data-theme="artbox"][data-art="paper"] .screen::before, [data-theme="artbox"][data-art="paper"] .screen::after { margin-inline: -1.5rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { --sun: 13.5rem; grid-area: 1 / 2; align-self: start; margin: -.9rem -.6rem 0 0; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) { grid-area: 4 / 1; width: min(21rem, 46vw); align-self: end; margin: 0 0 1.6rem calc(120 * var(--land)); }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { grid-area: 4 / 1 / 5 / 3; justify-self: end; margin: 4rem 1rem 0 0; }
+    [data-theme="artbox"][data-art="paper"] .route-days { grid-template-columns: repeat(auto-fit, minmax(2.7rem, 1fr)) !important; --lane: 3.5rem; }
+    [data-theme="artbox"][data-art="paper"] .route-days i { width: 2.5rem; font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paper"] .message { margin-inline: 1.6rem; }
+    /* Wide papers have wide rims in their pictures, so what is pressed lines up with what is above it */
+    [data-theme="artbox"][data-art="paper"] .actions { grid-template-columns: minmax(0, 1fr) 9rem; gap: 1.8rem; margin-inline: 0 .2rem; }
+    [data-theme="artbox"][data-art="paper"] #calculate::before { inset-inline: -5.4% -10.9%; }
+    [data-theme="artbox"][data-art="paper"] .deck { padding-inline: 1.5rem; }
+    [data-theme="artbox"][data-art="paper"] .copy { margin-inline: 0; }
+    [data-theme="artbox"][data-art="paper"] .copy::before { inset-inline: -3.4% -5.6%; }
+}
+@media (min-width: 22rem) and (max-width: 26rem) {
+    /* One row of themes, so more of this theme's options show */
+    [data-theme="artbox"][data-art="paper"]:not([data-size="1.25"]) .themes { grid-template-columns: repeat(4, 1fr); }
+    [data-theme="artbox"][data-art="paper"] .theme-card { padding-inline: .2rem; font-size: 1rem; }
+}
+/* The narrowest phones, and any phone with larger text */
+@container page (max-width: 23.5rem) {
+    [data-theme="artbox"][data-art="paper"] .dated .optional { display: none; }
+    [data-theme="artbox"][data-art="paper"] :is(.field label, .day) { font-size: .9375rem; }
+    [data-theme="artbox"][data-art="paper"] .well input::placeholder { font-size: .8125rem; }
+    [data-theme="artbox"][data-art="paper"] h1 { width: 12.4rem; height: 3.22rem; margin: -.1rem 0 -.4rem -.4rem; background-size: 100% 100%; font-size: 1.7rem; }
+    [data-theme="artbox"][data-art="paper"] .settings-button { min-width: 5.6rem; padding: .1rem .6rem; }
+    [data-theme="artbox"][data-art="paper"] .alaska-label { font-size: .875rem; }
+    [data-theme="artbox"][data-art="paper"] .lever { gap: .25rem; font-size: .875rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { --sun: 10.2rem; margin: -.1rem -.8rem -.9rem 0; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dt { line-height: 1.1; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) dd { font-size: 1rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) { margin-right: .4rem; padding: .3rem .2rem .4rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) dd { font-size: .875rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { margin-left: calc(90 * var(--land)); }
+    [data-theme="artbox"][data-art="paper"] .screen h2 { font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="paper"] .message { margin: 2.8rem .5rem 1.2rem .2rem; padding: 1.15rem .75rem .5rem 1.5rem; }      /* its heading starts clear of the tape */
+    [data-theme="artbox"][data-art="paper"] .message::before { inset: -2rem -1.2rem -1.8rem -1.5rem; }
+    [data-theme="artbox"][data-art="paper"] .checklist { gap: .6rem; margin-right: .2rem; }
+    [data-theme="artbox"][data-art="paper"] .checklist li { padding: .5rem .3rem; column-gap: .25rem; font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paper"] .checklist i { width: 1rem; height: 1rem; }
+    [data-theme="artbox"][data-art="paper"] .type-keys { gap: .3rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key span { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key input:checked + span { font-size: 1.125rem; }
+}
+@container page (max-width: 21.5rem) {
+    [data-theme="artbox"][data-art="paper"] .fields { gap: .7rem; }
+    [data-theme="artbox"][data-art="paper"] :is(.field label, .day) { font-size: .875rem; }
+    [data-theme="artbox"][data-art="paper"] .well input { padding-left: .4rem; }
+    [data-theme="artbox"][data-art="paper"] .pick { width: 2.1rem; }
+}
+/* One column of boxes too */
+@container page (max-width: 19.75rem) {
+    [data-theme="artbox"][data-art="paper"] h1 { width: 9.3rem; height: 2.42rem; margin: 0; font-size: 1.25rem; }
+    [data-theme="artbox"][data-art="paper"] .settings-button { min-width: 0; font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paper"] :is(.field label, .day) { font-size: 1rem; }
+    [data-theme="artbox"][data-art="paper"] .fields { grid-template-columns: 1fr; }
+    [data-theme="artbox"][data-art="paper"] .alaska-row { flex-wrap: wrap; }
+    [data-theme="artbox"][data-art="paper"] .region-key { grid-template-columns: 1fr; min-height: 3.6rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) { grid-area: 3 / 1 / 4 / 3; justify-self: start; align-self: start; margin-top: .6rem; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { grid-area: 3 / 1 / 4 / 3; justify-self: end; margin: 3.6rem -.8rem -2.6rem 0; }
+    [data-theme="artbox"][data-art="paper"] .stats div:nth-child(1) { margin-left: 0; }
+    [data-theme="artbox"][data-art="paper"] .checklist { grid-template-columns: 1fr; }
+    [data-theme="artbox"][data-art="paper"] .type-key span { font-size: 1rem; }
+    [data-theme="artbox"][data-art="paper"] .type-key input:checked + span { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="paper"] .copy-words { font-size: 1.375rem; }
+    [data-theme="artbox"][data-art="paper"] .notes .glass-button { padding: 0; }
+}

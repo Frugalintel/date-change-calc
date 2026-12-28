@@ -65,8 +65,16 @@
         },
         choice(o) {
             const [box, row] = titled(o.name);
-            row.className = o.paint ? 'finishes' : o.picture ? 'pictures' : 'segments';
+            row.className = o.paint ? 'finishes' : o.picture ? 'pictures' : o.swatch ? 'segments swatches' : 'segments';
+            // The headings inside say enough, and leave room to see what comes after without scrolling
+            if (o.heading) { row.classList.add('sorted'); box.firstChild.className = 'vh'; }
+            let heading, column = row;
             o.list.forEach(([value, name], i) => {
+                if (o.heading && o.heading(value) !== heading) {
+                    column = make('div');
+                    column.append(make('h4', '', heading = o.heading(value)));
+                    row.append(column);
+                }
                 const button = makeButton('choice-key', name);
                 if (o.paint) {
                     const paint = make('i');
@@ -78,9 +86,14 @@
                     picture.style.backgroundImage = `url("${o.picture(value)}")`;
                     button.prepend(picture);
                 }
+                if (o.swatch) {
+                    const strip = make('i');
+                    strip.style.backgroundImage = `linear-gradient(90deg, ${o.swatch(value)})`;
+                    button.prepend(strip);
+                }
                 button.addEventListener('click', () => choose({ [o.key]: value }));
                 redraw.push(now => press(button, now[o.key] === value));
-                row.append(button);
+                column.append(button);
             });
             if (o.hint) box.append(make('p', 'hint', o.hint));
             return box;
@@ -108,7 +121,11 @@
         redraw = [];
         const { name, options } = Look.theme();
         $('theme-options-title').textContent = `${name} options`;
-        $('theme-options').replaceChildren(...options.map(o => BUILD[o.type](o)));
+        $('theme-options').replaceChildren(...options.map(o => {
+            const box = BUILD[o.type](o);
+            if (o.when) redraw.push(now => { box.hidden = !o.when(now); });
+            return box;
+        }));
     }
 
 
@@ -133,8 +150,18 @@
         $('reduced-hint').hidden = !Look.reduced();
         $('still-hint').textContent = Look.theme().still || '';
         $('still-hint').hidden = Look.moving() || !Look.theme().still;
+        drawStatus();
         $('saved-note').textContent = Look.canSave ? 'Saved on this device' : 'This browser is blocking saved settings';
     }
+    // Only a style that takes a while to load gets a line about it, so the panel doesn't jump
+    const STATUS = { loading: 'Loading this style.', failed: 'This style did not load, so the page is plain. Check your connection, then pick the style again.' };
+    let slow;
+    function drawStatus() {
+        clearTimeout(slow);
+        const status = Art.status(), show = () => { $('style-status').hidden = !status; $('style-status').textContent = STATUS[status] || ''; };
+        if (status === 'loading' && $('style-status').hidden) slow = setTimeout(show, 600); else show();
+    }
+    document.addEventListener('look', () => { if (dialog.open) drawStatus(); });
 
 
     /* ---------- Message wording ---------- */

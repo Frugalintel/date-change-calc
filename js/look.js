@@ -119,24 +119,30 @@ const Look = (() => {
     function apply() {
         const active = theme(), values = now[active.id], start = DEFAULTS[active.id];
         const set = (name, value) => root.style.setProperty(name, value);
+        // Text size and motion belong to every theme
+        const shared = () => {
+            root.dataset.size = now.size;
+            root.dataset.motion = now.motion ? 'on' : 'off';
+            set('--text-size', now.size);
+        };
+        const done = () => { Art.show(root.dataset.art); document.dispatchEvent(new Event('look')); };
+        // Still loading: the page keeps the theme it has, and this runs again when the files are here
+        if (active.ready && !active.ready(values, apply)) { shared(); return done(); }
         // Take off everything the last theme put on
         root.removeAttribute('style');
         THEMES.forEach(t => optionsOf(t).forEach(o => { if (o.data) delete root.dataset[o.data]; }));
-        delete root.dataset.redScreen;
-        delete root.dataset.grid;
-        delete root.dataset.hour;
+        ['redScreen', 'grid', 'hour', 'art', 'color'].forEach(name => { delete root.dataset[name]; });
 
         root.dataset.theme = active.id;
-        root.dataset.size = now.size;
-        root.dataset.motion = now.motion ? 'on' : 'off';
-        set('--text-size', now.size);
+        shared();
         optionsOf(active).forEach(o => {
             if (o.css) set(o.css, `${values[o.key] / (o.scale || 1)}${o.unit || ''}`);
-            else if (values[o.key] !== start[o.key]) root.dataset[o.data] = o.type === 'switch' ? 'off' : values[o.key];
+            else if (o.data && values[o.key] !== start[o.key]) root.dataset[o.data] = o.type === 'switch' ? 'off' : values[o.key];
         });
         active.finish?.(values, set, { readable, calm, root });
         const bar = document.querySelector('meta[name="theme-color"]');
-        if (bar) bar.content = active.browserColor;
+        if (bar) bar.content = typeof active.browserColor === 'function' ? active.browserColor(values) : active.browserColor;
+        done();
     }
     apply();
     // Themes that follow the time of day catch up every few minutes, and when the tab is opened again
@@ -164,6 +170,7 @@ const Look = (() => {
     function changed(id, values) {
         Object.assign(id ? now[id] : now, values);
         Object.keys(values).forEach(key => touched.push([id, key]));
+        Art.retry();
         apply();
         clearTimeout(timer);
         timer = setTimeout(() => { timer = null; save(); }, 150);
@@ -171,6 +178,7 @@ const Look = (() => {
 
     return {
         now, theme, store, canSave, defaultPaint, SIZES,
+        apply,
         options: () => now[now.theme],                                  // the active theme's values
         change: values => changed(null, values),                        // theme, size, motion, boot
         changeOptions: values => changed(now.theme, values),

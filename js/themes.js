@@ -13,18 +13,53 @@
                which has to be under :root in the stylesheet
      choice    pick one. The first is the default; the others put data-<data>="value" on the page.
                With `picture`, a function that names an image for each value, it shows small pictures.
+               With `heading`, a function that names a heading for each value, the buttons stand in a
+               column under each heading, small picture first. With `swatch`, each button shows a strip of colors.
                `hint` is a line of help under the buttons
      switch    on or off. On is the default; off puts data-<data>="off" on the page
      group     options tucked under a heading that opens and closes
+   Any option can have `when(now)`, and then it only shows while that is true.
 
    Optional: finish(now, set, tools) works out extra CSS variables from the chosen values,
    `still` is the note Settings shows when motion is off and some options have nothing to move,
-   and `clock: true` runs finish again every few minutes, for a theme that follows the time of day. */
+   `clock: true` runs finish again every few minutes, for a theme that follows the time of day,
+   `ready(now, again)` holds the new look back until its files are here (see art.js),
+   and `inView` names what has to be in sight after Calculate, next to the date and its notes. */
+// Raise it here, in index.html and in css/art/*.css together (see README.md)
+const VERSION = '2.3.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 
 // The Intake theme's time of day, from the visitor's own clock
 const timeOfDay = (hour = new Date().getHours()) => hour < 5 ? 'night' : hour < 10 ? 'morning' : hour < 16 ? 'midday' : hour < 20 ? 'evening' : 'night';
+
+/* The styles of the Art Box theme. Each has files of its own, which load only when it is chosen:
+     css/art/<id>.css        its look
+     js/art/<id>.js          only with script: true. Draws what CSS can't, such as cut out letters
+     images/art/<id>/        its pictures, with small.webp for the button in Settings
+   How to add one is at the top of css/theme-artbox.css. */
+const ART_STYLES = [
+    {
+        id: 'paper',
+        name: 'Cut paper',
+        heading: "Kids' art",
+        // The first is the default. `bar` is the color phones give the browser's own bar. The buttons show images/art/paper/day/small.webp
+        // and so on. A color with a `swatch`, such as '#fff 0 40%, #248 40%', shows that strip of colors instead, and then all four need one
+        colors: [
+            { id: 'day', name: 'Day', bar: '#2a2829' },
+            { id: 'sunset', name: 'Sunset', bar: '#2f2034' },
+            { id: 'night', name: 'Night', bar: '#171a2c' },
+            { id: 'snow', name: 'Snow', bar: '#22344a' }
+        ],
+        script: true,
+        // Waited for before the page changes to this style, so nothing pops in late. The first is fetched first. If one of these
+        // pictures can't be had, the page is plain, so list what the page can't do without and leave out what is seldom seen
+        fonts: ['400 1em "Londrina Solid"', '400 1em "Andika"', '700 1em "Andika"'],
+        pictures: color => ['letters-big', 'letters-small', 'sky', 'land', 'head', 'entry', 'message', 'grass', 'keys', 'copy'].map(name => `${color}/${name}`)
+    }
+];
+const artStyle = id => ART_STYLES.find(style => style.id === id);
+const artColor = (style, id) => artStyle(style).colors.find(color => color.id === id);
 
 const THEMES = [
     {
@@ -132,7 +167,30 @@ const THEMES = [
         finish(now, set, { root }) {
             const hour = now.time === 'auto' ? timeOfDay() : now.time;
             root.dataset.hour = hour;
-            set('--view', `url("${new URL(`images/intake/${now.room}-${hour}.webp?v=2.2.0`, document.baseURI)}")`);
+            set('--view', `url("${new URL(`images/intake/${now.room}-${hour}.webp?v=${VERSION}`, document.baseURI)}")`);
+        }
+    },
+    {
+        id: 'artbox',               // theme-artbox.css, and one stylesheet per style in css/art
+        name: 'Art Box',
+        browserColor: now => artColor(now.style, now[now.style]).bar,
+        still: 'Motion is off, so nothing in the picture moves.',
+        ask: 'Enter the pickup date, weight and distance.',
+        typing: 'Finish typing to get the date.',
+        inView: '#stats > div',     // on a phone, Calculate scrolls until these are clear of the Copy bar too
+        options: [
+            { type: 'choice', key: 'style', name: 'Style', picture: id => `images/art/${id}/small.webp?v=${VERSION}`, heading: id => artStyle(id).heading, list: ART_STYLES.map(({ id, name }) => [id, name]) },
+            // One set of colors per style. Each style remembers its own, and only the chosen style's set shows
+            ...ART_STYLES.map(style => ({
+                type: 'choice', key: style.id, name: 'Color', when: now => now.style === style.id,
+                ...(style.colors[0].swatch ? { swatch: id => artColor(style.id, id).swatch } : { picture: id => `images/art/${style.id}/${id}/small.webp?v=${VERSION}` }),
+                list: style.colors.map(({ id, name }) => [id, name])
+            }))
+        ],
+        ready: (now, again) => Art.ready(now.style, now[now.style], again),
+        finish(now, set, { root }) {
+            // Without its stylesheet, a style is left off and the page is plain but complete
+            if (Art.usable(now.style, now[now.style])) { root.dataset.art = now.style; root.dataset.color = now[now.style]; }
         }
     }
 ];

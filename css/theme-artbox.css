@@ -1,0 +1,153 @@
+/* ==========================================================================
+   ART BOX
+   Eight styles share this file. It holds what all of them need and nothing else:
+     1. a plain, finished page on cream paper. Print and high contrast always use it,
+        and so does the screen when a style's own files can't be loaded
+     2. what has to work the same in every style: focus, motion off, nothing extra on paper
+   Each style paints over it from css/art/<id>.css, and can lay the page out in its own way.
+
+   TO ADD A STYLE, here called "chalk"
+     1. js/themes.js: add an entry to ART_STYLES (id, name, heading, four colors, fonts, pictures).
+        The first color is the default. Settings builds its buttons from this, and each
+        visitor's color is remembered for each style. Styles show in the order they are listed,
+        so keep the ones with the same heading together.
+     2. images/art/chalk/: the pictures, in a folder for each color, and small.webp for its button in Settings.
+        That one is 200 x 120 and shown 54 pixels wide: one bold thing in the middle, no words.
+        Each color's folder has a small.webp too (168 x 160), for the button of that color. Low windows
+        show only its middle half. One color should load no more than about 900 KB, all of it together.
+     3. css/art/chalk.css: start every rule with [data-theme="artbox"][data-art="chalk"].
+        Rules for one color start with [data-art="chalk"][data-color="dusk"]. Paths go up two folders,
+        and pictures end in ?v= and the VERSION in js/themes.js: url("../../images/art/chalk/dusk/sky.webp?v=2.3.0").
+        Names are shared by the whole page, and this stylesheet stays attached after the style comes off:
+        start the name of every @keyframes with "chalk-", and give no font a name that another style uses for another file.
+        Put a plain color under every picture that has words on it, so they can be read when it is late or missing.
+        Don't write print or high contrast rules: this stylesheet isn't used for either.
+     4. js/art/chalk.js, only if CSS can't do it all, with script: true in its entry.
+        js/art.js explains what a script can do. The page has to read well without it.
+        Letters drawn as pictures: keep the real date in sight until art.pictures says they are here.
+        Pressing Enter again must not make the date go away and come back. Animate only what changed, in a third of a second.
+     Nothing in index.html, look.js, settings.js or app.js needs to change.
+
+   What the page tells a stylesheet
+     html   data-art, data-color, data-size (1, 1.12, 1.25), data-motion (on, off)
+     body   data-state (empty, ready), data-alaska (on, off), data-copied (true, false), .booting
+     day strip cells: before travel port moved, plus off spread pack load due
+
+   What to check: 1366x633, 1366x768, 1280x720, 1440x900, 1536x864, 1920x1080 and 2560x1440 with no
+   page scroll, phones from 320 wide, text at Largest, long dates (Wednesday, September 30), 60 day
+   shipments, five notes at once, and every text against the real picture behind it.
+   ========================================================================== */
+[data-theme="artbox"] {
+    --sheet: #fbf5e4;           /* cream paper */
+    --text: #1f1d1b;
+    --text-soft: #4b463e;
+    --accent: #a32c1b;
+    --focus: var(--text);       /* the ring around what has the keyboard */
+    --focus-gap: #fff;          /* and the lighter line inside and outside it */
+
+    --font: Verdana, "Segoe UI", system-ui, sans-serif;
+    --size-field: 1.125rem;
+    --size-date: 6rem;
+
+    /* The names the shared layout uses */
+    --case: var(--sheet); --case-light: #fffdf6; --case-dark: #cdbf9d; --metal: #b9b09a;
+    --case-text: var(--text); --case-text-soft: var(--text-soft);
+    --key: #f2dfab; --key-light: #f7e9c4; --key-text: var(--text);
+    --warning: #8c1f10; --warning-back: #fff;
+    --lit: var(--text); --dim: var(--text-soft); --soft: var(--text); --ink: #fff;
+    --line: rgb(31 29 27 / .4); --mid: #f2dfab; --shade: #ddd5c0; --hatch: rgb(31 29 27 / .28); --tint: rgb(31 29 27 / .07);
+    --glass: #fff; --glass-lit: #fff;
+    --halo: transparent; --glow: 0; --text-glow: none; --groove: none; --grain: none;
+    --key-face: var(--key);
+    --key-rim: inset 0 0 0 1px rgb(31 29 27 / .55);
+    background: var(--sheet);
+}
+[data-theme="artbox"] body { background: var(--sheet); }
+[data-theme="artbox"] :is(.wear, .screw, .tube, .grille, .scanlines, .beam, .flicker) { display: none; }
+[data-theme="artbox"] .device { background: none; box-shadow: none; }
+[data-theme="artbox"] .deck { background: var(--sheet); }
+[data-theme="artbox"] .crt { border: 1px solid var(--line); background: var(--glass); }
+[data-theme="artbox"] .maker { color: var(--text-soft); background: none; box-shadow: none; }
+[data-theme="artbox"] .lamp i { background: none; box-shadow: inset 0 0 0 2px var(--text-soft); }
+[data-theme="artbox"] .lamp[data-on="true"] i { background: var(--text); box-shadow: none; }
+[data-theme="artbox"] .well { background: var(--glass); box-shadow: inset 0 0 0 1px var(--text); }
+[data-theme="artbox"] .field.bad .well { box-shadow: inset 0 0 0 3px var(--warning); }
+[data-theme="artbox"] .error { box-shadow: none; }
+[data-theme="artbox"] textarea { background: var(--glass); box-shadow: inset 0 0 0 1px var(--text); }
+[data-theme="artbox"] :is(.type-keys, .tabs) { padding: 0; background: none; }
+[data-theme="artbox"] :is(.type-key span, .tabs .key) { box-shadow: var(--key-rim); }
+/* Chosen, or the next thing to press */
+[data-theme="artbox"] :is(.type-key input:checked + span, .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .key[aria-selected="true"], .flip[aria-checked="true"], .lever[aria-checked="true"] .lever-on),
+[data-theme="artbox"] [data-alaska="on"] .region input:checked + .region-key,
+[data-theme="artbox"] [data-state="empty"] #calculate,
+[data-theme="artbox"] [data-state="ready"] #copy-dates { color: var(--ink); background: var(--accent); box-shadow: none; }
+[data-theme="artbox"] :is(.key, .choice-key, .flip, .chip, .preset, .type-key:hover input:not(:checked) + span):hover:not([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], :disabled) { background: #fff; }
+[data-theme="artbox"] [data-state="empty"] #calculate:hover, [data-theme="artbox"] [data-state="ready"] #copy-dates:hover { background: #7f1f12; }
+[data-theme="artbox"] [data-alaska="off"] .region input + .region-key { color: var(--text-soft); background: none; box-shadow: var(--key-rim); }
+[data-theme="artbox"] .lever-body { background: #fff; box-shadow: inset 0 0 0 1px var(--text); }
+[data-theme="artbox"] .lever-nut { display: none; }
+[data-theme="artbox"] .lever-bat { background: var(--text); box-shadow: none; }
+[data-theme="artbox"] .rdd { color: var(--accent); font-weight: 700; }
+[data-theme="artbox"] .route-days i { color: var(--text); }
+[data-theme="artbox"] .route-days i.load { color: #fff; background: var(--text); border-color: var(--text); }
+[data-theme="artbox"] .route-days i.due { color: #fff; background: var(--accent); border-color: var(--accent); }
+[data-theme="artbox"] .message-text b { font-weight: 700; background: none; }
+[data-theme="artbox"] .stamp { color: var(--accent); }
+[data-theme="artbox"] .boot-title { font-size: min(4rem, 8cqw); font-weight: 700; }
+[data-theme="artbox"] .calendar { background: var(--sheet); box-shadow: 0 0 0 1px var(--text), 0 .5rem 1.5rem rgb(0 0 0 / .4); }
+[data-theme="artbox"] .hatch { border-radius: 0; background: var(--sheet); box-shadow: 0 0 0 1px var(--text), 0 .5rem 1.5rem rgb(0 0 0 / .4); }
+[data-theme="artbox"] input[type="range"]::-webkit-slider-runnable-track { background: var(--text); box-shadow: none; }
+[data-theme="artbox"] input[type="range"]::-moz-range-track { background: var(--text); box-shadow: none; }
+@media (max-width: 59.99rem) { [data-theme="artbox"] .deck { box-shadow: 0 -1px 0 var(--line); } }
+
+
+/* ---------- The same in every style ---------- */
+
+/* Settings: with eight styles in the list, the four colors under them still have to be in sight on a small laptop and on a phone */
+@media (max-height: 52rem) { [data-theme="artbox"] .pictures:not(.sorted) i { height: 3.75rem; } }
+@media (min-width: 60rem) and (max-height: 42rem) {
+    [data-theme="artbox"] .nested > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* the chosen card above says it */
+    [data-theme="artbox"] .nested { padding-top: .4rem; }
+    [data-theme="artbox"] .sorted .choice-key { min-height: 2rem; }
+    [data-theme="artbox"] .pictures:not(.sorted) i { height: 2.6rem; }
+}
+@media (max-width: 59.99rem) {
+    [data-theme="artbox"] .hatch { height: 82vh; height: 82dvh; }
+    [data-theme="artbox"] .pictures:not(.sorted) i { height: 2.75rem; }
+    [data-theme="artbox"] .theme-card i { height: 1.9rem; }
+}
+@media (max-width: 59.99rem) and (max-height: 30rem) { [data-theme="artbox"] .hatch { height: 100vh; height: 100dvh; } }
+
+/* What a style's script draws. js/art.js adds and removes it */
+.art-bit { display: block; pointer-events: none; }
+
+/* A dark ring with a light line on both sides shows on any paper, paint or glass */
+[data-theme="artbox"] :is(:focus-visible, .well:focus-within, .region input:focus-visible + .region-key, .type-key input:focus-visible + span) { outline: 3px solid var(--focus) !important; outline-offset: 2px; box-shadow: 0 0 0 2px var(--focus-gap), 0 0 0 7px var(--focus-gap); }
+[data-theme="artbox"] .fields .well input:focus-visible:focus { outline: none !important; box-shadow: none; }     /* the box around it has the ring */
+[data-theme="artbox"] .pick:focus-visible { outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--focus-gap); }
+[data-theme="artbox"] .calendar .cal-day:focus-visible { outline-width: 2px !important; outline-offset: 0; box-shadow: 0 0 0 4px var(--focus-gap); }
+[data-theme="artbox"] .panel :focus-visible { outline-offset: 0; box-shadow: 0 0 0 5px var(--focus-gap); }
+
+/* The other themes' small movements are not used here. A style brings its own */
+[data-theme="artbox"][data-motion] #lamp-power i::after { content: none; }
+[data-theme="artbox"][data-motion="on"] .reveal :is(.rdd, .route-days) { animation: none; }
+/* Motion off, here or on the visitor's computer, stops everything a style moves */
+[data-theme="artbox"][data-motion="off"] *, [data-theme="artbox"][data-motion="off"] ::before, [data-theme="artbox"][data-motion="off"] ::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { [data-theme="artbox"] *, [data-theme="artbox"] ::before, [data-theme="artbox"] ::after { animation: none !important; transition: none !important; } }
+
+
+@media print {
+    .art-bit { display: none !important; }
+    [data-theme="artbox"], [data-theme="artbox"] body { background: none; }
+    [data-theme="artbox"] :is(.lamps, .settings-button, .pick, .actions, .text-button, .glass-button) { display: none; }
+    [data-theme="artbox"] :is(.route-days, .route-key i, .type-key span, .region-key, .lever, .key) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (forced-colors: active) {
+    .art-bit { display: none !important; }
+    [data-theme="artbox"] :is(.type-key input:focus-visible + span, .region input:focus-visible + .region-key, :focus-visible, .well:focus-within) { outline-color: CanvasText !important; }
+    [data-theme="artbox"] .lamp i { background: Canvas; border: 1.5px solid CanvasText; }
+    [data-theme="artbox"] .lamp[data-on="true"] i { background: CanvasText; }
+    [data-theme="artbox"] :is(.route-days, .route-key i) { forced-color-adjust: none; background-color: #fff; color: #000; }
+    [data-theme="artbox"] .route-days { border: 1px solid CanvasText; }
+    [data-theme="artbox"][data-theme][data-theme] :is(.type-key input:checked + span, .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .key[aria-selected="true"], .flip[aria-checked="true"], [data-alaska="on"] .region input:checked + .region-key) { background: Highlight; color: HighlightText; }
+}
