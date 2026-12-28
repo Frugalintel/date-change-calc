@@ -1,103 +1,66 @@
-# Transit Guide Calculator
+# RDD Calculator
 
-A sleek, terminal-themed web application for calculating transit times and Required Delivery Dates (RDD) for shipments. Built with HTML, CSS, and JavaScript, featuring a Fallout terminal-inspired boot sequence.
+Works out the Required Delivery Date (RDD) for a DP3 domestic (Code D) household goods shipment and copies a ready-made message. It is plain HTML, CSS and JavaScript: no login, no framework, nothing to install.
 
-## Features
+**Use it here:** [https://frugalintel.github.io/date-change-calc/](https://frugalintel.github.io/date-change-calc/)
 
-- Calculate Required Delivery Dates (RDD) based on pickup date, weight, and distance
-- Automatic peak season detection (May 15 - September 30, every year)
-- Alaska toggle that adds the DP3 port days (+5 or +16) to the transit time
-- Fallout terminal-inspired design with authentic boot sequence
-- Realistic typewriter text effect with blinking square cursor
-- Customizable terminal color schemes
-- Radiation mode toggle for Fallout Pip-Boy aesthetics
-- Mobile-responsive interface
-- Easy date copying functionality with cross-platform support
-- Multiple copy templates including OSNP format
-- Spreadsheet integration support
-- Pack Date
-- Pickup Date
+## How to use it
 
-## Boot Sequence
+1. Enter the new pickup date, weight and distance. The pack date is optional.
+2. For a shipment to or from Alaska, choose +5 or +16 days.
+3. Pick a message type and press Copy.
 
-The application features an authentic Fallout-style boot sequence:
-- Character-by-character typing animation
-- Authentic square cursor that blinks at the end of each line
-- Variable typing speeds to simulate human typing
-- Random pauses for an authentic terminal experience
+The RDD updates as you type. You can type dates like `7/15/26` or `07152026`, paste them, or use the calendar.
 
-## Usage
+| Keys | What they do |
+| --- | --- |
+| Enter | Calculate |
+| Ctrl+Enter | Calculate and copy |
+| Ctrl+C | Copy the message, when nothing is selected |
+| Alt+1 to Alt+6 | Choose the message type |
+| Up and Down in a date box | Move the date by one day |
 
-1. Watch the boot sequence initialize the application
-2. Enter the required information:
-   - Pack Date (optional)
-   - Pickup Date
-   - Shipment Weight (lbs)
-   - Distance (miles)
-   - Alaska (off by default): turn it on for shipments to or from Alaska, then pick the location
+Settings has screen colors, housing paint, glow, scan lines, text size, motion, the start-up screen, and your own wording for each message. These are saved in your browser only.
 
-   Type dates as MM/DD/YYYY (or MM/DD/YY), or click the calendar icon to pick one.
+## How the RDD is worked out
 
-3. Click "Calculate RDD" or press Enter to see the results
+- Transit days come from the DP3 Transit Time Tables, effective 15 May 2026.
+- Alaska adds 5 or 16 port days.
+- An RDD that lands on a weekend or federal holiday moves to the next business day.
+- Peak season is May 15 to September 30. The page shows which season the new pickup date is in.
+- The pickup spread runs from 5 days before the pickup date to 1 day after.
 
-4. Use the copy dropdown to select your preferred format:
-   - DATES ONLY: Simple date format for general use
-   - OSNP: Pre-formatted message for date change confirmations
+## Links from a spreadsheet
 
-5. Click the copy button to copy the formatted text to your clipboard
+A link can fill in the page:
 
-## Copy Templates
-
-The app includes multiple copy templates for different use cases:
-
-### DATES ONLY
-Simple format showing just the dates:
 ```
-Pack: MM/DD/YYYY
-Load: MM/DD/YYYY
-RDD: MM/DD/YYYY
+https://frugalintel.github.io/date-change-calc/?packDate=2026-07-13&loadDate=2026-07-15&weight=5000&distance=900
 ```
 
-### OSNP Template
-Complete message for date change confirmations:
-```
-Hello,
+You can also add `&alaska=standard` (+5 days) or `&alaska=remote` (+16 days), and `&format=` with `simple`, `osnp`, `osp`, `isp`, `isnp` or `dpsr`.
 
-The agent(s) can accommodate your requested date change. Your new dates are as follows-
- 
-Pack: MM/DD/YYYY
-Load: MM/DD/YYYY
-RDD: MM/DD/YYYY
- 
-JPPSO, please update DPS and GBL to reflect the newly agreed on dates that are within spread.
+In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance in C2:
+
+```
+=HYPERLINK("https://frugalintel.github.io/date-change-calc/?loadDate="&TEXT(A2,"yyyy-mm-dd")&"&weight="&B2&"&distance="&C2, "RDD")
 ```
 
-## Spreadsheet Integration
+## Changing things
 
-To use this calculator from your spreadsheet:
+| To change | Edit |
+| --- | --- |
+| Transit days, weight bands, Alaska days, peak season | `data/transit.js` |
+| Message wording | `data/messages.js` |
+| One-time closures (federal holidays are automatic) | `data/holidays.js` |
+| Colors, sizes, spacing | the block at the top of `css/styles.css` |
 
-1. Create a hyperlink with this format:
-   ```
-   https://frugalintel.github.io/date-change-calc/?loadDate=YYYY-MM-DD&weight=1000&distance=500
-   ```
+After changing a file, raise its `?v=` number in `index.html` so browsers load the new copy.
 
-2. Replace the values with cell references in your spreadsheet
+The rules are in `js/calc.js`. The other files in `js` run the page, the calendar and Settings.
 
-3. Click the copy button to copy the dates back to your spreadsheet
-
-## Live Demo
-
-Visit [https://frugalintel.github.io/date-change-calc/](https://frugalintel.github.io/date-change-calc/) to try the calculator.
-
-## Local Development
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/frugalintel/date-change-calc.git
-   ```
-
-2. Open `index.html` in your web browser
+To try changes on your own computer, download the project and double-click `index.html`.
 
 ## License
 
-MIT License - feel free to use this project for your own purposes. 
+MIT License

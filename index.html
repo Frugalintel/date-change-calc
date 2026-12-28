@@ -2,150 +2,260 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>RDD Calculator</title>
-    <link rel="stylesheet" href="styles.css?v=1.0.9">
+    <meta name="description" content="Work out the Required Delivery Date for a household goods move and copy a ready-made message.">
+    <meta name="theme-color" content="#15170f">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d4332'/%3E%3Crect x='4' y='5' width='24' height='17' rx='4' fill='%23050a07'/%3E%3Cpath d='M8 13.5h12m-4-4 4 4-4 4M24 9v9' fill='none' stroke='%231ef297' stroke-width='2.5'/%3E%3Cpath d='M6 26.5h9m3 0h8' stroke='%23d9dcc8' stroke-width='2.5'/%3E%3C/svg%3E">
+    <link rel="preload" href="Fonts/MonofontoRegular/font.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css?v=2.0.0">
+    <script src="js/look.js?v=2.0.0"></script>
 </head>
-<body>
-    <div class="container">
-        <div class="top-bar">
-            <span class="app-title">STATUS: <span class="status-indicator">ONLINE<span class="status-dot"></span></span></span>
-            <button class="settings-button">SETTINGS</button>
-            <span class="version-number">VER 1.0.9</span>
+<body data-alaska="off" data-state="empty">
+
+<!-- Icons used below with <use href="#..."> -->
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-calendar" viewBox="0 0 20 20"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4"/><path d="M6 12h2M12 12h2M6 15h2" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20"><path d="M7 6.5h10.5v11H7z"/><path d="M4.5 13.5h-2v-11H13v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="M3 10.5l4.5 4.5L17 4.5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 20 20"><path d="M10 2.5l8 14.5H2z"/><path d="M10 8v4.5M10 14v1.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 20 20"><path d="M2.5 2.5h15v15h-15z"/><path d="M10 6v.01M10 10v4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 20 20"><path d="M3 5.5h6M13 5.5h4M3 14.5h3M10 14.5h7"/><path d="M9 3h4v5H9zM6 12h4v5H6z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 20 20"><path d="M4.2 7.5A6.5 6.5 0 1 1 3.5 11"/><path d="M3.5 3v5h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 20 20"><path d="M3 17l1-4L14 3l3 3L7 16z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></symbol>
+</svg>
+
+<div class="device">
+    <i class="wear" aria-hidden="true"></i>
+    <i class="screw s1" aria-hidden="true"></i><i class="screw s2" aria-hidden="true"></i>
+
+    <header class="top">
+        <div class="nameplate">
+            <span class="maker">SUDCO INDUSTRIES</span>
+            <h1>RDD Calculator</h1>
         </div>
-        <div class="boot-sequence">
-            <div class="boot-content">
-                <p>SUDCO INDUSTRIES UNIFIED OS</p>
-                <p class="loading">INITIALIZING...</p>
-                <p>BIOS CHECK..................OK</p>
-                <p>MEMORY TEST.................OK</p>
-                <p>SET VARIABLES..............[815 MST]</p>
-                <p>TRANSIT GUIDE LOADED</p>
-                <p>READY...</p>
-            </div>
-            <p class="skip-hint">CLICK ANYWHERE TO SKIP</p>
+        <!-- Lamps repeat what the screen already says, so screen readers skip them -->
+        <div class="lamps" aria-hidden="true">
+            <span class="lamp" id="lamp-power" data-on="true"><i></i>Power</span>
+            <span class="lamp" id="lamp-ready"><i></i>RDD ready</span>
+            <span class="lamp" id="lamp-alaska"><i></i>Alaska</span>
+            <span class="lamp" id="lamp-peak"><i></i>Peak</span>
+            <span class="lamp warn" id="lamp-check"><i></i>Check input</span>
         </div>
-        <div class="calculator">
-            <h1>RDD CALCULATOR</h1>
-            <div class="input-group">
-                <label for="packDate">PACK DATE (OPTIONAL):</label>
-                <input type="date" id="packDate" max="9999-12-31">
+        <button type="button" class="key settings-button" id="settings-open" aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>Settings
+        </button>
+    </header>
+
+    <main class="body">
+        <!-- LEFT: what you type -->
+        <section class="controls" aria-label="Shipment details">
+            <div class="fields">
+                <div class="field" data-field="packDate">
+                    <div class="label-row"><label for="packDate">Pack date <span class="optional">optional</span></label><span class="day" id="packDate-day"></span></div>
+                    <div class="well">
+                        <input id="packDate" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="MM/DD/YYYY" aria-describedby="packDate-day packDate-error">
+                        <button type="button" class="pick" data-calendar="packDate" aria-label="Choose pack date from a calendar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></button>
+                    </div>
+                    <p class="error" id="packDate-error" hidden></p>
+                </div>
+                <div class="field" data-field="loadDate">
+                    <div class="label-row"><label for="loadDate">New pickup date</label><span class="day" id="loadDate-day"></span></div>
+                    <div class="well">
+                        <input id="loadDate" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="MM/DD/YYYY" required aria-describedby="loadDate-day loadDate-error">
+                        <button type="button" class="pick" data-calendar="loadDate" aria-label="Choose pickup date from a calendar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></button>
+                    </div>
+                    <p class="error" id="loadDate-error" hidden></p>
+                </div>
+                <div class="field" data-field="weight">
+                    <label for="weight">Weight</label>
+                    <div class="well">
+                        <input id="weight" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0" required aria-describedby="weight-unit weight-error">
+                        <span class="unit" id="weight-unit">lbs</span>
+                    </div>
+                    <p class="error" id="weight-error" hidden></p>
+                </div>
+                <div class="field" data-field="distance">
+                    <label for="distance">Distance</label>
+                    <div class="well">
+                        <input id="distance" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="0" required aria-describedby="distance-unit distance-error">
+                        <span class="unit" id="distance-unit">miles</span>
+                    </div>
+                    <p class="error" id="distance-error" hidden></p>
+                </div>
             </div>
-            <div class="input-group">
-                <label for="loadDate">PICKUP DATE:</label>
-                <input type="date" id="loadDate" max="9999-12-31" required>
-            </div>
-            <div class="input-group">
-                <label for="weight">SHIPMENT WEIGHT (LBS):</label>
-                <input type="number" id="weight" min="1" placeholder="ENTER WEIGHT">
-            </div>
-            <div class="input-group">
-                <label for="distance">DISTANCE (MILES):</label>
-                <input type="number" id="distance" min="1" placeholder="ENTER DISTANCE">
-            </div>
-            <div class="input-group alaska-group" id="alaska-group">
+
+            <div class="alaska">
                 <div class="alaska-row">
-                    <span class="alaska-label" id="alaska-label">TO OR FROM ALASKA?</span>
-                    <button type="button" id="alaska-toggle" class="alaska-toggle" role="switch" aria-checked="false" aria-labelledby="alaska-label">OFF</button>
+                    <span class="alaska-label" id="alaska-label">To or from Alaska?</span>
+                    <button type="button" id="alaska-toggle" class="lever" role="switch" aria-checked="false" aria-labelledby="alaska-label">
+                        <span class="lever-off" aria-hidden="true">Off</span>
+                        <span class="lever-body" aria-hidden="true"><i class="lever-nut"></i><i class="lever-bat"></i></span>
+                        <span class="lever-on" aria-hidden="true">On</span>
+                    </button>
                 </div>
-                <div class="alaska-regions" id="alaska-regions" role="radiogroup" aria-label="Alaska location" hidden>
-                    <label class="alaska-region">
-                        <input type="radio" name="alaska-region" value="standard" autocomplete="off" checked>
-                        <span class="alaska-days">+5 DAYS</span>
-                        <span>ANCHORAGE, FAIRBANKS, ALL OTHER AREAS</span>
+                <div class="regions" role="radiogroup" aria-label="Alaska location">
+                    <label class="region">
+                        <input type="radio" name="alaska-region" value="standard" autocomplete="off" checked tabindex="-1">
+                        <span class="region-key"><b>+5 days</b><span>Anchorage, Fairbanks, all other areas</span></span>
                     </label>
-                    <label class="alaska-region">
-                        <input type="radio" name="alaska-region" value="remote" autocomplete="off">
-                        <span class="alaska-days">+16 DAYS</span>
-                        <span>ADAK, KODIAK, JUNEAU, KETCHIKAN, SITKA &amp; NEARBY</span>
+                    <label class="region">
+                        <input type="radio" name="alaska-region" value="remote" autocomplete="off" tabindex="-1">
+                        <span class="region-key"><b>+16 days</b><span>Adak, Kodiak, Juneau, Ketchikan, Sitka, nearby</span></span>
                     </label>
                 </div>
             </div>
-            <button onclick="calculateTransitTime()">CALCULATE RDD</button>
-            <div class="result" id="result">
-                <div class="result-item">
-                    <h3>RATE CYCLE:</h3>
-                    <div class="status-container">
-                        <span id="season-status" class="season-status">--</span>
-                    </div>
-                </div>
-                <div class="result-item">
-                    <h3>TRANSIT TIME:</h3>
-                    <p><span id="transit-days">--</span> DAYS <span id="transit-note" class="transit-note"></span></p>
-                </div>
-                <div class="result-item">
-                    <h3>REQUIRED DELIVERY DATE (RDD):</h3>
-                    <div class="rdd-container">
-                        <p id="delivery-date">--</p>
-                        <div class="copy-options">
-                            <button id="copy-dates" class="copy-button" onclick="copyDates()" title="COPY DATES">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                                </svg>
-                            </button>
-                            <select id="copy-format" class="copy-format" title="COPY FORMAT">
-                                <option value="simple">Basic</option>
-                                <option value="osnp">OSNP</option>
-                                <option value="osp">OSP</option>
-                                <option value="isp">ISP</option>
-                                <option value="isnp">ISNP</option>
-                                <option value="dpsr">DPSR</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
+
+            <div class="actions">
+                <button type="button" id="calculate" class="key big">Calculate RDD<kbd>Enter</kbd></button>
+                <button type="button" id="reset" class="key" title="Clear everything and start a new shipment"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Clear</button>
             </div>
+
+            <div class="grille" aria-hidden="true"></div>
+            <p class="source"><span id="source"></span><span>Version 2.0.0</span></p>
+        </section>
+
+        <!-- RIGHT: the answer -->
+        <div class="output">
+            <section class="crt" aria-label="Result">
+                <svg class="tube" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="tube-light" cx="50%" cy="38%" r="75%">
+                            <stop offset="0" class="tube-stop-in"/><stop offset="1" class="tube-stop-out"/>
+                        </radialGradient>
+                        <linearGradient id="tube-shine" x1="0" y1="0" x2=".35" y2="1">
+                            <stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="tube-lip" d="M3,1.2Q50,-.4 97,1.2Q99.3,1.5 99.4,5Q100.4,50 99.4,95Q99.3,98.5 97,98.8Q50,100.4 3,98.8Q.7,98.5 .6,95Q-.4,50 .6,5Q.7,1.5 3,1.2Z"/>
+                    <path class="tube-gasket" d="M3,1.2Q50,-.4 97,1.2Q99.3,1.5 99.4,5Q100.4,50 99.4,95Q99.3,98.5 97,98.8Q50,100.4 3,98.8Q.7,98.5 .6,95Q-.4,50 .6,5Q.7,1.5 3,1.2Z"/>
+                    <path class="tube-glass" d="M3,1.2Q50,-.4 97,1.2Q99.3,1.5 99.4,5Q100.4,50 99.4,95Q99.3,98.5 97,98.8Q50,100.4 3,98.8Q.7,98.5 .6,95Q-.4,50 .6,5Q.7,1.5 3,1.2Z"/>
+                    <path class="tube-shine" d="M3,1.5Q50,0 97,1.5Q99,1.8 99.1,5L99.2,14Q48,20 22,99.2L3,98.5Q1,98.2 .9,95Q0,50 .9,5Q1,1.8 3,1.5Z"/>
+                </svg>
+
+                <div class="screen">
+                    <div class="hero">
+                        <h2>Required delivery date <span class="abbr">(RDD)</span></h2>
+                        <p class="rdd" id="delivery-date">--</p>
+                    </div>
+                    <dl class="stats" id="stats" hidden>
+                        <div><dt>Transit time</dt><dd><span id="transit-days">--</span> days <small id="transit-note"></small></dd></div>
+                        <div><dt>New pickup date is in</dt><dd id="season">--</dd></div>
+                        <div><dt>Pickup spread</dt><dd id="load-spread">--</dd></div>
+                    </dl>
+
+                    <div class="lead" id="lead"><span id="lead-text"></span><button type="button" class="glass-button" id="undo" hidden>Undo clear</button></div>
+                    <ul class="checklist" id="checklist">
+                        <li data-need="loadDate"><i></i><span>Pickup</span><b></b></li>
+                        <li data-need="weight"><i></i><span>Weight</span><b></b></li>
+                        <li data-need="distance"><i></i><span>Distance</span><b></b></li>
+                    </ul>
+
+                    <!-- One cell per day. The words around it say the same thing, so screen readers skip the cells -->
+                    <div class="route" id="route" hidden>
+                        <div class="route-top" id="route-top"></div>
+                        <div class="route-days" id="route-days" aria-hidden="true"></div>
+                        <div class="route-ends"><span id="route-load"></span><span id="route-rdd"></span></div>
+                        <div class="route-key" id="route-key"></div>
+                    </div>
+
+                    <ul class="notes" id="notes" hidden></ul>
+
+                    <div class="message">
+                        <div class="message-head"><h2 id="message-title">Message</h2><span class="stamp" aria-hidden="true">Copied</span><button type="button" class="text-button" id="edit-wording"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit wording</button></div>
+                        <div class="message-text" id="message-text" tabindex="0" role="region" aria-labelledby="message-title"></div>
+                    </div>
+                </div>
+
+                <i class="scanlines" aria-hidden="true"></i>
+                <i class="beam" aria-hidden="true"></i>
+                <i class="flicker" aria-hidden="true"></i>
+
+                <div class="boot-sequence" aria-hidden="true" hidden>
+                    <p class="boot-title">RDD CALCULATOR</p>
+                    <p>SUDCO INDUSTRIES UNIFIED OS</p>
+                    <p>BIOS CHECK..................OK</p>
+                    <p>MEMORY TEST.................OK</p>
+                    <p>SET VARIABLES..............[815 MST]</p>
+                    <p>TRANSIT GUIDE LOADED</p>
+                    <p>READY<i class="cursor"></i></p>
+                    <p class="skip-hint">Click or press any key to skip</p>
+                </div>
+            </section>
+
+            <section class="deck" aria-label="Copy message">
+                <fieldset class="types" id="types">
+                    <legend>Message type</legend>
+                    <div class="type-keys" id="type-keys"></div>
+                </fieldset>
+                <button type="button" id="copy-dates" class="key big copy" aria-disabled="true" title="Ctrl+Enter calculates and copies">
+                    <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-words"><span id="copy-label">Copy message</span><small id="copy-note"></small></span>
+                </button>
+            </section>
         </div>
-        <div class="bottom-bar">
-            <span id="load-spread" class="load-spread">--</span>
-        </div>
+    </main>
+</div>
+
+<p class="vh" id="live" role="status" aria-live="polite"></p>
+
+<!-- Calendar, filled in by calendar.js -->
+<div class="calendar" id="calendar" role="dialog" aria-label="Choose a date" hidden></div>
+
+<dialog class="hatch" id="settings" aria-labelledby="settings-title">
+    <div class="hatch-top">
+        <h2 id="settings-title">Settings</h2>
+        <button type="button" class="key" id="settings-close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Close</button>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Settings sections">
+        <button type="button" role="tab" class="key" id="tab-color" aria-controls="panel-color" aria-selected="true">Color</button>
+        <button type="button" role="tab" class="key" id="tab-screen" aria-controls="panel-screen" aria-selected="false" tabindex="-1">Screen</button>
+        <button type="button" role="tab" class="key" id="tab-messages" aria-controls="panel-messages" aria-selected="false" tabindex="-1">Messages</button>
     </div>
 
-    <div class="settings-overlay"></div>
-    <div class="settings-menu">
-        <div class="settings-header">
-            <h2>Display Settings</h2>
-            <button class="close-button">×</button>
-        </div>
-        <div class="color-option">
-            <label>HUE</label>
-            <input type="range" id="hue" min="0" max="360" value="151">
-            <div class="color-preview"></div>
-        </div>
-        <div class="color-option">
-            <label>SATURATION</label>
-            <input type="range" id="saturation" min="0" max="100" value="89">
-        </div>
-        <div class="color-option">
-            <label>BRIGHTNESS</label>
-            <input type="range" id="lightness" min="0" max="100" value="55">
-        </div>
-        <div class="preset-colors">
-            <button class="preset-color" style="background: #1bff80" data-hue="151" data-sat="89" data-light="55" data-name="Pip-boy Green" title="Pip-boy Green"></button>
-            <button class="preset-color" style="background: #2ee9e9" data-hue="180" data-sat="66" data-light="45" data-name="Cyan" title="Cyan"></button>
-            <button class="preset-color" style="background: #ed34ed" data-hue="300" data-sat="66" data-light="45" data-name="Magenta" title="Magenta"></button>
-            <button class="preset-color" style="background: #ff0000" data-hue="0" data-sat="66" data-light="45" data-name="Red" title="Red"></button>
-            <button class="preset-color" style="background: #f9f92e" data-hue="60" data-sat="66" data-light="45" data-name="Yellow" title="Yellow"></button>
-            <button class="preset-color" style="background: #0066ff" data-hue="220" data-sat="66" data-light="45" data-name="Blue" title="Blue"></button>
-            <button class="preset-color" style="background: #ffb641" data-hue="39" data-sat="100" data-light="63" data-name="Amber" title="Amber"></button>
-            <button class="preset-color" style="background: #8a19b7" data-hue="280" data-sat="66" data-light="45" data-name="Purple" title="Purple"></button>
-        </div>
-        <div class="color-option">
-            <label>SHOW COPY OPTIONS</label>
-            <input type="checkbox" id="show-format-toggle" checked>
-            <span class="toggle-text active" data-for="show-format-toggle">ON</span>
-        </div>
-        <div class="color-option effects-toggle">
-            <label>ENABLE ANIMATIONS & EFFECTS</label>
-            <input type="checkbox" id="animations-toggle" checked>
-            <span class="toggle-text active" data-for="animations-toggle">ON</span>
-        </div>
-        <div class="color-option scanline-option">
-            <label>SCANLINE INTENSITY</label>
-            <input type="range" id="scanline-intensity" min="0" max="100" value="25">
-        </div>
+    <div class="panel" id="panel-color" role="tabpanel" aria-labelledby="tab-color">
+        <h3 id="presets-title">Screen color</h3>
+        <div class="presets" id="presets" role="group" aria-labelledby="presets-title"></div>
+        <div class="slider hue"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="360"><output for="hue"></output></div>
+        <div class="slider"><label for="saturation">Saturation</label><input type="range" id="saturation" min="0" max="100"><output for="saturation"></output></div>
+        <div class="slider"><label for="lightness">Brightness</label><input type="range" id="lightness" min="25" max="95"><output for="lightness"></output></div>
+        <h3 id="finish-title">Housing paint</h3>
+        <div class="finishes" id="finishes" role="group" aria-labelledby="finish-title"></div>
     </div>
-    <script src="script.js?v=1.0.9"></script>
+
+    <div class="panel" id="panel-screen" role="tabpanel" aria-labelledby="tab-screen" hidden>
+        <div class="slider"><label for="glow">Glow</label><input type="range" id="glow" min="0" max="100"><output for="glow"></output></div>
+        <div class="slider"><label for="scanline-intensity">Scan lines</label><input type="range" id="scanline-intensity" min="0" max="100"><output for="scanline-intensity"></output></div>
+        <div class="choice"><span id="size-title">Text size</span><div class="segments" id="text-size" role="group" aria-labelledby="size-title"></div></div>
+        <div class="choice"><span id="motion-title">Flicker and motion</span><button type="button" class="flip" role="switch" id="set-motion" aria-labelledby="motion-title"></button></div>
+        <div class="choice"><span id="boot-title">Start-up screen</span><button type="button" class="flip" role="switch" id="set-boot" aria-labelledby="boot-title"></button></div>
+        <p class="hint" id="reduced-hint" hidden>Your computer is set to reduce motion, so the screen stays still.</p>
+    </div>
+
+    <div class="panel" id="panel-messages" role="tabpanel" aria-labelledby="tab-messages" hidden>
+        <div class="segments" id="edit-types" role="group" aria-label="Message to edit"></div>
+        <div class="wording-head"><label for="edit-text">Wording</label><button type="button" class="key" id="edit-restore">Restore default</button></div>
+        <textarea id="edit-text" rows="9" spellcheck="true"></textarea>
+        <div class="chips" id="chips" role="group" aria-label="Insert a date into the wording"></div>
+        <p class="hint" id="edit-hint" role="status"></p>
+        <label for="edit-nopack">Wording when there is no pack date <span class="optional">optional</span></label>
+        <textarea id="edit-nopack" rows="2" spellcheck="true" placeholder="Leave empty to use the wording above without its pack line"></textarea>
+    </div>
+
+    <div class="hatch-foot">
+        <span id="saved-note">Saved on this device</span>
+        <button type="button" class="key" id="look-restore">Default look</button>
+    </div>
+</dialog>
+
+<script src="data/transit.js?v=2.0.0"></script>
+<script src="data/holidays.js?v=2.0.0"></script>
+<script src="data/messages.js?v=2.0.0"></script>
+<script src="js/calc.js?v=2.0.0"></script>
+<script src="js/app.js?v=2.0.0"></script>
+<script src="js/calendar.js?v=2.0.0"></script>
+<script src="js/settings.js?v=2.0.0"></script>
 </body>
 </html>
