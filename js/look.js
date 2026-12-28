@@ -1,24 +1,10 @@
 /* LOOK
-   Colour, paint, glow and text size. Loaded first so the page never flashes the wrong colour.
-   The starting look comes from the "CHANGE THE LOOK HERE" block in css/styles.css.
+   Applies the chosen theme and its options. Loaded first so the page never flashes the wrong look.
+   Starting values come from the "CHANGE THE LOOK HERE" block at the top of each stylesheet.
    Only what a visitor changes in Settings is saved, in their own browser. */
 const Look = (() => {
     const root = document.documentElement;
-
-    const PRESETS = [
-        { name: 'Phosphor', hue: 151, saturation: 89, lightness: 55 },
-        { name: 'Amber', hue: 39, saturation: 100, lightness: 63 },
-        { name: 'Cool blue', hue: 204, saturation: 90, lightness: 68 },
-        { name: 'White', hue: 150, saturation: 8, lightness: 90 },
-        { name: 'Radium', hue: 84, saturation: 80, lightness: 57 },
-        { name: 'Coolant', hue: 180, saturation: 66, lightness: 50 },
-        { name: 'Red alert', hue: 8, saturation: 95, lightness: 66 },
-        { name: 'Ultraviolet', hue: 285, saturation: 85, lightness: 76 }
-    ];
-    // Each name here has a matching [data-finish] line in styles.css
-    const FINISHES = [['olive', 'Olive'], ['gunmetal', 'Gunmetal'], ['sand', 'Sand'], ['oxide', 'Oxide'], ['blackout', 'Blackout']];
     const SIZES = [['1', 'Normal'], ['1.12', 'Large'], ['1.25', 'Largest']];
-    const LIMITS = { hue: [0, 360], saturation: [0, 100], lightness: [25, 95], glow: [0, 100], scanlines: [0, 100] };
 
     // Browser storage can be blocked, so every read and write is allowed to fail quietly
     const store = {
@@ -33,52 +19,76 @@ const Look = (() => {
         }
     };
 
-    const css = getComputedStyle(root);
-    const fromCss = (name, fallback) => { const n = parseFloat(css.getPropertyValue(name)); return Number.isFinite(n) ? n : fallback; };
-    const DEFAULTS = {
-        hue: fromCss('--hue', 151), saturation: fromCss('--saturation', 89), lightness: fromCss('--brightness', 55),
-        glow: fromCss('--glow', .5) * 100, scanlines: fromCss('--scanlines', .3) * 100,
-        finish: 'olive', size: String(fromCss('--text-size', 1)), motion: true, boot: true
-    };
-    const defaultPaint = css.getPropertyValue('--case').trim();
     const canSave = store.set('rddTest', '1');
     store.remove('rddTest');
 
-    // Anything missing, damaged or out of range falls back to the default
-    const number = (key, saved) => {
-        if (saved === null || saved === undefined || saved === '' || !Number.isFinite(Number(saved))) return DEFAULTS[key];
-        return Math.min(LIMITS[key][1], Math.max(LIMITS[key][0], Number(saved)));
-    };
-    function load() {
-        const color = store.object('pipBoyColors');     // this name and the next two are from version 1
+    /* ---------- Starting values ---------- */
+
+    const css = getComputedStyle(root);
+    const fromCss = name => parseFloat(css.getPropertyValue(name)) || 0;
+    // Every option of a theme that holds a value, including the ones inside groups
+    const optionsOf = theme => theme.options.flatMap(o => o.type === 'group' ? o.options : o).filter(o => o.key);
+    const startOf = o => o.type === 'slider' ? Math.round(fromCss(o.css) * (o.scale || 1)) : o.type === 'choice' ? o.list[0][0] : true;
+
+    const DEFAULTS = { theme: THEMES[0].id, size: String(fromCss('--text-size') || 1), motion: true, boot: true };
+    THEMES.forEach(theme => { DEFAULTS[theme.id] = Object.fromEntries(optionsOf(theme).map(o => [o.key, startOf(o)])); });
+    const defaultPaint = css.getPropertyValue('--case').trim();
+
+
+    /* ---------- Saving ---------- */
+
+    // Anything missing, damaged or out of range falls back to the starting value
+    function clean(o, saved, start) {
+        if (o.type === 'choice') return o.list.some(([value]) => value === saved) ? saved : start;
+        if (o.type === 'switch') return typeof saved === 'boolean' ? saved : start;
+        if (saved === null || saved === undefined || saved === '' || !Number.isFinite(Number(saved))) return start;
+        return Math.min(o.max, Math.max(o.min, Number(saved)));
+    }
+
+    // Settings from before there were themes
+    function oldSettings() {
         const more = store.object('rddSettings');
         return {
-            hue: number('hue', color.hue), saturation: number('saturation', color.saturation), lightness: number('lightness', color.lightness),
-            scanlines: number('scanlines', store.get('scanlineIntensity')),
-            motion: store.get('animationsEnabled') !== 'false',
-            glow: number('glow', more.glow),
-            finish: FINISHES.some(f => f[0] === more.finish) ? more.finish : DEFAULTS.finish,
-            size: SIZES.some(z => z[0] === more.size) ? more.size : DEFAULTS.size,
-            boot: typeof more.boot === 'boolean' ? more.boot : DEFAULTS.boot
+            motion: store.get('animationsEnabled') !== 'false', size: more.size, boot: more.boot,
+            wasteland: { ...store.object('pipBoyColors'), scanlines: store.get('scanlineIntensity'), glow: more.glow, finish: more.finish }
         };
     }
+
+    function load() {
+        const saved = store.get('rddLook') === null ? oldSettings() : store.object('rddLook');
+        const all = {
+            theme: THEMES.some(t => t.id === saved.theme) ? saved.theme : DEFAULTS.theme,
+            size: SIZES.some(z => z[0] === saved.size) ? saved.size : DEFAULTS.size,
+            motion: typeof saved.motion === 'boolean' ? saved.motion : DEFAULTS.motion,
+            boot: typeof saved.boot === 'boolean' ? saved.boot : DEFAULTS.boot
+        };
+        THEMES.forEach(theme => {
+            const own = saved[theme.id] && typeof saved[theme.id] === 'object' ? saved[theme.id] : {};
+            all[theme.id] = Object.fromEntries(optionsOf(theme).map(o => [o.key, clean(o, own[o.key], DEFAULTS[theme.id][o.key])]));
+        });
+        return all;
+    }
+
     const now = load();
-    const touched = new Set();      // what was changed in this tab and not saved yet
+    const theme = () => THEMES.find(t => t.id === now.theme);
+    let touched = [];       // [theme or null, key] for each change in this tab that isn't saved yet
 
     // Starts from what is saved right now, so another open tab's changes are kept
     function save() {
         const all = load();
-        touched.forEach(key => { all[key] = now[key]; });
-        touched.clear();
-        const changed = keys => keys.some(key => all[key] !== DEFAULTS[key]);
-        const keep = (name, keys, value) => changed(keys) ? store.set(name, value) : store.remove(name);
-        const own = {};
-        ['glow', 'finish', 'size', 'boot'].forEach(key => { if (changed([key])) own[key] = all[key]; });
-        keep('pipBoyColors', ['hue', 'saturation', 'lightness'], JSON.stringify({ hue: all.hue, saturation: all.saturation, lightness: all.lightness }));
-        keep('scanlineIntensity', ['scanlines'], all.scanlines);
-        keep('animationsEnabled', ['motion'], all.motion);
-        keep('rddSettings', ['glow', 'finish', 'size', 'boot'], JSON.stringify(own));
+        touched.forEach(([id, key]) => { if (id) all[id][key] = now[id][key]; else all[key] = now[key]; });
+        touched = [];
+        const changed = (values, start) => Object.fromEntries(Object.entries(values).filter(([key, value]) => typeof value !== 'object' && value !== start[key]));
+        const out = changed(all, DEFAULTS);
+        THEMES.forEach(({ id }) => {
+            const own = changed(all[id], DEFAULTS[id]);
+            if (Object.keys(own).length) out[id] = own;
+        });
+        store.set('rddLook', JSON.stringify(out));
     }
+
+
+    /* ---------- Showing it ---------- */
 
     // How bright a colour looks, used to keep text readable whatever colour is chosen
     function luminance(h, s, l) {
@@ -91,29 +101,41 @@ const Look = (() => {
         };
         return 0.2126 * channel(0) + 0.7152 * channel(8) + 0.0722 * channel(4);
     }
-    // The first lightness, from `start` up, that has this much contrast on the glass
-    function readable(start, contrast) {
-        const glass = luminance(now.hue, now.saturation / 2, 9);
+    // The first lightness, from `start` up, that has this much contrast on a dark screen of the same colour
+    function readable(hue, saturation, start, contrast) {
+        const glass = luminance(hue, saturation / 2, 9);
         let l = start;
-        while (l < 100 && (luminance(now.hue, now.saturation, l) + 0.05) / (glass + 0.05) < contrast) l++;
+        while (l < 100 && (luminance(hue, saturation, l) + 0.05) / (glass + 0.05) < contrast) l++;
+        return l;
+    }
+
+    // The highest lightness, from `start` down, that is no brighter than `limit`. Keeps scenery behind text calm
+    function calm(hue, saturation, start, limit) {
+        let l = start;
+        while (l > 10 && luminance(hue, saturation, l) > limit) l--;
         return l;
     }
 
     function apply() {
+        const active = theme(), values = now[active.id], start = DEFAULTS[active.id];
         const set = (name, value) => root.style.setProperty(name, value);
-        set('--hue', now.hue);
-        set('--saturation', `${now.saturation}%`);
-        set('--brightness', `${now.lightness}%`);
-        set('--text-brightness', `${readable(now.lightness, 7)}%`);
-        set('--dim-brightness', `${readable(20, 6.7)}%`);
-        set('--glow', now.glow / 100);
-        set('--scanlines', now.scanlines / 100);
-        set('--text-size', now.size);
-        if (now.finish === DEFAULTS.finish) delete root.dataset.finish; else root.dataset.finish = now.finish;
+        // Take off everything the last theme put on
+        root.removeAttribute('style');
+        THEMES.forEach(t => optionsOf(t).forEach(o => { if (o.data) delete root.dataset[o.data]; }));
+        delete root.dataset.redScreen;
+        delete root.dataset.grid;
+
+        root.dataset.theme = active.id;
         root.dataset.size = now.size;
         root.dataset.motion = now.motion ? 'on' : 'off';
-        // On a red screen, warnings turn yellow so they still stand out
-        root.dataset.redScreen = now.saturation > 30 && (now.hue > 325 || now.hue < 28);
+        set('--text-size', now.size);
+        optionsOf(active).forEach(o => {
+            if (o.css) set(o.css, `${values[o.key] / (o.scale || 1)}${o.unit || ''}`);
+            else if (values[o.key] !== start[o.key]) root.dataset[o.data] = o.type === 'switch' ? 'off' : values[o.key];
+        });
+        active.finish?.(values, set, { readable, calm, root });
+        const bar = document.querySelector('meta[name="theme-color"]');
+        if (bar) bar.content = active.browserColor;
     }
     apply();
 
@@ -134,17 +156,20 @@ const Look = (() => {
     let timer;
     addEventListener('pagehide', () => { if (timer) save(); });
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    function changed(id, values) {
+        Object.assign(id ? now[id] : now, values);
+        Object.keys(values).forEach(key => touched.push([id, key]));
+        apply();
+        clearTimeout(timer);
+        timer = setTimeout(() => { timer = null; save(); }, 150);
+    }
 
     return {
-        now, store, canSave, defaultPaint, PRESETS, FINISHES, SIZES,
-        change(values) {
-            Object.assign(now, values);
-            Object.keys(values).forEach(key => touched.add(key));
-            apply();
-            clearTimeout(timer);
-            timer = setTimeout(() => { timer = null; save(); }, 150);
-        },
-        restore() { this.change(DEFAULTS); },
+        now, theme, store, canSave, defaultPaint, SIZES,
+        options: () => now[now.theme],                                  // the active theme's values
+        change: values => changed(null, values),                        // theme, size, motion, boot
+        changeOptions: values => changed(now.theme, values),
+        resetOptions: () => changed(now.theme, DEFAULTS[now.theme]),
         reduced: () => reduced.matches,
         moving: () => now.motion && !reduced.matches
     };

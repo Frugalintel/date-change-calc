@@ -8,8 +8,10 @@
     <meta name="theme-color" content="#15170f">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d4332'/%3E%3Crect x='4' y='5' width='24' height='17' rx='4' fill='%23050a07'/%3E%3Cpath d='M8 13.5h12m-4-4 4 4-4 4M24 9v9' fill='none' stroke='%231ef297' stroke-width='2.5'/%3E%3Cpath d='M6 26.5h9m3 0h8' stroke='%23d9dcc8' stroke-width='2.5'/%3E%3C/svg%3E">
     <link rel="preload" href="Fonts/MonofontoRegular/font.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=2.0.0">
-    <script src="js/look.js?v=2.0.0"></script>
+    <link rel="stylesheet" href="css/styles.css?v=2.1.0">
+    <link rel="stylesheet" href="css/theme-neon.css?v=2.1.0">
+    <script src="js/themes.js?v=2.1.0"></script>
+    <script src="js/look.js?v=2.1.0"></script>
 </head>
 <body data-alaska="off" data-state="empty">
 
@@ -28,6 +30,18 @@
     <symbol id="i-right" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></symbol>
 </svg>
 
+<!-- The view behind the Neon theme. The shapes are drawn here; their colours are in css/theme-neon.css -->
+<div class="scene" aria-hidden="true">
+    <i class="stars"></i>
+    <i class="sun"></i>
+    <svg class="ridge" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax slice">
+        <g class="ridge-mountains"><path class="face" d="M0,200 64,120 124,200 189,102 260,217 341,164 429,221 491,91 576,223 663,148 741,222 814,209 871,228 924,173 1008,218 1095,107 1179,217 1231,135 1294,213 1383,169 1470,200 1510,86 1575,228 1637,125 1600,206 1600,240 0,240z"/><path class="line" d="M0,200 64,120 124,200 189,102 260,217 341,164 429,221 491,91 576,223 663,148 741,222 814,209 871,228 924,173 1008,218 1095,107 1179,217 1231,135 1294,213 1383,169 1470,200 1510,86 1575,228 1637,125 1600,206M64,120l10,40 0,30 19,50M189,102l-12,46 -2,34 15,58M341,164l-7,25 -26,19 12,32M491,91l-5,49 -3,37 19,63M663,148l-4,30 -10,23 10,39M814,209l-8,10 -8,7 17,14M924,173l3,22 -20,16 15,29M1095,107l4,44 -23,33 22,56M1231,135l12,35 -4,26 30,44M1383,169l-11,23 -2,17 14,31M1510,86l-7,51 -24,38 27,65M1637,125l-12,38 -21,28 18,49"/></g>
+        <g class="ridge-palms"><path d="M615,240Q623,143 644,64l4,0Q631,143 627,240z"/><path d="M646,64q-38,-32 -74,13q21,-14 37,-15q19,-6 37,1z"/><path d="M646,64q-49,-6 -63,44q18,-25 31,-28q16,-6 31,-15z"/><path d="M646,64q-34,17 -32,63q9,-31 16,-37q8,-6 16,-26z"/><path d="M646,64q36,-34 70,10q-20,-13 -35,-13q-18,-6 -35,3z"/><path d="M646,64q48,-8 66,40q-19,-23 -33,-27q-17,-6 -33,-13z"/><path d="M646,64q34,15 38,63q-11,-31 -19,-37q-10,-6 -19,-26z"/><path d="M646,64q-21,-32 -28,-32q8,2 14,6q7,-6 14,26z"/><path d="M646,64q19,-34 32,-34q-9,2 -16,7q-8,-6 -16,27z"/><path d="M696,240Q698,170 676,112l3,0Q705,170 705,240z"/><path d="M678,112q-30,-26 -58,10q16,-11 29,-11q15,-4 29,1z"/><path d="M678,112q-39,-4 -50,34q14,-20 25,-22q12,-4 25,-12z"/><path d="M678,112q-27,14 -26,50q7,-25 13,-29q6,-4 13,-20z"/><path d="M678,112q28,-27 56,8q-16,-10 -28,-10q-14,-4 -28,3z"/><path d="M678,112q38,-6 52,32q-15,-19 -26,-21q-13,-4 -26,-11z"/><path d="M678,112q27,12 30,50q-8,-25 -15,-29q-8,-4 -15,-20z"/><path d="M678,112q-16,-26 -22,-26q6,1 11,5q6,-4 11,21z"/><path d="M678,112q15,-27 26,-27q-7,2 -13,5q-6,-4 -13,22z"/><path d="M1334,240Q1337,130 1304,40l4,0Q1346,130 1348,240z"/><path d="M1306,40q-44,-37 -86,15q24,-16 43,-17q21,-7 43,1z"/><path d="M1306,40q-57,-7 -73,51q20,-29 36,-33q18,-7 36,-18z"/><path d="M1306,40q-40,20 -37,73q10,-36 19,-43q9,-7 19,-30z"/><path d="M1306,40q42,-40 81,11q-23,-15 -41,-15q-20,-7 -41,4z"/><path d="M1306,40q55,-9 77,46q-22,-27 -38,-31q-19,-7 -38,-16z"/><path d="M1306,40q40,18 44,73q-12,-36 -22,-43q-11,-7 -22,-30z"/><path d="M1306,40q-24,-37 -33,-37q9,2 16,7q8,-7 16,30z"/><path d="M1306,40q22,-40 37,-40q-10,3 -19,8q-9,-7 -19,32z"/><path d="M1446,240Q1453,158 1478,90l3,0Q1461,158 1456,240z"/><path d="M1480,90q-34,-29 -66,12q19,-13 33,-13q17,-5 33,1z"/><path d="M1480,90q-44,-5 -56,39q16,-22 28,-25q14,-5 28,-14z"/><path d="M1480,90q-31,15 -29,56q8,-28 14,-33q7,-5 14,-23z"/><path d="M1480,90q32,-31 63,8q-18,-11 -31,-11q-16,-5 -31,3z"/><path d="M1480,90q42,-7 60,36q-17,-21 -30,-24q-15,-5 -30,-12z"/><path d="M1480,90q31,14 34,56q-10,-28 -17,-33q-8,-5 -17,-23z"/><path d="M1480,90q-19,-29 -26,-29q7,2 13,5q6,-5 13,24z"/><path d="M1480,90q17,-31 29,-31q-8,2 -14,6q-7,-5 -14,24z"/><path d="M1540,240Q1544,136 1529,50l4,0Q1553,136 1552,240z"/><path d="M1531,50q-40,-34 -78,14q22,-15 39,-15q20,-6 39,1z"/><path d="M1531,50q-52,-6 -66,46q18,-26 33,-30q16,-6 33,-16z"/><path d="M1531,50q-36,18 -34,66q10,-33 17,-39q8,-6 17,-27z"/><path d="M1531,50q38,-36 74,10q-21,-14 -37,-14q-18,-6 -37,4z"/><path d="M1531,50q50,-8 70,42q-20,-25 -35,-28q-18,-6 -35,-14z"/><path d="M1531,50q36,16 40,66q-11,-33 -20,-39q-10,-6 -20,-27z"/><path d="M1531,50q-22,-34 -30,-34q8,2 15,6q8,-6 15,28z"/><path d="M1531,50q20,-36 34,-36q-10,3 -17,7q-8,-6 -17,29z"/><path d="M85,240Q93,136 118,50l4,0Q102,136 97,240z"/><path d="M120,50q-40,-34 -78,14q22,-15 39,-15q20,-6 39,1z"/><path d="M120,50q-52,-6 -66,46q18,-26 33,-30q16,-6 33,-16z"/><path d="M120,50q-36,18 -34,66q10,-33 17,-39q8,-6 17,-27z"/><path d="M120,50q38,-36 74,10q-21,-14 -37,-14q-18,-6 -37,4z"/><path d="M120,50q50,-8 70,42q-20,-25 -35,-28q-18,-6 -35,-14z"/><path d="M120,50q36,16 40,66q-11,-33 -20,-39q-10,-6 -20,-27z"/><path d="M120,50q-22,-34 -30,-34q8,2 15,6q8,-6 15,28z"/><path d="M120,50q20,-36 34,-36q-10,3 -17,7q-8,-6 -17,29z"/><path d="M196,240Q198,163 178,100l3,0Q205,163 206,240z"/><path d="M180,100q-32,-27 -62,11q17,-12 31,-12q16,-5 31,1z"/><path d="M180,100q-42,-5 -53,37q15,-21 26,-24q13,-5 26,-13z"/><path d="M180,100q-29,14 -27,53q8,-26 14,-31q7,-5 14,-22z"/><path d="M180,100q30,-29 59,8q-17,-11 -30,-11q-15,-5 -30,3z"/><path d="M180,100q40,-6 56,34q-16,-20 -28,-22q-14,-5 -28,-11z"/><path d="M180,100q29,13 32,53q-9,-26 -16,-31q-8,-5 -16,-22z"/><path d="M180,100q-18,-27 -24,-27q7,2 12,5q6,-5 12,22z"/><path d="M180,100q16,-29 27,-29q-8,2 -14,6q-7,-5 -14,23z"/></g>
+        <g class="ridge-city"><path class="far" d="M0,240V141L49,157V150h28v-26h2v26H107V158h17v-14h35v14H177V156h18v-14h37v14H251V143h18v-14h36v14H323V166H372V145H428V106H470V111H504V117h19v-14h39v14H582V128H618V126H685V89h19v-14h39v14H763V125h30v-26h2v26H825V132H859V120h28v-26h2v26H918V126H952V90h37v-26h2v26H1028V137H1062V81h16v-14h32v14H1127V71H1205V115h13v-14h27v14H1260V123h27v-26h2v26H1317V87H1383V110L1431,126V145h14v-14h29v14H1489V122h12v-14h25v14H1539V142H1595V132H1657V240z"/><path class="face" d="M0,240V167h30v-26h2v26H62V172h9v-14h19v14H101V206H139V172h28v-26h2v26H197V169h19v-26h2v26H238V173h18v-14h36v14H311V177h28v-26h2v26H370V191h10v-14h21v14H412V132H484V127h22v-26h2v26H530V194H600V164H664V178H739V116H804V175h31v-26h2v26H869V157H915V182H955V171L1032,187V146h13v-14h27v14H1087V124h24v-26h2v26H1137V107H1186V173L1250,189V170L1327,186V182h33v-26h2v26H1395V126L1457,142V157h32v-26h2v26H1524V191h21v-26h2v26H1569V180h14v-14h29v14H1628V240z"/><path class="windows" d="M25,189h4v5h-4zM7,200h4v5h-4zM25,200h4v5h-4zM16,222h4v5h-4zM25,222h4v5h-4zM25,233h4v5h-4zM34,233h4v5h-4zM52,233h4v5h-4zM69,205h4v5h-4zM78,205h4v5h-4zM78,216h4v5h-4zM69,227h4v5h-4zM78,227h4v5h-4zM108,228h4v5h-4zM126,228h4v5h-4zM146,194h4v5h-4zM182,194h4v5h-4zM173,205h4v5h-4zM182,205h4v5h-4zM146,216h4v5h-4zM155,216h4v5h-4zM173,216h4v5h-4zM155,227h4v5h-4zM173,227h4v5h-4zM213,191h4v5h-4zM204,213h4v5h-4zM213,213h4v5h-4zM222,224h4v5h-4zM204,235h4v5h-4zM222,235h4v5h-4zM254,195h4v5h-4zM263,195h4v5h-4zM281,195h4v5h-4zM245,206h4v5h-4zM272,206h4v5h-4zM245,217h4v5h-4zM272,217h4v5h-4zM263,228h4v5h-4zM272,228h4v5h-4zM281,228h4v5h-4zM299,228h4v5h-4zM345,199h4v5h-4zM318,210h4v5h-4zM327,210h4v5h-4zM336,221h4v5h-4zM345,221h4v5h-4zM327,232h4v5h-4zM336,232h4v5h-4zM377,213h4v5h-4zM404,235h4v5h-4zM455,154h4v5h-4zM446,187h4v5h-4zM473,198h4v5h-4zM428,209h4v5h-4zM455,209h4v5h-4zM437,220h4v5h-4zM446,220h4v5h-4zM473,220h4v5h-4zM419,231h4v5h-4zM509,149h4v5h-4zM518,149h4v5h-4zM491,160h4v5h-4zM509,160h4v5h-4zM518,160h4v5h-4zM509,171h4v5h-4zM518,171h4v5h-4zM509,182h4v5h-4zM546,216h4v5h-4zM537,227h4v5h-4zM546,227h4v5h-4zM582,227h4v5h-4zM591,227h4v5h-4zM634,186h4v5h-4zM643,186h4v5h-4zM643,197h4v5h-4zM616,208h4v5h-4zM607,219h4v5h-4zM625,219h4v5h-4zM643,230h4v5h-4zM671,200h4v5h-4zM689,200h4v5h-4zM680,211h4v5h-4zM698,211h4v5h-4zM680,222h4v5h-4zM707,222h4v5h-4zM791,138h4v5h-4zM764,149h4v5h-4zM764,160h4v5h-4zM755,171h4v5h-4zM764,171h4v5h-4zM791,171h4v5h-4zM773,182h4v5h-4zM782,182h4v5h-4zM791,182h4v5h-4zM791,193h4v5h-4zM746,215h4v5h-4zM764,215h4v5h-4zM746,226h4v5h-4zM755,226h4v5h-4zM764,226h4v5h-4zM791,226h4v5h-4zM820,197h4v5h-4zM838,197h4v5h-4zM847,197h4v5h-4zM847,208h4v5h-4zM856,208h4v5h-4zM811,230h4v5h-4zM885,179h4v5h-4zM894,179h4v5h-4zM876,190h4v5h-4zM885,190h4v5h-4zM885,201h4v5h-4zM876,212h4v5h-4zM885,212h4v5h-4zM885,223h4v5h-4zM894,234h4v5h-4zM903,234h4v5h-4zM931,215h4v5h-4zM940,215h4v5h-4zM922,226h4v5h-4zM931,226h4v5h-4zM962,193h4v5h-4zM980,204h4v5h-4zM1007,204h4v5h-4zM980,215h4v5h-4zM989,215h4v5h-4zM1007,215h4v5h-4zM1057,190h4v5h-4zM1039,201h4v5h-4zM1075,201h4v5h-4zM1057,234h4v5h-4zM1121,146h4v5h-4zM1094,157h4v5h-4zM1121,168h4v5h-4zM1121,234h4v5h-4zM1171,129h4v5h-4zM1162,151h4v5h-4zM1144,162h4v5h-4zM1162,162h4v5h-4zM1171,162h4v5h-4zM1162,173h4v5h-4zM1144,184h4v5h-4zM1162,184h4v5h-4zM1144,195h4v5h-4zM1171,195h4v5h-4zM1153,206h4v5h-4zM1153,228h4v5h-4zM1171,228h4v5h-4zM1229,206h4v5h-4zM1238,206h4v5h-4zM1220,217h4v5h-4zM1229,217h4v5h-4zM1211,228h4v5h-4zM1229,228h4v5h-4zM1238,228h4v5h-4zM1257,192h4v5h-4zM1311,192h4v5h-4zM1275,214h4v5h-4zM1284,214h4v5h-4zM1275,225h4v5h-4zM1379,204h4v5h-4zM1334,215h4v5h-4zM1352,215h4v5h-4zM1343,226h4v5h-4zM1379,226h4v5h-4zM1438,159h4v5h-4zM1438,170h4v5h-4zM1438,181h4v5h-4zM1420,192h4v5h-4zM1429,203h4v5h-4zM1402,214h4v5h-4zM1411,214h4v5h-4zM1438,214h4v5h-4zM1402,225h4v5h-4zM1429,225h4v5h-4zM1438,225h4v5h-4zM1509,212h4v5h-4zM1491,223h4v5h-4zM1500,223h4v5h-4zM1482,234h4v5h-4zM1500,234h4v5h-4zM1531,213h4v5h-4zM1531,224h4v5h-4zM1612,213h4v5h-4zM1594,224h4v5h-4zM1603,224h4v5h-4zM1612,235h4v5h-4z"/></g>
+    </svg>
+    <div class="floor"><i></i></div>
+</div>
+
 <div class="device">
     <i class="wear" aria-hidden="true"></i>
     <i class="screw s1" aria-hidden="true"></i><i class="screw s2" aria-hidden="true"></i>
@@ -35,7 +49,7 @@
     <header class="top">
         <div class="nameplate">
             <span class="maker">SUDCO INDUSTRIES</span>
-            <h1>RDD Calculator</h1>
+            <h1><span>RDD</span> <span>Calculator</span></h1>
         </div>
         <!-- Lamps repeat what the screen already says, so screen readers skip them -->
         <div class="lamps" aria-hidden="true">
@@ -115,7 +129,7 @@
             </div>
 
             <div class="grille" aria-hidden="true"></div>
-            <p class="source"><span id="source"></span><span>Version 2.0.0</span></p>
+            <p class="source"><span id="source"></span><span>Version 2.1.0</span></p>
         </section>
 
         <!-- RIGHT: the answer -->
@@ -175,13 +189,23 @@
                 <i class="flicker" aria-hidden="true"></i>
 
                 <div class="boot-sequence" aria-hidden="true" hidden>
-                    <p class="boot-title">RDD CALCULATOR</p>
-                    <p>SUDCO INDUSTRIES UNIFIED OS</p>
-                    <p>BIOS CHECK..................OK</p>
-                    <p>MEMORY TEST.................OK</p>
-                    <p>SET VARIABLES..............[815 MST]</p>
-                    <p>TRANSIT GUIDE LOADED</p>
-                    <p>READY<i class="cursor"></i></p>
+                    <div data-for="wasteland">
+                        <p class="boot-title">RDD CALCULATOR</p>
+                        <p>SUDCO INDUSTRIES UNIFIED OS</p>
+                        <p>BIOS CHECK..................OK</p>
+                        <p>MEMORY TEST.................OK</p>
+                        <p>SET VARIABLES..............[815 MST]</p>
+                        <p>TRANSIT GUIDE LOADED</p>
+                        <p>READY<i class="cursor"></i></p>
+                    </div>
+                    <div data-for="neon">
+                        <p class="boot-play">PLAY</p>
+                        <p class="boot-title"><span>RDD</span> <span>Calculator</span></p>
+                        <p>A SUDCO INDUSTRIES PRODUCTION</p>
+                        <p>TRACKING: AUTO</p>
+                        <p>CLOCK: [815 MST]</p>
+                        <p>TRANSIT TAPE LOADED</p>
+                    </div>
                     <p class="skip-hint">Click or press any key to skip</p>
                 </div>
             </section>
@@ -210,26 +234,24 @@
         <button type="button" class="key" id="settings-close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Close</button>
     </div>
     <div class="tabs" role="tablist" aria-label="Settings sections">
-        <button type="button" role="tab" class="key" id="tab-color" aria-controls="panel-color" aria-selected="true">Color</button>
-        <button type="button" role="tab" class="key" id="tab-screen" aria-controls="panel-screen" aria-selected="false" tabindex="-1">Screen</button>
+        <button type="button" role="tab" class="key" id="tab-theme" aria-controls="panel-theme" aria-selected="true">Theme</button>
+        <button type="button" role="tab" class="key" id="tab-screen" aria-controls="panel-screen" aria-selected="false" tabindex="-1">Display</button>
         <button type="button" role="tab" class="key" id="tab-messages" aria-controls="panel-messages" aria-selected="false" tabindex="-1">Messages</button>
     </div>
 
-    <div class="panel" id="panel-color" role="tabpanel" aria-labelledby="tab-color">
-        <h3 id="presets-title">Screen color</h3>
-        <div class="presets" id="presets" role="group" aria-labelledby="presets-title"></div>
-        <div class="slider hue"><label for="hue">Hue</label><input type="range" id="hue" min="0" max="360"><output for="hue"></output></div>
-        <div class="slider"><label for="saturation">Saturation</label><input type="range" id="saturation" min="0" max="100"><output for="saturation"></output></div>
-        <div class="slider"><label for="lightness">Brightness</label><input type="range" id="lightness" min="25" max="95"><output for="lightness"></output></div>
-        <h3 id="finish-title">Housing paint</h3>
-        <div class="finishes" id="finishes" role="group" aria-labelledby="finish-title"></div>
+    <!-- The controls inside theme-options are built by settings.js from the list in themes.js -->
+    <div class="panel" id="panel-theme" role="tabpanel" aria-labelledby="tab-theme">
+        <div class="themes" id="themes" role="group" aria-label="Theme"></div>
+        <section class="nested" aria-labelledby="theme-options-title">
+            <h3 id="theme-options-title"></h3>
+            <div id="theme-options"></div>
+            <p class="hint" id="still-hint" hidden></p>
+        </section>
     </div>
 
     <div class="panel" id="panel-screen" role="tabpanel" aria-labelledby="tab-screen" hidden>
-        <div class="slider"><label for="glow">Glow</label><input type="range" id="glow" min="0" max="100"><output for="glow"></output></div>
-        <div class="slider"><label for="scanline-intensity">Scan lines</label><input type="range" id="scanline-intensity" min="0" max="100"><output for="scanline-intensity"></output></div>
         <div class="choice"><span id="size-title">Text size</span><div class="segments" id="text-size" role="group" aria-labelledby="size-title"></div></div>
-        <div class="choice"><span id="motion-title">Flicker and motion</span><button type="button" class="flip" role="switch" id="set-motion" aria-labelledby="motion-title"></button></div>
+        <div class="choice"><span id="motion-title">Motion</span><button type="button" class="flip" role="switch" id="set-motion" aria-labelledby="motion-title"></button></div>
         <div class="choice"><span id="boot-title">Start-up screen</span><button type="button" class="flip" role="switch" id="set-boot" aria-labelledby="boot-title"></button></div>
         <p class="hint" id="reduced-hint" hidden>Your computer is set to reduce motion, so the screen stays still.</p>
     </div>
@@ -246,16 +268,16 @@
 
     <div class="hatch-foot">
         <span id="saved-note">Saved on this device</span>
-        <button type="button" class="key" id="look-restore">Default look</button>
+        <button type="button" class="key" id="look-restore">Reset this theme</button>
     </div>
 </dialog>
 
-<script src="data/transit.js?v=2.0.0"></script>
-<script src="data/holidays.js?v=2.0.0"></script>
-<script src="data/messages.js?v=2.0.0"></script>
-<script src="js/calc.js?v=2.0.0"></script>
-<script src="js/app.js?v=2.0.0"></script>
-<script src="js/calendar.js?v=2.0.0"></script>
-<script src="js/settings.js?v=2.0.0"></script>
+<script src="data/transit.js?v=2.1.0"></script>
+<script src="data/holidays.js?v=2.1.0"></script>
+<script src="data/messages.js?v=2.1.0"></script>
+<script src="js/calc.js?v=2.1.0"></script>
+<script src="js/app.js?v=2.1.0"></script>
+<script src="js/calendar.js?v=2.1.0"></script>
+<script src="js/settings.js?v=2.1.0"></script>
 </body>
 </html>

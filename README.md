@@ -20,7 +20,16 @@ The RDD updates as you type. You can type dates like `7/15/26` or `07152026`, pa
 | Alt+1 to Alt+6 | Choose the message type |
 | Up and Down in a date box | Move the date by one day |
 
-Settings has screen colors, housing paint, glow, scan lines, text size, motion, the start-up screen, and your own wording for each message. These are saved in your browser only.
+## Themes
+
+Open Settings and pick a theme. Its own options appear underneath, and each theme remembers its options when you switch.
+
+| Theme | Its options |
+| --- | --- |
+| Wasteland | Screen color, housing paint, glow, scan lines |
+| Neon 80s | Two neon colors, sky, grid speed, glow, flickering sign |
+
+Text size, motion, the start-up screen and your own message wording are shared by every theme. Everything is saved in your browser only.
 
 ## How the RDD is worked out
 
@@ -53,7 +62,9 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | Transit days, weight bands, Alaska days, peak season | `data/transit.js` |
 | Message wording | `data/messages.js` |
 | One-time closures (federal holidays are automatic) | `data/holidays.js` |
-| Colors, sizes, spacing | the block at the top of `css/styles.css` |
+| Wasteland colors, sizes, spacing | the block at the top of `css/styles.css` |
+| Neon 80s colors and sizes | the block at the top of `css/theme-neon.css` |
+| Theme names, their options and one-click colors | `js/themes.js` |
 
 After changing a file, raise its `?v=` number in `index.html` so browsers load the new copy.
 
@@ -63,4 +74,4 @@ To try changes on your own computer, download the project and double-click `inde
 
 ## License
 
-MIT License
+MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`.

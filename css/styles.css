@@ -1,5 +1,6 @@
 /* ==========================================================================
    CHANGE THE LOOK HERE
+   This file holds the layout and the Wasteland theme. Neon 80s is in theme-neon.css.
    Everything on the page takes its colours, glow, spacing and sizes from this
    block. Change a value, save, and refresh the page.
    What a visitor picks in Settings wins over the values marked (Settings).
@@ -117,6 +118,9 @@ h1, h2, h3, legend { font-weight: 400; }
 
 :focus-visible { outline: 3px solid var(--case-text); outline-offset: 3px; }
 .screen :focus-visible, .calendar :focus-visible { outline-color: var(--lit); }
+
+
+.scene { display: none; }
 
 
 /* ---------- Housing ---------- */
@@ -240,6 +244,7 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 .type-key input:checked + span,
 [aria-pressed="true"].choice-key,
 [aria-pressed="true"].preset,
+[aria-pressed="true"].theme-card,
 [aria-selected="true"].key,
 .flip[aria-checked="true"],
 .region input:checked + .region-key {
@@ -437,6 +442,8 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 
 /* Start-up text covers the glass only, so every control already works */
 .boot-sequence { position: absolute; inset: 0; padding: 1.75rem 2rem; font-size: 1.125rem; line-height: 1.7; color: var(--lit); text-shadow: var(--text-glow); overflow: hidden; }
+/* A theme without its own start-up text uses the Wasteland one */
+:root[data-theme="neon"] [data-for="wasteland"], :root:not([data-theme="neon"]) [data-for="neon"] { display: none; }
 .boot-title { font-size: min(4rem, 9cqw); line-height: 1.2; }
 .booting .screen { visibility: hidden; }
 .cursor { display: inline-block; width: .6em; height: 1em; margin-left: .4em; background: var(--lit); vertical-align: -.12em; }
@@ -477,6 +484,7 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 .cal-day:hover { background: var(--tint); box-shadow: inset 0 0 0 1px var(--lit); }
 .cal-day[aria-pressed="true"] { background: var(--lit); color: var(--ink); }
 .calendar .cal-day:focus-visible { outline-width: 2px; outline-offset: 0; }
+.calendar .cal-day[aria-pressed="true"]:focus-visible { outline-color: #fff; outline-offset: 2px; }
 .cal-bottom { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .5rem; }
 .cal-foot { font-size: var(--size-label); line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; }
 
@@ -505,15 +513,31 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: .8rem; padding: 4px 4px 7px; border-radius: .6rem; background: #0b0c09; }
 .tabs .key { box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -4px 0 rgb(0 0 0 / .45); border-radius: .3rem; padding: .25rem; }
 .tabs [aria-selected="true"] { transform: translateY(3px); box-shadow: inset 0 2px 4px rgb(0 0 0 / .35), 0 0 1rem var(--halo); }
-.panel { flex: 1; min-height: 0; overflow: auto; margin: 1rem -.6rem 0; padding: .25rem .6rem 1rem; scrollbar-width: thin; scrollbar-color: var(--case-light) transparent; }
+.panel { flex: 1; min-height: 0; overflow: auto; margin: .75rem -.6rem 0; padding: .5rem .6rem 1rem; scroll-padding-block: .6rem; scrollbar-width: thin; scrollbar-color: var(--case-light) transparent; }
 .presets, .finishes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem .6rem; }
 .preset, .finishes .choice-key { flex-direction: column; gap: .35rem; padding: .5rem .2rem .35rem; font-size: var(--size-small); }
 .preset i { width: calc(100% - .6rem); height: 1.4rem; border-radius: .25rem; background: radial-gradient(circle at 50% 40%, #fff, var(--swatch) 55%); box-shadow: 0 0 .7rem var(--swatch), inset 0 0 0 1px #000; }
 .finishes { grid-template-columns: repeat(5, 1fr); margin-bottom: .25rem; }
 .finishes i { width: calc(100% - .5rem); height: 1.4rem; border-radius: .25rem; background: linear-gradient(170deg, rgb(255 255 255 / .35), transparent 40%), var(--case); box-shadow: inset 0 0 0 1px #000; }
+/* Theme cards, with the chosen theme's own options boxed underneath */
+.themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+.theme-card { position: relative; display: grid; gap: .35rem; padding: .4rem .4rem .3rem; border: 0; border-radius: var(--round); color: var(--key-text); font-size: var(--size-key); text-align: center; background: var(--key-face); box-shadow: var(--key-rim); }
+.theme-card[aria-pressed="true"] { color: var(--ink); background: var(--lit); }
+.theme-card i { height: 2.6rem; border-radius: .25rem; box-shadow: inset 0 0 0 1px #000; }
+[data-card="wasteland"] i { background: linear-gradient(#1ef297, #1ef297) 62% 38% / 34% 18% no-repeat, linear-gradient(#17905d, #17905d) 55% 62% / 26% 6% no-repeat, radial-gradient(ellipse at 62% 45%, #0f3a28, #04120c 60%) 85% 50% / 58% 74% no-repeat, linear-gradient(#0b1510, #0b1510) 10% 32% / 22% 14% no-repeat, linear-gradient(#0b1510, #0b1510) 10% 66% / 22% 14% no-repeat, linear-gradient(#5a614b, #33392a); }
+[data-card="neon"] i { background: repeating-linear-gradient(90deg, transparent 0 9px, #ff2fb0 9px 10px) 0 100% / 100% 34% no-repeat, linear-gradient(#ff2fb0, #ff2fb0) 0 66% / 100% 1px no-repeat, linear-gradient(#170433, #170433) 0 100% / 100% 34% no-repeat, radial-gradient(circle at 50% 66%, #ffd24a 0, #ff4f9a 1.35rem, transparent 1.4rem), linear-gradient(#0d0221, #5b1470); }
+.nested { margin-top: .8rem; padding: .6rem .8rem .4rem; border-radius: var(--round); background: rgb(0 0 0 / .16); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .35); }
+.nested > h3 { margin-bottom: .45rem; }
+.option + .option { margin-top: .8rem; }
+.group + .option { margin-top: .2rem; }
+.option h3 { font-size: var(--size-label); margin-bottom: .4rem; }
+.option + .slider { margin-top: .3rem; }
+.group { margin-top: .25rem; }
+.group summary { min-height: 2.75rem; display: flex; align-items: center; gap: .6rem; cursor: pointer; font-size: var(--size-label); list-style: none; }
+.group summary::-webkit-details-marker { display: none; }
+.group summary::before { content: ""; width: .45rem; height: .45rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.group[open] summary::before { transform: rotate(45deg); }
 .slider { display: grid; grid-template-columns: 6rem 1fr 2.2rem; align-items: center; gap: .75rem; min-height: 2.75rem; }
-.presets + .slider { margin-top: .9rem; }
-.slider + h3 { margin-top: 1rem; }
 .slider output { text-align: right; }
 input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; margin: 0; background: none; cursor: pointer; }
 input[type="range"]::-webkit-slider-runnable-track { height: .6rem; border-radius: .3rem; background: #0a0b08; box-shadow: inset 0 2px 3px #000, 0 1px 0 var(--case-light); }
@@ -620,8 +644,13 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .route-key { display: none; }
     .slider { min-height: 2.25rem; }
     .slider input { height: 2.25rem; }
-    .panel { margin-top: .5rem; padding-bottom: .25rem; }
-    .presets + .slider, .slider + h3 { margin-top: .4rem; }
+    .panel { margin-top: .25rem; padding-bottom: .5rem; }
+    .theme-card i { height: 1.75rem; }
+    .nested { margin-top: .6rem; padding: .5rem .7rem; }
+    .option + .option, .group + .option { margin-top: .4rem; }
+    .group { margin-top: .2rem; }
+    .group summary { min-height: 2.25rem; }
+    .preset i, .finishes i { height: 1rem; }
     .message { min-height: 7rem; margin-top: .3rem; padding-top: .15rem; }
 }
 /* Medium windows: narrower controls */
@@ -637,6 +666,10 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
 }
 @media (min-width: 60rem) and (max-width: 74rem) and (max-height: 46rem) { .body { grid-template-columns: 22.5rem minmax(0, 1fr); } .unit { padding-right: .5rem; } }
 @media (min-width: 60rem) and (max-width: 74rem) { [data-size="1.25"] .body { grid-template-columns: 19rem minmax(0, 1fr); } [data-size="1.25"] .fields { grid-template-columns: 1fr; } }
+
+/* Larger text needs the same room on wider windows too */
+@media (min-width: 60rem) and (max-width: 86rem) { [data-size="1.25"] .deck { grid-template-columns: 1fr; gap: .5rem; } }
+@media (min-width: 60rem) and (max-width: 76rem) { [data-size="1.12"] .deck { grid-template-columns: 1fr; gap: .5rem; } }
 
 /* ---------- Phones and tablets: one column, slim frame ---------- */
 @media (max-width: 59.99rem) {
@@ -676,7 +709,7 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .text-button { min-height: 2.75rem; }
     .message { min-height: 0; padding-top: .2rem; }
     .message-text { flex: none; overflow: visible; }
-    .message-head { gap: .5rem; white-space: nowrap; }
+    .message-head { gap: 0 .5rem; flex-wrap: wrap; white-space: nowrap; }
     .stamp { font-size: .875rem; }
     /* The keys stay under the thumb while the screen scrolls */
     .deck {
@@ -704,6 +737,7 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .optional { display: none; }
     .slider { grid-template-columns: 5.4rem 1fr 2rem; }
 }
+@media (max-width: 21.5rem) { [data-size="1.25"] .type-keys { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); } [data-size="1.25"] .settings-button { padding: .25rem .5rem; gap: .3rem; } }
 /* Very narrow, or large text on a phone: one box per row */
 @media (max-width: 30rem) { [data-size="1.25"] .fields { grid-template-columns: 1fr; } }
 @media (max-width: 21.5rem) { .fields { grid-template-columns: 1fr; } }
@@ -712,14 +746,14 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
 
 /* ---------- Windows high contrast mode ---------- */
 @media (forced-colors: active) {
-    .key, .well, .region-key, .type-key span, .choice-key, .preset, .chip, .flip, .calendar, .hatch, textarea, .lever-body { border: 1px solid; }
-    .type-key input:checked + span, [data-alaska="on"] .region input:checked + .region-key, .lever[aria-checked="true"] .lever-on, .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .key[aria-selected="true"], .cal-day[aria-pressed="true"], .flip[aria-checked="true"], .checklist [data-status="ok"] i { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .key, .well, .region-key, .type-key span, .choice-key, .preset, .theme-card, .chip, .flip, .calendar, .hatch, textarea, .lever-body { border: 1px solid; }
+    .type-key input:checked + span, [data-alaska="on"] .region input:checked + .region-key, .lever[aria-checked="true"] .lever-on, .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .key[aria-selected="true"], .cal-day[aria-pressed="true"], .flip[aria-checked="true"], .checklist [data-status="ok"] i { background: Highlight; color: HighlightText; forced-color-adjust: none; }
     .well:focus-within { outline: 3px solid Highlight; }
     .calendar { background: Canvas; }
     input[type="range"] { appearance: auto; -webkit-appearance: auto; }
     input[type="range"]::-webkit-slider-runnable-track, input[type="range"]::-webkit-slider-thumb { -webkit-appearance: auto; }
     .tube-glass { fill: Canvas; }
     .field.bad .well { border-width: 3px; }
-    .route-days i, .route-key i, .preset i, .finishes i, .lever-bat, .lever-nut, .lamp i { forced-color-adjust: none; }
+    .route-days i, .route-key i, .preset i, .finishes i, .theme-card i, .lever-bat, .lever-nut, .lamp i { forced-color-adjust: none; }
     .scanlines, .beam, .flicker, .wear, .tube-shine { display: none !important; }
 }

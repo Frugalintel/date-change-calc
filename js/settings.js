@@ -1,55 +1,131 @@
 /* SETTINGS PANEL
-   Colour, screen and message wording. Changes show at once and are saved in this browser. */
+   Theme and its own options, display, and message wording.
+   Changes show at once and are saved in this browser. */
 (() => {
     const dialog = $('settings');
 
-    /* ---------- Colour and screen ---------- */
+    /* ---------- Themes ---------- */
 
-    Look.PRESETS.forEach(({ name, ...color }) => {
-        const button = makeButton('preset');
-        const swatch = make('i');
-        swatch.style.setProperty('--swatch', `hsl(${color.hue} ${color.saturation}% ${color.lightness}%)`);
-        button.append(swatch, make('span', '', name));
-        button.addEventListener('click', () => change(color));
-        $('presets').append(button);
+    THEMES.forEach(({ id, name }) => {
+        const button = makeButton('theme-card');
+        button.dataset.card = id;
+        button.append(make('i'), make('span', '', name));
+        button.addEventListener('click', () => {
+            Look.change({ theme: id });
+            build();
+            draw();
+        });
+        $('themes').append(button);
     });
-    const choices = (host, list, key) => list.forEach(([value, name]) => {
+
+
+    /* ---------- The chosen theme's options, built from the list in themes.js ---------- */
+
+    let redraw = [];        // one function per control, to show its current value
+    let ids = 0;
+    function titled(name) {
+        const box = make('div', 'option');
+        const title = make('h3', '', name);
+        title.id = `option-${++ids}`;
+        const row = make('div');
+        row.setAttribute('role', 'group');
+        row.setAttribute('aria-labelledby', title.id);
+        box.append(title, row);
+        return [box, row];
+    }
+    const press = (button, on) => button.setAttribute('aria-pressed', on);
+    const choose = values => { Look.changeOptions(values); draw(); };
+
+    const BUILD = {
+        presets(o) {
+            const [box, row] = titled(o.name);
+            row.className = 'presets';
+            o.list.forEach(([name, values]) => {
+                const button = makeButton('preset');
+                const swatch = make('i');
+                swatch.style.setProperty('--swatch', o.swatch(values));
+                button.append(swatch, make('span', '', name));
+                button.addEventListener('click', () => choose(values));
+                redraw.push(now => press(button, Object.keys(values).every(key => values[key] === now[key])));
+                row.append(button);
+            });
+            return box;
+        },
+        slider(o) {
+            const box = make('div', o.rainbow ? 'slider hue' : 'slider');
+            const label = make('label', '', o.name);
+            const input = Object.assign(make('input'), { type: 'range', id: `opt-${o.key}`, min: o.min, max: o.max });
+            const output = make('output');
+            label.htmlFor = input.id;
+            input.addEventListener('input', () => choose({ [o.key]: Number(input.value) }));
+            redraw.push(now => { input.value = now[o.key]; output.textContent = Math.round(now[o.key]); });
+            box.append(label, input, output);
+            return box;
+        },
+        choice(o) {
+            const [box, row] = titled(o.name);
+            row.className = o.paint ? 'finishes' : 'segments';
+            o.list.forEach(([value, name], i) => {
+                const button = makeButton('choice-key', name);
+                if (o.paint) {
+                    const paint = make('i');
+                    if (i) paint.dataset[o.data] = value; else paint.style.setProperty('--case', Look.defaultPaint);
+                    button.prepend(paint);
+                }
+                button.addEventListener('click', () => choose({ [o.key]: value }));
+                redraw.push(now => press(button, now[o.key] === value));
+                row.append(button);
+            });
+            return box;
+        },
+        switch(o) {
+            const box = make('div', 'choice');
+            const name = make('span', '', o.name);
+            name.id = `option-${++ids}`;
+            const button = makeButton('flip');
+            button.id = `opt-${o.key}`;
+            button.setAttribute('role', 'switch');
+            button.setAttribute('aria-labelledby', name.id);
+            button.addEventListener('click', () => choose({ [o.key]: !Look.options()[o.key] }));
+            redraw.push(now => flip(button, now[o.key]));
+            box.append(name, button);
+            return box;
+        },
+        group(o) {
+            const box = make('details', 'group');
+            box.append(make('summary', '', o.name), ...o.options.map(inner => BUILD[inner.type](inner)));
+            return box;
+        }
+    };
+    function build() {
+        redraw = [];
+        const { name, options } = Look.theme();
+        $('theme-options-title').textContent = `${name} options`;
+        $('theme-options').replaceChildren(...options.map(o => BUILD[o.type](o)));
+    }
+
+
+    /* ---------- Display: shared by every theme ---------- */
+
+    const flip = (button, on) => { button.setAttribute('aria-checked', on); button.textContent = on ? 'On' : 'Off'; };
+    Look.SIZES.forEach(([value, name]) => {
         const button = makeButton('choice-key', name);
         button.dataset.value = value;
-        if (key === 'finish') {
-            const paint = make('i');
-            if (value === Look.FINISHES[0][0]) paint.style.setProperty('--case', Look.defaultPaint);
-            else paint.dataset.finish = value;
-            button.prepend(paint);
-        }
-        button.addEventListener('click', () => change({ [key]: value }));
-        host.append(button);
+        button.addEventListener('click', () => { Look.change({ size: value }); draw(); });
+        $('text-size').append(button);
     });
-    choices($('finishes'), Look.FINISHES, 'finish');
-    choices($('text-size'), Look.SIZES, 'size');
-
-    const SLIDERS = { hue: 'hue', saturation: 'saturation', lightness: 'lightness', glow: 'glow', 'scanline-intensity': 'scanlines' };
     const SWITCHES = { 'set-motion': 'motion', 'set-boot': 'boot' };
-    for (const id in SLIDERS) $(id).addEventListener('input', () => change({ [SLIDERS[id]]: Number($(id).value) }));
-    for (const id in SWITCHES) $(id).addEventListener('click', () => change({ [SWITCHES[id]]: !Look.now[SWITCHES[id]] }));
-    $('look-restore').addEventListener('click', () => { Look.restore(); draw(); });
-
-    function change(values) { Look.change(values); draw(); }
+    for (const id in SWITCHES) $(id).addEventListener('click', () => { Look.change({ [SWITCHES[id]]: !Look.now[SWITCHES[id]] }); draw(); });
+    $('look-restore').addEventListener('click', () => { Look.resetOptions(); draw(); });
 
     function draw() {
-        const now = Look.now;
-        for (const id in SLIDERS) {
-            $(id).value = now[SLIDERS[id]];
-            $(id).nextElementSibling.textContent = Math.round(now[SLIDERS[id]]);
-        }
-        for (const id in SWITCHES) {
-            $(id).setAttribute('aria-checked', now[SWITCHES[id]]);
-            $(id).textContent = now[SWITCHES[id]] ? 'On' : 'Off';
-        }
-        Look.PRESETS.forEach((p, i) => $('presets').children[i].setAttribute('aria-pressed', ['hue', 'saturation', 'lightness'].every(key => p[key] === now[key])));
-        [...$('finishes').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === now.finish));
-        [...$('text-size').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.value === now.size));
+        redraw.forEach(show => show(Look.options()));
+        [...$('themes').children].forEach(b => press(b, b.dataset.card === Look.now.theme));
+        [...$('text-size').children].forEach(b => press(b, b.dataset.value === Look.now.size));
+        for (const id in SWITCHES) flip($(id), Look.now[SWITCHES[id]]);
         $('reduced-hint').hidden = !Look.reduced();
+        $('still-hint').textContent = Look.theme().still || '';
+        $('still-hint').hidden = Look.moving() || !Look.theme().still;
         $('saved-note').textContent = Look.canSave ? 'Saved on this device' : 'This browser is blocking saved settings';
     }
 
@@ -131,6 +207,7 @@
             t.tabIndex = t === tab ? 0 : -1;
             $(t.getAttribute('aria-controls')).hidden = t !== tab;
         });
+        $('look-restore').hidden = tab !== $('tab-theme');
         if (focus) tab.focus();
     }
     tabs.forEach((tab, i) => {
@@ -141,6 +218,7 @@
         });
     });
     function open(tab) {
+        build();
         draw();
         drawEditor();
         if (tab) showTab(tab);
