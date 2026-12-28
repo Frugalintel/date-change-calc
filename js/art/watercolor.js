@@ -81,8 +81,12 @@
         return true;
     }
 
-    // The real date is hidden only while there are painted letters to see in its place
-    function dress() { put(hero, 'data-cut', here && rows ? '' : null); }
+    /* The real date is hidden only while there are painted letters to see in its place. Until they are here
+       it stands where they will be */
+    function dress() {
+        put(hero, 'data-laid', rows ? '' : null);
+        put(hero, 'data-cut', here && rows ? '' : null);
+    }
     function findLetters() {
         const color = art.color();
         here = false;
@@ -93,6 +97,9 @@
             settle();
         });
         dress();
+        // The storm's light words need its cloud
+        put(scene, 'data-late', '');
+        art.pictures(color === 'storm' ? ['head'] : [], () => { if (color === art.color()) put(scene, 'data-late', null); });
     }
 
     function place(row, size, top) {
@@ -107,68 +114,103 @@
         });
     }
 
+    // How far down the paint of a letter reaches, and where it starts, in ems from the top of its line. The pictures have 14 of air around them
+    const foot = ({ scale, shape: [, , , height, , down] }) => LINE + (down + height - 14) / EM * scale;
+    const head = ({ scale, shape: [, , , , , down] }) => LINE + (down + 14) / EM * scale;
+    const span = ({ letter, scale, left, shape: [, , width, , right] }, size) => {
+        const from = left * size + (right + 14) / EM * scale * size, wide = (width - 28) / EM * scale * size;
+        return [from, from + wide * (letter === 'y' ? .66 : 1)];        // a y is only low on the left
+    };
+
+    /* How far the date's line has to be from the top of the weekday's, so that a tail over it stays off the letters under it */
+    function apart(small, size) {
+        let need = small * .89;
+        for (const over of rows.weekday.letters.slice(-2)) {
+            const [from, to] = span(over, small);
+            for (const under of rows.date.letters) {
+                const [left, right] = span(under, size);
+                if (left < to && right > from) need = Math.max(need, small * foot(over) + size * (.04 - head(under)));
+            }
+        }
+        return need;
+    }
+
     /* Sizes the date to the room it has: as wide as the sky left of the message, and down to the roofs. The weekday
        shares its line with the facts and the notes, so it gives way when they are long. */
+    let fitted;                     // what the last fit was made for
     function fit() {
         if (!rows) return;
         const rem = remSize(), wide = wideWindow();
+        // Nothing it depends on has changed
+        const now = [shown, facts.textContent, notes.hidden || notes.textContent, innerWidth, innerHeight, hero.clientWidth, wide && skyline.offsetTop - hero.offsetTop, rem, art.color()].join('|');
+        if (now === fitted) return;
+        fitted = now;
         // On a phone the painting ends right beside the date: leave the last letter some sky
         const width = hero.clientWidth * (wide ? 1 : .97), from = hero.querySelector('h2').offsetHeight;
         const most = Math.min(width / rows.date.width, (wide ? 12.6 : 9) * rem);
         const set = (el, name, value) => put(el, name, `${value.toFixed(1)}px`);
-        let size = most, small, top, line, beside, below = 0;
+        let size = most, small, top = from + .1 * rem, line;
         if (wide) {
             const end = skyline.offsetTop - hero.offsetTop;
             set(order, '--beside', 0);
-            const title = hero.querySelector('.abbr'), heading = hero.offsetLeft + title.offsetLeft + title.offsetWidth + rem;
-            const free = order.clientWidth, needs = facts.offsetWidth + 2 + getComputedStyle(order).getPropertyValue('--clear') * rem, inset = hero.offsetLeft;
-            // Long notes may wrap, but no shorter than the facts over them
-            const layout = () => {
-                small = Math.min(size * .56, 6.4 * rem, Math.max(size * .34, 3 * rem, (free - needs - inset - 1.1 * rem) / rows.weekday.width));
-                beside = Math.min(Math.max(inset + 22.6 * rem, inset + rows.weekday.width * small + 1.1 * rem), Math.max(free - needs, inset + rows.weekday.width * small + 1.1 * rem));
-                set(order, '--beside', beside);
+            const css = getComputedStyle(order), title = hero.querySelector('.abbr'), heading = hero.offsetLeft + title.offsetLeft + title.offsetWidth + rem;
+            const free = order.clientWidth, needs = facts.offsetWidth + 2 + css.getPropertyValue('--clear') * rem, inset = hero.offsetLeft;
+            // The church is the one roof that stands above the others. No comma or tail may come down on it
+            const unit = skyline.offsetHeight / css.getPropertyValue('--skyline'), spire = parseFloat(css.getPropertyValue('--spire'));
+            const church = innerWidth / 2 + (spire - 720) * unit - hero.getBoundingClientRect().left, peak = end + css.getPropertyValue('--spire-low') * unit;
+            const over = () => spire ? Math.max(0, ...rows.date.letters.filter(letter => { const [left, right] = span(letter, size); return left < church + 5 * unit && right > church - 5 * unit; }).map(foot)) * size : 0;
+            const ends = () => Math.max(size * .92 - end, over() - peak) + line;     // how far it is past the roofs. Less than 0: it fits
+            // The facts and the notes stand beside the weekday. Long notes may wrap, but no shorter than the facts over them
+            const below = {};
+            const beside = () => {
+                const at = Math.min(Math.max(inset + 22.6 * rem, inset + rows.weekday.width * small + 1.1 * rem), Math.max(free - needs, inset + rows.weekday.width * small + 1.1 * rem)).toFixed(1);
+                if (order.style.getPropertyValue('--beside') === `${at}px`) return at;
+                put(order, '--beside', `${at}px`);
                 // Under the heading, if they would run into it
-                set(order, '--facts-at', beside < heading ? from - .5 * rem : 0);
+                set(order, '--facts-at', at < heading ? from - .5 * rem : 0);
                 set(order, '--notes-at', facts.offsetTop + facts.offsetHeight + .45 * rem);
-                below = (notes.hidden ? facts : notes).offsetTop + (notes.hidden ? facts : notes).offsetHeight - hero.offsetTop;
-                top = from + .1 * rem;
-                // Capitals start .06 under the top of their line, and the year .4 of the size lower
-                line = Math.max(top + small * .89, below + .3 * rem - size * .03);
+                const last = notes.hidden ? facts : notes;
+                below[at] = last.offsetTop + last.offsetHeight - hero.offsetTop;
+                return at;
             };
-            layout();
-            // Too low: halve the range a few times to find the largest that fits
-            const fits = () => line + size * .92 <= end;
+            const layout = share => {
+                const most = Math.min(size * .56, 6.4 * rem, Math.max(size * .34, 3 * rem, (free - needs - inset - 1.1 * rem) / rows.weekday.width));
+                small = Math.max(Math.min(most, 3 * rem), share * most);
+                line = Math.max(top + apart(small, size), below[beside()] + .3 * rem - size * .03);
+                return ends() <= 0;
+            };
+            // The weekday gives way first
+            const fits = () => [1, .88, .76].some(layout);
             if (!fits()) {
+                // Too low: halve the range a few times to find the largest that fits
                 let low = 3 * rem, high = size;
                 for (let i = 0; i < 7; i++) {
                     size = (low + high) / 2;
-                    layout();
                     if (fits()) low = size; else high = size;
                 }
                 size = low;
-                layout();
+                fits();
             }
             // Many notes push the date down: the weekday grows into the gap that leaves over it, and moves closer
-            if (line - top > small * .89 + 1) {
-                small = Math.max(small, Math.min((line - top) / .89, size * .85, (beside - inset - 1.1 * rem) / rows.weekday.width));
-                top += (line - top - small * .89) * .6;
+            if (line - top > apart(small, size) + 1) {
+                const large = Math.max(small, Math.min(size * .85, (order.style.getPropertyValue('--beside').slice(0, -2) - inset - 1.1 * rem) / rows.weekday.width));
+                small = [1, .8, .6, .4, .2, 0].map(share => small + (large - small) * share).find(next => apart(next, size) <= line - top) ?? small;
+                top += (line - top - apart(small, size)) * .6;
             }
             // Room to spare: a little of it goes above the date
-            const spare = Math.max(0, end - line - size * .92);
+            const spare = Math.max(0, -ends());
             line += spare * .35;
             top += spare * .15;
         } else {
             small = Math.min(size * .62, width / rows.weekday.width);
-            top = from + .1 * rem;
-            line = top + small;
+            line = top + Math.max(small, apart(small, size));
         }
         place(rows.weekday, small, top);
         place(rows.date, size, line);
         set(hero, '--weekday-size', small); set(hero, '--weekday-at', top);
         set(hero, '--date-size', size); set(hero, '--date-at', line);
         // As far down as the longest tail of this date
-        const tail = Math.max(...rows.date.letters.map(({ scale, shape: [, , , height, , down] }) => (down + height - 12) * scale));
-        if (!wide) set(hero, '--tall', line + size * (LINE + tail / EM));
+        if (!wide) set(hero, '--tall', line + size * Math.max(...rows.date.letters.map(foot)));
     }
 
 
@@ -207,8 +249,14 @@
         // A dab is as wide as its day, up to a point
         const wide = Math.min(cell.offsetWidth, 5.5 * rem);
         put(route, '--wide', (wide / (2.4375 * rem) * .985).toFixed(3));
-        if (!wideWindow()) return;      // a phone has a line for each
         const edge = (cell.offsetWidth - wide) / 2;
+        if (!wideWindow()) {            // a phone has a line for each
+            const at = (day, tag) => `${Math.max(0, Math.min(day.offsetLeft + edge, strip.offsetWidth - tag.offsetWidth)).toFixed(1)}px`;
+            if (route.dataset.rows !== '1') return;
+            put(route, '--load-at', at(cell, load));
+            if (pack) put(route, '--pack-at', packed ? at(packed, pack) : null);
+            return;
+        }
         const end = route.dataset.rows === '2' ? strip.offsetWidth : strip.offsetWidth - rdd.offsetWidth - rem;
         let at = Math.min(cell.offsetLeft + edge, end - load.offsetWidth);
         if (pack) {
@@ -233,31 +281,36 @@
     /* The visitor's own wording can be longer than the sheet. Then it scrolls inside the message, so the strip
        stays in view. The wording that comes with the page always shows in full */
     function trim() {
-        const text = document.getElementById('message-text'), rem = remSize();
-        put(text, 'max-height', null);
+        const text = document.getElementById('message-text');
+        put(text, 'data-long', null);
+        if (!wideWindow() || !(App.type() in App.ownWording)) return;
         const extra = over(), room = text.offsetHeight - extra;
-        if (extra > 0 && App.type() in App.ownWording && room > rem * 9) put(text, 'max-height', `${room - 1}px`);
+        if (extra <= 0 || room <= remSize() * 9) return;
+        put(text, '--room', `${room - 1}px`);
+        put(text, 'data-long', '');
     }
+
+    let watched, last;              // the parts whose size matters, and their sizes when everything was last put in its place
+    const sizes = () => [innerWidth, innerHeight, ...watched.map(el => `${el.offsetWidth} ${el.offsetHeight}`)].join();
 
     function settle() {
         const root = document.documentElement;
         // How far the boxes reach, for the storm's cloud and the moon
         put(scene, '--entry', `${Math.round(document.querySelector('.controls').getBoundingClientRect().bottom + scrollY)}px`);
-        if (wideWindow()) {
-            // When the page is taller than the window, the message keys stay in view on their own strip of paper
-            if (root.dataset.tall === 'true') put(root, 'data-tall', null);
-            trim();
-            put(root, 'data-tall', String(over() > 1));
-        } else {
-            put(root, 'data-tall', null);
-            put(document.getElementById('message-text'), 'max-height', null);
-        }
+        // When the page is taller than the window, the message keys stay in view on their own strip of paper
+        if (root.dataset.tall === 'true' || !wideWindow()) put(root, 'data-tall', null);
+        trim();
+        if (wideWindow()) put(root, 'data-tall', String(over() > 1));
         wrap();
         fit();
         tag();
         // On a phone the land hangs on the day strip, or on the end of the answer while there is none
         if (!wideWindow()) put(scene, '--shore', `${Math.round((route.hidden ? order.getBoundingClientRect().bottom : route.getBoundingClientRect().top) + scrollY)}px`);
+        last = sizes();
     }
+    // Most changes of size come from settle itself. A printed page is laid out without this style
+    const paper = matchMedia('print');
+    const resettle = () => { if (!paper.matches && sizes() !== last) settle(); };
 
     Art.style('watercolor', {
         enter(kit) {
@@ -266,12 +319,13 @@
             order = document.querySelector('.order');
             hero = order.querySelector('.hero');
             [facts, notes, route] = ['stats', 'notes', 'route'].map(id => document.getElementById(id));
-            shown = null;
+            shown = fitted = last = null;
             letters = art.add(hero, 'div', 'brushed');
             skyline = art.add(order, 'i', 'skyline');
-            [document.querySelector('.screen'), document.querySelector('.controls'), hero, route].forEach(el => art.watch(el, settle));
-            art.on(window, 'resize', settle);
-            document.fonts.ready.then(() => { if (shown !== null) settle(); });
+            watched = [document.querySelector('.screen'), document.querySelector('.controls'), hero, route];
+            watched.forEach(el => art.watch(el, resettle));
+            art.on(window, 'resize', resettle);
+            document.fonts.ready.then(() => { if (shown !== null) { fitted = null; settle(); } });
             findLetters();
         },
         /* A new date is brushed on. The same date again, such as Enter pressed twice, leaves it alone,
@@ -286,7 +340,7 @@
             dab();
             settle();
         },
-        look() { findLetters(); settle(); },
+        look() { fitted = null; findLetters(); settle(); },
         leave() {
             shown = rows = answer = null;
             order.classList.remove('arrive');

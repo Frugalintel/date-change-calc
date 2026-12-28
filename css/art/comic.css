@@ -40,6 +40,7 @@
     --b-balloon: url("../../images/art/comic/sunday/balloon.svg?v=2.3.0");
     --b-tail: url("../../images/art/comic/sunday/tail.svg?v=2.3.0");
     --b-tailup: url("../../images/art/comic/sunday/tailup.svg?v=2.3.0");
+    --b-tailfoot: url("../../images/art/comic/sunday/tailfoot.svg?v=2.3.0");
     --b-shade: url("../../images/art/comic/sunday/shade.svg?v=2.3.0");
     --b-hatch: url("../../images/art/comic/sunday/hatch.svg?v=2.3.0");
     --b-marker: url("../../images/art/comic/sunday/marker.svg?v=2.3.0");
@@ -52,6 +53,7 @@
     --b-van: url("../../images/art/comic/sunday/van.svg?v=2.3.0");
     --b-carton: url("../../images/art/comic/sunday/carton.svg?v=2.3.0");
     --b-check-on: var(--b-lamp-on); --b-check-off: var(--b-lamp-off);
+    --hover: #f9d963; --a-sky: linear-gradient(transparent 0 0); --b-dots: none;
     --page: #f1e7cf; --on-page: #17130f; --on-page-soft: #5d5344; --black: #17130f; --plate: #fbf4e2; --caption: #f9d963; --hot: #d02c10; --on-hot: #fffaf0; --hot-text: #b0230a; --day: #fbf4e2; --day-off: #c3d3ce; --day-spread: #f9d963; --day-mark: #a9d6dc; --ghost: #eadfc6; --bare: #d9ccae; --slot: #b9ad95; --sky: #a5d2d0; --soft-ink: #5d5344; --marked: #0b57b0;
     --title-big: #d73013; --title-small: #f9d12f; --title-edge: #2b7fa8; --title-halo: #f1e7cf; --title-side: #17130f; --title-hatch: #f1e7cf; --title-line: #17130f;
 }
@@ -87,6 +89,7 @@
     --b-balloon: url("../../images/art/comic/daily/balloon.svg?v=2.3.0");
     --b-tail: url("../../images/art/comic/daily/tail.svg?v=2.3.0");
     --b-tailup: url("../../images/art/comic/daily/tailup.svg?v=2.3.0");
+    --b-tailfoot: url("../../images/art/comic/daily/tailfoot.svg?v=2.3.0");
     --b-shade: url("../../images/art/comic/daily/shade.svg?v=2.3.0");
     --b-hatch: url("../../images/art/comic/daily/hatch.svg?v=2.3.0");
     --b-marker: url("../../images/art/comic/daily/marker.svg?v=2.3.0");
@@ -98,6 +101,7 @@
     --b-house: url("../../images/art/comic/daily/house.svg?v=2.3.0");
     --b-van: url("../../images/art/comic/daily/van.svg?v=2.3.0");
     --b-carton: url("../../images/art/comic/daily/carton.svg?v=2.3.0");
+    --hover: #d6d2c6; --b-dots: url("../../images/art/comic/daily/dots.svg?v=2.3.0");
     --page: #dfdcd2; --on-page: #141312; --on-page-soft: #55534c; --black: #141312; --plate: #f8f6ef; --caption: #f8f6ef; --hot: #141312; --on-hot: #f8f6ef; --hot-text: #141312; --day: #eceae2; --day-off: #d2cfc6; --day-spread: #fff; --day-mark: #fff; --ghost: #e6e3da; --bare: #d2cfc6; --slot: #a9a79f; --sky: #f8f6ef; --soft-ink: #55534c; --marked: #141312;
     --title-big: #fff; --title-small: #fff; --title-edge: #141312; --title-halo: #f8f6ef; --title-side: #141312; --title-hatch: #f8f6ef; --title-line: #141312;
 }
@@ -133,6 +137,7 @@
     --b-balloon: url("../../images/art/comic/noir/balloon.svg?v=2.3.0");
     --b-tail: url("../../images/art/comic/noir/tail.svg?v=2.3.0");
     --b-tailup: url("../../images/art/comic/noir/tailup.svg?v=2.3.0");
+    --b-tailfoot: url("../../images/art/comic/noir/tailfoot.svg?v=2.3.0");
     --b-shade: url("../../images/art/comic/noir/shade.svg?v=2.3.0");
     --b-hatch: url("../../images/art/comic/noir/hatch.svg?v=2.3.0");
     --b-marker: url("../../images/art/comic/noir/marker.svg?v=2.3.0");
@@ -146,6 +151,7 @@
     --b-carton: url("../../images/art/comic/noir/carton.svg?v=2.3.0");
     --b-check-on: url("../../images/art/comic/noir/check-on.svg?v=2.3.0");
     --b-check-off: url("../../images/art/comic/noir/check-off.svg?v=2.3.0");
+    --hover: #c9c1b0; --a-sky: url("../../images/art/comic/noir/sky.svg?v=2.3.0"); --sky-wide: 420;
     --page: #0f0d0d; --on-page: #ece7dc; --on-page-soft: #a9a294; --black: #0f0d0d; --plate: #ece7dc; --caption: #ece7dc; --hot: #b91b18; --on-hot: #fff8ec; --hot-text: #a81512; --day: #bdb6a8; --day-off: #b4ac9c; --day-spread: #f6f1e6; --day-mark: #ece7dc; --ghost: #26221f; --bare: #a9a294; --slot: #8f897e; --sky: #0f0d0d; --soft-ink: #4d4840; --marked: #b91b18;
     --title-big: #c01c19; --title-small: #ece7dc; --title-edge: #6f685d; --title-halo: #ece7dc; --title-side: #0f0d0d; --title-hatch: #ece7dc; --title-line: #0f0d0d;
 }
@@ -181,6 +187,7 @@
     --b-balloon: url("../../images/art/comic/vintage/balloon.svg?v=2.3.0");
     --b-tail: url("../../images/art/comic/vintage/tail.svg?v=2.3.0");
     --b-tailup: url("../../images/art/comic/vintage/tailup.svg?v=2.3.0");
+    --b-tailfoot: url("../../images/art/comic/vintage/tailfoot.svg?v=2.3.0");
     --b-shade: url("../../images/art/comic/vintage/shade.svg?v=2.3.0");
     --b-hatch: url("../../images/art/comic/vintage/hatch.svg?v=2.3.0");
     --b-marker: url("../../images/art/comic/vintage/marker.svg?v=2.3.0");
@@ -192,6 +199,7 @@
     --b-house: url("../../images/art/comic/vintage/house.svg?v=2.3.0");
     --b-van: url("../../images/art/comic/vintage/van.svg?v=2.3.0");
     --b-carton: url("../../images/art/comic/vintage/carton.svg?v=2.3.0");
+    --hover: #ecc48c; --a-sky: url("../../images/art/comic/vintage/sky.webp?v=2.3.0");
     --page: #e4cd9d; --on-page: #24434a; --on-page-soft: #3c504c; --black: #24434a; --plate: #f5e6c1; --caption: #f5e6c1; --hot: #b0401b; --on-hot: #fdf0d2; --hot-text: #96300f; --day: #f5e6c1; --day-off: #d3c28f; --day-spread: #e9a57a; --day-mark: #f5e6c1; --ghost: #dcc695; --bare: #d3bd8a; --slot: #a89b74; --sky: #e4cd9d; --soft-ink: #3c504c; --marked: #a3340f;
     --title-big: #f8e9c4; --title-small: #f8e9c4; --title-edge: #b4431d; --title-halo: #e4cd9d; --title-side: #24434a; --title-hatch: #e4cd9d; --title-line: #24434a;
 }
@@ -236,17 +244,21 @@
     border-image: var(--b-key) 12 16 16 12 / .75rem 1rem 1rem .75rem / .1875rem .4375rem .4375rem .1875rem;
 }
 [data-theme="artbox"][data-art="comic"] :is(.choice-key, .flip, .chip, .preset, .theme-card, .glass-button) { border-image-width: .6rem .8rem .8rem .6rem; border-image-outset: .15rem .35rem .35rem .15rem; }
-[data-theme="artbox"][data-art="comic"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button):hover:not([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-disabled="true"], :disabled) { background: var(--caption); }
+/* The attributes are there twice so that this wins over the shared rule in theme-artbox.css, which turns them white */
+[data-theme="artbox"][data-art="comic"][data-art][data-theme] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button):hover:not([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-disabled="true"], :disabled) { background: var(--hover); }
 /* Pressed: it goes down onto its own shadow */
 [data-theme="artbox"][data-art="comic"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button):active:not(:disabled, [aria-disabled="true"]),
 [data-theme="artbox"][data-art="comic"] :is(.choice-key, .preset, .theme-card)[aria-pressed="true"], [data-theme="artbox"][data-art="comic"] .flip[aria-checked="true"], [data-theme="artbox"][data-art="comic"] .hatch .key[aria-selected="true"] {
-    transform: translate(.15rem, .15rem); box-shadow: none;
-    border-image: var(--b-flat) 12 12 12 12 / .6rem / .15rem;
+    box-shadow: none; border-image: var(--b-flat) 12 12 12 12 / .6rem / .15rem;
 }
+[data-theme="artbox"][data-art="comic"] :is(.key, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button):active:not(:disabled, [aria-disabled="true"], [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) { transform: translate(.15rem, .15rem); }
 [data-theme="artbox"][data-art="comic"] :is(.choice-key, .preset, .theme-card)[aria-pressed="true"], [data-theme="artbox"][data-art="comic"] .flip[aria-checked="true"], [data-theme="artbox"][data-art="comic"] .hatch .key[aria-selected="true"] { color: var(--on-hot); background: var(--hot); }
 
 [data-theme="artbox"][data-art="comic"] :is(.label-row, .field > label, .alaska-label, .hero h2, .stats div) { border: 0 solid transparent; color: var(--black); background: var(--caption); border-image: var(--b-cap) 10 / .625rem / .1875rem; }
-[data-theme="artbox"][data-art="comic"] :is(.notes li, .checklist li, .lead, .route-top span:not(.month)) { border: 0 solid transparent; color: var(--black); background: var(--plate); border-image: var(--b-cap2) 10 / .625rem / .1875rem; }
+[data-theme="artbox"][data-art="comic"] :is(.notes li, .checklist li, .lead) { border: 0 solid transparent; color: var(--black); background: var(--plate); border-image: var(--b-cap2) 10 / .625rem / .1875rem; }
+
+
+[data-theme="artbox"][data-art="comic"] .route-top span:not(.month) { border: 0 solid transparent; color: var(--black); background: var(--plate); border-image: var(--b-cap2) 10 / .4rem / .125rem; }
 
 
 /* What has the keyboard: a dashed line on a light band. Every box here has a black line round it, so a plain ring would not stand out */
@@ -269,11 +281,12 @@
 
 /* ---------- What you type: a box each, with its own drawing ---------- */
 
-[data-theme="artbox"][data-art="comic"] :is(.field, .alaska) { position: relative; isolation: isolate; color: var(--black); --case-text: var(--black); --case-text-soft: var(--black); background: var(--a-pack) 50% 100% / auto 100%; }
-[data-theme="artbox"][data-art="comic"] [data-field="loadDate"] { background-image: var(--a-load); }
-[data-theme="artbox"][data-art="comic"] [data-field="weight"] { background-image: var(--a-weight); }
-[data-theme="artbox"][data-art="comic"] [data-field="distance"] { background-image: var(--a-road); }
-[data-theme="artbox"][data-art="comic"] .alaska { margin: 0; padding: 0; border: 0; box-shadow: none; background-image: var(--a-alaska); }
+/* A drawing is at least as wide as its box. --ratio is its width next to its height */
+[data-theme="artbox"][data-art="comic"] :is(.field, .alaska) { position: relative; isolation: isolate; color: var(--black); --case-text: var(--black); --case-text-soft: var(--black); --ratio: 1.4624; background: var(--a-pack) 14% 0 / max(100%, var(--high, 9.25rem) * var(--ratio)) auto no-repeat; }
+[data-theme="artbox"][data-art="comic"] [data-field="loadDate"] { background-image: var(--a-load); background-position-x: 50%; }
+[data-theme="artbox"][data-art="comic"] [data-field="weight"] { --ratio: 1.129; background-position-x: 50%; background-image: var(--a-weight); }
+[data-theme="artbox"][data-art="comic"] [data-field="distance"] { --ratio: 1.258; background-position-x: 50%; background-image: var(--a-road); }
+[data-theme="artbox"][data-art="comic"] .alaska { margin: 0; padding: 0; border: 0; box-shadow: none; --ratio: 2.7957; background-position-x: 50%; background-image: var(--a-alaska); }
 /* The line round each drawing, and round the street */
 [data-theme="artbox"][data-art="comic"] :is(.field, .alaska, .hero)::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; border: 0 solid transparent; border-image: var(--b-panel) 20 / 1.25rem / .25rem; }
 [data-theme="artbox"][data-art="comic"] :is(.label-row, .field > label) { display: flex; align-items: center; justify-content: space-between; height: 1.5625rem; margin: 0; padding: .05rem .5625rem 0; font-size: 1rem; line-height: 1; white-space: nowrap; }
@@ -290,7 +303,7 @@
 [data-theme="artbox"][data-art="comic"] .pick { position: relative; width: 2.375rem; background: var(--b-cal) 50% 50% / 1.4375rem no-repeat; box-shadow: none; }
 [data-theme="artbox"][data-art="comic"] .pick::before { content: ""; position: absolute; left: 0; top: .3125rem; bottom: .3125rem; width: .125rem; background: var(--black); transform: rotate(.6deg); }
 [data-theme="artbox"][data-art="comic"] .pick .icon { visibility: hidden; }
-[data-theme="artbox"][data-art="comic"] .pick:hover { background: var(--b-cal) 50% 50% / 1.4375rem no-repeat, linear-gradient(var(--caption) 0 0) 50% / 1.9rem 2rem no-repeat; }
+[data-theme="artbox"][data-art="comic"] .pick:hover { background: var(--b-cal) 50% 50% / 1.4375rem no-repeat, linear-gradient(var(--hover) 0 0) 50% / 1.9rem 2rem no-repeat; }
 [data-theme="artbox"][data-art="comic"] .well:focus-within { z-index: 3; outline-offset: 0 !important; box-shadow: 0 0 0 4px var(--focus-gap) !important; }     /* close, clear of the label */
 [data-theme="artbox"][data-art="comic"] .field.bad .well { box-shadow: none; border-image: var(--b-wrong) 14 / .875rem / .3125rem; }
 [data-theme="artbox"][data-art="comic"] .error { border: 0 solid transparent; border-radius: 0; margin: 0; padding: .25rem .5rem .2rem; font-size: .8125rem; line-height: 1.15; color: var(--hot-text); background: var(--plate); box-shadow: none; border-image: var(--b-cap2) 10 / .625rem / .1875rem; }
@@ -312,7 +325,7 @@
 [data-theme="artbox"][data-art="comic"] [data-alaska="off"] .region input + .region-key { color: var(--on-page-soft); background: var(--ghost); box-shadow: none; border-image: var(--b-ghost) 10 / .625rem / .1875rem; }
 [data-theme="artbox"][data-art="comic"] [data-alaska="off"] .region:hover input + .region-key { color: var(--on-page); }
 [data-theme="artbox"][data-art="comic"] [data-alaska="on"] .region input + .region-key { color: var(--black); background: var(--plate); box-shadow: none; border-image: var(--b-cap2) 10 / .625rem / .1875rem; }
-[data-theme="artbox"][data-art="comic"] [data-alaska="on"] .region:hover input:not(:checked) + .region-key { background: var(--caption); }
+[data-theme="artbox"][data-art="comic"] [data-alaska="on"] .region:hover input:not(:checked) + .region-key { background: var(--hover); }
 [data-theme="artbox"][data-art="comic"] [data-alaska="on"] .region input:checked + .region-key { color: var(--on-hot); background: var(--b-tick) calc(100% - .15rem) .15rem / 1.1rem no-repeat, var(--hot); border-image: var(--b-flat) 12 / .6rem / .15rem; }
 [data-theme="artbox"][data-art="comic"] [data-alaska="on"] .region input:checked + .region-key span { padding-right: .9rem; }
 
@@ -329,8 +342,9 @@
 [data-theme="artbox"][data-art="comic"] .screen { position: relative; padding: 0; container-type: normal; }
 [data-theme="artbox"][data-art="comic"] .hero { position: relative; isolation: isolate; overflow: visible; }
 [data-theme="artbox"][data-art="comic"] .hero h2 { position: absolute; z-index: 3; left: .75rem; top: .6875rem; padding: .35rem .75rem .25rem; font: 700 1.0625rem/1.15 var(--font); white-space: nowrap; }
-/* The street hangs on the lower right, where the balloon starts, so the wall is always behind the mover */
-[data-theme="artbox"][data-art="comic"] .hero { background: var(--a-street) right calc(var(--slip, 0rem) - 418 * var(--u)) bottom calc(-8 * var(--u)) / calc(1928 * var(--u)) auto no-repeat, var(--sky); }
+/* The street hangs on the lower right, where the balloon starts, so the wall is always behind the mover.
+   Above the picture its sky goes on: plain, rain or ruled lines */
+[data-theme="artbox"][data-art="comic"] .hero { background: var(--a-street) right calc(var(--slip, 0rem) - 418 * var(--u)) bottom calc(-8 * var(--u)) / calc(1928 * var(--u)) auto no-repeat, var(--a-sky) right 0 bottom calc(550 * var(--u)) / calc(var(--sky-wide, 8) * var(--u)) auto, var(--sky); }
 /* The mover and his dog. The dog's tail is a piece of its own, so that it can wag */
 [data-theme="artbox"][data-art="comic"] .hero::before { content: ""; position: absolute; z-index: 1; right: calc(var(--slip, 0rem) - 46 * var(--u)); bottom: 0; width: calc(350 * var(--u)); height: calc(340 * var(--u)); background: var(--a-mover) 0 0 / 100% 100% no-repeat, var(--a-wag) calc(129 * var(--u)) calc(270 * var(--u)) / calc(144 * var(--u)) calc(68 * var(--u)) no-repeat; clip-path: inset(0); }
 [data-theme="artbox"][data-art="comic"] .wag { position: absolute; z-index: 1; right: calc(var(--slip, 0rem) + 127 * var(--u)); bottom: calc(2 * var(--u)); overflow: hidden; width: calc(48 * var(--u)); height: calc(68 * var(--u)); }
@@ -377,52 +391,73 @@
 
 [data-theme="artbox"][data-art="comic"] .route { margin: 0; font-size: .9375rem; line-height: 1.1875rem; color: var(--on-page); }
 [data-theme="artbox"][data-art="comic"] .route-days { --cell: 3.25rem; height: var(--cell); gap: .1875rem; grid-auto-flow: row; grid-template-columns: repeat(var(--across, var(--days, 38)), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); background: var(--a-end) 100% 100% / 11.875rem 2.0625rem no-repeat, var(--a-strip) 0 100% / 112.5rem 2.0625rem repeat-x, linear-gradient(var(--day) 0 0) 0 100% / 100% 2.0625rem no-repeat; }
-/* Each day is a small box: its number on top, and below it a window onto the drawing */
-[data-theme="artbox"][data-art="comic"] .route-days i { position: relative; border: 0 solid transparent; color: var(--black) !important; font: 400 .9375rem/1.1875rem var(--font-head); overflow: visible; box-shadow: 0 0 0 .1rem var(--page) !important; border-image: var(--b-daya) 8 / .5rem / .125rem;
-    --number: var(--day); --under: transparent; --rule: .0875rem;
-    background: var(--mark, none) 50% calc(100% - .125rem) / min(100%, 2.125rem) auto no-repeat,
-        var(--side, none) 0 0 / var(--hatched, 25%) 1.125rem no-repeat, var(--side, none) 100% 0 / var(--hatched, 25%) 1.125rem no-repeat,
-        linear-gradient(var(--number) 0 1.1875rem, var(--black) 1.1875rem calc(1.1875rem + var(--rule)), var(--under) 0) !important; }
+/* Each day is a small box: its number on top, --high tall, and below it a window onto the drawing.
+   Its layers, from the front: crossed out, what happens that day, hatching, dots, and the plain colors */
+[data-theme="artbox"][data-art="comic"] .route i { position: relative; border: 0 solid transparent; color: var(--black) !important; font: 400 .9375rem/1.1875rem var(--font-head); overflow: visible; box-shadow: 0 0 0 .1rem var(--page) !important; border-image: var(--b-daya) 8 / .5rem / .125rem;
+    --high: 1.1875rem; --number: var(--day); --under: transparent; --rule: .0875rem; --below: calc(100% - var(--high) - var(--rule));
+    background: var(--cross, none) 0 100% / 100% var(--crossed, var(--below)) no-repeat,
+        var(--mark, none) 50% calc(100% - .1rem) / min(100%, 2.125rem) calc(var(--below) - .15rem) no-repeat,
+        var(--side, none) 0 0 / var(--hatched, 25%) calc(var(--high) - .0625rem) no-repeat, var(--side, none) 100% 0 / var(--hatched, 25%) calc(var(--high) - .0625rem) no-repeat,
+        var(--dots, none) 0 0 / auto var(--high) repeat-x,
+        linear-gradient(var(--number) 0 var(--high), var(--black) var(--high) calc(var(--high) + var(--rule)), var(--under) 0) !important; }
 [data-theme="artbox"][data-art="comic"] .route-days i:first-child { grid-column-start: var(--start, auto); }
 [data-theme="artbox"][data-art="comic"] .route-days i:nth-child(3n+1) { border-image-source: var(--b-dayb); }
 [data-theme="artbox"][data-art="comic"] .route-days i:nth-child(3n+2) { border-image-source: var(--b-dayc); }
-[data-theme="artbox"][data-art="comic"] .route-days i.off { --number: var(--day-off); --side: var(--b-hatch); }
-[data-theme="artbox"][data-art="comic"] .route-days i.spread { --number: var(--day-spread); --rule: .1875rem; }
-/* Waiting at the port: water. The day an RDD was moved off: crossed out */
-[data-theme="artbox"][data-art="comic"] .route-days i.port { --under: var(--day-mark); }
-[data-theme="artbox"][data-art="comic"] .route-days i.port::before { content: ""; position: absolute; left: .1rem; right: .1rem; bottom: .3rem; height: 1.2rem; background: radial-gradient(ellipse at 50% 0, transparent 62%, var(--black) 64% 76%, transparent 78%) 0 0 / .75rem .4rem; }
-[data-theme="artbox"][data-art="comic"] .route-days i.moved:not(.due)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent calc(50% - .08rem), var(--black) calc(50% - .07rem) calc(50% + .07rem), transparent calc(50% + .08rem)) 0 100% / 100% calc(100% - 1.3rem) no-repeat; }
-[data-theme="artbox"][data-art="comic"] .route-days i:is(.pack, .load, .due) { --under: var(--day-mark); }
-[data-theme="artbox"][data-art="comic"] .route-days i.pack { --mark: var(--b-carton); }
-[data-theme="artbox"][data-art="comic"] .route-days i.load { --number: var(--black); --side: none; --mark: var(--b-van); color: var(--plate) !important; }
-[data-theme="artbox"][data-art="comic"] .route-days i.due { --number: var(--hot); --side: none; --mark: var(--b-house); color: var(--on-hot) !important; }
-/* More rows, when there are many days. Lower than one row, and in a low window without the drawing */
-[data-theme="artbox"][data-art="comic"] .route[data-rows="more"] { padding-top: 1.0625rem; }
+[data-theme="artbox"][data-art="comic"] .route i.off { --number: var(--day-off); --side: var(--b-hatch); }
+[data-theme="artbox"][data-art="comic"] .route i.spread { --number: var(--day-spread); --dots: var(--b-dots); --rule: .1875rem; }
+/* Waiting at the port: water */
+[data-theme="artbox"][data-art="comic"] .route i.port { --under: var(--day-mark); }
+[data-theme="artbox"][data-art="comic"] .route i.port:not(.due)::after { content: ""; position: absolute; left: .1rem; right: .1rem; bottom: .3rem; height: 1.2rem; background: radial-gradient(ellipse at 50% 0, transparent 62%, var(--black) 64% 76%, transparent 78%) 0 0 / .75rem .4rem; }
+/* Crossed out: the day the RDD was moved off, which js/art/comic.js marks, and the days after it that are no business days either */
+[data-theme="artbox"][data-art="comic"] .route i:is(.moved, [data-off]):not(.due) { --cross: linear-gradient(to top right, transparent calc(50% - .08rem), var(--black) calc(50% - .07rem) calc(50% + .07rem), transparent calc(50% + .08rem)); }
+/* thinner and lighter where it runs behind the number */
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"]:not([data-drive]) .route-days i:is(.moved, [data-off]):not(.due) { --cross: linear-gradient(to top right, transparent calc(50% - .05rem), color-mix(in srgb, var(--black) 50%, transparent) calc(50% - .04rem) calc(50% + .04rem), transparent calc(50% + .05rem)); }
+[data-theme="artbox"][data-art="comic"] .route i:is(.pack, .load, .due) { --under: var(--day-mark); --dots: none; }
+[data-theme="artbox"][data-art="comic"] .route i.pack { --mark: var(--b-carton); }
+[data-theme="artbox"][data-art="comic"] .route i.load { --number: var(--black); --side: none; --mark: var(--b-van); color: var(--plate) !important; }
+[data-theme="artbox"][data-art="comic"] .route i.due { --number: var(--hot); --side: none; --mark: var(--b-house); color: var(--on-hot) !important; }
+/* On black paper a black box needs a line of its own */
+[data-theme="artbox"][data-art="comic"][data-color="noir"] .route i.load { box-shadow: inset 0 0 0 .125rem var(--plate), 0 0 0 .1rem var(--page) !important; }
+/* The first of a month has its name: "Aug 1", or only "Aug" where a day is narrow */
+[data-theme="artbox"][data-art="comic"] .route-days i[data-month] { --side: none; }
+[data-theme="artbox"][data-art="comic"] .route-days i[data-month]::before { content: attr(data-month) " "; }
+[data-theme="artbox"][data-art="comic"] .route-days i[data-month][data-only] { font-size: 0; }
+[data-theme="artbox"][data-art="comic"] .route-days i[data-month][data-only]::before { font-size: .8125rem; }
+
+/* More rows, when there are many days. Lower than one row, and in a low window numbers only */
 [data-theme="artbox"][data-art="comic"] .route[data-rows="more"] { --row: 1.0625rem; --pic: 0rem; }
 [data-theme="artbox"][data-art="comic"] .route[data-rows="more"] .route-days { --cell: calc(var(--lines) * (var(--row) + var(--pic) + .125rem) - .125rem); gap: .125rem; background: none; }
-[data-theme="artbox"][data-art="comic"] .route[data-rows="more"] .route-days i { font-size: .8125rem; line-height: 1.125rem; --under: var(--number) !important; --rule: 0rem; --mark: none !important; }
-[data-theme="artbox"][data-art="comic"] .route[data-rows="more"] .route-days i.spread { box-shadow: inset 0 -.15rem 0 var(--black), 0 0 0 .1rem var(--page) !important; }
-[data-theme="artbox"][data-art="comic"] .route[data-rows="more"] .route-days i.off { --hatched: 14%; }
-[data-theme="artbox"][data-art="comic"] .route[data-rows="more"] .route-days i.port { line-height: 1rem; }
-[data-theme="artbox"][data-art="comic"] .route[data-rows="more"] .route-days i.port::before { left: 0; right: 0; bottom: .1rem; height: .1rem; background: repeating-linear-gradient(90deg, var(--black) 0 .25rem, transparent .25rem .4rem); }
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"] i { --high: var(--row); font-size: .8125rem; line-height: 1.125rem; }
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"]:not([data-drive]) i { --under: var(--number); --rule: 0rem; --mark: none !important; --crossed: 100%; }
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"]:not([data-drive]) i.spread:not(.load, .due) { box-shadow: inset 0 -.15rem 0 var(--black), 0 0 0 .1rem var(--page) !important; }
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"]:not([data-drive]) i.pack { box-shadow: inset 0 0 0 .08rem var(--number), inset 0 0 0 .2rem var(--black), 0 0 0 .1rem var(--page) !important; }
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"] i.off { --hatched: 14%; }
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"]:not([data-drive]) i.port { line-height: 1rem; }
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"]:not([data-drive]) i.port:not(.due)::after { left: 0; right: 0; bottom: .1rem; height: .1rem; background: repeating-linear-gradient(90deg, var(--black) 0 .25rem, transparent .25rem .4rem); }
 /* js/art/comic.js lays the drawing under each row, so that the drive goes on from one to the next */
 [data-theme="artbox"][data-art="comic"] .route[data-drive] { --pic: 1.25rem; }
 [data-theme="artbox"][data-art="comic"] .route[data-drive] .route-days { background: var(--drive), var(--day); }
-[data-theme="artbox"][data-art="comic"] .route[data-drive] .route-days i { --under: transparent !important; --rule: .0875rem;
-    background: var(--mark, none) 50% calc(100% - .05rem) / min(100%, 1.5rem) auto no-repeat,
-        var(--side, none) 0 0 / var(--hatched, 25%) var(--row) no-repeat, var(--side, none) 100% 0 / var(--hatched, 25%) var(--row) no-repeat,
-        linear-gradient(var(--number) 0 var(--row), var(--black) var(--row) calc(var(--row) + var(--rule)), var(--under) 0) !important; }
-[data-theme="artbox"][data-art="comic"] .route[data-drive] .route-days i:is(.pack, .load, .due, .port) { --under: var(--day-mark) !important; }
-[data-theme="artbox"][data-art="comic"] .route[data-drive] .route-days i.pack { --mark: var(--b-carton) !important; }
-[data-theme="artbox"][data-art="comic"] .route[data-drive] .route-days i.load { --mark: var(--b-van) !important; }
-[data-theme="artbox"][data-art="comic"] .route[data-drive] .route-days i.due { --mark: var(--b-house) !important; }
-[data-theme="artbox"][data-art="comic"] .route[data-drive] .route-days i.spread { --rule: .1875rem; box-shadow: 0 0 0 .1rem var(--page) !important; }
-[data-theme="artbox"][data-art="comic"] .route[data-drive] .route-days i.port { line-height: 1.125rem; }
-[data-theme="artbox"][data-art="comic"] .route[data-drive] .route-days i.port::before { left: .1rem; right: .1rem; bottom: .15rem; height: .8rem; background: radial-gradient(ellipse at 50% 0, transparent 62%, var(--black) 64% 76%, transparent 78%) 0 0 / .6rem .4rem; }
-[data-theme="artbox"][data-art="comic"] .route[data-rows="more"] #route-load { position: absolute; top: 0; margin: 0 !important; left: min(var(--load-at, 0%), 60%); line-height: 1.0625rem; }
+[data-theme="artbox"][data-art="comic"] .route[data-drive] i.port:not(.due)::after { bottom: .15rem; height: .8rem; background: radial-gradient(ellipse at 50% 0, transparent 62%, var(--black) 64% 76%, transparent 78%) 0 0 / .6rem .4rem; }
+
+/* What stands next to the strip. The script puts "Pack" and "Pickup" on a line above it, each over its own day,
+   and what the kinds of days mean below it. One row on a desktop has them all below */
 [data-theme="artbox"][data-art="comic"] .route-ends { margin: .1rem 0 0; }
-[data-theme="artbox"][data-art="comic"] .route-key { display: none; }
 [data-theme="artbox"][data-art="comic"] .route-top .month { display: none; }
+[data-theme="artbox"][data-art="comic"] .route[data-labels="top"] .route-days { margin-top: 1.1875rem; }
+[data-theme="artbox"][data-art="comic"] .route[data-labels="top"] #route-load { position: absolute; top: 0; left: var(--load-at, 0); margin: 0 !important; }
+[data-theme="artbox"][data-art="comic"] .route[data-labels="top"]:not([data-far]) .route-top { display: block; position: absolute; top: 0; left: 0; right: 0; height: 1.1875rem; margin: 0; }
+[data-theme="artbox"][data-art="comic"] .route[data-labels="top"]:not([data-far]) .route-top span:not(.month) { position: absolute; left: var(--pack-at, 0) !important; padding: 0; font-size: .9375rem; line-height: 1.1875rem; color: var(--on-page); background: none; border: 0; }
+[data-theme="artbox"][data-art="comic"] .route-key { display: none; margin: 0; gap: .15rem 1.1rem; font-size: .8125rem; line-height: 1.1875rem; color: var(--on-page); }
+[data-theme="artbox"][data-art="comic"] .route-key span { gap: .4rem; }
+/* The names of the holidays are too long for this line. The page keeps them for screen readers */
+[data-theme="artbox"][data-art="comic"] .route-key span[data-short] { gap: .2rem; font-size: 0; }
+[data-theme="artbox"][data-art="comic"] .route-key span[data-short]::after { content: attr(data-short); font-size: .8125rem; }
+[data-theme="artbox"][data-art="comic"] .route:is([data-rows], [data-drive]) .route-key i { width: 1.25rem; height: .8125rem; --high: 100%; --rule: 0rem; --hatched: 45%; --crossed: 100%; border-image-width: .35rem; border-image-outset: .06rem; box-shadow: none !important; }
+[data-theme="artbox"][data-art="comic"] .route-key i.spread { border-image-source: var(--b-dayb); }
+[data-theme="artbox"][data-art="comic"] .route .route-key i.port { --number: var(--day-mark); }
+[data-theme="artbox"][data-art="comic"] .route .route-key i.port:not(.due)::after { left: .1rem; right: .1rem; bottom: .05rem; height: .6rem; }
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"]:not([data-drive]) .route-key i.port { --number: var(--day); }
+[data-theme="artbox"][data-art="comic"] .route[data-rows="more"]:not([data-drive]) .route-key i.port:not(.due)::after { left: 0; right: 0; bottom: .1rem; height: .1rem; }
 
 
 /* ---------- The message, in a balloon ---------- */
@@ -459,7 +494,7 @@
 /* and its label */
 [data-theme="artbox"][data-art="comic"] .type-key span::after { content: ""; position: absolute; z-index: -1; inset: 0; border: 0 solid transparent; background: var(--plate); border-image: var(--b-cap2) 10 / .625rem / .1875rem; }
 [data-theme="artbox"][data-art="comic"] .type-key:hover input:not(:checked) + span { background: none; }
-[data-theme="artbox"][data-art="comic"] .type-key:hover input:not(:checked) + span::after { background: var(--caption); }
+[data-theme="artbox"][data-art="comic"] .type-key:hover input:not(:checked) + span::after { background: var(--hover); }
 /* The chosen one is open, with packing paper on top, and its label is filled in */
 [data-theme="artbox"][data-art="comic"] .type-key input:checked + span { color: var(--on-hot); transform: none; }
 [data-theme="artbox"][data-art="comic"] .type-key input:checked + span::before { background-image: var(--a-boxopen) !important; }
@@ -470,6 +505,9 @@
 [data-theme="artbox"][data-art="comic"] [data-state="ready"] #copy-dates { --lorry: var(--a-truck); --paint: var(--hot); }
 [data-theme="artbox"][data-art="comic"] :is([data-state="empty"], [data-state="ready"]) #copy-dates { margin: 0; justify-content: flex-start; gap: .75rem; color: var(--black); background: var(--lorry) 0 0 / 100% 100% no-repeat, linear-gradient(var(--paint) 0 0) 5% 18% / 74% 45% no-repeat; border-image: none; }
 [data-theme="artbox"][data-art="comic"] [data-state="ready"] #copy-dates { color: var(--on-hot) !important; }
+/* The truck pulls away a little, and more when it is pressed */
+[data-theme="artbox"][data-art="comic"] [data-state="ready"] #copy-dates:hover { transform: translate(.2rem, 0); }
+[data-theme="artbox"][data-art="comic"] [data-state="ready"] #copy-dates:active { transform: translate(.4rem, 0); }
 [data-theme="artbox"][data-art="comic"] .copy .icon { width: 1.875rem; height: 1.875rem; stroke-width: 2.2; }
 [data-theme="artbox"][data-art="comic"] .copy-words { font: 400 1.5625rem/1.05 var(--font-head); white-space: nowrap; }
 [data-theme="artbox"][data-art="comic"] .copy-words small { font: 700 .90625rem/1.1 var(--font); }
@@ -500,7 +538,7 @@
 [data-theme="artbox"][data-art="comic"] .cal-day:is(.weekend, .holiday):not([aria-pressed="true"], :hover) { color: var(--black); background: var(--b-hatch) .2rem .55rem / .55rem 1.6rem no-repeat, var(--b-hatch) calc(100% - .2rem) .55rem / .55rem 1.6rem no-repeat, linear-gradient(var(--day-off) 0 0) content-box; padding: .1rem; }
 [data-theme="artbox"][data-art="comic"] .cal-day.today { box-shadow: inset 0 0 0 .125rem var(--black); }
 [data-theme="artbox"][data-art="comic"] .cal-day.other { box-shadow: inset 0 -.2rem 0 var(--black); }
-[data-theme="artbox"][data-art="comic"] .cal-day:hover { background: var(--caption); box-shadow: inset 0 0 0 .125rem var(--black); }
+[data-theme="artbox"][data-art="comic"] .cal-day:hover { background: var(--hover); box-shadow: inset 0 0 0 .125rem var(--black); }
 [data-theme="artbox"][data-art="comic"] .cal-day[aria-pressed="true"] { color: var(--on-hot); background: var(--hot); }
 [data-theme="artbox"][data-art="comic"] .cal-bottom .key { min-height: 2.25rem; font-size: 1.0625rem; }
 
@@ -512,7 +550,6 @@
 [data-theme="artbox"][data-art="comic"] .pictures h4 { font-size: 1.0625rem; }
 [data-theme="artbox"][data-art="comic"] .hatch .key { min-height: 2.4rem; }
 [data-theme="artbox"][data-art="comic"] .tabs { gap: .7rem; padding: 0 .3rem .3rem 0; }
-[data-theme="artbox"][data-art="comic"] .hatch .key[aria-selected="true"] { transform: translate(.15rem, .15rem); }
 [data-theme="artbox"][data-art="comic"] :is(.themes, .pictures, .presets) { gap: .75rem .8rem; }
 [data-theme="artbox"][data-art="comic"] :is(.theme-card, .pictures, .preset) i { border-radius: 0; box-shadow: 0 0 0 .1rem var(--black); }
 [data-theme="artbox"][data-art="comic"] .theme-card { font-size: 1rem; }
@@ -530,12 +567,15 @@
 [data-theme="artbox"][data-art="comic"] .wag i { animation: comic-wag 4.8s step-end infinite; }
 @keyframes comic-wag { 0%, 5%, 10%, 15%, 100% { transform: none; } 2.5%, 7.5%, 12.5% { transform: translateX(-33.333%); } 3.8%, 8.8%, 13.8% { transform: translateX(-66.667%); } }
 /* A new date: its letters slam in one after another */
-[data-theme="artbox"][data-art="comic"] :is(.arrive, .booting) .letters .new { animation: comic-slam .17s cubic-bezier(.3, 0, .8, .6) backwards; animation-delay: calc(var(--i) * 13ms); }
-[data-theme="artbox"][data-art="comic"] :is(.arrive, .booting) .letters .under.new { animation: comic-show .1s backwards; animation-delay: .27s; }
+[data-theme="artbox"][data-art="comic"] :is(.arrive, .booting) .letters .new { animation: comic-slam .17s cubic-bezier(.3, 0, .8, .6) backwards; animation-delay: min(var(--i) * 8ms, 130ms); }
+[data-theme="artbox"][data-art="comic"] :is(.arrive, .booting) .letters .under.new { animation: comic-show .1s backwards; animation-delay: .2s; }
+/* When a date was there already, the changed letters are in sight from the first moment and only jump a little */
+[data-theme="artbox"][data-art="comic"] .arrive .letters .swap { animation: comic-swap .17s ease-out; animation-delay: min(var(--i) * 8ms, 130ms); }
 /* The start-up screen has more time */
 [data-theme="artbox"][data-art="comic"] .booting .letters .new { animation-delay: calc(var(--i) * 45ms); }
 [data-theme="artbox"][data-art="comic"] .booting .letters .under.new { animation-delay: .75s; }
 @keyframes comic-slam { from { opacity: 0; transform: scale(1.9); } 40% { opacity: 1; } }
+@keyframes comic-swap { from { transform: scale(1.14); } }
 @keyframes comic-show { from { opacity: 0; } }
 
 
@@ -547,26 +587,28 @@
     [data-theme="artbox"][data-art="comic"] .device {
         --spare: calc(100vh - 42rem);
         --head: clamp(2.9rem, 2.9rem + var(--spare) * .1, 3.75rem);
-        --entry: clamp(9.25rem, 9.25rem + var(--spare) * .28, 14rem);
+        --entry: clamp(9.25rem, 9.25rem + var(--spare) * .28, 17.5rem);
         --keys: clamp(5.25rem, 5.4rem + var(--spare) * .142, 7rem);
         --k: calc(var(--keys) / 106);
         --truck: max(6rem, var(--keys));
         --slip: clamp(26.125rem, 26.125rem + (100vw - 90rem) * .12, 28rem);
-        --u: clamp(.047rem, (100vh - var(--head) - var(--entry) - var(--keys) - 6.75rem) / 350, .0675rem);
+        --u: clamp(.047rem, (100vh - var(--head) - var(--entry) - var(--keys) - 6.75rem) / 350, var(--most));
+        --most: clamp(.0675rem, .0675rem + (100vh - 57rem) * .001, .078rem);        /* larger people in a tall window */
         width: 100%; max-width: 122rem; min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); margin: 0 auto; padding: 0 1rem .5625rem; border-radius: 0; overflow: clip;
     }
     [data-theme="artbox"][data-art="comic"] .top { min-height: var(--head); padding: .3rem .25rem 0 .0625rem; gap: 1.625rem; }
+    [data-theme="artbox"][data-art="comic"] .settings-button { min-height: clamp(2rem, var(--head) - .85rem, 2.25rem); }        /* its shadow stays clear of Calculate */
     [data-theme="artbox"][data-art="comic"] .nameplate { flex-direction: row-reverse; align-items: baseline; gap: .875rem; margin-right: auto; }
     [data-theme="artbox"][data-art="comic"] .lamps { gap: 1.375rem; margin: 0; }
     [data-theme="artbox"][data-art="comic"] .body { position: relative; display: flex; flex-direction: column; gap: 0; container: desk / inline-size; }
-    [data-theme="artbox"][data-art="comic"] .output { flex: 1; gap: 0; }
+    [data-theme="artbox"][data-art="comic"] .output { flex: 1; gap: 0; max-height: 60rem; }        /* in a window taller than wide the paper goes on below */
 
     /* What you type runs along the top, so it comes before the answer */
     [data-theme="artbox"][data-art="comic"] .controls { position: static; display: grid; grid-template-columns: minmax(0, 787fr) minmax(0, 410fr) minmax(0, 192fr); gap: .5625rem; align-items: stretch; }
     [data-theme="artbox"][data-art="comic"] .fields { grid-template-columns: minmax(0, 214fr) minmax(0, 214fr) minmax(0, 156fr) minmax(0, 176fr); gap: .5625rem; }
-    [data-theme="artbox"][data-art="comic"] :is(.field, .alaska) { height: var(--entry); }
+    [data-theme="artbox"][data-art="comic"] :is(.field, .alaska) { --high: var(--entry); height: var(--high); }
     /* In a low box the drawing starts higher and its foot is cut off, so what happens in it stays clear of the entry box */
-    [data-theme="artbox"][data-art="comic"] .field { background-position: 50% 0; background-size: auto calc(100% + clamp(0rem, (11.6rem - var(--entry)) * var(--sink, .5), 2rem)); }
+    [data-theme="artbox"][data-art="comic"] .field { background-size: max(100%, (var(--high) + clamp(0rem, (11.6rem - var(--entry)) * var(--sink, .5), 2rem)) * var(--ratio)) auto; }
     [data-theme="artbox"][data-art="comic"] [data-field="loadDate"] { --sink: .8; }
     [data-theme="artbox"][data-art="comic"] [data-field="weight"] { --sink: .3; }
     [data-theme="artbox"][data-art="comic"] .field > :is(.label-row, label) { position: absolute; left: .625rem; right: .625rem; top: .5625rem; }
@@ -583,22 +625,22 @@
     [data-theme="artbox"][data-art="comic"] .screen { display: grid; grid-template: minmax(17rem, 1fr) auto / minmax(0, 1fr) var(--slip); gap: .4375rem 1.0625rem; margin-top: .5625rem; }
     [data-theme="artbox"][data-art="comic"] .hero { grid-area: 1 / 1 / 2 / 3; }
     /* Two rows with their drawings take some height from the street, so the people in it are a little smaller */
-    [data-theme="artbox"][data-art="comic"] .output:has([data-drive]) { --u: clamp(.047rem, (100vh - var(--head) - var(--entry) - var(--keys) - 9.5rem) / 350, .0675rem); }
+    [data-theme="artbox"][data-art="comic"] .output:has([data-drive]) { --u: clamp(.047rem, (100vh - var(--head) - var(--entry) - var(--keys) - 9.5rem) / 350, var(--most)); }
     [data-theme="artbox"][data-art="comic"] .stats { grid-area: 1 / 1 / 2 / 3; align-self: start; margin: .75rem calc(var(--slip) + 118 * var(--u)) 0 22.6rem; }
     [data-theme="artbox"][data-art="comic"] .notes { grid-area: 1 / 1 / 2 / 3; align-self: end; justify-self: start; margin: 0 calc(var(--slip) + 310 * var(--u)) .625rem .75rem; }
     [data-theme="artbox"][data-art="comic"] .notes:has(li:nth-child(3)) { gap: .35rem .45rem; }
     [data-theme="artbox"][data-art="comic"] .notes:has(li:nth-child(3)) li { padding-inline: .5rem; font-size: .8125rem; min-height: 1.5rem; }
     [data-theme="artbox"][data-art="comic"] .route { grid-area: 2 / 1; }
     /* A pack date far before pickup is not on the strip, so it gets a slip of its own */
-    [data-theme="artbox"][data-art="comic"] .route-top { display: none; }
-    [data-theme="artbox"][data-art="comic"] .route:not(:has(.route-days .pack)) .route-top:has(span:not(.month)) { display: block; position: absolute; z-index: 1; height: auto; left: var(--pack-at, 0); bottom: 0; }
+    [data-theme="artbox"][data-art="comic"] .route:not([data-labels="top"], [data-far]) .route-top { display: none; }
+    [data-theme="artbox"][data-art="comic"] .route[data-far] .route-top { display: block; position: absolute; z-index: 1; height: auto; left: var(--pack-at, 0); bottom: 0; }
     [data-theme="artbox"][data-art="comic"] .route[data-far="line"] { padding-bottom: 1.375rem; }
-    [data-theme="artbox"][data-art="comic"] .route[data-rows="more"]:not(:has(.route-days .pack)) .route-top { left: 0 !important; }
-    [data-theme="artbox"][data-art="comic"] .route-top span { position: static; left: 0 !important; padding: 0 .5rem; font-size: .875rem; line-height: 1.1875rem; }
+    [data-theme="artbox"][data-art="comic"] .route[data-key] .route-key { display: flex; flex-wrap: nowrap; position: absolute; bottom: 0; left: var(--key-at, 0); white-space: nowrap; }
+    [data-theme="artbox"][data-art="comic"] .route[data-far] .route-top span { position: static; left: 0 !important; padding: 0 .5rem; font-size: .875rem; line-height: 1.1875rem; }
 
     [data-theme="artbox"][data-art="comic"] .message { grid-area: 1 / 2 / 3 / 3; contain: size layout; margin: .125rem 0 calc(var(--truck) - var(--keys) + .74rem); }
-    /* the tail comes from the mover's mouth */
-    [data-theme="artbox"][data-art="comic"] .message::after { content: ""; position: absolute; z-index: -1; left: -2.4rem; top: 1.3125rem; width: 4.875rem; height: 3rem; background: var(--b-tail) 0 0 / 100% 100%; }
+    /* The tail comes from the mover's mouth. He stands on the ground, so the script measures how far down that is */
+    [data-theme="artbox"][data-art="comic"] .message::after { content: ""; position: absolute; z-index: -1; left: -2.4rem; top: var(--tail, 1.3125rem); width: 4.875rem; height: 3rem; background: var(--b-tail) 0 0 / 100% 100%; }
     [data-theme="artbox"][data-art="comic"] .message-text { flex: 1 1 0; min-height: 0; overflow: auto; }
     [data-theme="artbox"][data-art="comic"] .message-text[data-long] { font-size: 1.0625rem; line-height: 1.31; }
     [data-theme="artbox"][data-art="comic"] .message-text:is([data-long="lot"], [data-long="more"]) { font-size: .9375rem; line-height: 1.25; }
@@ -622,10 +664,13 @@
     [data-theme="artbox"][data-art="comic"] .type-key input:checked + span::before { left: calc(-39 * var(--k)); width: calc(202 * var(--k)); bottom: calc(-14 * var(--k)); height: calc(130 * var(--k)); }
     [data-theme="artbox"][data-art="comic"] .type-key:has(:checked) { z-index: 1; }
     [data-theme="artbox"][data-art="comic"] #copy-dates { align-self: end; height: var(--truck); min-height: 0; margin: 0 0 1.125rem !important; padding: 0 24% calc(var(--truck) * .35) 9.5%; }
-    [data-theme="artbox"][data-art="comic"] #copy-dates:active { transform: translate(.2rem, 0); }
     [data-theme="artbox"][data-art="comic"] .source { position: absolute; right: .0625rem; bottom: -.1rem; margin: 0; padding: 0; gap: 0 1rem; line-height: 1; }
     /* Taller than the window: the keys stay in view on a strip of the same paper */
-    [data-theme="artbox"][data-art="comic"][data-tall="true"] .deck { position: sticky; bottom: 0; background: var(--page); }
+    [data-theme="artbox"][data-art="comic"][data-tall="true"] .deck { position: sticky; bottom: 0; z-index: 2; isolation: isolate; }
+    [data-theme="artbox"][data-art="comic"][data-tall="true"] .deck::before { content: ""; position: absolute; z-index: -1; inset: 0 -1rem -.5625rem; background: var(--page); }
+    [data-theme="artbox"][data-art="comic"][data-tall="true"] .source { z-index: 3; }
+    /* The truck is higher than the strip, so it brings some paper of its own */
+    [data-theme="artbox"][data-art="comic"][data-tall="true"] .deck::after { content: ""; position: absolute; z-index: -1; right: -1rem; bottom: 0; width: calc(var(--slip) + 1.5rem); height: calc(var(--truck) + 1.25rem); background: var(--page); }
 
     [data-theme="artbox"][data-art="comic"] .boot-sequence { inset: 0; padding: .75rem calc(var(--slip) + 308 * var(--u)) 0 .75rem; }
     [data-theme="artbox"][data-art="comic"] .hatch { inset: .4rem .8rem .55rem auto; width: 28.5rem; }
@@ -647,7 +692,9 @@
     [data-theme="artbox"][data-art="comic"] .alaska-row { display: grid; width: 10rem; }
     [data-theme="artbox"][data-art="comic"] .alaska-row .lever { min-height: 2.2rem; }
     [data-theme="artbox"][data-art="comic"] .regions { grid-template-columns: 1fr 1fr; }
-    [data-theme="artbox"][data-art="comic"] .field { height: 9.25rem; }
+    [data-theme="artbox"][data-art="comic"] .field { --high: 9.25rem; background-position-y: 55%; }
+    [data-theme="artbox"][data-art="comic"] [data-field="loadDate"] { background-position-y: 15%; }
+    [data-theme="artbox"][data-art="comic"] [data-field="weight"] { background-position-y: 28%; }
     [data-theme="artbox"][data-art="comic"] .well input { padding-left: .55rem; }
     [data-theme="artbox"][data-art="comic"] .well input::placeholder { font-size: .875rem; letter-spacing: 0; }
     [data-theme="artbox"][data-art="comic"] .actions { height: 8.7rem; }
@@ -655,8 +702,6 @@
     /* Every note takes a line here. The page grows by it, so that the date never gets small */
     [data-theme="artbox"][data-art="comic"] [data-state="ready"] .screen:has(.notes li:nth-child(2)) { --street: 20rem; grid-template-rows: minmax(var(--street), 1fr) auto; }
     [data-theme="artbox"][data-art="comic"] [data-state="ready"] .screen:has(.notes li:nth-child(3)) { --street: 22.5rem; }
-    /* and the balloon's tail goes down with the mover, who stands on the ground */
-    [data-theme="artbox"][data-art="comic"] .screen:has(.notes li:nth-child(2)) .message::after { left: -2.75rem; top: max(1.3125rem, calc(var(--street, 0rem) - 310 * var(--u) - 1.3rem)); }
 }
 /* Then: a smaller balloon, and the captions stand under the first one */
 @container desk (max-width: 74rem) {
@@ -672,21 +717,31 @@
 /* Last: the balloon goes under the street */
 @container desk (max-width: 60rem) {
     [data-theme="artbox"][data-art="comic"] .fields { grid-template-columns: 1fr 1fr; }
-    [data-theme="artbox"][data-art="comic"] .output { --slip: 0rem; }
+    [data-theme="artbox"][data-art="comic"] .output { --slip: 0rem; max-height: none; }
+    [data-theme="artbox"][data-art="comic"] :is(.stats, .lead) { margin-right: calc(170 * var(--u)); }
     [data-theme="artbox"][data-art="comic"] .alaska { height: auto; padding-block: .6rem; }
     [data-theme="artbox"][data-art="comic"] .regions { grid-template-columns: 1fr; }
-    [data-theme="artbox"][data-art="comic"] .screen { grid-template: 19rem auto auto / minmax(0, 1fr) 0; column-gap: 0; }
-    [data-theme="artbox"][data-art="comic"] [data-state="empty"] .screen { grid-template-rows: 19rem 4.375rem auto; }
+    [data-theme="artbox"][data-art="comic"] .screen { grid-template: 19rem auto auto / minmax(0, 1fr) 0; column-gap: 0; row-gap: 0; }
+    [data-theme="artbox"][data-art="comic"] [data-state="empty"] .screen { grid-template-rows: 19rem auto 4.375rem; }
+    [data-theme="artbox"][data-art="comic"] [data-state="empty"] .order::before { grid-row: 3; }
     [data-theme="artbox"][data-art="comic"] [data-state="ready"] .screen:has(.notes li:nth-child(2)) { grid-template-rows: 20.5rem auto auto; }
     [data-theme="artbox"][data-art="comic"] [data-state="ready"] .screen:has(.notes li:nth-child(3)) { grid-template-rows: 23rem auto auto; }
-    [data-theme="artbox"][data-art="comic"] .hero::before { right: 0; }
-    [data-theme="artbox"][data-art="comic"] .hero { background-position: right -23rem bottom calc(-8 * var(--u)); }
-    [data-theme="artbox"][data-art="comic"] .wag { right: calc(173 * var(--u)); }
-    [data-theme="artbox"][data-art="comic"] .message { grid-area: 3 / 1; contain: none; margin: .6rem 0 1rem; }
+    [data-theme="artbox"][data-art="comic"] .hero { background-position: right calc(-430 * var(--u)) bottom calc(-8 * var(--u)), right 0 bottom calc(550 * var(--u)); }
+    [data-theme="artbox"][data-art="comic"] .hero::before { right: calc(12 * var(--u)); }
+    [data-theme="artbox"][data-art="comic"] .wag { right: calc(185 * var(--u)); }
+    [data-theme="artbox"][data-art="comic"] .message { z-index: 1; }
+    [data-theme="artbox"][data-art="comic"] .message::after { content: ""; position: absolute; z-index: -1; left: auto; right: calc(2 * var(--u)); top: auto; bottom: calc(100% - var(--deep)); width: calc(92 * var(--u)); height: calc(280 * var(--u) + var(--gap) + var(--deep));
+        background: var(--b-tailup) 0 0 / 100% calc(280 * var(--u)) no-repeat, var(--b-tailfoot) 0 100% / 100% calc(var(--gap) + var(--deep) + .5px) no-repeat; }
+    [data-theme="artbox"][data-art="comic"] .message { --gap: 1.1rem; --deep: 1.6rem; }
+    [data-theme="artbox"][data-art="comic"] .message { grid-area: 2 / 1; contain: none; margin: 1.1rem 0 .9rem; }
+    [data-theme="artbox"][data-art="comic"] .message::before { border-image-width: 3.25rem; }
+    [data-theme="artbox"][data-art="comic"] .route { grid-row: 3; margin-bottom: .6rem; }
     [data-theme="artbox"][data-art="comic"] .message-text { flex: none; overflow: visible; }
-    [data-theme="artbox"][data-art="comic"] .message::after { content: none; }
-    [data-theme="artbox"][data-art="comic"] .deck { grid-template: auto auto / 1fr; height: auto; gap: .6rem; }
-    [data-theme="artbox"][data-art="comic"] #copy-dates { width: 26rem; }
+    [data-theme="artbox"][data-art="comic"] .deck { grid-template: auto / minmax(0, 1fr) 21.5rem; height: auto; }
+    [data-theme="artbox"][data-art="comic"][data-tall="true"] .deck::after { content: none; }
+    [data-theme="artbox"][data-art="comic"][data-tall="true"] .deck::before { top: -.8rem; border-top: .16rem solid var(--on-page); }
+    [data-theme="artbox"][data-art="comic"] #copy-dates { width: 21.5rem; --truck: 5.45rem; }
+    [data-theme="artbox"][data-art="comic"] .copy-words { font-size: 1.25rem; }
 }
 
 
@@ -719,20 +774,29 @@
 
     [data-theme="artbox"][data-art="comic"] .output { gap: .6rem; }
     [data-theme="artbox"][data-art="comic"] .crt { margin: .15rem 0 0; }
-    [data-theme="artbox"][data-art="comic"] .screen { gap: .6rem; }
-    /* The cover of the comic: the title over the street, and the facts on signs beside the dog and the mover */
-    [data-theme="artbox"][data-art="comic"] .order { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
-    [data-theme="artbox"][data-art="comic"] :is(.hero, .stats, .lead, .checklist) { grid-area: 1 / 1; }
+    /* The cover of the comic: the title over the street, and the facts on signs beside the mover. Right under it is what he
+       calls out, and then the days. Nothing in the strip can be chosen, so Tab still goes from top to bottom */
+    [data-theme="artbox"][data-art="comic"] .order { display: contents; }
+    [data-theme="artbox"][data-art="comic"] .screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+    [data-theme="artbox"][data-art="comic"] :is(.hero, .stats, .lead, .checklist, .notes) { grid-area: 1 / 1; }
     [data-theme="artbox"][data-art="comic"] .stats { align-self: end; justify-self: start; align-items: flex-start; }
+    [data-theme="artbox"][data-art="comic"] .route { grid-row: 6; margin: .7rem 0 .4rem; }
     [data-theme="artbox"][data-art="comic"] .route-top:not(:has(span:not(.month))) { display: none; }
-    [data-theme="artbox"][data-art="comic"] .route-top { height: auto; margin-bottom: .15rem; }
-    [data-theme="artbox"][data-art="comic"] .route[data-rows="more"] { padding-top: 0; }
-    [data-theme="artbox"][data-art="comic"] .route[data-rows="more"] #route-load { position: static; }
-    [data-theme="artbox"][data-art="comic"] .route-top span:not(.month) { position: static; display: inline-block; padding: 0 .5rem; white-space: normal; }
+    [data-theme="artbox"][data-art="comic"] .route[data-far] .route-top { height: auto; margin-bottom: .2rem; }
+    [data-theme="artbox"][data-art="comic"] .route[data-far] .route-top span:not(.month) { position: static; display: inline-block; padding: 0 .5rem; white-space: normal; }
+    [data-theme="artbox"][data-art="comic"] .route[data-far] #route-load { top: var(--first, 1.4rem); }
+    [data-theme="artbox"][data-art="comic"] .route[data-key] .route-key { display: flex; margin-top: .25rem; }
 
-    /* The balloon's tail points up to the mover, between the words under the days */
-    [data-theme="artbox"][data-art="comic"] .message { min-height: 10.5rem; margin-top: .55rem; padding: .8rem 1.4rem 1.2rem; }
-    [data-theme="artbox"][data-art="comic"] .message::after { content: ""; position: absolute; z-index: -1; left: calc(53% - 2.6rem); top: -1.95rem; width: 3rem; height: 2.75rem; background: var(--b-tailup) 0 0 / 100% 100%; }
+    [data-theme="artbox"][data-art="comic"] .hero { background-position: right calc(-430 * var(--u)) bottom calc(-8 * var(--u)), right 0 bottom calc(550 * var(--u)); }
+    [data-theme="artbox"][data-art="comic"] .hero::before { right: calc(12 * var(--u)); }
+    [data-theme="artbox"][data-art="comic"] .wag { right: calc(185 * var(--u)); }
+    [data-theme="artbox"][data-art="comic"] .message { z-index: 1; }
+    [data-theme="artbox"][data-art="comic"] .message::after { content: ""; position: absolute; z-index: -1; left: auto; right: calc(2 * var(--u)); top: auto; bottom: calc(100% - var(--deep)); width: calc(92 * var(--u)); height: calc(280 * var(--u) + var(--gap) + var(--deep));
+        background: var(--b-tailup) 0 0 / 100% calc(280 * var(--u)) no-repeat, var(--b-tailfoot) 0 100% / 100% calc(var(--gap) + var(--deep) + .5px) no-repeat; }
+    [data-theme="artbox"][data-art="comic"] .message { --gap: 1.1rem; --deep: 1.6rem; }
+    [data-theme="artbox"][data-art="comic"] .message { grid-row: 5; min-height: 10.5rem; margin-top: var(--gap); padding: .8rem 1.4rem 1.2rem; }
+    [data-theme="artbox"][data-art="comic"] .message::before { border-image-width: 3.25rem; }        /* a short message has less room for the corners */
+    [data-theme="artbox"][data-art="comic"] #edit-text { height: 11.25rem; }                         /* so the hint in the second box is in sight */
 
     /* The cartons and the truck stay under the thumb */
     [data-theme="artbox"][data-art="comic"] .deck { gap: .15rem 1rem; padding: .3rem .75rem calc(.3rem + env(safe-area-inset-bottom)); background: var(--page); border-top: .16rem solid var(--on-page); box-shadow: none; --k: calc((100vw - 1.5rem) / 918); --truck: min(100vw - 1.5rem, 21rem); }
@@ -750,41 +814,48 @@
     [data-theme="artbox"][data-art="comic"] .boot-sequence { padding: .75rem; }
     [data-theme="artbox"][data-art="comic"] .calendar { width: min(22rem, calc(100vw - 1.5rem)); }
     [data-theme="artbox"][data-art="comic"] .hatch { box-shadow: none; }
+    /* Eight styles are long. This leaves the four colors in sight below them */
+    [data-theme="artbox"][data-art="comic"] .hatch-top { padding-block: .35rem .3rem; }
+    [data-theme="artbox"][data-art="comic"] :is(.themes, .pictures) { gap: .5rem .8rem; }
+    [data-theme="artbox"][data-art="comic"] .panel { margin-top: .4rem; }
+    [data-theme="artbox"][data-art="comic"] .nested { margin-top: .6rem; padding-top: .35rem; }
+    [data-theme="artbox"][data-art="comic"] .nested h3 { margin-block: .3rem .25rem; }
+    [data-theme="artbox"][data-art="comic"] .pictures:not(.sorted) i { height: 2.4rem; }
+    [data-theme="artbox"][data-art="comic"] .nested > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 59.99rem) and (max-height: 46rem) { [data-theme="artbox"][data-art="comic"] .deck { --truck: min(100vw - 1.5rem, 18rem); } [data-theme="artbox"][data-art="comic"] .copy-words { font-size: 1.125rem; } }
 
 /* Phones */
 @media (max-width: 43.99rem) {
-    /* js/art/comic.js sets how tall the title is. The street stands below it, as tall as the whole panel, so its sky is behind the letters */
-    [data-theme="artbox"][data-art="comic"] .hero { --u: clamp(.0235rem, (100vw - 14rem) / 350, .036rem); height: calc(var(--tall, 6rem) + 10.4rem); background-size: auto 104%; background-position: 69% 100%; }
-    [data-theme="artbox"][data-art="comic"] .hero::before { right: 0; }
-    [data-theme="artbox"][data-art="comic"] .wag { right: calc(173 * var(--u)); }
+    /* From the top: the title (js/art/comic.js sets how tall it is), the notes, and the street with the facts over the dog.
+       Only sky is behind the letters */
+    [data-theme="artbox"][data-art="comic"] .screen { --u: clamp(.0225rem, (100vw - 15.4rem) / 204, .0345rem); grid-template-rows: var(--tall, 11rem) auto auto minmax(calc(356 * var(--u)), auto); }
+    [data-theme="artbox"][data-art="comic"] .hero { grid-area: 1 / 1 / 5 / 2; }
+    [data-theme="artbox"][data-art="comic"] .notes { grid-area: 3 / 1; margin: .2rem .7rem .3rem; }
     /* Without the script: the date on its sign above the others, and the days in short rows of numbers */
-    [data-theme="artbox"][data-art="comic"] [data-state="ready"] .hero:not([data-cut]) { height: 21rem; }
     [data-theme="artbox"][data-art="comic"] .hero:not([data-cut]) .rdd { left: .7rem; right: .7rem; top: 3.4rem; bottom: auto; font-size: 2.25rem; }
     [data-theme="artbox"][data-art="comic"] .route:not([data-rows]) .route-days { height: auto; grid-template-columns: repeat(13, minmax(0, 1fr)); grid-auto-rows: 1.1875rem; background: none; }
     [data-theme="artbox"][data-art="comic"] .route:not([data-rows]) .route-days i { font-size: .8125rem; --under: var(--number) !important; --mark: none !important; }
-    [data-theme="artbox"][data-art="comic"] .stats { flex-direction: column; gap: .45rem; margin: 0 0 .75rem .7rem; }
+    [data-theme="artbox"][data-art="comic"] .stats { grid-area: 4 / 1; flex-direction: column; gap: .45rem; margin: .4rem 0 calc(150 * var(--u)) .7rem; }
     [data-theme="artbox"][data-art="comic"] .stats div { flex-wrap: wrap; gap: 0 .35rem; max-width: 13rem; padding: .3rem .55rem .15rem; }
     [data-theme="artbox"][data-art="comic"] .stats :is(dt, small) { font-size: .875rem; }
     [data-theme="artbox"][data-art="comic"] .stats dd { font-size: 1rem; }
-    [data-theme="artbox"][data-art="comic"] [data-state="empty"] .hero { height: 18.5rem; }
-    [data-theme="artbox"][data-art="comic"] .lead { align-self: start; justify-self: start; margin: 3.2rem .75rem 0 .7rem; font-size: 1.25rem; }
-    [data-theme="artbox"][data-art="comic"] .checklist { align-self: end; justify-self: start; grid-template-columns: 9.5rem; gap: .5rem; margin: 0 0 .75rem .7rem; }
+    [data-theme="artbox"][data-art="comic"] [data-state="empty"] .screen { grid-template-rows: auto auto auto minmax(calc(356 * var(--u)), auto); }
+    [data-theme="artbox"][data-art="comic"] .lead { align-self: start; justify-self: start; margin: 3.2rem .75rem .5rem .7rem; font-size: 1.25rem; }
+    [data-theme="artbox"][data-art="comic"] .checklist { grid-area: 4 / 1; align-self: end; justify-self: start; grid-template-columns: 9.5rem; gap: .5rem; margin: 0 0 .75rem .7rem; }
     [data-theme="artbox"][data-art="comic"] .checklist li { padding: .3rem .6rem .15rem .4rem; column-gap: .35rem; font-size: 1.125rem; }
     [data-theme="artbox"][data-art="comic"] .checklist i { width: 1.6rem; height: 1.6rem; }
     [data-theme="artbox"][data-art="comic"] .checklist b { font-size: .8125rem; }
 }
-/* Larger text on a phone: one entry box in a row, and the signs under the street instead of over it */
+/* Larger text on a phone: one entry box in a row, and the signs above the street instead of beside the mover */
 @media (max-width: 30rem) {
     [data-theme="artbox"][data-art="comic"][data-size="1.25"] .fields { grid-template-columns: minmax(0, 1fr); }
     [data-theme="artbox"][data-art="comic"]:is([data-size="1.12"], [data-size="1.25"]) h1 { font-size: 1.4rem; }
     [data-theme="artbox"][data-art="comic"]:is([data-size="1.12"], [data-size="1.25"]) .settings-button { padding: 0 .55rem; font-size: 1rem; }
-    [data-theme="artbox"][data-art="comic"][data-size="1.25"] .stats { grid-area: auto; margin: 0; }
+    [data-theme="artbox"][data-art="comic"][data-size="1.25"] .screen { --u: .028rem; }
+    [data-theme="artbox"][data-art="comic"][data-size="1.25"] .stats { grid-area: 2 / 1; margin: 0 .7rem .5rem; }
     [data-theme="artbox"][data-art="comic"][data-size="1.25"] .stats div { max-width: none; }
-    [data-theme="artbox"][data-art="comic"][data-size="1.25"] .hero { --u: .026rem; height: calc(var(--tall, 4rem) + 9rem); }
     [data-theme="artbox"][data-art="comic"][data-size="1.25"] .copy-words { font-size: 1.05rem; }
-    [data-theme="artbox"][data-art="comic"][data-size="1.25"] [data-state="empty"] .hero { height: 18.5rem; }
     [data-theme="artbox"][data-art="comic"][data-size="1.12"] :is(.label-row, .label-row label, .field > label) { font-size: .875rem; }
     [data-theme="artbox"][data-art="comic"][data-size="1.12"] .day { font-size: .8125rem; }
     [data-theme="artbox"][data-art="comic"][data-size="1.12"] .well input { padding-left: .4rem; font-size: 1.0625rem; }
@@ -807,13 +878,23 @@
     [data-theme="artbox"][data-art="comic"] .pick { width: 2.1rem; }
     [data-theme="artbox"][data-art="comic"] .copy-words small { font-size: .75rem; }
 }
-@media (max-width: 23.5rem) { [data-theme="artbox"][data-art="comic"][data-size="1.12"] .fields { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 23.5rem) {
+    [data-theme="artbox"][data-art="comic"][data-size="1.12"] .fields { grid-template-columns: minmax(0, 1fr); }
+    [data-theme="artbox"][data-art="comic"][data-size="1.12"] .screen { --u: .028rem; }
+    [data-theme="artbox"][data-art="comic"][data-size="1.12"] .stats { grid-area: 2 / 1; margin: 0 .7rem .5rem; }
+    [data-theme="artbox"][data-art="comic"][data-size="1.12"] .stats div { max-width: none; }
+    [data-theme="artbox"][data-art="comic"][data-size="1.12"] .copy-words { font-size: 1.05rem; }
+}
 /* Largest text on the smallest phones: the shared page puts the message keys in two rows */
 @media (max-width: 21.5rem) {
     [data-theme="artbox"][data-art="comic"][data-size="1.25"] .deck { --k: calc((100vw - 1.5rem) / 520); }
     [data-theme="artbox"][data-art="comic"][data-size="1.25"] .settings-button .icon { display: none; }
     [data-theme="artbox"][data-art="comic"][data-size="1.25"] #calculate.key.big { font-size: 1.375rem; }
     [data-theme="artbox"][data-art="comic"][data-size="1.25"] #reset { font-size: 1.125rem; }
+    [data-theme="artbox"][data-art="comic"][data-size="1.25"] .hero h2 { left: .5rem; padding-inline: .5rem; font-size: .9375rem; }
+    [data-theme="artbox"][data-art="comic"][data-size="1.25"] .copy-words { font-size: .9375rem; }
+    [data-theme="artbox"][data-art="comic"][data-size="1.25"] .notes li { flex-wrap: wrap; }
+    [data-theme="artbox"][data-art="comic"][data-size="1.25"] .notes li span { flex: 1 1 70%; }
 }
 
 /* Tablets: the entry boxes in one row, and the wide street as on a desktop, with the balloon below it */
@@ -824,16 +905,15 @@
     [data-theme="artbox"][data-art="comic"] .alaska { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .8rem; background-position: 50% 60%; }
     [data-theme="artbox"][data-art="comic"] [data-alaska="on"] .alaska { background-size: cover; background-position: 50% 60%; }
     [data-theme="artbox"][data-art="comic"] .regions { grid-template-columns: 1fr 1fr; align-content: center; margin: 0; }
-    [data-theme="artbox"][data-art="comic"] .hero { --u: .06rem; height: 22rem; background-position: right -23rem bottom calc(-8 * var(--u)); }
-    [data-theme="artbox"][data-art="comic"] .hero::before { right: 0; }
-    [data-theme="artbox"][data-art="comic"] .wag { right: calc(173 * var(--u)); }
-    [data-theme="artbox"][data-art="comic"] .stats { align-self: start; gap: .4rem; flex-direction: row; margin: 3rem calc(118 * var(--u)) 0 .75rem; }
+    [data-theme="artbox"][data-art="comic"] .screen { --u: .06rem; }
+    [data-theme="artbox"][data-art="comic"] .hero { height: 22rem; }
+    [data-theme="artbox"][data-art="comic"] .stats { align-self: start; gap: .4rem; flex-direction: row; margin: 3rem calc(170 * var(--u)) 0 .75rem; }
     [data-theme="artbox"][data-art="comic"] .stats div { padding-inline: .5rem; }
     [data-theme="artbox"][data-art="comic"] .stats :is(dt, small) { font-size: .875rem; }
     [data-theme="artbox"][data-art="comic"] .stats dd { font-size: 1.0625rem; }
-    [data-theme="artbox"][data-art="comic"] .notes { grid-area: 1 / 1; align-self: end; justify-self: start; margin: 0 calc(310 * var(--u)) .625rem .75rem; }
-    [data-theme="artbox"][data-art="comic"] .lead { align-self: start; justify-self: start; margin: 3.4rem calc(118 * var(--u)) 0 .75rem; }
-    [data-theme="artbox"][data-art="comic"] .checklist { align-self: end; margin: 0 calc(310 * var(--u)) 1.2rem .75rem; }
+    [data-theme="artbox"][data-art="comic"] .notes { align-self: end; justify-self: start; margin: 0 calc(325 * var(--u)) .625rem .75rem; }
+    [data-theme="artbox"][data-art="comic"] .lead { align-self: start; justify-self: start; margin: 3.4rem calc(170 * var(--u)) 0 .75rem; }
+    [data-theme="artbox"][data-art="comic"] .checklist { align-self: end; margin: 0 calc(325 * var(--u)) 1.2rem .75rem; }
     [data-theme="artbox"][data-art="comic"] .boot-sequence { padding-right: calc(300 * var(--u)); --u: .06rem; }
     [data-theme="artbox"][data-art="comic"] .deck { grid-template-columns: minmax(0, 1fr) auto; align-items: end; --truck: 19rem; --k: calc((100vw - 21.5rem) / 918); }
 }

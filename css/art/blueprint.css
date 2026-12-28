@@ -312,14 +312,20 @@
 [data-theme="artbox"][data-art="blueprint"] .plan .ground { background: var(--p-ground) 0 0 / 12rem 1.3125rem repeat-x; }
 [data-theme="artbox"][data-art="blueprint"] .plan .solid { fill: var(--line-ink); stroke: none; }
 [data-theme="artbox"][data-art="blueprint"] .plan .disc { fill: var(--disc); stroke: none; }
+[data-theme="artbox"][data-art="blueprint"] .plan text { fill: currentColor; stroke: none; font-size: .8125rem; text-anchor: middle; }
 [data-theme="artbox"][data-art="blueprint"] .letters { position: absolute; left: 0; top: 0; z-index: 0; }
 [data-theme="artbox"][data-art="blueprint"] .letters i { position: absolute; display: block; background: var(--p-letters-small) no-repeat; }
 [data-theme="artbox"][data-art="blueprint"] .letters i.big { background-image: var(--p-letters-big); }
 [data-theme="artbox"][data-art="blueprint"] .letters .guide { position: absolute; border-top: 1px solid var(--line-ink); opacity: .4; }
 [data-theme="artbox"][data-art="blueprint"] .letters svg { position: absolute; overflow: visible; }
 [data-theme="artbox"][data-art="blueprint"] .pen { position: absolute; z-index: 1; background: var(--p-pen) 0 0 / 100% 100% no-repeat; }
-/* The real date lies over the letters, unseen, so it can still be selected */
-[data-theme="artbox"][data-art="blueprint"] .hero[data-lettered] .rdd :is(span, b) { position: absolute; z-index: 2; color: transparent; line-height: 1; }
+/* The real date lies over the letters, unseen, so it can still be selected. Until they are here it stands in their place.
+   The script says where that is. The sizes are used only here, so a printed page never gets them */
+[data-theme="artbox"][data-art="blueprint"] .hero[data-laid] .rdd :is(span, b) { position: absolute; z-index: 2; line-height: 1; white-space: nowrap; }
+[data-theme="artbox"][data-art="blueprint"] .hero[data-laid] .rdd-weekday { left: var(--weekday-left); top: var(--weekday-top); font-size: var(--weekday-size); }
+[data-theme="artbox"][data-art="blueprint"] .hero[data-laid] .rdd-date { left: var(--date-left); top: var(--date-top); font-size: var(--date-size); }
+[data-theme="artbox"][data-art="blueprint"] .hero[data-laid] .rdd-year { left: var(--year-left); top: var(--year-top); font-size: var(--year-size); }
+[data-theme="artbox"][data-art="blueprint"] .hero[data-lettered] .rdd :is(span, b) { color: transparent; }
 [data-theme="artbox"][data-art="blueprint"] .hero[data-lettered] .rdd ::selection { color: transparent !important; background: Highlight; }
 
 
@@ -338,17 +344,19 @@
 [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-ends span { position: absolute; z-index: 1; top: var(--words); margin: 0 !important; font-size: 1.0625rem; font-weight: 600; white-space: nowrap; }
 [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] #route-load { left: calc(var(--load) + .6875rem); }
 [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] #route-rdd { top: var(--rdd-words); right: calc(100% - var(--due) + .6875rem); }
-/* The strip's own legend repeats the drawing, all but the Alaska days: those get a dimension of their own */
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key { display: contents; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span { display: none; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span:has(.port) { display: block; visibility: hidden; position: absolute; z-index: 1; left: var(--port-at); top: calc(var(--transit) + .375rem); transform: translateX(-50%); font-size: .875rem; line-height: 1rem; color: var(--text); white-space: nowrap; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key i { display: none; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-port] .route-key span:has(.port) { visibility: visible; }       /* only with room for it: the transit time says the same */
-/* So does the label for a pack date, except when that is too long ago to be on the strip */
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-top { display: contents; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route:has(.route-days .pack) .route-top span:not(.month) { display: none; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-top span { left: var(--pack-at) !important; top: var(--pack-top); width: var(--pack-wide); z-index: 1; font-size: .875rem; line-height: 1rem; color: var(--text); white-space: normal; text-wrap: balance; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-top .month { display: none; }
+/* The strip's own legend and labels repeat the drawing, so they are there for screen readers only */
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] :is(.route-top, .route-key) { display: contents; }
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] :is(.route-top, .route-key) span { display: block; position: absolute; left: 0 !important; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font-size: .5px; }
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key i, [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-top .month::before { display: none; }
+/* The Alaska days get a dimension of their own, if there is room for it: the transit time says the same */
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span:has(.port) { z-index: 1; left: var(--port-at) !important; top: calc(var(--transit) + .375rem); width: auto; height: auto; overflow: visible; transform: translateX(-50%); font-size: .875rem; line-height: 1rem; color: var(--text); white-space: nowrap; }
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn]:not([data-port]) .route-key span:has(.port) { visibility: hidden; }
+[data-theme="artbox"][data-art="blueprint"] .crt[data-port] .route-key span:has(.port) { clip-path: none; }
+/* Which of the hatched days are holidays */
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span[data-holidays] { z-index: 1; left: var(--key-left) !important; top: var(--key-top); width: var(--key-wide); height: auto; overflow: visible; clip-path: none; font-size: .8125rem; line-height: 1.125rem; color: var(--text); text-wrap: pretty; }
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span[data-holidays] i { display: inline-block; width: 1.25rem; height: .5rem; margin-right: .4rem; border: 0; border-bottom: 1px solid var(--weekend); background: repeating-linear-gradient(135deg, var(--weekend) 0 1px, transparent 1px 4px); box-shadow: none; }
+/* A pack date too long ago to be on the strip is written beside it */
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route:not(:has(.route-days .pack)) .route-top span:not(.month) { left: var(--pack-at) !important; top: var(--pack-top); width: var(--pack-wide); z-index: 1; height: auto; overflow: visible; clip-path: none; font-size: .875rem; line-height: 1rem; color: var(--text); white-space: normal; text-wrap: balance; }
 
 
 /* ---------- Start-up, calendar and Settings ---------- */
@@ -394,13 +402,13 @@
 
 /* ---------- Motion ---------- */
 
-/* Only when another date is worked out: the pen rules its line, the letters are filled in and the dimensions are
-   measured off, in about a third of a second. Motion off stops all of it (css/theme-artbox.css) */
-[data-theme="artbox"][data-art="blueprint"] .drawing .letters i { animation: blueprint-letter .16s ease-out backwards; animation-delay: calc(var(--i) * 10ms); }
-[data-theme="artbox"][data-art="blueprint"] .drawing .letters svg { animation: blueprint-rule .36s cubic-bezier(.3, 0, .3, 1) backwards; }
-[data-theme="artbox"][data-art="blueprint"] .drawing .pen { animation: blueprint-pen .36s cubic-bezier(.3, 0, .3, 1); }
-[data-theme="artbox"][data-art="blueprint"] .drawing .dimensions { animation: blueprint-rule .36s cubic-bezier(.3, 0, .3, 1) backwards; }
-@keyframes blueprint-letter { from { opacity: 0; clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+/* Only when another date is worked out: the pen rules its line, and the letters that changed and the dimensions
+   are inked in from a faint start. All of it takes less than a third of a second. Motion off stops all of it (css/theme-artbox.css) */
+[data-theme="artbox"][data-art="blueprint"] .drawing .letters .new { animation: blueprint-fill .16s ease-out backwards; animation-delay: min(var(--i) * 10ms, 130ms); }
+[data-theme="artbox"][data-art="blueprint"] .drawing .letters svg { animation: blueprint-rule .29s cubic-bezier(.3, 0, .3, 1) backwards; }
+[data-theme="artbox"][data-art="blueprint"] .drawing .pen { animation: blueprint-pen .29s cubic-bezier(.3, 0, .3, 1); }
+[data-theme="artbox"][data-art="blueprint"] .drawing .dimensions { animation: blueprint-fill .29s ease-out backwards; }
+@keyframes blueprint-fill { from { opacity: .35; } }
 @keyframes blueprint-rule { from { clip-path: inset(-2rem 100% -2rem 0); } to { clip-path: inset(-2rem 0 -2rem 0); } }
 @keyframes blueprint-pen { from { transform: translateX(calc(-1 * var(--stroke))); } }
 
@@ -415,7 +423,11 @@
     [data-theme="artbox"][data-art="blueprint"] :is(.top, .body, .controls) { display: contents; }
     [data-theme="artbox"][data-art="blueprint"] .nameplate { grid-area: 1 / 1; flex-direction: column-reverse; align-items: flex-start; gap: 0; padding: .5625rem 0 .375rem .625rem; }
     [data-theme="artbox"][data-art="blueprint"] .fields { grid-area: 2 / 1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
-    [data-theme="artbox"][data-art="blueprint"] .field { padding: .4375rem .5625rem .3125rem; }
+    /* A window taller than it is wide for: some of the room goes to the title block, the rest is ruled as blank rows */
+    [data-theme="artbox"][data-art="blueprint"] { --spare: clamp(0px, (100vh - 50rem) / 12, .5rem); }
+    [data-theme="artbox"][data-art="blueprint"] .field { padding: calc(.4375rem + var(--spare) / 2) .5625rem calc(.3125rem + var(--spare) / 2); }
+    [data-theme="artbox"][data-art="blueprint"] .well { height: calc(2.625rem + var(--spare)); }
+    [data-theme="artbox"][data-art="blueprint"] .region-key { min-height: calc(2.625rem + var(--spare)); }
     [data-theme="artbox"][data-art="blueprint"] .field:nth-child(-n+2) { grid-column: span 2; }
     [data-theme="artbox"][data-art="blueprint"] .label-row, [data-theme="artbox"][data-art="blueprint"] .field > label { margin: 0 0 .1875rem; }
     [data-theme="artbox"][data-art="blueprint"] .label-row label { margin: 0; }
@@ -432,16 +444,16 @@
     [data-theme="artbox"][data-art="blueprint"] .regions { grid-template-columns: 1fr; gap: .25rem; margin-top: .25rem; }
     [data-theme="artbox"][data-art="blueprint"] .actions { grid-area: 4 / 1; grid-template-columns: 9.4375rem 4.25rem; justify-content: space-between; align-items: center; padding: .6875rem .5625rem .75rem; }
     [data-theme="artbox"][data-art="blueprint"] .grille { display: none; }
-    [data-theme="artbox"][data-art="blueprint"] .lamps { grid-area: 5 / 1; display: grid; grid-auto-rows: 1fr; gap: 0; height: 100%; max-height: 9.5rem; margin: 0; }
+    [data-theme="artbox"][data-art="blueprint"] .lamps { grid-area: 5 / 1; display: grid; grid-auto-rows: 1fr; gap: 0; height: 100%; max-height: 13rem; margin: 0; }
     [data-theme="artbox"][data-art="blueprint"] .settings-button { grid-area: 6 / 1; margin: .6rem .625rem .75rem; }
     [data-theme="artbox"][data-art="blueprint"] .source { grid-area: 7 / 1; display: block; padding: 0 .3rem .1rem .625rem; text-wrap: balance; }
     [data-theme="artbox"][data-art="blueprint"] .source span + span { margin-left: .75rem; white-space: nowrap; }
 
     /* The drawing: the date on the left, the message on the right, the van and its dimensions below both */
-    [data-theme="artbox"][data-art="blueprint"] .output { grid-area: 1 / 2 / -1 / 3; position: relative; display: grid; grid-template: 2.0625rem var(--message-tall) auto minmax(14rem, 1fr) / minmax(0, 1fr) var(--message-wide); gap: 0; min-height: 0; margin-top: .5rem; }
+    [data-theme="artbox"][data-art="blueprint"] .output { grid-area: 1 / 2 / -1 / 3; position: relative; display: grid; grid-template: 2.0625rem var(--message-tall) auto minmax(var(--drawing-least, 14rem), 1fr) / minmax(0, 1fr) var(--message-wide); gap: 0; min-height: 0; margin-top: .5rem; }
     [data-theme="artbox"][data-art="blueprint"] :is(.crt, .screen, .order, .deck, .stats, .route) { display: contents; }
     [data-theme="artbox"][data-art="blueprint"] .hero { min-height: var(--tall); grid-area: 1 / 1 / 5 / 2; align-self: start; position: relative; margin: .125rem 1rem 0 .75rem; }
-    [data-theme="artbox"][data-art="blueprint"] .lead { grid-area: 1 / 1 / 5 / 2; align-self: start; margin: 2.6rem 1rem 0 .75rem; font-size: 1.4375rem; line-height: 1.75rem; }
+    [data-theme="artbox"][data-art="blueprint"] .lead { grid-area: 1 / 1 / 5 / 2; align-self: start; position: relative; z-index: 1; margin: 2.6rem 1rem 0 .75rem; font-size: 1.4375rem; line-height: 1.75rem; }
     [data-theme="artbox"][data-art="blueprint"] .checklist { grid-area: 1 / 1 / 5 / 2; align-self: start; width: 28rem; margin: 5.4rem 0 0 .75rem; }
     [data-theme="artbox"][data-art="blueprint"] .checklist li { grid-template-columns: 2.75rem 8rem minmax(0, 1fr); min-height: 2.5rem; font-size: 1.1875rem; }
     [data-theme="artbox"][data-art="blueprint"] .checklist b { font-size: 1.0625rem; }
@@ -451,10 +463,10 @@
     [data-theme="artbox"][data-art="blueprint"] .message-text[data-short] { margin-top: .75rem; font-size: 1.125rem; line-height: 1.6; }
     [data-theme="artbox"][data-art="blueprint"] .types { grid-area: 1 / 2; z-index: 3; align-self: end; margin: 0 1rem 0 .875rem; }
     [data-theme="artbox"][data-art="blueprint"] #copy-dates { grid-area: 3 / 2; z-index: 3; justify-self: start; width: calc(100% - 1rem); margin-left: .5rem; }
-    /* The plain date, until the letters have loaded or if they can't be had */
+    /* The plain date, if the script can't be had */
     [data-theme="artbox"][data-art="blueprint"] .rdd { font-size: 3rem; }
     [data-theme="artbox"][data-art="blueprint"] .rdd span { display: block; }
-    [data-theme="artbox"][data-art="blueprint"] .hero:not([data-lettered]) .rdd-date { white-space: normal; }
+    [data-theme="artbox"][data-art="blueprint"] .hero:not([data-laid]) .rdd-date { white-space: normal; }
     /* Without the script these stand in rows under the date */
     [data-theme="artbox"][data-art="blueprint"] .crt:not([data-drawn]) .route-days i.travel:not(.load) { color: var(--on-slip); }
     [data-theme="artbox"][data-art="blueprint"] .booting .plan { visibility: visible; }       /* the start-up words have the room of the date */
@@ -495,7 +507,7 @@
 }
 /* The message moves under the date */
 @container sheet (max-width: 58rem) {
-    [data-theme="artbox"][data-art="blueprint"] .output { --message-tall: 18rem; grid-template-rows: 16rem 2.0625rem var(--message-tall) auto minmax(22rem, 1fr); grid-template-columns: minmax(0, 1fr) min(27.75rem, 100%); }
+    [data-theme="artbox"][data-art="blueprint"] .output { --message-tall: 18rem; grid-template-rows: 16rem 2.0625rem var(--message-tall) auto minmax(var(--drawing-least, 22rem), 1fr); grid-template-columns: minmax(0, 1fr) min(27.75rem, 100%); }
     [data-theme="artbox"][data-art="blueprint"] :is(.hero, .lead, .checklist) { grid-area: 1 / 1 / 2 / 3; }
     [data-theme="artbox"][data-art="blueprint"] .types { grid-row: 2; }
     [data-theme="artbox"][data-art="blueprint"] .message { grid-row: 3; }
@@ -538,8 +550,12 @@
     [data-theme="artbox"][data-art="blueprint"] .device, [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad) { --lamps-least: 3.6rem; padding-top: .875rem; }
     [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad ~ .field.bad) { --lamps-least: 3rem; }
     [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad ~ .field.bad) .nameplate { padding-block: .2rem 0; }
+    [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad ~ .field.bad) .actions { padding-block: .25rem .3rem; }
     [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad ~ .field.bad) .well { height: 1.9375rem; }
-    [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad ~ .field.bad) :is(.label-row, .field > label) { margin-bottom: .0625rem; }
+    [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad ~ .field.bad) .field:not(.bad) :is(.label-row, .field > label) { margin-bottom: .0625rem; }
+    [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad ~ .field.bad) .field.bad :is(.label-row, label) { margin-bottom: .1875rem; }
+    [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad ~ .field.bad) .field.bad .label-row label { margin: 0; }
+    [data-theme="artbox"][data-art="blueprint"] .device:has(.field.bad ~ .field.bad) .field.bad .well { box-shadow: 0 0 0 1px var(--slip), 0 0 0 .1875rem var(--accent); }
     [data-theme="artbox"][data-art="blueprint"] .nameplate { padding: .3rem 0 .15rem .625rem; }
     [data-theme="artbox"][data-art="blueprint"] h1 { font-size: 1.5rem; line-height: 1.5rem; }
     [data-theme="artbox"][data-art="blueprint"] .field { padding: .2rem .5625rem; }
@@ -623,16 +639,17 @@
     [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) small { font-size: min(.9375rem, 4vw); position: absolute; left: 50%; top: calc(100% - .125rem); transform: translateX(-50%); line-height: 1.125rem; }
     [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) small:empty { display: none; }
     [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span:has(.port) { display: none; }       /* the transit time says it */
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-top span { width: auto; }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route:not(:has(.route-days .pack)) .route-top span:not(.month) { width: auto; }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span[data-holidays] { order: 4; position: static; width: auto; margin: .7rem 0 0; font-size: .875rem; line-height: 1.2rem; }
     [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-ends span { font-size: min(.9375rem, 4.4vw); }
     [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] #route-load { left: calc(var(--load) + .5rem); }
     [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] #route-rdd { right: calc(100% - var(--due) + .5rem); }
     [data-theme="artbox"][data-art="blueprint"] .notes { order: 3; margin: .7rem 0 0; font-size: 1rem; line-height: 1.25rem; }
     [data-theme="artbox"][data-art="blueprint"] .notes li { line-height: 1.25rem; }
     [data-theme="artbox"][data-art="blueprint"] .notes li > span { text-wrap: pretty; }
-    [data-theme="artbox"][data-art="blueprint"] .notes .glass-button { min-height: 2.25rem; margin: .3rem 0 .2rem; }
+    [data-theme="artbox"][data-art="blueprint"] .notes .glass-button { display: block; min-height: 2.25rem; margin: .4rem 0 .2rem; }
 
-    [data-theme="artbox"][data-art="blueprint"] .message { order: 4; margin: 1.75rem 0 1.25rem; padding: .35rem 1.1rem 1rem 1.25rem; }
+    [data-theme="artbox"][data-art="blueprint"] .message { order: 5; margin: 1.75rem 0 1.25rem; padding: .35rem 1.1rem 1rem 1.25rem; }
     /* Across the corners, where they cover no words */
     [data-theme="artbox"][data-art="blueprint"] .message::before { left: -1.8125rem; top: -1rem; transform: rotate(-43deg); }
     [data-theme="artbox"][data-art="blueprint"] .message::after { right: -1.6rem; top: -1rem; transform: rotate(41deg); }

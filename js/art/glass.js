@@ -66,7 +66,8 @@
         sunset: [[209, 112], [202, 125], [197, 134], [194, 143], [191, 155], [190, 170], [191, 189], [194, 200], [197, 209], [200, 216]],
         moonlight: [[212, 112], [210, 125], [205, 134], [202, 143], [199, 155], [198, 170], [200, 189], [203, 200], [207, 209], [210, 216]]
     };
-    const YEAR_TALL = { noon: 200, sunrise: 193, sunset: 177, moonlight: 176 };     // the middle of the year, down from the top
+    // The year there: its middle, across and down, and how wide it may be between the edge of the disc and the leaves
+    const YEAR_TALL = { noon: [279, 200, 122], sunrise: [281, 193, 122], sunset: [274, 177, 118], moonlight: [283, 176, 112] };
     const GLASS = ['ground', 'tag', 'strip', 'accent', 'bar', 'post', 'letters-big', 'letters-small'];
 
     const phone = matchMedia('(max-width: 37.49rem)');      // as in css/art/glass.css and js/themes.js
@@ -130,6 +131,25 @@
         c.drawImage(pictures.post, 0, 0, 24, (to - from) * 2, -6 * .88, 0, 12 * .88, to - from);
         c.restore();
     };
+    // Lead that follows a line, round where the line bends a little and with a corner where it turns. The panel's own edge
+    // lies in the picture behind it, and this covers the seam between the two
+    const came = (c, points) => {
+        const way = ([x, y], [a, b]) => Math.atan2(b - y, a - x);
+        c.save();
+        c.lineCap = c.lineJoin = 'round';
+        [[9, 'rgb(10 8 14 / .1)'], [6.4, 'rgb(10 8 14 / .24)'], [4.7, '#1b1a1d'], [3, 'rgb(62 60 64 / .3)', -.2], [1.3, 'rgb(120 116 116 / .22)', -.5]].forEach(([size, color, shift = 0]) => {
+            c.beginPath();
+            points.forEach(([x, y], i) => {
+                const next = points[i + 1], turn = i && next && Math.abs(way(points[i - 1], [x, y]) - way([x, y], next));
+                if (turn && turn < .5) c.quadraticCurveTo(x + shift, y + shift, (x + next[0]) / 2 + shift, (y + next[1]) / 2 + shift);
+                else c.lineTo(x + shift, y + shift);
+            });
+            c.lineWidth = size;
+            c.strokeStyle = color;
+            c.stroke();
+        });
+        c.restore();
+    };
     const line = (word, item, left, top) => SHEETS[word.sheet].at[item.key][5].reduce((all, v, i, points) =>
         i % 2 ? all : [...all, [left + (item.x + v) * word.x, top + points[i + 1] * word.y]], []);
 
@@ -148,7 +168,8 @@
     function stand(c, word, item, left) {
         const [x, y, w, h, before] = SHEETS[word.sheet].at[item.key];
         const nominal = word.sheet === 'big' ? 114 : 48, fx = word.x * 100 / nominal, fy = word.y * 100 / nominal;
-        c.drawImage(pictures[`letters-${word.sheet}`], x, y, w, h, left + (item.x + before) * word.x - 7 * fx, word.top - 7 * fy, w / 2 * fx, h / 2 * fy);
+        const up = item.letter === ',' && word.sheet === 'small' ? 7 : 0;       // the small comma stands on the lead: hanging over it, it was a dark knot
+        c.drawImage(pictures[`letters-${word.sheet}`], x, y, w, h, left + (item.x + before) * word.x - 7 * fx, word.top - (7 + up) * fy, w / 2 * fx, h / 2 * fy);
     }
     const named = (word, sheet, top) => {
         word.sheet = sheet;
@@ -159,7 +180,9 @@
 
     /* Both plans give, in units of the picture: the size of the canvas, the outline of the panel, the rows of words with
        the clear glass around them (`top` to `bottom`, ending at `to`, cut at `cuts` besides the letters), the narrow
-       strips with their gold squares, other single pieces, other level leads, and where the year goes */
+       strips with their gold squares, other single pieces, other level leads, its edge beside the sun, and where the year
+       goes. `over` is the level lead between the panel and the picture, and which way it lies over the picture.
+       `seams` are the edges that get a lead of their own */
     const words = () => shown ? shown.toUpperCase().split(' ') : [];
     const nearest = edge => Math.min(...edge.map(p => p[0]));
 
@@ -174,8 +197,9 @@
         const above = second && second.top > MONTH + 2 ? second.top : 0;
         const firstEnd = first ? left + first.width : 0, secondEnd = second ? left + second.width : 0;
         return {
-            width: 970, height: 232, left,
-            outline: [[-8, -8], [471.7, -8], [477.7, 46], [483.7, MONTH - 4], [edge[0][0] - 2.2, MONTH - 4], ...edge.map(([x, y]) => [x - 2.2, y]), [edge.at(-1)[0] - 2.2, END - 2.2], [-8, END - 2.2]],
+            width: 970, height: 232, left, over: [MONTH, -12],
+            seams: [[[473.9, -8], [479.9, 46], [485.8, MONTH - 2]], art.color() === 'noon' ? [[773, 89], ...edge] : edge],     // at noon a bit further up the cloud
+            outline: [[-8, -8], [471.7, -8], [477.7, 46], [483.7, MONTH], [edge[0][0] - 2.2, MONTH], ...edge.map(([x, y]) => [x - 2.2, y]), [edge.at(-1)[0] - 2.2, END - 2.2], [-8, END - 2.2]],
             pieces: [
                 [[[-8, -8], [320, -8], [317, 14], [320, HEAD], [-8, HEAD]], 'tag', 3],
                 [[[320, -8], [500, -8], [500, HEAD], [320, HEAD], [317, 14]], 'ground', 5],
@@ -198,7 +222,7 @@
     // On phones: weekday, month and day under each other, with the sun beside the day. The heading is above the panel
     function tall() {
         const DAY = 44, MONTH = 56, NEXT = 112, BASE = 203, END = 216, left = 16;
-        const [weekday, month, day, year] = words(), color = art.color(), edge = EDGE_TALL[color];
+        const [weekday, month, day, year] = words(), color = art.color(), edge = EDGE_TALL[color], [middle, at, room] = YEAR_TALL[color];
         const first = shown && named(set(weekday, DAY - 3, 390 - 2 * left), 'small', 1.5);
         const second = shown && set(month, NEXT - MONTH - 2, 390 - 2 * left, 9);
         if (second) named(second, 'big', NEXT - second.cap - 1);
@@ -207,7 +231,7 @@
         const ends = [first, second, third].map(word => word ? left + word.width : 0);
         const cut = (end, last) => end && end + 14 < last - 20 ? [end + 14] : [];
         return {
-            width: 390, height: 218, left,
+            width: 390, height: 218, left, over: [NEXT - 2.2, 8], seams: [edge],
             outline: [[-8, -8], [400, -8], [400, NEXT - 2.2], [edge[0][0] - 2.2, NEXT - 2.2], ...edge.map(([x, y]) => [x - 2.2, y]), [edge.at(-1)[0] - 2.2, END - 2.2], [-8, END - 2.2]],
             // Without a date there is one large sheet, as a plain ground for the words that ask for one
             pieces: shown ? [] : [[[[-8, -8], [400, -8], [400, NEXT], [-8, NEXT]], 'ground', 5]],
@@ -220,7 +244,7 @@
                 { top: BASE, bottom: END, to: 230, at: [12, 104].filter(x => Math.abs(x - ends[2] + 9) > 24), seed: 47 }
             ],
             uprights: [], levels: [],
-            year: { text: year, middle: 279, at: YEAR_TALL[color], cap: 34, room: 122 }
+            year: { text: year, middle, at, cap: 34, room }
         };
     }
 
@@ -236,9 +260,10 @@
         c.imageSmoothingQuality = 'high';
         c.setTransform(scale, 0, 0, scale, 0, 0);
 
-        const inside = () => {      // up to the inner edge of the lead around it, which is part of the picture behind
+        const inside = over => {      // up to the inner edge of the lead around it, which is part of the picture behind
             c.beginPath();
-            plan.outline.forEach(p => c.lineTo(...p));
+            const [side, more] = plan.over;
+            plan.outline.forEach(([x, y]) => c.lineTo(x, over && y === side ? y + more : y));
             c.closePath();
         };
         const squares = strips.flatMap(({ top, bottom, at }) => at.map(x => [x, top, bottom]));
@@ -260,7 +285,7 @@
         };
         const leads = () => {
             c.save();
-            inside();
+            inside(true);
             c.clip();
             plan.uprights.forEach(one => upright(c, ...one));
             rows.forEach(({ top, bottom, cuts }) => cuts.forEach(x => upright(c, x, top, bottom)));
@@ -268,6 +293,7 @@
             plan.levels.forEach(([y, to]) => level(c, y, to));
             rows.forEach(({ top, bottom, to, thin }) => { if (top) level(c, top, to, thin ? 1.9 : 2.3); level(c, bottom, to, thin ? 1.9 : 2.3); });
             c.restore();
+            plan.seams.forEach(points => came(c, points));
         };
         // The commas hang below their row, over its lead
         const commas = () => rows.forEach(({ word }) => { if (word && word.letters.at(-1).letter === ',') stand(c, word, word.letters.at(-1), left); });
@@ -286,26 +312,32 @@
 
         const standing = rows.flatMap(({ word }) => word ? word.letters.filter(item => item.letter !== ',').map(item => [word, item]) : []);
         base();
-        if (!reveal) {
-            standing.forEach(([word, item]) => stand(c, word, item, left));
-            leads();
-            commas();
-            paint();
-            return;
-        }
-        // A new date: the letters are set in place one after another, in a third of a second
+        standing.forEach(([word, item]) => stand(c, word, item, left));
         leads();
+        commas();
         paint();
-        let next = 0;
-        const start = performance.now(), step = 330 / standing.length;
-        const place = now => {
-            const until = Math.min(standing.length, Math.floor((now - start) / step) + 1);
-            while (next < until) stand(c, ...standing[next++], left);
-            if (next < standing.length) { frame = requestAnimationFrame(place); return; }
-            leads();
-            commas();
+        if (!reveal) return;
+        // A new date is there at once. A light passes behind it from left to right and is gone in a quarter of a second
+        const still = Object.assign(document.createElement('canvas'), { width: canvas.width, height: canvas.height });
+        still.getContext('2d').drawImage(canvas, 0, 0);
+        const start = performance.now();
+        const flash = now => {
+            const time = Math.max(0, now - start);
+            c.save();
+            c.setTransform(1, 0, 0, 1, 0, 0);
+            c.drawImage(still, 0, 0);
+            c.restore();
+            if (time >= 240) return;
+            c.globalCompositeOperation = 'lighter';
+            standing.forEach(([word, item], i) => {
+                c.globalAlpha = Math.max(0, Math.min(1, 1 - (time - i / standing.length * 110) / 130)) * .6;
+                if (c.globalAlpha) stand(c, word, item, left);
+            });
+            c.globalAlpha = 1;
+            c.globalCompositeOperation = 'source-over';
+            frame = requestAnimationFrame(flash);
         };
-        frame = requestAnimationFrame(place);
+        flash(start);
     }
 
 
@@ -348,31 +380,84 @@
     /* ---------- Layout ---------- */
 
     // Only what changed: a new value here makes the browser go through the whole page again, at every key
-    const put = (el, name, value) => { if (el.getAttribute(name) !== value) art.set(el, name, value); };
+    const put = (el, name, value) => { if ((name.startsWith('--') ? el.style.getPropertyValue(name) || null : el.getAttribute(name)) !== value) art.set(el, name, value); };
 
-    /* The strip under the days holds the pickup label below its day, a pack date too far back to have a day,
-       and the notes when they fit. Otherwise the notes get a pane of their own */
+    // The first day of each month has the month's name over its number. A marked day has its date on the strip instead,
+    // so the name goes to the day after it
+    function months(answer) {
+        const cells = [...document.getElementById('route-days').children], due = cells.findIndex(cell => cell.matches('.due'));
+        let name = null;
+        cells.forEach((cell, i) => {
+            const day = Calc.addDays(answer.rdd, i - due);
+            if (!i || day.getDate() === 1) name = day.toLocaleDateString('en-US', { month: 'short' });
+            if (!name || cell.matches('.pack, .load, .due')) return;
+            art.set(cell, 'data-month', name);
+            name = null;
+        });
+        // The key names the kinds of days. The names of the holidays are left out where they don't fit, and stay in the page for screen readers
+        for (const item of document.getElementById('route-key').children) if (item.textContent.includes(' (')) art.set(item, 'data-short', item.textContent.split(' (')[0]);
+    }
+
+    /* The strip under the days has the pack and pickup dates below their days, and the notes when they fit. Otherwise the
+       notes get a pane of their own, and so does the pack date. On phones the strip has three dates side by side, or two */
     function tuck() {
         const strip = document.querySelector('.route-ends'), load = document.getElementById('route-load'), rdd = document.getElementById('route-rdd');
-        const cell = document.querySelector('#route-days .load'), pack = document.querySelector('#route-top span:not(.month)');
+        const cell = document.querySelector('#route-days .load'), packed = document.querySelector('#route-days .pack'), pack = document.querySelector('#route-top span:not(.month)');
+        const key = document.getElementById('route-key'), desk = innerWidth >= 960;
         put(notes, 'data-beside', null);
         put(output, 'data-crowded', null);
+        put(output, 'data-brief', null);
+        put(output, 'data-key', desk ? 'beside' : null);
+        put(output, '--key-high', null);
         const wide = strip.clientWidth;
-        if (!cell || !wide || innerWidth < 960) return;
-        const left = strip.getBoundingClientRect().left, middle = cell.getBoundingClientRect(), pad = 12;
-        const end = wide - rdd.offsetWidth - pad;
-        const at = Math.max(pad, Math.min(middle.left + middle.width / 2 - left - load.offsetWidth / 2, end - load.offsetWidth - 24));
-        art.set(output, '--pickup-at', `${at}px`);
-        let from = at + load.offsetWidth;
-        art.set(output, '--pack-at', `${from + 24}px`);
-        if (pack?.offsetWidth) {
-            if (from + 48 + pack.offsetWidth > end) put(output, 'data-crowded', '');
-            else from += 24 + pack.offsetWidth;
-        }
+        if (!cell || !wide) return;
+        const left = strip.getBoundingClientRect().left, pad = desk ? 12 : parseFloat(getComputedStyle(strip).paddingLeft);
+        const under = (day, label) => { const box = day.getBoundingClientRect(); return box.left + box.width / 2 - left - label.offsetWidth / 2; };
+        const between = (low, x, high) => Math.max(low, Math.min(x, high));
+        const end = wide - rdd.offsetWidth - pad, gap = desk ? 20 : 12, size = load.offsetWidth, own = pack?.offsetWidth || 0;
         const list = [...notes.children], width = list.reduce((sum, note) => sum + [...note.children].reduce((all, el) => all + el.getBoundingClientRect().width + 7, 20), -20);
-        if (!list.length || width + 40 > end - from) return;
-        put(notes, 'data-beside', '');
-        art.set(output, '--note-at', `${from + (end - from - width) / 2}px`);
+        // The key fits on the days when nothing else reaches that far. It may cover the gap above them, but not the facts
+        const facts = document.getElementById('stats').getBoundingClientRect().right - left, words = desk ? key.offsetWidth : 0;
+
+        let at = desk ? between(pad, under(cell, load), end - size - 24) : pad, from = at + size, packAt = null, crowded = false;
+        if (packed && own) {
+            packAt = desk ? between(pad, under(packed, pack), at - gap - own) : pad;
+            at = desk ? Math.max(at, packAt + own + gap) : (packAt + own + end - size) / 2;
+            from = at + size;
+            crowded = desk ? from + 24 > end : at < packAt + own + gap;
+        } else if (own) {
+            crowded = !desk || from + 48 + own > end;
+            packAt = from + 24;
+            if (!crowded) from = packAt + own;
+        }
+        if (crowded) {
+            put(output, 'data-crowded', '');
+            packAt = null;
+            if (packed) { at = desk ? between(pad, under(cell, load), end - size - 24) : pad; from = at + size; }
+        }
+        put(output, '--pickup-at', `${at}px`);
+        put(output, '--pack-at', packAt === null ? null : `${packAt}px`);
+        if (!desk) return;
+        if (list.length && width + 40 <= end - from) {
+            put(notes, 'data-beside', '');
+            put(output, '--note-at', `${from + (end - from - width) / 2}px`);
+        }
+        const beside = wide - Math.max(facts, crowded ? own + 40 : 0) - 16, room = root.scrollHeight <= innerHeight;
+        const below = () => {
+            put(output, 'data-key', 'below');
+            put(output, '--key-high', `${key.offsetHeight + parseFloat(getComputedStyle(key).marginTop)}px`);
+            return root.scrollHeight <= innerHeight;
+        };
+        if (words <= beside) return;
+        // With the names of the holidays it goes below the days, if the page has room for that or scrolls anyway. Else without them
+        if (key.querySelector('[data-short]')) {
+            if (below() ? key.offsetHeight < 2 * parseFloat(getComputedStyle(key).lineHeight) : !room) return;
+            put(output, 'data-key', 'beside');
+            put(output, '--key-high', null);
+            put(output, 'data-brief', '');
+            if (key.offsetWidth <= beside) return;
+        }
+        if (!below() && room) { put(output, 'data-key', null); put(output, '--key-high', null); }
     }
 
     // The message gets the room its words need, but a long wording of the visitor's own must not push the page apart
@@ -384,10 +469,14 @@
 
     function settle() {
         const days = document.getElementById('route-days'), count = days.childElementCount;
-        art.set(days, '--half', Math.ceil(count / 2));
+        // As many rows as leave room for the name of a month, and at least two for a long shipment. Phones have their own
+        const rows = phone.matches ? 1 : Math.max(count > 38 ? 2 : 1, Math.ceil(count * (innerWidth >= 960 ? 21 : 25) / (days.offsetWidth || innerWidth)));
+        put(days, 'data-rows', rows > 1 ? String(rows) : null);
+        put(days, '--rows', String(rows));
+        put(days, '--half', String(Math.ceil(count / rows)));
         // On phones the days stand in rows, as many to a row as leaves about three places for the last one, the delivery date
         const most = count > 33 ? 13 : count > 27 ? 12 : 10, places = n => n - (count - 1) % n, left = n => places(n) < 2 ? 9 : Math.abs(places(n) - 3);
-        art.set(days, '--across', [most, most - 1, most - 2].sort((a, b) => left(a) - left(b))[0]);
+        put(days, '--across', String([most, most - 1, most - 2].sort((a, b) => left(a) - left(b))[0]));
         put(root, 'data-tall', 'false');
         tuck();
         measure();
@@ -430,7 +519,11 @@
                 show(fresh && Boolean(answer) && art.moving());
             }
             // Once, after the page has finished writing the rest of the answer
-            queueMicrotask(() => { if (art) settle(); });
+            queueMicrotask(() => {
+                if (!art) return;
+                if (answer) months(answer);
+                settle();
+            });
         },
         look() {
             load();

@@ -69,7 +69,8 @@ const ART_STYLES = [
         ],
         script: true,
         fonts: ['400 1em "Kaushan Script"', ...[500, 700, 800].map(weight => `${weight} 1em "Alegreya Sans"`)],
-        pictures: color => ['date', 'sky', 'land', ...({ storm: ['head'], moonlight: ['moon'] }[color] || []), 'frame', 'board', 'note', 'strip', 'days', 'box1', 'box2', 'calc', 'clear', 'set', 'copy', 'patch', 'patch-on', 'keyon', 'key0', 'key1', 'key2', 'key3', 'key4', 'key5'].map(name => `${color}/${name}`)
+        // Strokes and paper can come later: there is a plain color under each
+        pictures: color => ['date', 'sky', 'land', ...(color === 'storm' ? ['head'] : [])].map(name => `${color}/${name}`)
     },
     {
         id: 'comic',

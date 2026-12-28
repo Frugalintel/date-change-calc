@@ -33,6 +33,9 @@
 
     let art, crt, hero, rules, plan, letters, pen, shown, ruled, drawn, dated, rem, here, timer;
     let narrow = false;         // a phone or tablet, where the page is one column
+    let inked = false;          // the picture of worn ink is here
+    let grown = false;          // the drawing needs a taller page than the window
+    const desktop = matchMedia('(min-width: 60rem)');       // the same words as in the css: a rem there is the browser's own letter size
 
     const el = id => document.getElementById(id);
     const limit = (value, least, most) => Math.max(least, Math.min(most, value));
@@ -62,9 +65,9 @@
         return d;
     }
 
-    // The ink skips where the paper has hollows: every line is drawn with a picture of worn ink
-    const ink = () => `<defs><pattern id="drawing-ink" patternUnits="userSpaceOnUse" width="${128 * rem}" height="${128 * rem}" patternTransform="rotate(27)"><rect width="100%" height="100%" fill="var(--line-ink)" opacity=".2"/><image href="images/art/blueprint/${art.color()}/ink.webp?v=${VERSION}" width="${128 * rem}" height="${128 * rem}"/></pattern></defs>`;
-    const svg = (inside, name = '') => `<svg class="${name}"><g stroke="url(#drawing-ink)">${inside}</g></svg>`;
+    // The ink skips where the paper has hollows: every line is drawn with a picture of worn ink, and with plain ink until that is here
+    const ink = () => inked ? `<defs><pattern id="drawing-ink" patternUnits="userSpaceOnUse" width="${128 * rem}" height="${128 * rem}" patternTransform="rotate(27)"><rect width="100%" height="100%" fill="var(--line-ink)" opacity=".2"/><image href="images/art/blueprint/${art.color()}/ink.webp?v=${VERSION}" width="${128 * rem}" height="${128 * rem}"/></pattern></defs>` : '';
+    const svg = (inside, name = '') => `<svg class="${name}"><g style="stroke:${inked ? 'url(#drawing-ink)' : 'var(--line-ink)'}">${inside}</g></svg>`;
 
 
     /* ---------- The border and the title block ---------- */
@@ -95,7 +98,12 @@
         const lamps = narrow ? [] : [...device.querySelectorAll('.lamp')].map(at), rows = [...new Set(lamps.map(lamp => n(lamp.b)))];
         if (!narrow) {
             rows.forEach((y, i) => under(y, i === rows.length - 1 ? 1 : .6));
-            if (rows.length === lamps.length) d += rule(lamps[0].l + 36 * r, lamps[0].t, lamps[0].l + 36 * r, lamps.at(-1).b, .6 * r);
+            // On a tall window the schedule goes on with blank rows, down to Settings
+            const tall = lamps[0].b - lamps[0].t, end = at('.settings-button').t - 10 * r;
+            let last = rows.at(-1);
+            const blank = Math.floor((end - last) / tall);
+            for (let i = 0; i < blank; i++) under(last += tall, i === blank - 1 ? 1 : .6);
+            if (rows.length === lamps.length) d += rule(lamps[0].l + 36 * r, lamps[0].t, lamps[0].l + 36 * r, last, .6 * r);
         }
         // Places for the two Alaska areas: dashed while they are only a possibility, solid for the one that counts
         const alaska = document.body.dataset.alaska === 'on';
@@ -106,10 +114,8 @@
         });
         const settings = at('.settings-button');
         d += box(settings.l - 3 * r, settings.t - 3 * r, settings.r + 3 * r, settings.b + 3 * r, 1 * r, (narrow ? .8 : 2) * r);
-        const all = ink() + d;
-        if (all === ruled) return;
-        ruled = all;
-        rules.innerHTML = `<svg>${ink()}<g stroke="url(#drawing-ink)">${d}</g></svg>`;
+        const all = svg(d).replace('<g', `${ink()}<g`);
+        if (all !== ruled) rules.innerHTML = ruled = all;
     }
 
 
@@ -131,19 +137,36 @@
     function letter(answer) {
         const text = answer ? Calc.toLong(answer.rdd) : '';
         if (text === shown) return;
+        const old = (shown || '').split(' '), before = [old[0], `${old[1]} ${old[2]}`, old[3]];
         shown = text;
         rows = dated = null;
         letters.replaceChildren();
         if (!text) return;
         const [weekday, month, day, year] = text.split(' ');
-        rows = [word(weekday, 'small'), word(`${month} ${day}`, 'big'), word(year, 'small')];
-        rows.flatMap(row => row.list).forEach((item, i) => { item.el.style.setProperty('--i', i); letters.append(item.el); });
+        const now = [weekday, `${month} ${day}`, year];
+        rows = [word(now[0], 'small'), word(now[1], 'big'), word(now[2], 'small')];
+        // Only letters that are not the same as before are filled in again
+        let i = 0;
+        rows.forEach((row, k) => {
+            const was = (before[k] || '').replace(' ', ''), is = now[k].replace(' ', '');
+            row.list.forEach((item, at) => {
+                if (is[at] !== was[at]) { item.el.classList.add('new'); item.el.style.setProperty('--i', i++); }
+                letters.append(item.el);
+            });
+        });
     }
     function setRow(row, size, left, top) {
         row.list.forEach(item => {
             const { width, height, edge } = LETTERS[item.set], px = value => `${n(value * size / 100)}px`;
             Object.assign(item.el.style, { left: `${n(left + item.left * size / 100)}px`, top: `${n(top - edge * size / 100)}px`, width: px(item.room), height: px(item.row), backgroundSize: `${px(width)} ${px(height)}`, backgroundPosition: `${px(-item.x)} ${px(-item.y)}` });
         });
+    }
+
+    // How wide words are in the page's own font, for letters one pixel high
+    function plainWide(text) {
+        const pen = document.createElement('canvas').getContext('2d');
+        pen.font = `600 100px ${getComputedStyle(hero).fontFamily}`;
+        return pen.measureText(text).width / 100;
     }
 
     /* Sizes the date to the room it has, `tall` pixels under the heading. The month and day fill the width, the weekday goes
@@ -172,14 +195,20 @@
             setRow(rows[2], small, right ? yearLeft : 0, third);
             [first, first + small, second, second + big, third, base].forEach(guide);
             start = right ? 0 : yearWide + 20 * r;
-            room = right ? yearLeft - 8 * r : wide;
-            const real = (selector, size, left, top) => {
-                const item = hero.querySelector(selector);
-                if (item && here) [['font-size', size], ['left', left], ['top', top]].forEach(([name, value]) => art.set(item, name, `${n(value)}px`));
+            // Up to the year, or to the comma that hangs down from the line above
+            room = right ? yearLeft - 8 * r : Math.min(wide, (rows[1].list.at(-1).left + LETTERS.big.edge) * big / 100 - 6 * r);
+            /* The real date lies under the letters, and stands in for them until they are here. Its sizes are handed to the css,
+               because print has the same page without this style. The plain letters are wider, so they may have to be smaller */
+            const real = (name, text, size, room, left, top, from = 0) => {
+                const font = here ? size : Math.min(size / .7, room / plainWide(text));
+                if (!here) top += size - .85 * font;        // on the same line as the letter would stand
+                [['size', font], ['left', left], ['top', top - from]].forEach(([part, value]) => art.set(hero, `--${name}-${part}`, `${n(value)}px`));
+                return top;
             };
-            real('.rdd-weekday', small, 0, first);
-            real('.rdd-date', big * .95, 0, second);
-            real('.rdd-year', small, right ? yearLeft : 0, third - second);
+            const [weekday, month, day, year] = shown.split(' ');
+            real('weekday', weekday, small, wide, 0, first);
+            const dateTop = real('date', `${month} ${day}`, big * .95, wide, 0, second);
+            real('year', year, small, yearWide, right ? yearLeft : 0, third, dateTop);      // it is inside the date
         } else if (narrow) {
             pen.style.display = 'none';
             return art.set(hero, '--tall', null);
@@ -204,6 +233,14 @@
     // How high the house stands above the ground where the edge of the drawing cuts it, `d` to the left of the van
     const roof = d => d >= HOUSE.ridge ? 277 : 277 - .65 * (HOUSE.ridge - d);
 
+    // The line of the page's own key that names the holidays, if there are any among the hatched days
+    function holidayKey() {
+        const key = document.querySelector('.route-key span:has(.off)');
+        if (!key?.textContent.includes('(')) return null;
+        art.set(key, 'data-holidays', '');
+        return key;
+    }
+
     function drawPlan(answer) {
         const r = rem, sheet = crt.getBoundingClientRect(), W = narrow ? plan.clientWidth : sheet.width;
         let H = sheet.height, from = { left: 0, top: 0 };       // on a phone the drawing has its place in the column, and `from` is where
@@ -215,7 +252,7 @@
         const cells = [...el('route-days').children], last = cells.length - 1, of = name => cells.findIndex(cell => cell.classList.contains(name));
         const load = answer ? of('load') : 0, x1 = W - (narrow ? 26 : 34) * r;
         let x0 = (narrow ? 14 : 22) * r, day = 0, xLoad = narrow ? limit(W * .23, 72 * r, 200 * r) : limit(W * .3, 200 * r, 240 * r), xDue = x1;
-        const [transit, season, spread] = [...document.querySelectorAll('.stats > div')], notes = el('notes'), rdd = el('route-rdd'), farPack = document.querySelector('#route-top span:not(.month)');
+        const [transit, season, spread] = [...document.querySelectorAll('.stats > div')], notes = el('notes'), rdd = el('route-rdd'), holidays = answer && holidayKey(), farPack = document.querySelector('#route-top span:not(.month)');
         // Measured before anything is moved, so the browser lays the page out once and not at every line
         let half = transit.offsetWidth / 2 + 9 * r;
         // The days in Alaska stand under the transit time where the page is too narrow for one line
@@ -232,8 +269,29 @@
         }
         const x = i => x0 + i * day, tooOld = Boolean(farPack) && of('pack') < 0;
 
+        /* The name of each month stands under the line, at its first day. It keeps clear of the lines that go down there, and
+           where it meets the pickup spread or the last step to the RDD, those move down to let it in */
+        const months = [];
+        if (answer) {
+            const spreadEnd = step.first + Math.round((answer.latest - answer.earliest) / 864e5), port = step.raw - answer.portDays, half = 12 * r;
+            const posts = [step.first, load, spreadEnd, step.raw, last, ...(answer.portDays ? [port] : [])].map(x);
+            for (let i = 0; i < last; i++) {
+                const date = Calc.addDays(answer.load, i - load);
+                if (date.getDate() !== 1) continue;
+                const free = at => at - half > 0 && at + half < W && !posts.some(post => Math.abs(post - at) < half + 4 * r) && !months.some(other => Math.abs(other.at - at) < half * 2 + 6 * r);
+                const aside = [0, 4, -4, 8, -8, 12, -12, 16, -16, 20, -20].find(move => free(x(i) + move * r));
+                if (aside === undefined) continue;
+                const at = x(i) + aside * r;
+                months.push({ at, name: date.toLocaleDateString('en-US', { month: 'short' }) });
+                if (at + half > x(step.first) && at - half < x(spreadEnd) || at + half > xDue && xDue < x1) step.down = 9;
+            }
+            if (step.down) step.spread += step.down;
+            else if (months.length) step.down = 4;
+            step.words += step.down || 0;
+        }
+
         // Down: the ground, numbers, line, spread, words, transit
-        let ground, wordsAt, wordsTall = 0, transitAt, van, roofAt, copyEnd = 0, transitDrop = 0;
+        let ground, wordsAt, wordsTall = 0, across = null, transitAt, van, roofAt, copyEnd = 0, transitDrop = 0;
         const roofOf = k => Math.max(roof((xLoad - edge) / k / r), VAN.top) * k * r;
         if (answer && half * 2 + 34 * r > xDue - xLoad) transitDrop = 19 * r;       // the words don't fit in the line and go under it
         if (narrow) placeNarrow(); else placeWide();
@@ -246,7 +304,7 @@
             if (van < .27 * r) van = Math.min(.27 * r, (W - 6 * r - xLoad) / VAN.long);      // a short strip: the van may pass the RDD
             roofAt = 5 * r;
             ground = roofAt + roofOf(van / r);
-            step.words = 71;
+            step.words = 71 + (step.down || 0);
             wordsAt = ground + step.words * r;
             if (!answer) step.line = 34;
             H = ground + (step.line + 14) * r;
@@ -271,25 +329,49 @@
             const copy = words(el('copy-dates')), messageLeft = words(document.querySelector('.message')).left - sheet.left, below = words(document.querySelector('.types')).top - sheet.top > 60 * r;
             copyEnd = copy.bottom - sheet.top + 6 * r;
             if (answer) {
-                const beside = xDue - xLoad - 40 * r - Math.max(season.offsetWidth, loadWide + 11 * r), spreadLeft = Math.max(edge, Math.min(x(step.first), xLoad - 14 * r - spread.offsetWidth)), aside = spreadLeft - edge - 20 * r;
-                const lay = (wide, left) => { set('--notes-wide', wide); set('--notes-left', left); };
-                // Beside the RDD if there is room, on the left under the house if there is more there, or on a row of their own
-                const lone = beside < Math.max(rddWide, notes.hidden ? 0 : 170 * r);
-                notes.classList.remove('aside');
-                lay(lone ? xDue - edge - 11 * r : beside, lone ? edge : xDue - 11 * r - beside);
-                let notesTall = notes.offsetHeight;
-                const rddDown = lone ? season.offsetHeight + 4 * r : 0;
-                if (notesTall > 40 * r && aside > 240 * r) {
-                    notes.classList.add('aside');
-                    lay(aside, edge);
-                    if (notes.offsetHeight >= notesTall) { notes.classList.remove('aside'); lay(beside, xDue - 11 * r - beside); }
-                    notesTall = notes.offsetHeight;
+                const spreadLeft = Math.max(edge, Math.min(x(step.first), xLoad - 14 * r - spread.offsetWidth)), seasonWide = Math.max(season.offsetWidth, loadWide + 11 * r), beside = xDue - xLoad - 40 * r - seasonWide, down = season.offsetHeight + 4 * r;
+                const lay = ({ wide, left, name }) => { set('--notes-wide', wide); set('--notes-left', left); notes.classList.toggle('aside', name === 'aside'); };
+                /* The notes: beside the RDD, on rows of their own under the season, or on the left under the house. Where they take
+                   the least height, and in this order if it is the same. Across the pickup line only when that saves a row on a low window, or two on a tall one */
+                const places = [
+                    { name: 'beside', wide: beside, left: xDue - 11 * r - beside, from: 20 * r, ok: beside >= Math.max(rddWide, 170 * r) },
+                    { name: 'under', wide: xDue - xLoad - 22 * r, left: xLoad + 11 * r, from: down + 20 * r, ok: xDue - xLoad > 240 * r },
+                    { name: 'across', wide: xDue - edge - 11 * r, left: edge, from: down + 20 * r, ok: true, cost: (H > 800 * r ? 22 : 8) * r },
+                    { name: 'aside', wide: spreadLeft - edge - 20 * r, left: edge, from: 0, ok: spreadLeft - edge > 260 * r }
+                ].filter(place => place.ok);
+                let best = null;
+                if (notes.hidden) best = { from: beside < rddWide ? down + 20 * r : 20 * r, tall: 0 };
+                else {
+                    for (const place of places) { lay(place); place.tall = notes.offsetHeight; if (!best || place.from + place.tall + (place.cost || 0) < best.from + best.tall - 6 * r) best = place; }
+                    lay(best);
                 }
-                const besideRdd = !notes.classList.contains('aside');
-                wordsTall = Math.max(38 * r, rddDown + (besideRdd ? 20 * r + notesTall : 20 * r), besideRdd ? 0 : notesTall);
+                const alone = best.name === 'aside' ? beside < rddWide : best.from > 20 * r;
+                step.rdd = alone ? down : 0; step.notes = best.from;
+                wordsTall = Math.max(38 * r, step.rdd + 20 * r, best.from + best.tall);
                 if (tooOld) wordsTall = Math.max(wordsTall, 46 * r);
                 set('--spread', spreadLeft); set('--due', xDue); set('--pack-wide', xLoad - edge - 14 * r);
-                step.rdd = rddDown; step.notes = besideRdd ? rddDown + 20 * r : 0;
+                if (best.name === 'across' && tooOld) wordsTall += 8 * r;
+                if (best.name === 'across') across = [best.from - 2 * r, best.from + best.tall + 2 * r];
+                /* Which hatched days are holidays: between the season and the RDD, under the season, or on a row of its own.
+                   Again where it takes the least height */
+                if (holidays) {
+                    const right = best.name === 'beside' ? Math.max(rddWide, ...[...notes.children].map(item => item.offsetWidth)) : alone ? 0 : rddWide;
+                    const free = xDue - xLoad - 44 * r - right, first = xLoad + 11 * r, own = wordsTall + 3 * r, before = wordsTall;
+                    let least = Infinity, chosen;
+                    for (const place of [
+                        { wide: free - seasonWide, left: first + seasonWide + 20 * r, top: 0 },
+                        ...(alone ? [] : [{ wide: free, left: first, top: down }]),
+                        { wide: xDue - xLoad - 22 * r, left: first, top: own }
+                    ]) {
+                        if (place.wide < 190 * r && place.top !== own) continue;
+                        set('--key-wide', place.wide);
+                        const tall = holidays.offsetHeight, all = Math.max(before, place.top + tall);
+                        if (alone && !place.top && tall > down) continue;       // the RDD stands on the row below
+                        if (all < least) { least = all; chosen = place; }
+                    }
+                    set('--key-wide', chosen.wide); set('--key-left', chosen.left);
+                    step.key = chosen.top; wordsTall = least;
+                }
             } else { set('--notes-wide', W * .6); set('--notes-left', edge); }
             transitAt = H - 27 * r - noteTall - transitDrop; step.pack = transitAt - 16 * r;
             wordsAt = transitAt - step.gap * r - wordsTall; ground = wordsAt - step.words * r;
@@ -298,13 +380,25 @@
                enough to leave the date a good size */
             const heroFrom = hero.offsetTop, need = heroFrom + least() + 14 * r;
             const clears = k => {
+                if (ground < copyEnd) return false;         // the RDD's disc would lie under Copy
                 const end = xLoad + VAN.long * k * r, trailer = xLoad + VAN.trailer * k * r;
                 if (end > messageLeft - 4 * r && ground - VAN.cab * k * r < copyEnd) return false;
                 if (trailer > messageLeft - 4 * r && ground - VAN.top * k * r < copyEnd) return false;
                 return ground - roofOf(k) > (below ? copyEnd : need);
             };
             let k = Math.min((x1 - xLoad) / (VAN.long * r), 1.4);
-            while (k > .34 && !clears(k)) k -= .01;
+            while (k > .31 && !clears(k)) k -= .01;
+            if (!clears(k)) {
+                // Larger text, or a small window with many notes: the page gets longer, and nothing is covered
+                const output = crt.parentElement, before = ground;
+                const grow = () => { while (!clears(k) && ground < before + 900 * r) ground += 2 * r; };
+                grow();
+                if (ground - before > 24 * r) { k = .36; grow(); }      // if it has to scroll anyway, the van need not be that small
+                const more = Math.ceil(ground - before);
+                ground = before + more; wordsAt += more; transitAt += more; step.pack += more; H += more;
+                art.set(output, '--drawing-least', `${n(parseFloat(getComputedStyle(output).gridTemplateRows.split(' ').at(-1)) + more)}px`);
+                grown = true;
+            }
             van = k * r; roofAt = ground - roofOf(k);
             setDate(below ? 240 * r : roofAt - heroFrom - 12 * r);
         }
@@ -333,7 +427,8 @@
         function dimensions() {
             const raw = step.raw, fine = .8 * r, center = `stroke-dasharray:${n(15 * r)} ${n(3 * r)} ${n(3 * r)} ${n(3 * r)}`;
             const vertical = (at, from, to, wide = fine, more = '') => line(`M${n(at)} ${n(from)}V${n(to)}`, wide, more);
-            let out = vertical(xLoad, Math.max(roofAt, ground - 232 * van) - 4 * r, transitAt + 9 * r, fine, center);
+            const top = Math.max(roofAt, ground - 232 * van) - 4 * r;
+            let out = across ? vertical(xLoad, top, wordsAt + across[0], fine, center) + vertical(xLoad, wordsAt + across[1], transitAt + 9 * r, fine, center) : vertical(xLoad, top, transitAt + 9 * r, fine, center);       // not through notes
             // The RDD line rises to the bumper when the van reaches it
             const reach = narrow || xLoad + VAN.long * van > x1 - 30 * r;
             out += vertical(x1, reach ? Math.max(ground - (narrow ? 70 : 140) * van, copyEnd + 4 * r) : ground - 26 * r, transitAt + 9 * r, fine, center);
@@ -365,14 +460,19 @@
                     discs.push([at + shift, radius]);
                 }
             });
-            // Every number while they fit, else only Mondays. None that would touch a disc
-            const dense = day < size * 1.55 * r;
-            cells.forEach((cell, i) => {
-                if (cell.matches('.load, .due, .pack')) return;
-                const date = new Date(start);
-                date.setDate(date.getDate() + i);
-                cell.classList.toggle('quiet', dense && date.getDay() !== 1 || discs.some(([at, radius]) => Math.abs(at - x(i)) < (radius + size * .62 + 3) * r));
-            });
+            /* Every number while they fit, else every second one, else only Mondays. The ends of the pickup spread and the
+               day the RDD moved from come first. None that would touch a disc or another number */
+            const wide = 1.12 * size, every = day >= (wide + 3) * r ? 1 : day * 2 >= (wide + 6) * r ? 2 : 7, taken = discs.map(([at, radius]) => [at, radius + 2]);
+            const number = i => {
+                const fits = !cells[i].matches('.load, .due, .pack') && !taken.some(([at, half]) => Math.abs(at - x(i)) < (half + wide / 2 + (half === wide / 2 ? 3 : 0)) * r - .01);
+                if (fits) taken.push([x(i), wide / 2]);
+                cells[i].classList.toggle('quiet', !fits && !cells[i].matches('.load, .due, .pack'));
+            };
+            const firsts = [step.first, step.first + Math.round((answer.latest - answer.earliest) / 864e5), raw].filter((i, k, all) => cells[i] && all.indexOf(i) === k), rest = cells.map((_, i) => i).filter(i => !firsts.includes(i));
+            rest.forEach(i => cells[i].classList.toggle('quiet', !cells[i].matches('.load, .due, .pack')));
+            firsts.forEach(number);
+            rest.filter(i => every === 7 ? Calc.addDays(start, i).getDay() === 1 : (i - load) % every === 0).forEach(number);
+            for (const { at, name } of months) out += `<text x="${n(at)}" y="${n(base + 21 * r)}">${name}</text>`;
 
             // The pickup spread
             const from = x(step.first), to = x(step.first + Math.round((answer.latest - answer.earliest) / 864e5));
@@ -406,6 +506,7 @@
             }
             put('--strip', 'left', x0 - day / 2); set('--strip-wide', x1 - x0 + day); put('--numbers', 'top', numbers); set('--number', size * r); set('--pack-shift', shift);
             put('--load', 'left', xLoad); put('--words', 'top', wordsAt); put('--rdd-words', 'top', wordsAt + step.rdd); if (!narrow) set('--notes-top', wordsAt + step.notes);
+            if (holidays && !narrow) set('--key-top', wordsAt + step.key);
             put('--transit', 'top', transitAt + transitDrop); put('--transit-at', 'left', transitDrop ? limit(middle, words + 4 * r, W - words - 4 * r) : middle);
             put('--pack-at', 'left', narrow ? 8 * r : Math.max(edge, Math.min(x(step.first), xLoad - 14 * r - spread.offsetWidth))); put('--pack-top', 'top', step.pack);
             return out;
@@ -420,32 +521,38 @@
     function draw() {
         rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
         const before = narrow, lettered = here && Boolean(rows);
-        narrow = innerWidth < 960;
-        if (before !== narrow) { plan.style.height = ''; ['--notes-wide', '--notes-left', '--notes-top', '--spread', '--pack-wide'].forEach(name => art.set(crt, name, null)); }
+        narrow = !desktop.matches;
+        if (before !== narrow) { plan.style.height = ''; ['--notes-wide', '--notes-left', '--notes-top', '--spread', '--pack-wide', '--key-wide', '--key-left', '--key-top'].forEach(name => art.set(crt, name, null)); }
         art.set(crt, 'data-drawn', '');
         art.set(hero, 'data-lettered', lettered ? '' : null);
+        art.set(hero, 'data-laid', rows ? '' : null);
         letters.hidden = Boolean(rows) && !here;       // the plain date stands there until the letters have loaded
-        if (!lettered) hero.querySelectorAll('.rdd :is(span, b)').forEach(item => ['font-size', 'left', 'top'].forEach(name => art.set(item, name, null)));
-        // On a desktop the ruled lines depend on nothing the drawing changes, and measuring first saves the browser work
-        if (!narrow) drawRules();
+        // On a desktop the ruled lines depend on nothing the drawing changes, and measuring first saves the browser work.
+        // Not so on a phone, or when the drawing needed a taller page
+        const first = !narrow && !grown;
+        if (first) drawRules();
+        if (grown) art.set(crt.parentElement, '--drawing-least', null);
+        grown = false;
         drawPlan(answer);
-        if (narrow) drawRules();
+        if (!first || grown) drawRules();
     }
 
     /* The message has a sheet of a fixed size on a desktop, so nothing jumps when another one is chosen. A short one is
        written larger, and one with room to spare gets more room between its lines */
     function spaceMessage() {
         const text = el('message-text'), words = text.textContent, short = words.length < 130 && words.split('\n').length < 6;
-        art.set(text, 'data-short', short && innerWidth >= 960 ? '' : null);
-        if (short || innerWidth < 960) return art.set(text, '--leading', null);
+        art.set(text, 'data-short', short && desktop.matches ? '' : null);
+        if (short || !desktop.matches) return art.set(text, '--leading', null);
         const all = document.createRange(), style = getComputedStyle(text), size = parseFloat(style.fontSize);
         all.selectNodeContents(text);
         const lines = Math.round(all.getBoundingClientRect().height / parseFloat(style.lineHeight));
         art.set(text, '--leading', String(limit(Math.floor((text.clientHeight - 6 * rem) / lines / size * 100) / 100, 1.15, 1.3)));
     }
     function load() {
-        here = false;
-        art.pictures(['letters-big', 'letters-small'], ok => { here = ok; if (crt && shown !== null) draw(); });
+        here = inked = false;
+        const again = () => { if (crt && shown !== null) draw(); };
+        art.pictures(['letters-big', 'letters-small'], ok => { here = ok; again(); });
+        art.pictures(['ink'], ok => { inked = ok; again(); });
     }
 
     Art.style('blueprint', {
@@ -454,6 +561,7 @@
             crt = document.querySelector('.crt');
             hero = crt.querySelector('.hero');
             shown = ruled = drawn = dated = answer = rows = null;
+            grown = false;
             rules = art.add(document.querySelector('.device'), 'div', 'rules');
             plan = art.add(crt.querySelector('.order'), 'div', 'plan', hero);
             letters = art.add(hero, 'div', 'letters');
@@ -466,7 +574,7 @@
             const written = new MutationObserver(spaceMessage);      // another message was chosen, or its words were changed
             written.observe(el('message-text'), { childList: true, characterData: true, subtree: true });
             art.undo(() => written.disconnect());
-            document.fonts.ready.then(() => { if (rules.isConnected) redraw(); });
+            document.fonts.ready.then(() => { dated = null; if (rules.isConnected) redraw(); });
         },
         date(now, fresh) {
             const before = shown;

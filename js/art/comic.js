@@ -24,14 +24,15 @@
         return outlines[letter] ||= (([width, one, two, mouth]) => ({ width, ways: [unpack(one), unpack(two)], mouth: mouth ? unpack(mouth) : [] }))(LETTERS[letter]);
     }
 
-    // A row of letters `size` tall standing on `base`. A letter that comes twice gets its other drawing
+    // A row of letters `size` tall standing on `base`. A letter that comes twice gets its other drawing.
+    // `comma`: how far that one is lifted. After the weekday it stands on the line, or it would touch the month below
     function row(text, size, left, base, { jump = 0, comma = 0 } = {}) {
         const used = {}, letters = [];
         let x = left;
         [...text].forEach((letter, i) => {
             if (letter === ' ') { x += size * .2; return; }
             const { width, ways, mouth } = outline(letter), unit = size / 100, at = x;
-            const y = base + jump * size * ((i * 37 % 7) / 6 - .5) - (letter === ',' ? comma : 0);
+            const y = base + jump * size * ((i * 37 % 7) / 6 - .5) - (letter === ',' ? comma : 0) * size;
             const place = ring => ring.map(p => [at + p[0] * unit, y - p[1] * unit]);
             used[letter] = (used[letter] ?? i) + 1;
             letters.push({ letter, rings: ways[used[letter] % 2].map(place), mouth: mouth.map(place) });
@@ -90,9 +91,10 @@
     }
 
     // One sheet for each layer of a letter, only as large as what is on it, so that the letters can move on their own
+    let again = false;          // a date was there already, so its letters only jump
     function sheet(parent, name, box, scale, order) {
         const el = document.createElement('canvas'), [x, y, x2, y2] = [Math.floor(box[0]), Math.floor(box[1]), Math.ceil(box[2]), Math.ceil(box[3])];
-        el.className = order < 0 ? name : `${name} new`;
+        el.className = order < 0 ? name : `${name} ${again ? 'swap' : 'new'}`;
         el.width = Math.max(1, (x2 - x) * scale);
         el.height = Math.max(1, (y2 - y) * scale);
         el.style.cssText = `left:${x}px;top:${y}px;width:${x2 - x}px;height:${y2 - y}px;--i:${order}`;
@@ -188,7 +190,7 @@
 
     function title(landing = false) {
         const answer = App.answer(), words = answer ? Calc.toLong(answer.rdd).toUpperCase() : '';
-        if (!words || !inView(hero)) { letters.replaceChildren(); drawn = ''; last = []; art.set(hero, 'data-cut', null); return; }
+        if (!words || !inView(hero)) { letters.replaceChildren(); drawn = ''; last = []; art.set(hero, 'data-cut', null); art.set(screen, '--tall', null); return; }
         const [weekday, month, day, year] = words.split(' '), width = hero.clientWidth, height = hero.clientHeight, px = pixel();
         // On a phone the letters make their own height. On a desktop they fill what the signs, the notes and the dog leave free
         const single = innerWidth < 704, tail = spot(wag), s = (tail.right - tail.left) / 48 || px, head = spot(hero.querySelector('h2'));
@@ -231,18 +233,24 @@
         yearLeft = months.end - 2 * s; yearBase = base - big + yearSize;
         if (single) { yearLeft = left + 2 * px; yearBase = base + big * .2 + yearSize; }
         else {
-            // The year stands over the dog, up to the back of the man
+            // The year goes up to the back of the man. Where it reaches the dog it stands over the dog's head
             yearSize = Math.min(yearSize, (man - yearLeft) / wide(year));
-            yearBase = Math.min(base - big + yearSize, months.end > dog - 30 * s ? height - 160 * s : Infinity);
+            const end = () => yearLeft + wide(year) * yearSize, head = height - 160 * s;
+            const over = end() > dog - 6 * s;
+            yearBase = Math.min(base - big + yearSize, over ? head : Infinity);
             // and under the signs, smaller if it has to be
-            const under = Math.max(0, ...facts.filter(f => f.right > yearLeft && f.left < yearLeft + wide(year) * yearSize).map(f => f.bottom)) + 7 * px;
-            if (yearBase - yearSize < under) yearSize = Math.max(big * .34, Math.min(yearSize, yearBase - under));
+            const under = Math.max(0, ...facts.filter(f => f.right > yearLeft && f.left < end()).map(f => f.bottom)) + 7 * px;
+            if (yearBase - yearSize < under) yearSize = Math.min(yearSize, yearBase - under);
+            // Too small to read there: it ends before the dog, next to the month
+            const beside = Math.min((dog - 6 * s - yearLeft) / wide(year), big * .62, base - under);
+            if (over && yearSize < big * .34 && beside > yearSize) { yearSize = beside; yearBase = Math.min(base, Math.max(base - big, under) + yearSize); }
         }
-        const weekdays = row(weekday, small, left + 2 * px, base - big - (single ? big * .1 : gap * s), { jump: .02, comma: small * .11 }), years = row(year, yearSize, yearLeft, yearBase, { jump: .02 });
+        const weekdays = row(weekday, small, left + 2 * px, base - big - (single ? big * .1 : gap * s), { jump: .02, comma: .22 }), years = row(year, yearSize, yearLeft, yearBase, { jump: .02 });
         const point = single ? [width * .56, base + big * .45] : [pair - 216 * s, height - 130 * s];      // where the street ends
         const unit = Math.max(.62 * px, big / 142);
         // Only letters that were not there before land. The others stay in sight
         const before = last;
+        again = before.length > 0;
         last = [weekday, date.replace(' ', ''), year];
         const set = (list, { first, line, ...more }) => list.map((item, i) => ({ ...item, ...more, order: before[line]?.[i] === item.letter ? -1 : first + i }));
         const all = [
@@ -252,7 +260,7 @@
         ];
         draw(letters, all, { point, color: art.color(), unit, apart: landing });
         art.set(hero, 'data-cut', '');
-        art.set(hero, '--tall', single ? `${Math.ceil(yearBase + big * .1)}px` : null);
+        art.set(screen, '--tall', single ? `${Math.ceil(yearBase + big * .1)}px` : null);
 
         // The real words lie over the letters, unseen, so the date can still be selected and copied. Their place goes
         // through variables that only comic.css reads, because print shows these same words without that stylesheet
@@ -271,10 +279,10 @@
 
     // Many days go in two rows, or more on a phone, so that every number stays large enough to read. The first row is the short one
     function rows() {
-        const total = days.children.length;
+        const cells = [...days.children], total = cells.length;
         if (!total || !inView(days)) return;
-        const px = pixel(), desktop = innerWidth >= 960;
-        const lines = desktop ? (days.clientWidth / px / total < 29 ? 2 : 1) : Math.ceil(total / Math.floor(days.clientWidth / px / 24)), across = Math.ceil(total / lines), empty = lines * across - total;
+        const px = pixel(), desktop = innerWidth >= 960, wide = days.clientWidth;
+        const lines = desktop ? (wide / px / total < 29 ? 2 : 1) : Math.ceil(total / Math.floor(wide / px / 24)), across = Math.ceil(total / lines), empty = lines * across - total;
         art.set(route, 'data-rows', lines > 1 ? 'more' : 'one');
         art.set(route, '--lines', lines);
         art.set(route, '--across', across);
@@ -283,16 +291,64 @@
         const drawn = lines > 1 && (!desktop || innerHeight / px > 800 && innerWidth / px > 1250), row = '(var(--row) + var(--pic) + .125rem)';
         art.set(route, 'data-drive', drawn ? '' : null);
         art.set(route, '--drive', !drawn ? null : [`linear-gradient(var(--page) 0 0) 0 0 / ${empty / across * 100}% calc(var(--row) + var(--pic)) no-repeat`, 'var(--a-end) 100% 100% / 7.2rem var(--pic) no-repeat',
-            ...Array.from({ length: lines }, (_, i) => `var(--a-strip) ${-i * days.clientWidth}px calc(${i} * ${row} + var(--row)) / 68.2rem var(--pic) repeat-x`)].join());
-        const load = [...days.children].findIndex(cell => cell.classList.contains('load')) + empty;
-        art.set(route, '--load-at', `${load < across ? load / across * 100 : 0}%`);
-        // A pack date long before pickup is not on the strip. Its words go left or right of the pickup label, or on a line of their own
-        const far = document.querySelector('#route-top span:not(.month)'), label = document.getElementById('route-load'), due = document.getElementById('route-rdd');
-        art.set(route, 'data-far', null);
-        if (!far || innerWidth < 960) return;
-        const after = label.offsetLeft + label.offsetWidth + 20, long = far.offsetWidth + 20, before = lines > 1 || long < label.offsetLeft;
-        if (!before && after + long > due.offsetLeft) art.set(route, 'data-far', 'line');
-        art.set(route, '--pack-at', before || route.dataset.far ? '0px' : `${after}px`);
+            ...Array.from({ length: lines }, (_, i) => `var(--a-strip) ${-i * wide}px calc(${i} * ${row} + var(--row)) / 68.2rem var(--pic) repeat-x`)].join());
+
+        // The day an RDD was moved off, which the note names, is crossed out like the ones after it
+        const moved = cells.findIndex(cell => cell.matches('.moved'));
+        if (moved > 0) art.set(cells[moved - 1], 'data-off', '');
+        // The first of a month says which one. The marked days have a label with their whole date
+        const answer = App.answer(), due = cells.findIndex(cell => cell.matches('.due'));
+        cells.forEach((cell, i) => {
+            if (!answer || cell.textContent !== '1' || cell.matches('.pack, .load, .due')) return;
+            art.set(cell, 'data-month', Calc.addDays(answer.rdd, i - due).toLocaleDateString('en-US', { month: 'short' }));
+            art.set(cell, 'data-only', wide / across / px < 36 ? '' : null);
+        });
+        labels(cells, { px, desktop, lines, across, empty, wide });
+    }
+
+    /* "Pack" and "Pickup" stand over their days. Close together, the first one ends at its day and the other starts at its own.
+       On a desktop with one row the page puts "Pickup" below the strip, and the drawing of a carton marks the pack day */
+    function labels(cells, { px, desktop, lines, across, empty, wide }) {
+        const pack = document.querySelector('#route-top span:not(.month)'), load = document.getElementById('route-load'), due = document.getElementById('route-rdd'), key = document.getElementById('route-key');
+        const packed = cells.findIndex(cell => cell.matches('.pack')), far = pack && packed < 0, top = !desktop || lines > 1, gap = 10 * px;
+        const at = i => ((i + empty) % across) / across * wide;
+        art.set(route, 'data-far', far ? '' : null);
+        art.set(route, 'data-labels', top ? 'top' : null);
+        art.set(route, 'data-key', null);
+        let from = 0;               // where the line below the strip is free
+        if (top) {
+            let loadAt = Math.min(at(cells.findIndex(cell => cell.matches('.load'))), wide - load.offsetWidth);
+            if (pack && !far) {
+                const long = pack.offsetWidth, cell = wide / across;
+                let packAt = at(packed);
+                if (packAt + long + gap > loadAt) packAt = Math.max(0, Math.min(packAt + cell, loadAt - gap) - long);
+                loadAt = Math.max(loadAt, packAt + long + gap);
+                art.set(route, '--pack-at', `${packAt}px`);
+            }
+            art.set(route, '--load-at', `${loadAt}px`);
+            if (far && !desktop) art.set(route, '--first', `${pack.parentElement.offsetHeight + 3 * px}px`);
+            if (far && desktop) { art.set(route, '--pack-at', '0px'); from = pack.offsetWidth + 20 * px; }
+        } else {
+            from = load.offsetLeft + load.offsetWidth + 20 * px;
+            // A pack date long before pickup is not on the strip. Its words go left or right of the pickup label, or on a line of their own
+            if (far) {
+                const long = pack.offsetWidth + 20 * px, before = long < load.offsetLeft, line = !before && from + long > due.offsetLeft;
+                if (line) art.set(route, 'data-far', 'line');
+                art.set(route, '--pack-at', before || line ? '0px' : `${from}px`);
+                if (!before && !line) from += long;
+            }
+        }
+        // What the kinds of days mean: between the labels, or on a phone on lines of its own
+        [...key.children].forEach(item => { const text = item.textContent; if (text.includes(' (')) art.set(item, 'data-short', text.split(' (')[0]); });
+        art.set(route, 'data-key', '');
+        if (!desktop) return;
+        const free = due.offsetLeft - 20 * px - from;
+        if (key.offsetWidth > free) {
+            // Or left of the pickup label, when the slip isn't there
+            const left = !top && route.style.getPropertyValue('--pack-at') !== '0px' && key.offsetWidth + 20 * px < load.offsetLeft;
+            if (left) art.set(route, '--key-at', '0px');
+            else art.set(route, 'data-key', null);
+        } else art.set(route, '--key-at', `${Math.floor(from + (free - key.offsetWidth) * (top ? 0 : .5))}px`);
     }
 
 
@@ -306,6 +362,11 @@
         more.hidden = text.dataset.long !== 'more';
         turnArrow();
     }
+    // The balloon's tail ends at the mover's mouth, 268 of his own pixels above the ground
+    function point() {
+        const s = wag.offsetWidth / 48;
+        art.set(message, '--tail', innerWidth < 960 || !s ? null : `${Math.max(16 * pixel(), hero.clientHeight - 268 * s - spot(message).top - 40 * pixel()).toFixed(1)}px`);
+    }
     const turnArrow = () => { more.dataset.end = text.scrollTop + text.clientHeight > text.scrollHeight - 4; };
 
 
@@ -317,13 +378,23 @@
         const width = bootTitle.clientWidth, px = pixel(), big = Math.min((width - 40 * px) / wide('CALCULATOR'), 150 * px, innerWidth < 960 ? 1e4 : (bootTitle.closest('.boot-sequence').clientHeight - 200 * px) / 2), small = big * .72;
         const first = row('RDD', small, 14 * px, small + 14 * px, { jump: .02 }), second = row('CALCULATOR', big, 12 * px, small + big + 26 * px, { jump: .012 });
         const point = [width * .62, small + big * .55], set = (list, more) => list.map((item, i) => ({ ...item, ...more, deep: .13, order: more.first + i }));
+        again = false;
         draw(bootLetters, [...set(closeGaps(second.letters), { ink: '--title-big', weight: 3.4, floor: true, first: 3 }), ...set(first.letters, { ink: '--title-small', weight: 2.8, first: 0 })], { point, color: art.color(), unit: big / 142, apart: art.moving() });
         art.set(bootTitle, 'data-cut', '');
         art.set(bootTitle, 'height', `${small + big * 1.3 + 30 * px}px`);
     }
 
 
-    function settle(landing) { rows(); title(landing === true); speak(); }
+    function settle(landing) {
+        rows();
+        title(landing === true);
+        speak();
+        point();
+        // When the page is taller than the window, the message keys stay in view on their own strip of paper
+        const root = document.documentElement;
+        if (root.dataset.tall === 'true') art.set(root, 'data-tall', null);
+        art.set(root, 'data-tall', innerWidth >= 960 && root.scrollHeight > innerHeight + 1 ? 'true' : null);
+    }
 
     Art.style('comic', {
         enter(kit) {
