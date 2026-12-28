@@ -99,11 +99,17 @@
 [data-theme="artbox"] input[type="range"]::-webkit-slider-runnable-track { background: var(--text); box-shadow: none; }
 [data-theme="artbox"] input[type="range"]::-moz-range-track { background: var(--text); box-shadow: none; }
 @media (max-width: 59.99rem) { [data-theme="artbox"] .deck { box-shadow: 0 -1px 0 var(--line); } }
+/* The plain page on a very narrow phone: its letters are wide, so the three things still needed go below each other */
+@media (max-width: 21.5rem) {
+    [data-theme="artbox"]:not([data-art]) .checklist { grid-template-columns: 1fr; }
+    [data-theme="artbox"]:not([data-art]) .route-top { font-size: .75rem; }
+}
 
 
 /* ---------- The same in every style ---------- */
 
 /* Settings: with eight styles in the list, the four colors under them still have to be in sight on a small laptop and on a phone */
+[data-theme="artbox"] .panel { overflow-x: hidden; }        /* a button's paper reaches past the button, which is nothing to scroll to */
 @media (max-height: 52rem) { [data-theme="artbox"] .pictures:not(.sorted) i { height: 3.75rem; } }
 @media (min-width: 60rem) and (max-height: 42rem) {
     [data-theme="artbox"] .nested > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }      /* the chosen card above says it */
@@ -117,6 +123,35 @@
     [data-theme="artbox"] .theme-card i { height: 1.9rem; }
 }
 @media (max-width: 59.99rem) and (max-height: 30rem) { [data-theme="artbox"] .hatch { height: 100vh; height: 100dvh; } }
+/* On a narrow phone the four themes stand in one row, or lie flat in two where the names don't fit. Written stronger than a style's own rules */
+@media (max-width: 26rem) {
+    html[data-theme="artbox"][data-theme] .nested > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    html[data-theme="artbox"][data-theme] .nested { margin-top: .6rem; padding-top: .35rem; }
+    html[data-theme="artbox"][data-theme] .option h3 { margin: .3rem 0 .25rem; }
+    html[data-theme="artbox"][data-theme] .sorted .choice-key { min-height: 2.25rem; padding-block: .1rem; line-height: 1; }
+    html[data-theme="artbox"][data-theme] :is(.sorted, .sorted > div) { row-gap: .35rem; }
+    html[data-theme="artbox"][data-theme] .sorted { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .6rem; }
+    html[data-theme="artbox"][data-theme] .themes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+    html[data-theme="artbox"][data-theme] .theme-card { padding-inline: .2rem; font-size: .8125rem; white-space: nowrap; }
+}
+@media (max-width: 26rem) and (max-height: 48rem) { html[data-theme="artbox"][data-theme] .hatch { height: 88vh; height: 88dvh; } }
+@media (max-width: 22.49rem) {
+    html[data-theme="artbox"][data-theme][data-theme] .hatch { height: 95vh; height: 95dvh; }
+    html[data-theme="artbox"][data-theme] .sorted .choice-key { gap: .4rem; }
+    html[data-theme="artbox"][data-theme] .sorted i { width: 2.6rem; }
+    html[data-theme="artbox"][data-theme] .pictures:not(.sorted) i { height: 2.1rem; }
+    html[data-theme="artbox"][data-theme][data-theme][data-size] .themes { grid-template-columns: 1fr 1fr; gap: .4rem .5rem; }
+    html[data-theme="artbox"][data-theme][data-theme] .theme-card { grid-template-columns: 2.6rem 1fr; align-items: center; gap: .4rem; padding: .25rem .3rem; text-align: left; }
+    html[data-theme="artbox"][data-theme][data-theme] .theme-card i { height: 1.5rem; }
+}
+@media (max-width: 26rem) {
+    html[data-theme="artbox"][data-size="1.25"] .themes { grid-template-columns: 1fr 1fr; }
+    html[data-theme="artbox"][data-size="1.25"] .theme-card { grid-template-columns: 2.6rem 1fr; align-items: center; gap: .4rem; padding: .25rem .3rem; text-align: left; }
+    html[data-theme="artbox"][data-size="1.25"] .theme-card i { height: 1.6rem; }
+    html[data-theme="artbox"][data-size="1.25"] .hatch { height: 92vh; height: 92dvh; }
+    html[data-theme="artbox"][data-size="1.25"] .sorted .choice-key { gap: .4rem; }
+    html[data-theme="artbox"][data-size="1.25"] .sorted i { width: 2.6rem; }
+}
 
 /* What a style's script draws. js/art.js adds and removes it */
 .art-bit { display: block; pointer-events: none; }
@@ -139,8 +174,10 @@
 @media print {
     .art-bit { display: none !important; }
     [data-theme="artbox"], [data-theme="artbox"] body { background: none; }
-    [data-theme="artbox"] :is(.lamps, .settings-button, .pick, .actions, .text-button, .glass-button) { display: none; }
-    [data-theme="artbox"] :is(.route-days, .route-key i, .type-key span, .region-key, .lever, .key) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    /* Nothing to press on paper. A sheet of paper counts as a narrow window, where the message keys and Copy would lie over the message */
+    [data-theme="artbox"] :is(.lamps, .settings-button, .pick, .actions, .text-button, .glass-button, .deck) { display: none; }
+    [data-theme="artbox"] .device { min-height: 0; }
+    [data-theme="artbox"] :is(.route-days, .route-key i, .region-key, .lever, .key) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 @media (forced-colors: active) {
     .art-bit { display: none !important; }

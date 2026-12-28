@@ -8,19 +8,19 @@
         big: {
             width: 1720, height: 1362, cap: 188.8, edge: 28.8, above: 28.8, extra: 18.9, at: {
                 ',': [0, 0, 118, 294], 'A': [120, 0, 198, 265], 'B': [320, 0, 196, 265], 'C': [518, 0, 201, 265], 'D': [721, 0, 196, 265], 'E': [919, 0, 197, 265], 'F': [1118, 0, 204, 265],
-                'G': [1324, 0, 198, 265], 'H': [0, 296, 198, 265], 'I': [200, 296, 134, 265], 'J': [336, 296, 198, 265], 'L': [536, 296, 196, 265], 'M': [734, 296, 194, 265], 'N': [930, 296, 194, 265],
-                'O': [1126, 296, 198, 265], 'P': [1326, 296, 202, 265], 'R': [0, 563, 213, 265], 'S': [215, 563, 205, 265], 'T': [422, 563, 197, 265], 'U': [621, 563, 199, 265], 'V': [822, 563, 198, 265],
+                'G': [1324, 0, 198, 265], 'H': [0, 296, 198, 265], 'I': [200, 296, 134, 265], 'J': [336, 296, 198, 265], 'L': [536, 296, 196, 265], 'M': [734, 296, 236, 265], 'N': [972, 296, 194, 265],
+                'O': [1168, 296, 198, 265], 'P': [1368, 296, 202, 265], 'R': [0, 563, 213, 265], 'S': [215, 563, 205, 265], 'T': [422, 563, 197, 265], 'U': [621, 563, 199, 265], 'V': [822, 563, 198, 265],
                 'Y': [1022, 563, 199, 265], '0': [1223, 563, 206, 265], '1': [1431, 563, 170, 265], '2': [0, 830, 202, 265], '3': [204, 830, 198, 265], '4': [404, 830, 200, 265], '5': [606, 830, 201, 265],
                 '6': [809, 830, 203, 265], '7': [1014, 830, 202, 265], '8': [1218, 830, 200, 265], '9': [1420, 830, 204, 265], 'U2': [0, 1097, 199, 265], 'E2': [201, 1097, 197, 265], 'R2': [400, 1097, 213, 265],
                 'A2': [615, 1097, 198, 265], '12': [815, 1097, 170, 265], '22': [987, 1097, 202, 265]
             }
         },
         small: {
-            width: 1100, height: 698, cap: 110.0, edge: 36.0, above: 18, extra: 11.0, at: {
-                'A': [0, 0, 154, 173], 'D': [156, 0, 153, 173], 'E': [311, 0, 153, 173], 'F': [466, 0, 157, 173], 'H': [625, 0, 154, 173], 'I': [781, 0, 116, 173], 'M': [899, 0, 152, 173],
-                'N': [0, 175, 152, 173], 'O': [154, 175, 153, 173], 'R': [309, 175, 162, 173], 'S': [473, 175, 158, 173], 'T': [633, 175, 153, 173], 'U': [788, 175, 155, 173], 'W': [945, 175, 153, 173],
+            width: 1190, height: 698, cap: 110.0, edge: 36.0, above: 18, extra: 11.0, at: {
+                'A': [0, 0, 154, 173], 'D': [156, 0, 153, 173], 'E': [311, 0, 153, 173], 'F': [466, 0, 157, 173], 'H': [625, 0, 154, 173], 'I': [781, 0, 116, 173], 'M': [899, 0, 198, 173],
+                'N': [0, 175, 152, 173], 'O': [154, 175, 153, 173], 'R': [309, 175, 162, 173], 'S': [473, 175, 158, 173], 'T': [633, 175, 153, 173], 'U': [788, 175, 155, 173], 'W': [945, 175, 198, 173],
                 'Y': [0, 350, 155, 173], '0': [157, 350, 158, 173], '1': [317, 350, 137, 173], '2': [456, 350, 156, 173], '3': [614, 350, 153, 173], '4': [769, 350, 155, 173], '5': [926, 350, 155, 173],
-                '6': [0, 525, 157, 173], '7': [159, 525, 156, 173], '8': [317, 525, 155, 173], '9': [474, 525, 157, 173], ',': [633, 525, 107, 173], '2b': [742, 525, 156, 173]
+                '6': [0, 525, 157, 173], '7': [159, 525, 156, 173], '8': [317, 525, 155, 173], '9': [474, 525, 157, 173], ',': [633, 525, 114, 173], '2b': [749, 525, 156, 173]
             }
         }
     };
@@ -30,7 +30,8 @@
     const $id = id => document.getElementById(id), px = n => `${n.toFixed(2)}px`;
     const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
     const wide = () => innerWidth >= 960;
-    let art, hero, stats, letters, route, wear, words, shown, answered;
+    const textSize = () => parseFloat(document.documentElement.dataset.size) || 1;
+    let art, hero, stats, letters, route, wear, sway, words, shown, answered;
     let here = false;       // the pictures of the letters are loaded
 
     /* ---------- The date ---------- */
@@ -90,37 +91,48 @@
             left += room * across + gap;
         });
     }
-    // The real words get the size and width of the drawn ones they lie on
-    function lie(name, el, size, top) {
-        const font = size.cap / .74, set = (key, value) => art.set(hero, key, value);
-        set(`--${name}-size`, px(font));
-        set(`--${name}-at`, px(top - font * .13));
-        set(`--${name}-wide`, '1');
-        if (el.offsetWidth) set(`--${name}-wide`, (size.width / el.offsetWidth).toFixed(4));
+    // The real words get the size and width of the drawn ones they lie on. All are measured at once, before their widths are set
+    function lie(list) {
+        const set = (name, value) => art.set(hero, name, value);
+        list.forEach(({ name, size, top }) => {
+            const font = size.cap / .74;
+            set(`--${name}-size`, px(font));
+            if (top !== undefined) set(`--${name}-at`, px(top - font * .13));
+            set(`--${name}-wide`, '1');
+        });
+        return list.map(({ el }) => el.offsetWidth);
     }
 
     /* The weekday and the month share the height above the facts, and the year stands beside the facts.
        What a long month leaves free goes to the weekday */
     function fit() {
-        const r = rem(), room = hero.clientWidth, heading = hero.querySelector('h2').offsetWidth + r * .4;
+        const r = rem(), room = hero.clientWidth, heading = hero.querySelector('h2').offsetWidth + r * .4, heroTop = hero.offsetTop + hero.offsetParent.offsetTop;
+        const lightAt = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--light-at'));
+        // Set where it is used. On the whole page, every element would be worked out again
+        const yearRoom = value => [stats, $id('notes')].forEach(el => art.set(el, '--year-room', value));
         // The light over the letters gets smaller, or goes, where words need the room
         const light = (taken, under) => {
-            const from = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--light-at')), high = (hero.offsetTop + hero.offsetParent.offsetTop + under) / r - from;
+            const high = (heroTop + under) / r - lightAt;
             const size = Math.min(27.5, (room - Math.max(taken, heading)) / r - .1, high * 2.5);
             art.set(wear, '--top-size', size < 11 ? '0 0' : `${size.toFixed(2)}rem ${(size * .4).toFixed(2)}rem`);
+            sway.style.setProperty('--branch', `${(size < 11 ? 0 : size * .36).toFixed(2)}rem`);      // its shadow stays off the old drawings
         };
         if (!wide()) art.set(wear, '--top-size', null);
-        if (!words) return wide() && light($id('lead').firstElementChild.offsetWidth, r * 7);
+        if (!words) {
+            // Clear puts a button beside the sentence
+            const ends = [...$id('lead').children].map(el => el.getBoundingClientRect().right);
+            return wide() && light(Math.max(...ends) - hero.getBoundingClientRect().left + r * 1.9, r * 7);
+        }
         const [weekday, date, year] = words, from = hero.querySelector('h2').offsetHeight + r * .5;
         const [first, second, last] = ['.rdd-weekday', '.rdd-date', '.rdd-year'].map(name => hero.querySelector(name));
         let end, small, big, small2, yearAt;
         if (wide()) {
-            // Too narrow for the year beside the facts: then it stands above them
-            const beside = innerWidth / r > 74, facts = stats.offsetTop - hero.offsetTop;
+            // Too narrow for the year beside the facts: then it stands above them. With larger text the facts have two lines and take less width
+            const beside = innerWidth / r > (textSize() > 1 ? 70 : 74), facts = stats.offsetTop - hero.offsetTop;
             // The facts keep their size, and the year gets what they leave it
-            const wideFacts = stats.lastElementChild.offsetLeft + stats.lastElementChild.offsetWidth - stats.firstElementChild.offsetLeft;
+            const wideFacts = Math.max(...[...stats.children].map(el => el.offsetLeft + el.offsetWidth)) - stats.firstElementChild.offsetLeft;
             small2 = measure(year, Math.min(r * 3.3, stats.offsetHeight * 1.02), beside ? Math.max(r * 2, room - wideFacts - r * 1.4) : room);
-            art.set(document.body, '--year-room', beside ? px(small2.width + r * 1.3) : '0px');
+            yearRoom(beside ? px(small2.width + r * 1.3) : '0px');
             yearAt = beside ? facts + (stats.offsetHeight - small2.cap) * .35 : facts - small2.cap - r * .8;
             end = (beside ? facts : yearAt) - r * .75;
             const free = end - from;
@@ -134,7 +146,7 @@
             big = measure(date, room * .27, room);
             small = measure(weekday, big.cap * .6, room * .96);
             small2 = measure(year, r * 2.7, room * .36);
-            art.set(document.body, '--year-room', px(small2.width + r * 1.2));
+            yearRoom(px(small2.width + r * 1.2));
         }
         // Whatever height is left over goes between the lines
         const least = Math.max(r * .7, small.cap * .24), gaps = wide() ? Math.max(least, (end - from - small.cap - big.cap) / 2) : least;
@@ -143,15 +155,14 @@
         place(weekday, small, r * .35, top);
         place(date, big, r * .25, line);
         place(year, small2, r * .35, yearAt);
-        lie('weekday', first, small, top);
-        lie('date', second, big, line);
-        const font = small2.cap / .74, across = big.width / second.offsetWidth || 1;
+        const [weekdayWide, dateWide, yearWide] = lie([{ name: 'weekday', el: first, size: small, top }, { name: 'date', el: second, size: big, top: line }, { name: 'year', el: last, size: small2 }]);
+        const font = small2.cap / .74, across = big.width / dateWide || 1;
+        if (weekdayWide) art.set(hero, '--weekday-wide', (small.width / weekdayWide).toFixed(4));
+        if (dateWide) art.set(hero, '--date-wide', (big.width / dateWide).toFixed(4));
         // The year is inside the date's span, so it is placed from there
-        art.set(hero, '--year-size', px(font));
         art.set(hero, '--year-at', px(yearAt - font * .13 - (line - big.cap / .74 * .13)));
         art.set(hero, '--year-left', px(r * .1 / across));
-        art.set(hero, '--year-wide', '1');
-        art.set(hero, '--year-wide', (small2.width / last.offsetWidth / across).toFixed(4));
+        art.set(hero, '--year-wide', (small2.width / yearWide / across).toFixed(4));
         art.set(hero, '--tall', px(line + big.cap + r * 1.1));
         if (wide()) light(small.width, line + r * .5);
     }
@@ -159,11 +170,17 @@
     /* ---------- The hopscotch court ---------- */
 
     const set = (el, name, value) => art.set(el, name, value), monthName = date => date.toLocaleDateString('en-US', { month: 'short' });
-    function put(cell, i, x, y) {
-        const r = rem();
+    function put(cell, i, x, y, r) {
         set(cell, '--x', px(x + wobble(i + 9) * r * .04));
         set(cell, '--y', px(y + wobble(i) * r * .06));
         set(cell, '--turn', `${(wobble(i + 70) * 1.4).toFixed(2)}deg`);
+    }
+
+    /* The name of a month always belongs to its first day: over the square (`over`), or inside it when the place above is taken */
+    function name(cell, date, over) {
+        const both = parseFloat(route.style.getPropertyValue('--s')) >= 28;
+        set(cell, 'data-month', date ? monthName(date) : null);
+        set(cell, 'data-in', date && !over ? (both ? 'both' : 'only') : null);
     }
 
     /* One square for each day and a house for the RDD. A Saturday and its Sunday lie side by side, like the pairs of a real
@@ -180,6 +197,9 @@
             if (one.date.getDay() === 0 && last?.at(-1).date.getDay() === 6) last.push(one); else pairs.push([one]);
         });
         $id('route-key').querySelectorAll('span').forEach(item => { if (item.textContent.includes(' (')) art.set(item, 'data-short', item.textContent.split(' (')[0]); });
+        // When the RDD itself is the only day that was moved it is drawn as the house, so no square has the dashed line to explain
+        const dashed = cells.some(cell => cell.matches('.moved:not(.due)'));
+        $id('route-key').querySelectorAll('span').forEach(item => { if (item.querySelector('.moved')) art.set(item, 'data-none', dashed ? null : ''); });
         if (!wide()) return walk(cells[due], days, pairs);
         const r = rem(), width = route.clientWidth, height = route.clientHeight, line = r * 1.35;       // a line for the names
         const joint = document.querySelector('.controls').offsetWidth, tall = height - line, left = r * .75;
@@ -204,20 +224,22 @@
         for (let n = 0; n < rows; n++) begin.push(begin[n] + per - (n < rows - 1 ? Math.floor((short + n) / (rows - 1)) : 0));
         set(route, 'data-rows', rows > 1 ? String(rows) : null);
         set(route, '--s', px(step));
-        set(route, '--figure', px(Math.max(12, Math.min(step * .44, r * 1.35))));
+        // Larger text makes the squares smaller, but not the numbers in them
+        set(route, '--figure', px(Math.max(12, Math.min(step * Math.min(.56, .44 * textSize()), r * 1.35))));
         const middle = n => rows > 1 ? down + row * (n + .5) : tall - step * .96;
-        let load, month = null;
+        const tag = Math.max(12, r * .875) + r * .3, half = column => (column.length === 2 ? .96 : .48) * step;       // how much height a month's name takes
+        let load;
         columns.forEach((column, c) => {
             const n = begin.findIndex((from, i) => c >= from && c < begin[i + 1]), x = start + (c - begin[n]) * step;
             column.forEach(({ cell, i, date }, j) => {
                 const y = middle(n) + (column.length === 2 ? (j ? 0 : -step * .96) : -step * .48);
-                put(cell, i, x, y);
-                // The month stands over its first day, or over the next square that has a free place above it. A pair never has one
-                const above = n && columns[begin[n - 1] + c - begin[n]];
-                const free = columns !== pairs || above?.length === 1 && column.length === 1 ? row - step * .95 : column.length === 1 ? step * .48 : 0;
-                const first = date.getDate() < 5 && date.getMonth() !== month && free > r * 1.1;
-                if (first) month = date.getMonth();
-                set(cell, 'data-month', first ? monthName(date) : null);
+                put(cell, i, x, y, r);
+                if (date.getDate() === 1) {
+                    // What is above it: the row before, the buttons, or nothing
+                    const before = n ? columns.slice(begin[n - 1], begin[n]).filter((_, k) => Math.abs(k - (c - begin[n])) < 2) : [];
+                    const taken = n ? middle(n - 1) + Math.max(0, ...before.map(half)) : x < joint ? down : 0;
+                    name(cell, date, !j && y - taken >= tag);
+                } else name(cell);
                 if (cell.matches('.load')) load = { x: x + step / 2, pair: [c - 2, c - 1, c, c + 1, c + 2].some(k => columns[k]?.length === 2) };
             });
         });
@@ -248,21 +270,19 @@
         if (single) best = plan(days.map(one => [one]), r * 1.85);
         const { columns, rows, per, step } = best, house = step * 2.05, begin = [0];
         for (let n = 1; n <= rows; n++) begin.push(n === rows ? columns.length : Math.min(n * per, columns.length - (rows - n)));
-        let top = 0, month = null;
+        let top = 0;
         set(route, 'data-rows', null);
         set(route, '--s', px(step));
         set(route, '--figure', px(Math.max(12, Math.min(step * .42, r * 1.2))));
         for (let n = 0; n < rows; n++) {
             const row = columns.slice(begin[n], begin[n + 1]), tall = step * (single ? 1.08 : row.some(({ length }) => length === 2) ? 2.02 : 1.2);
             // The name of a month needs room over its first square, and the roof over the last row
-            const names = row.map(([{ date }]) => date.getMonth()).findIndex((m, c) => m !== month && (row[c][0].date.getDate() < 5 || !n && !c));
-            const room = Math.max(names >= 0 ? r * 1.15 - (row[names].length === 1 && !single ? tall / 2 - step * .48 : 0) : 0, n === rows - 1 ? house * 1.12 - tall : 0, 0);
+            const named = (c, j) => row[c][j].date.getDate() === 1 || !n && !c && !j;
+            const room = Math.max(...row.map((column, c) => named(c, 0) ? r * 1.15 - (column.length === 1 && !single ? tall / 2 - step * .48 : 0) : 0), n === rows - 1 ? house * 1.12 - tall : 0, 0);
             const middle = top + room + tall / 2;
             row.forEach((column, c) => column.forEach(({ cell, i, date }, j) => {
-                const first = c === names && !j;
-                put(cell, i, c * step, middle + (column.length === 2 ? (j ? 0 : -step * .96) : -step * .48));
-                if (first) month = date.getMonth();
-                set(cell, 'data-month', first ? monthName(date) : null);
+                put(cell, i, c * step, middle + (column.length === 2 ? (j ? 0 : -step * .96) : -step * .48), r);
+                name(cell, named(c, j) && date, !j);
             }));
             top += room + tall + r * .3;
             if (n < rows - 1) continue;
@@ -316,9 +336,14 @@
         }
         const taken = ends() + r * 1.4;
         // The key stands between the names, right of the gap, or right of the house after a short trip
-        const size = key.offsetWidth, starts = [Math.max(taken, joint + r * .6), Math.max(last + widths.rdd + r * 1.6, end + r * 6)];
+        const starts = [Math.max(taken, joint + r * .6), Math.max(last + widths.rdd + r * 1.6, end + r * 6)];
         const room = [last - r * 1.2, width - r * .5];
-        const pick = starts.findIndex((x, i) => x + size <= room[i]);
+        art.set(key, 'data-snug', null);
+        let size = key.offsetWidth;
+        const place = () => starts.findIndex((x, i) => x + size <= room[i]);
+        let pick = place();
+        // A little smaller before it goes
+        if (pick < 0) { art.set(key, 'data-snug', ''); size = key.offsetWidth; pick = place(); }
         art.set(key, 'data-fits', pick < 0 ? null : '');
         if (pick >= 0) put('key', pick ? starts[1] : starts[0] + (room[0] - starts[0] - size) / 2, y);
     }
@@ -330,7 +355,7 @@
        the smallest size. Then it scrolls inside, so the date and the sticks stay in view */
     function write() {
         const text = $id('message-text'), set = (name, value) => art.set(text, name, value), r = rem();
-        ['max-height', '--message-size'].forEach(name => set(name, null));
+        ['--most', 'data-most', '--message-size'].forEach(name => set(name, null));
         art.set(document.documentElement, 'data-tall', null);
         if (!wide()) return;
         for (const size of [1.0625, 1, .9375, .875, .84375, .8125]) {
@@ -341,8 +366,9 @@
         // Smaller writing that doesn't save the page from scrolling helps nobody
         const least = over();
         if (least > 0) for (const size of [1.0625, 1, .9375, .875]) { set('--message-size', `${size}rem`); if (over() <= least) break; }
-        const extra = over(), tall = text.offsetHeight - extra;
-        if (extra > 0 && App.type() in App.ownWording && tall > r * 9) set('max-height', px(tall - 1));
+        // It ends above the rim, a line of chalk and a little room higher than the sheet
+        const extra = over(), tall = text.offsetHeight - extra - r * 1.1;
+        if (extra > 0 && App.type() in App.ownWording && tall > r * 9) { set('--most', px(tall - 1)); set('data-most', ''); }
         // When the page is taller than the window, the sticks stay in view on their own strip of ground
         art.set(document.documentElement, 'data-tall', over() > 1 ? 'true' : null);
     }
@@ -372,6 +398,7 @@
             if (color !== art.color()) return;      // the color changed again meanwhile
             here = ok;
             dress();
+            if (words) fit();       // the real date has small letters again, and another width
         });
         dress();
     }
@@ -386,7 +413,7 @@
             wear = document.querySelector('.wear');
             shown = null;
             letters = art.add(hero, 'div', 'letters');
-            art.add(wear.parentElement, 'i', 'sway', document.querySelector('.top'));
+            sway = art.add(wear.parentElement, 'i', 'sway', document.querySelector('.top'));
             art.watch(document.querySelector('.body'), settle);
             art.watch($id('message-text'), settle);
             document.fonts.ready.then(() => { if (shown !== null) settle(); });

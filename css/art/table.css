@@ -301,7 +301,8 @@
 
 /* Alaska: a sheet with mountains cut along its top, chalk for the snow. The switch is a coat button in a slit */
 [data-theme="artbox"][data-art="table"] .alaska { --under: var(--alaska); position: relative; isolation: isolate; margin: 0; border: 0; box-shadow: none; }
-[data-theme="artbox"][data-art="table"] .controls .alaska { background-position: 50% 100% !important; background-size: calc(100% - 1.2rem) calc(100% - 3.5rem) !important; }
+[data-theme="artbox"][data-art="table"] .controls .alaska { background-position: 50% calc(100% - .2rem) !important; background-size: calc(100% - 1.2rem) calc(100% - 1.6rem) !important; }
+[data-theme="artbox"][data-art="table"] .controls .field { background-position: 50% .28rem !important; background-size: calc(100% - 1rem) calc(100% - .95rem) !important; }
 [data-theme="artbox"][data-art="table"] .alaska::before { content: ""; position: absolute; z-index: -1; inset: -.625rem -1.125rem -1.25rem -.625rem; border: 0 solid transparent; border-image: var(--t-alaska) 81 63 66 51 fill / 3.375rem 2.625rem 2.75rem 2.125rem stretch; }
 [data-theme="artbox"][data-art="table"] .alaska-label { font-size: 1.25rem; line-height: 1.2; white-space: nowrap; }
 [data-theme="artbox"][data-art="table"] .lever { gap: .3rem; min-height: 2rem; padding: 0; font-size: .9375rem; }
@@ -353,10 +354,11 @@
 [data-theme="artbox"][data-art="table"] .hero[data-laid] .rdd-date { top: var(--date-at); font-size: var(--date-size); }
 [data-theme="artbox"][data-art="table"] .hero[data-laid] .rdd-year { top: calc(var(--year-at) - var(--date-at)); font-size: var(--year-size); }
 [data-theme="artbox"][data-art="table"] .hero[data-cut] .rdd span, [data-theme="artbox"][data-art="table"] .hero[data-cut] .rdd-year { color: transparent; }
-[data-theme="artbox"][data-art="table"] .letters { position: absolute; left: 0; top: 0; }
+[data-theme="artbox"][data-art="table"] .letters { position: absolute; left: 0; top: 0; isolation: isolate; }
+[data-theme="artbox"][data-art="table"] .letters .comma { z-index: -1; }
 [data-theme="artbox"][data-art="table"] .hero:not([data-cut]) .letters { display: none; }        /* the painted papers are not here yet */
 [data-theme="artbox"][data-art="table"] .letters :is(canvas, .disc) { position: absolute; display: block; }
-[data-theme="artbox"][data-art="table"] .letters .disc { background: var(--t-disc) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="table"] .letters .disc { z-index: -2; background: var(--t-disc) 0 0 / 100% 100%; }
 [data-theme="artbox"][data-art="table"] .drawing { position: absolute; right: 0; background: var(--t-doodle) 0 0 / auto 100% no-repeat; }
 
 /* The facts: two beside the year, and the spread over its scraps in the strip */
@@ -369,15 +371,16 @@
 /* The day strip: a torn scrap of paper for each day */
 [data-theme="artbox"][data-art="table"] .route { position: relative; margin: 0; font-size: .9375rem; line-height: 1.3; }
 [data-theme="artbox"][data-art="table"] .route-days { position: relative; }
-[data-theme="artbox"][data-art="table"] .route-days i { position: relative; isolation: isolate; display: grid; place-items: center; height: var(--scrap); margin: 0 -.09rem; border: 0; overflow: visible; color: var(--ink-day) !important; background: none; box-shadow: none; font: 700 .9375rem/1 var(--font); letter-spacing: -.04em; }
+[data-theme="artbox"][data-art="table"] .route-days i { position: relative; isolation: isolate; display: grid; place-items: center; height: var(--scrap); margin: 0; border: 0; overflow: visible; color: var(--ink-day) !important; background: none; box-shadow: none; font: 700 1rem/1 var(--font); letter-spacing: -.02em; }
 /* Every scrap in one picture, 22 side by side: 5 days, 3 in the spread, 3 days off, 2 days off in the spread, 3 port days, 2 port days off, pack, pickup, RDD, before the spread */
 [data-theme="artbox"][data-art="table"] .route-days i::before, [data-theme="artbox"][data-art="table"] .route-key i::before { content: ""; position: absolute; z-index: -1; inset: -12% -20%; background: var(--t-days) calc(var(--piece, 0) / 21 * 100%) 0 / 2200% 100%; }
-[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+2) { rotate: -1.5deg; }
-[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+3) { rotate: 1.1deg; top: .1rem; }
-[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+4) { rotate: -.6deg; top: -.08rem; }
-[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+5) { rotate: 1.7deg; }
-[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+6) { rotate: -1.2deg; top: .12rem; }
-[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n) { rotate: .8deg; top: -.06rem; }
+/* The paper lies crooked, the numbers stand on one line */
+[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+2)::before { rotate: -1.5deg; }
+[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+3)::before { rotate: 1.1deg; translate: 0 .1rem; }
+[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+4)::before { rotate: -.6deg; translate: 0 -.08rem; }
+[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+5)::before { rotate: 1.7deg; }
+[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n+6)::before { rotate: -1.2deg; translate: 0 .12rem; }
+[data-theme="artbox"][data-art="table"] .route-days i:nth-child(7n)::before { rotate: .8deg; translate: 0 -.06rem; }
 [data-theme="artbox"][data-art="table"] .route-days i:nth-child(5n+2) { --piece: 1; }
 [data-theme="artbox"][data-art="table"] .route-days i:nth-child(5n+3) { --piece: 2; }
 [data-theme="artbox"][data-art="table"] .route-days i:nth-child(5n+4) { --piece: 3; }
@@ -397,18 +400,15 @@
 [data-theme="artbox"][data-art="table"] .route-days i.port.off { --piece: 16; }
 [data-theme="artbox"][data-art="table"] .route-days i.port.off:nth-child(even) { --piece: 17; }
 [data-theme="artbox"][data-art="table"] .route-days i.pack.pack.pack { --piece: 18; z-index: 1; }
-[data-theme="artbox"][data-art="table"] .route-days i:is(.load, .due) { --piece: 19 !important; z-index: 2; margin: 0 -.25rem; color: #fff !important; font-size: 1.1875rem; }
+[data-theme="artbox"][data-art="table"] .route-days i:is(.load, .due) { --piece: 19 !important; z-index: 2; color: #fff !important; font-size: 1.1875rem; }
 [data-theme="artbox"][data-art="table"] .route-days i:is(.load, .due)::before { inset: -22% -20% -20%; }
-[data-theme="artbox"][data-art="table"] .route-days i.due { --piece: 20 !important; margin: 0 -.2rem 0 -.5rem; font-family: var(--font-fat); font-weight: 900; font-size: 1.75rem; letter-spacing: 0; }
+[data-theme="artbox"][data-art="table"] .route-days i.due { --piece: 20 !important; font-family: var(--font-fat); font-weight: 900; font-size: 1.75rem; letter-spacing: 0; }
 [data-theme="artbox"][data-art="table"] .route-days i.due::before { inset: -30% -20% -26%; }
-/* The numbers beside the two large scraps move out from under them */
-[data-theme="artbox"][data-art="table"] .route-days i:has(+ :is(.load, .due)) { padding-right: .4rem; }
-[data-theme="artbox"][data-art="table"] .route-days .load + i { padding-left: .4rem; }
 /* The first scrap of a month says so */
 [data-theme="artbox"][data-art="table"] .route-days i[data-month] { z-index: 1; align-content: center; gap: .15rem; }
 [data-theme="artbox"][data-art="table"] .route-days i[data-month]::after { content: attr(data-month); order: -1; font: 400 max(12px, .875rem)/1 var(--font-cut); letter-spacing: 0; }
 [data-theme="artbox"][data-art="table"] .strip { position: absolute; z-index: 0; overflow: visible; }
-[data-theme="artbox"][data-art="table"] .strip::before { content: ""; position: absolute; inset: -.85rem -.85rem -.8rem; border: 0 solid transparent; border-image: var(--t-spread) 26 32 28 32 fill / .85rem 1rem .9rem stretch; }
+[data-theme="artbox"][data-art="table"] .strip::before { content: ""; position: absolute; inset: -.85rem -.6rem -.85rem -.75rem; border: 0 solid transparent; border-image: var(--t-spread) 26 32 28 32 fill / .85rem 1rem .9rem stretch; }
 
 [data-theme="artbox"][data-art="table"] .route-top .month { display: none; }
 [data-theme="artbox"][data-art="table"] :is(.route-ends span, .route-top span) { position: static; margin: 0 !important; font-weight: 700; white-space: nowrap; }
@@ -478,12 +478,12 @@
 [data-theme="artbox"][data-art="table"] .type-key:nth-child(6n) { --which: 5; }
 [data-theme="artbox"][data-art="table"] .type-key:hover input:not(:checked) + span { transform: translateY(-.25rem); }
 [data-theme="artbox"][data-art="table"] .type-key:active input:not(:checked) + span { transform: translateY(.3rem); }
-/* The chosen crayon is pushed up. It was tried out on the sheet, and its name has a line round it */
+/* The chosen crayon is pushed up and has begun a line on the sheet. Its name has a ring round it */
 [data-theme="artbox"][data-art="table"] .type-key input:checked + span { color: #17203a; transform: translateY(-.875rem); font-family: var(--font-fat); font-weight: 900; }
 [data-theme="artbox"][data-art="table"] .type-key input:checked + span::after { content: ""; position: absolute; left: calc(50% - 2.35rem); top: 4.75rem; width: 4.7rem; height: 2.2rem; background: var(--t-loop) 0 0 / 100% 100%; }
-[data-theme="artbox"][data-art="table"] .type-key::before { content: ""; position: absolute; z-index: -1; left: calc(50% + var(--tried, .2rem) - 2.6rem); top: -3.5rem; width: 5.2rem; height: 2.55rem; background: var(--t-scribble) calc(var(--which, 0) * 20%) 0 / 600% 100%; opacity: 0; transition: opacity .14s; }
+[data-theme="artbox"][data-art="table"] .type-key::before { content: ""; position: absolute; z-index: -1; left: calc(50% - .65rem); top: -4.25rem; width: 6.5rem; height: 3.5rem; background: var(--t-scribble) calc(var(--which, 0) * 20%) 0 / 600% 100%; opacity: 0; transition: opacity .14s; pointer-events: none; }
+[data-theme="artbox"][data-art="table"] .type-key:nth-child(n+4)::before { left: calc(50% - 5.85rem); }      /* these three draw to the left */
 [data-theme="artbox"][data-art="table"] .type-key:has(input:checked)::before { opacity: 1; }
-[data-theme="artbox"][data-art="table"] .type-key:nth-child(even) { --tried: -.4rem; }
 
 [data-theme="artbox"][data-art="table"] .copy { --under: var(--clay); min-height: 0; margin: 0; padding: 0 1.2rem .1rem; }
 [data-theme="artbox"][data-art="table"] .copy::before { content: ""; position: absolute; z-index: -1; inset: -.625rem -2.125rem -2.125rem -.625rem; background: var(--t-copyoff) 0 0 / 100% 100%; }
@@ -584,25 +584,22 @@
     [data-theme="artbox"][data-art="table"] .settings-button { margin: .2rem .2rem 0 0; }
     [data-theme="artbox"][data-art="table"] .body { display: grid; grid-template-columns: var(--left) minmax(0, 1fr); gap: 0 var(--gap); }
 
-    [data-theme="artbox"][data-art="table"] .controls { z-index: 1; gap: calc(.75rem + var(--air) * .04); margin-bottom: 1.4rem; padding: 1.3rem 1.35rem 1.1rem; }
-    [data-theme="artbox"][data-art="table"] .fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(.65rem + var(--air) * .02) .6rem; }
-    [data-theme="artbox"][data-art="table"] .field { padding: calc(.35rem + var(--air) * .012) .8rem calc(.75rem + var(--air) * .012); }
+    /* What the window is taller than the box needs goes to the papers with the boxes, to the Alaska sheet and to the block, and what is left lies above the block */
+    [data-theme="artbox"][data-art="table"] .controls { z-index: 1; gap: .8rem; margin-bottom: 1.4rem; padding: 1.3rem 1.35rem 1.1rem; }
+    [data-theme="artbox"][data-art="table"] .fields { flex: 3 0 auto; max-height: 21.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .7rem .6rem; }
+    [data-theme="artbox"][data-art="table"] .field { display: flex; flex-direction: column; align-self: stretch; padding: .4rem .8rem .8rem; }
     [data-theme="artbox"][data-art="table"] .field:is([data-field="packDate"], [data-field="loadDate"]) { grid-column: 1 / -1; }
     [data-theme="artbox"][data-art="table"] .field:is([data-field="weight"], [data-field="distance"]) { padding-inline: .7rem; }
-    [data-theme="artbox"][data-art="table"] .well { height: calc(2.5rem + var(--air) * .035); }
+    [data-theme="artbox"][data-art="table"] .well { flex: 1 0 auto; height: auto; min-height: 2.5rem; }
+    [data-theme="artbox"][data-art="table"] .well input { align-self: stretch; height: auto; }
     [data-theme="artbox"][data-art="table"] .day-rest, [data-theme="artbox"][data-art="table"] .dated .optional { display: none; }
-    [data-theme="artbox"][data-art="table"] .alaska { margin-block: auto; padding: calc(1.25rem + var(--air) * .02) .85rem calc(.75rem + var(--air) * .02); }
+    [data-theme="artbox"][data-art="table"] .alaska { flex: 2 0 auto; display: flex; flex-direction: column; max-height: 13.5rem; padding: 1.3rem .85rem .85rem; }
     [data-theme="artbox"][data-art="table"] .alaska-row { min-height: 2.2rem; }
-    [data-theme="artbox"][data-art="table"] .regions { grid-template-columns: 1fr; gap: calc(.45rem + var(--air) * .02); margin: calc(.35rem + var(--air) * .02) 0 0; }
-    [data-theme="artbox"][data-art="table"] .region-key { min-height: calc(3.3rem + var(--air) * .05); }
-    [data-theme="artbox"][data-art="table"] .actions { grid-template-columns: minmax(0, 1fr) 5.6rem; gap: .8rem; margin: 0; }
-    [data-theme="artbox"][data-art="table"] .actions .key { min-height: calc(3.9rem + var(--air) * .05); }
-    /* Lines about a wrong box take the room from everything else in it, not from the page */
-    [data-theme="artbox"][data-art="table"] .controls:has(.bad) { --air: 0rem; gap: .5rem; }
-    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .region-key { min-height: 2.5rem; line-height: 1.15; }
-    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .actions .key { min-height: 3.3rem; }
-    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .alaska { padding-top: 1.1rem; padding-bottom: .55rem; }
-    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .source { min-height: 2.35rem; }
+    [data-theme="artbox"][data-art="table"] .regions { flex: 1 0 auto; grid-template-columns: 1fr; gap: .5rem; margin: .4rem 0 0; }
+    [data-theme="artbox"][data-art="table"] .region { display: grid; }
+    [data-theme="artbox"][data-art="table"] .region-key { min-height: 3.3rem; }
+    [data-theme="artbox"][data-art="table"] .actions { grid-template-columns: minmax(0, 1fr) 5.6rem; flex: 1 0 auto; max-height: 4.75rem; gap: .8rem; margin: auto 0 0; }
+    [data-theme="artbox"][data-art="table"] .actions .key { min-height: 3.9rem; }
     [data-theme="artbox"][data-art="table"] .grille { display: none; }
     [data-theme="artbox"][data-art="table"] .source { flex-direction: column; align-items: center; justify-content: center; gap: 0; min-height: 2.6rem; margin: 0; padding: .1rem .5rem 0; text-align: center; line-height: 1.35; }
 
@@ -615,23 +612,30 @@
     [data-theme="artbox"][data-art="table"] .stats div { display: block; }
     [data-theme="artbox"][data-art="table"] .stats div:nth-child(1) { grid-area: 2 / 1; align-self: center; margin-left: var(--facts, 11rem); }
     [data-theme="artbox"][data-art="table"] .stats div:nth-child(2) { grid-area: 2 / 2; align-self: center; margin-left: 1rem; padding-left: 1rem; border-left: .125rem solid var(--on-sheet-soft); }
-    [data-theme="artbox"][data-art="table"] .stats div:nth-child(3) { grid-area: 3 / 1 / 4 / 3; display: flex; align-items: baseline; gap: .6rem; margin: .4rem 0 .75rem; position: relative; z-index: 1; }
+    [data-theme="artbox"][data-art="table"] .stats div:nth-child(3) { grid-area: 3 / 1 / 4 / 3; display: flex; align-items: baseline; gap: .6rem; margin: .4rem 0 .9rem; position: relative; z-index: 1; }
     [data-theme="artbox"][data-art="table"] .route { grid-area: 4 / 1 / 5 / 3; display: flex; flex-wrap: wrap; column-gap: 1.3rem; }
     [data-theme="artbox"][data-art="table"] .route-days { flex: 0 0 100%; grid-auto-flow: row; grid-template-columns: repeat(var(--across, var(--days)), minmax(0, 1fr)); grid-auto-columns: auto; gap: .3rem 0; height: auto; }
     [data-theme="artbox"][data-art="table"] .route[data-rows="2"] { --scrap: 2.1rem; }
+    [data-theme="artbox"][data-art="table"] .route[data-rows="2"] .route-days { row-gap: .5rem; }
+    [data-theme="artbox"][data-art="table"] .route[data-close] .route-days i:not(.load, .due) { font-size: .875rem; }
+    [data-theme="artbox"][data-art="table"] .route[data-rows="1"] :is(.route-top, .route-ends) span { padding-top: .75rem; }
     [data-theme="artbox"][data-art="table"] .route:is([data-rows="3"], [data-rows="4"]) { --scrap: 1.75rem; }
-    [data-theme="artbox"][data-art="table"] .route:not([data-rows="1"]) .route-days i { font-size: .875rem; }
-    [data-theme="artbox"][data-art="table"] .route:not([data-rows="1"]) .route-days i[data-month] { gap: 0; font-size: .8125rem; }
-    [data-theme="artbox"][data-art="table"] .route:not([data-rows="1"]) .route-days i.load { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="table"] .route:not([data-rows="1"]) .route-days i[data-month] { gap: 0; line-height: .9; }
+    [data-theme="artbox"][data-art="table"] .route:not([data-rows="1"]) .route-days i[data-month]::after { line-height: .9; }
+    [data-theme="artbox"][data-art="table"] .route:not([data-rows="1"]) .route-days i.load { font-size: 1.125rem; }
     [data-theme="artbox"][data-art="table"] .route:not([data-rows="1"]) .route-days i.due { font-size: 1.4rem; }
     [data-theme="artbox"][data-art="table"] .route-top, [data-theme="artbox"][data-art="table"] .route-ends { display: contents; }
     [data-theme="artbox"][data-art="table"] .route-top span { order: 1; }
     [data-theme="artbox"][data-art="table"] .route-ends span { order: 2; }
     [data-theme="artbox"][data-art="table"] :is(.route-top, .route-ends) span { padding-top: .5rem; }
-    [data-theme="artbox"][data-art="table"] .route-key { display: none; order: 3; flex: 0 0 100%; margin: .6rem 0 0; }
-    [data-theme="artbox"][data-art="table"] .route[data-key] .route-key { display: flex; }
-    [data-theme="artbox"][data-art="table"] .route[data-tight] { column-gap: .8rem; }
-    [data-theme="artbox"][data-art="table"] .route[data-tight] :is(.route-top, .route-ends) span { font-size: .875rem; letter-spacing: -.01em; }
+    /* One line, whatever the answer. js/art/table.js shortens a long list of holidays */
+    [data-theme="artbox"][data-art="table"] .route-key { order: 3; flex: 0 0 100%; display: flex; flex-wrap: nowrap; gap: 1.2rem; min-width: 0; height: 1.3rem; margin: .45rem 0 0; }
+    [data-theme="artbox"][data-art="table"] .route-key span { flex: none; gap: 0; padding-left: .1rem; white-space: nowrap; }
+    [data-theme="artbox"][data-art="table"] .route-key span[data-short] { font-size: 0; }
+    [data-theme="artbox"][data-art="table"] .route-key span[data-short]::after { content: attr(data-short); font-size: .8125rem; }
+    [data-theme="artbox"][data-art="table"] .route-key i { height: 1rem; margin-right: .45rem; }
+    [data-theme="artbox"][data-art="table"] .route[data-tight] { column-gap: .65rem; }
+    [data-theme="artbox"][data-art="table"] .route[data-tight] :is(.route-top, .route-ends) span { font-size: max(12px, .8125rem); letter-spacing: -.02em; }
     [data-theme="artbox"][data-art="table"] .notes { grid-area: 5 / 1 / 6 / 3; gap: .1rem 1.4rem; margin-top: .4rem; }
 
     [data-theme="artbox"][data-art="table"] .message { grid-area: 1 / 2; min-height: 0; margin: 0 .3rem 1.3rem 0; padding: 2rem 2.1rem 1.8rem 2.2rem; }
@@ -702,7 +706,7 @@
     [data-theme="artbox"][data-art="table"] .fields { gap: .45rem .55rem; }
     [data-theme="artbox"][data-art="table"] .field { padding: .2rem .7rem .55rem; }
     [data-theme="artbox"][data-art="table"] .field label { font-size: 1.1875rem; }
-    [data-theme="artbox"][data-art="table"] .well { height: 2.2rem; }
+    [data-theme="artbox"][data-art="table"] .well { min-height: 2.2rem; }
     [data-theme="artbox"][data-art="table"] .alaska { padding: 1.1rem .75rem .6rem; }
     [data-theme="artbox"][data-art="table"] .regions { margin-top: .1rem; gap: .35rem; }
     [data-theme="artbox"][data-art="table"] .region-key { min-height: 2.65rem; line-height: 1.15; }
@@ -714,14 +718,16 @@
     [data-theme="artbox"][data-art="table"] .checklist li { font-size: 1.5rem; }
     [data-theme="artbox"][data-art="table"] .lead { font-size: 1.625rem; }
     [data-theme="artbox"][data-art="table"] .hero::after { top: 1.75rem; }
-    [data-theme="artbox"][data-art="table"] .stats div:nth-child(3) { margin: .25rem 0 .7rem; }
-    [data-theme="artbox"][data-art="table"] .message { margin-bottom: 1rem; padding: 1.7rem 1.8rem 1.4rem 1.9rem; }
+    [data-theme="artbox"][data-art="table"] .stats div:nth-child(3) { margin: .25rem 0 .85rem; }
+    [data-theme="artbox"][data-art="table"] .stats small { display: inline; margin-left: .15rem; }      /* behind the number, not in a third line */
+    [data-theme="artbox"][data-art="table"] .message { margin-bottom: 1rem; padding: 1.9rem 2.1rem 1.6rem 2.2rem; }
     [data-theme="artbox"][data-art="table"] .message-text { margin-top: .5rem; font-size: calc(.9375rem * var(--say, 1)); line-height: 1.3; }
     [data-theme="artbox"][data-art="table"] .copy-words { font-size: 1.75rem; }
     [data-theme="artbox"][data-art="table"] .types { margin-top: .6rem; }
     [data-theme="artbox"][data-art="table"] .type-key span { padding-top: 4.35rem; }
     [data-theme="artbox"][data-art="table"] .type-key input:checked + span::after { top: 4rem; }
-    [data-theme="artbox"][data-art="table"] .type-key::before { top: -3rem; height: 2.1rem; width: 4.3rem; left: calc(50% + var(--tried, .2rem) - 2.15rem); }
+    [data-theme="artbox"][data-art="table"] .type-key::before { scale: .8; transform-origin: 10% 100%; }
+    [data-theme="artbox"][data-art="table"] .type-key:nth-child(n+4)::before { transform-origin: 90% 100%; }
     [data-theme="artbox"][data-art="table"] .scissors { scale: .72; transform-origin: 100% 100%; }
     [data-theme="artbox"][data-art="table"] .output::after { scale: .8; transform-origin: 0 0; margin-top: .1rem; }
 }
@@ -737,23 +743,18 @@
     [data-theme="artbox"][data-art="table"] .field { padding: .1rem .65rem .5rem; }
     [data-theme="artbox"][data-art="table"] .field label { line-height: 1.2; }
     [data-theme="artbox"][data-art="table"] .well { margin-top: .15rem; }
-    [data-theme="artbox"][data-art="table"] .well { height: 2.05rem; }
-    /* The two answers lie side by side */
-    [data-theme="artbox"][data-art="table"] .regions { grid-template-columns: 1fr 1fr; }
-    [data-theme="artbox"][data-art="table"] .region-key { grid-template-columns: 1fr; padding: .3rem .3rem .35rem .75rem; }
-    [data-theme="artbox"][data-art="table"] [data-alaska="on"] .region input:checked + .region-key::after { inset: -.35rem -.2rem -.4rem -.1rem; }
-    [data-theme="artbox"][data-art="table"] .region-key b { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="table"] .well { min-height: 2.05rem; }
     [data-theme="artbox"][data-art="table"] .actions .key { min-height: 2.9rem; }
-    [data-theme="artbox"][data-art="table"] .order { padding-top: .95rem; padding-bottom: 1.75rem; }
-    [data-theme="artbox"][data-art="table"] .stats div:nth-child(3) { margin: .1rem 0 .6rem; }
+    [data-theme="artbox"][data-art="table"] .order { grid-template-rows: minmax(9.2rem, 1fr) calc(var(--year) * 1rem) auto auto auto; padding-top: .95rem; padding-bottom: 1.75rem; }
+    [data-theme="artbox"][data-art="table"] .route[data-rows="2"] { --scrap: 2rem; }
+    [data-theme="artbox"][data-art="table"] .route[data-rows="2"] .route-days { row-gap: .4rem; }
+    [data-theme="artbox"][data-art="table"] .stats div:nth-child(3) { margin: .1rem 0 .8rem; }
     [data-theme="artbox"][data-art="table"] .stats dd { font-size: 1.1875rem; line-height: 1.15; }
     [data-theme="artbox"][data-art="table"] .stats :is(dt, small) { font-size: .8125rem; line-height: 1.2; }
     [data-theme="artbox"][data-art="table"] .stats div:nth-child(3) dd { font-size: 1rem; }
-    [data-theme="artbox"][data-art="table"] .stats div:has(small:not(:empty)) :is(dt, dd) { line-height: 1.05; }
-    [data-theme="artbox"][data-art="table"] .stats div small { line-height: 1; }
     [data-theme="artbox"][data-art="table"] :is(.route-top, .route-ends) span { padding-top: .3rem; }
     [data-theme="artbox"][data-art="table"] .notes { margin-top: .2rem; line-height: 1.25; }
-    [data-theme="artbox"][data-art="table"] .message { margin-bottom: .85rem; padding: 1.45rem 1.6rem 1.2rem 1.7rem; }
+    [data-theme="artbox"][data-art="table"] .message { margin-bottom: .85rem; padding: 1.75rem 2.1rem 1.4rem 2.15rem; }
     [data-theme="artbox"][data-art="table"] .message-text { font-size: calc(.875rem * var(--say, 1)); line-height: 1.24; }
     [data-theme="artbox"][data-art="table"] .copy-words { font-size: 1.5625rem; }
     [data-theme="artbox"][data-art="table"] .copy-words small { font-size: .875rem; }
@@ -765,10 +766,49 @@
     [data-theme="artbox"][data-art="table"] .scissors { scale: .58; }
     [data-theme="artbox"][data-art="table"] .output::after { scale: .62; margin-top: 0; }
 }
+/* Where the sheet is too narrow for "60 days (44 + 16 Alaska)" beside the season, the small words go below, and their row is taller */
+@media (min-width: 60rem) { @container table (max-width: 88rem) {
+    [data-theme="artbox"][data-art="table"] .order:has(small:not(:empty)) { --year: 3.8; }
+    [data-theme="artbox"][data-art="table"] .stats small { display: block; margin-left: 0; }
+} }
+/* The facts still end on the sheet when that is narrower yet */
+@media (min-width: 60rem) { @container table (min-width: 74.01rem) and (max-width: 83rem) {
+    [data-theme="artbox"][data-art="table"] .stats div:nth-child(2) { margin-left: .5rem; padding-left: .5rem; }
+    [data-theme="artbox"][data-art="table"] .stats div:nth-child(-n+2) dd { font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="table"] .stats small { font-size: max(12px, .75rem); }
+} }
+@media (min-width: 60rem) and (min-height: 42.01rem) { @container table (min-width: 74.01rem) and (max-width: 83rem) { [data-theme="artbox"][data-art="table"] .order { --year: 3.4; } } }
+/* Lines about a wrong box make its own paper longer. The others keep their size */
+@media (min-width: 60rem) {
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .fields { flex: none; max-height: none; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .field { align-self: start; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .alaska { flex: none; }
+}
+/* In a wide window they take the room from everything else in the box, not from the page */
+@media (min-width: 60rem) and (min-aspect-ratio: 5/3) {
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) { gap: .4rem; padding-block: .95rem .7rem; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .fields { gap: .3rem .5rem; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .field { padding-block: .1rem .5rem; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .field label { line-height: 1.2; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .well { min-height: clamp(2.05rem, 2.05rem + (100vh - 47rem) * .1, 2.75rem); margin-top: .15rem; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .error { margin-top: .4rem; padding-block: .15rem .2rem; }
+    /* The two answers lie side by side */
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .alaska { padding: 1.05rem .75rem .55rem; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .regions { grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .1rem; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .region-key { grid-template-columns: 1fr; align-content: center; min-height: 0; padding: .2rem .3rem .25rem .75rem; line-height: 1.15; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .region-key b { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="table"] [data-alaska="on"] .controls:has(.bad) .region input:checked + .region-key::after { inset: -.35rem -.2rem -.4rem -.1rem; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .actions .key { min-height: 2.9rem; }
+    [data-theme="artbox"][data-art="table"] .controls:has(.bad) .source { min-height: 2.35rem; padding-top: 0; line-height: 1.25; }
+}
+/* In the two narrow boxes the sign stands in the first line of the words, so they need two lines and not three */
+[data-theme="artbox"][data-art="table"] .field:is([data-field="weight"], [data-field="distance"]) .error { display: block; margin-inline: -.2rem; padding-inline: .35rem .2rem; }
+[data-theme="artbox"][data-art="table"] .field:is([data-field="weight"], [data-field="distance"]) .error .icon { display: inline-block; margin-right: .25rem; vertical-align: -.2em; }
 /* After the short windows, so that both can be so */
 @media (min-width: 60rem) {
     @container table (max-width: 74rem) {
         [data-theme="artbox"][data-art="table"] .output { grid-template-rows: auto auto max(8.8rem, var(--tray)); }
+        [data-theme="artbox"][data-art="table"] .order { grid-template-rows: 20rem calc(var(--year) * 1rem) auto auto auto; }
         [data-theme="artbox"][data-art="table"] .scissors { scale: .5; }
         [data-theme="artbox"][data-art="table"] .message { margin-top: 1.3rem; padding-bottom: 2.7rem; }
     }
@@ -812,7 +852,7 @@
    and what else fell out. At the bottom, always in reach, the tray with the crayons and the clay. What depends on the
    width is asked in the page's own letters (@container), so larger text gets the layout of a smaller phone */
 @media (max-width: 59.99rem) {
-    [data-theme="artbox"][data-art="table"] { --from: 2.35; --year: 2.9; --scrap: 2.2rem; --beside: 0; scroll-padding-bottom: 11rem; }
+    [data-theme="artbox"][data-art="table"] { --from: 2.35; --year: 2.9; --scrap: 2.2rem; scroll-padding-bottom: 11rem; }
     [data-theme="artbox"][data-art="table"] .scene { display: none; }
     [data-theme="artbox"][data-art="table"] .device { padding: 0 .5rem; overflow: clip; background: var(--t-tall) 50% 0 / 37.5rem auto, var(--ground); }
     [data-theme="artbox"][data-art="table"] .top { align-items: flex-start; min-height: 0; padding: .35rem .2rem 0 0; }
@@ -827,7 +867,8 @@
     [data-theme="artbox"][data-art="table"] .field label { font-size: 1.09375rem; white-space: nowrap; }
     [data-theme="artbox"][data-art="table"] .label-row { gap: .2rem; }
     [data-theme="artbox"][data-art="table"] .day { font-size: .875rem; }
-    [data-theme="artbox"][data-art="table"] .field .optional, [data-theme="artbox"][data-art="table"] .field .day-rest { display: none; }
+    [data-theme="artbox"][data-art="table"] .field .optional { display: inline; }
+    [data-theme="artbox"][data-art="table"] .day-rest, [data-theme="artbox"][data-art="table"] .field .dated .optional { display: none; }
     [data-theme="artbox"][data-art="table"] .well { height: 2.75rem; }
     [data-theme="artbox"][data-art="table"] .well input { padding-left: .5rem; font-size: 1.125rem; }
     [data-theme="artbox"][data-art="table"] .well input::placeholder { font-size: .875rem; }
@@ -857,16 +898,18 @@
     [data-theme="artbox"][data-art="table"] .route-top span { white-space: normal; }
     [data-theme="artbox"][data-art="table"] .route-days { grid-auto-flow: row; grid-template-columns: repeat(var(--across, 12), minmax(0, 1fr)); grid-auto-columns: auto; gap: .35rem 0; height: auto; }
     [data-theme="artbox"][data-art="table"] .route-days i { font-size: .8125rem; }
+    [data-theme="artbox"][data-art="table"] .route-days i.load { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="table"] .route-days i.due { font-size: 1.5rem; }
     [data-theme="artbox"][data-art="table"] .route-ends { display: flex; gap: .2rem 1rem; margin-top: .7rem; }
     [data-theme="artbox"][data-art="table"] .route-key { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .7rem 0 0; }
 
-    [data-theme="artbox"][data-art="table"] .message { margin: 1.1rem -.05rem 0 -.2rem; padding: 1.75rem 1.65rem 2.4rem 1.75rem; }
+    [data-theme="artbox"][data-art="table"] .message { margin: 1.1rem -.05rem 0 -.2rem; padding: 2.1rem 2.3rem 2.6rem 2.35rem; }
     [data-theme="artbox"][data-art="table"] .message-head { margin-bottom: .2rem; }
     [data-theme="artbox"][data-art="table"] .message-text { font-size: 1.0625rem; line-height: 1.4; }
     [data-theme="artbox"][data-art="table"] .stamp { display: block; right: 1.2rem; bottom: -.9rem; font-size: 1.25rem; }
 
     /* The scissors look up from the bare end of the table, with the last few things from the box beside them */
-    [data-theme="artbox"][data-art="table"] .scissors { order: 1; flex: none; align-self: flex-end; scale: .66; transform-origin: 100% 100%; margin: -3.4rem .5rem -.6rem 0; }
+    [data-theme="artbox"][data-art="table"] .scissors { order: 1; flex: none; align-self: flex-end; scale: .66; transform-origin: 100% 100%; margin: -1.8rem .5rem -2.2rem 0; }
     [data-theme="artbox"][data-art="table"] .output::after { content: ""; order: 1; flex: none; width: 15.375rem; height: 11.625rem; scale: .62; transform-origin: 0 100%; margin: -11.9rem 0 .3rem .3rem; pointer-events: none; background: var(--t-bits) 0 0 / 100% 100%; }
 
     /* The tray: crayons in the upper half, a lower one with a wall round it for the clay */
@@ -920,7 +963,8 @@
         [data-theme="artbox"][data-art="table"] .lead { font-size: 1.25rem; }
         [data-theme="artbox"][data-art="table"] .checklist li { font-size: 1.125rem; }
         [data-theme="artbox"][data-art="table"] .checklist i { width: 2rem; height: 2rem; margin-left: -.3rem; }
-        [data-theme="artbox"][data-art="table"] .message { padding-inline: 1.5rem 1.35rem; }
+        [data-theme="artbox"][data-art="table"] .message { padding-inline: 2rem; }
+        [data-theme="artbox"][data-art="table"] .message-text { font-size: 1rem; }
     }
     @container table (max-width: 21rem) {
         [data-theme="artbox"][data-art="table"] h1 { font-size: 1.5rem; }
@@ -968,7 +1012,7 @@
         [data-theme="artbox"][data-art="table"] .alaska-label { font-size: 1.125rem; }
         [data-theme="artbox"][data-art="table"] .actions .key { min-height: 4.2rem; }
         [data-theme="artbox"][data-art="table"] .crt { margin-inline: 1rem .9rem; }
-        [data-theme="artbox"][data-art="table"] .order { --beside: 1; display: grid; grid-template: auto 3.9rem auto auto auto / auto minmax(0, 1fr); padding: 1.35rem 1.7rem 2.6rem 1.8rem; }
+        [data-theme="artbox"][data-art="table"] .order { display: grid; grid-template: auto 3.9rem auto auto auto / auto minmax(0, 1fr); padding: 1.35rem 1.7rem 2.6rem 1.8rem; }
         [data-theme="artbox"][data-art="table"] .hero { grid-area: 1 / 1 / 3 / 3; }
         [data-theme="artbox"][data-art="table"] .stats { display: contents; }
         [data-theme="artbox"][data-art="table"] .stats div:nth-child(1) { grid-area: 2 / 1; align-self: center; margin-left: var(--facts, 11rem); }
@@ -976,6 +1020,8 @@
         [data-theme="artbox"][data-art="table"] .stats div:nth-child(3) { grid-area: 3 / 1 / 4 / 3; margin: .6rem 0 0; }
         [data-theme="artbox"][data-art="table"] .notes { grid-area: 4 / 1 / 5 / 3; }
         [data-theme="artbox"][data-art="table"] .route { grid-area: 5 / 1 / 6 / 3; }
+        [data-theme="artbox"][data-art="table"] .route-days i { font-size: 1rem; }
+        [data-theme="artbox"][data-art="table"] .route-days i.load { font-size: 1.125rem; }
         [data-theme="artbox"][data-art="table"] .lead { grid-column: 1 / -1; font-size: 1.75rem; }
         [data-theme="artbox"][data-art="table"] .checklist { grid-column: 1 / -1; justify-content: start; gap: 2.2rem; }
         [data-theme="artbox"][data-art="table"] .checklist li { font-size: 1.5rem; }

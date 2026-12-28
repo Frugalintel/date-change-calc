@@ -68,7 +68,7 @@ const ART_STYLES = [
             { id: 'streetlight', name: 'Streetlight', bar: '#10131f' }
         ],
         script: true,
-        fonts: ['400 1em "Darumadrop One"', '600 1em "Mali"', '700 1em "Mali"'],
+        fonts: ['400 1em "Darumadrop One"', ...['Mali', 'Chalk Figures'].flatMap(font => [`600 1em "${font}"`, `700 1em "${font}"`])],
         pictures: color => ['letters-big', 'letters-small', 'ground', 'drawn', 'things', ...(color === 'streetlight' ? [] : ['message'])].map(name => `${color}/${name}`)
     },
     {
@@ -83,7 +83,8 @@ const ART_STYLES = [
         ],
         script: true,
         fonts: ['400 1em "Caveat Brush"', '400 1em "Andika"', '700 1em "Andika"'],
-        pictures: color => ['letters-big', 'letters-small', 'table', 'entry', 'foot', 'easel', 'msg', 'well', 'calc', 'tin', 'pans', 'tags', 'dabs', 'spread'].map(name => `${color}/${name}`)
+        // Letters, boxes and days, and the four large sheets, so that the page doesn't change under the reader's eyes. The rest can come late
+        pictures: color => ['letters-big', 'letters-small', 'well', 'tags', 'dabs', 'spread', 'table', 'entry', 'easel', 'msg'].map(name => `${color}/${name}`)
     },
     {
         id: 'table',
@@ -97,7 +98,8 @@ const ART_STYLES = [
         ],
         script: true,
         fonts: ['400 1em "Londrina Solid"', '900 1em "Londrina Heavy"', '500 1em "Mali Table"', '700 1em "Mali Table"'],
-        pictures: color => ['letters', 'ground', 'sheet', 'board', 'floor', 'frame', 'lid', 'field1', 'field2', 'field3', 'field4', 'alaska', 'tray', 'crayons', 'days'].map(name => `${color}/${name}`)
+        // The box, its papers and the tray can come later: there is a plain color under each
+        pictures: color => ['letters', 'ground', 'sheet', 'board', 'crayons', 'days'].map(name => `${color}/${name}`)
     },
     {
         id: 'watercolor',

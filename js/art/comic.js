@@ -108,10 +108,12 @@
 
     /* Draws rows of letters. Each letter has `deep`, how far its sides run back, `ink`, the name of its color,
        `weight` of its line, and `order`, when it lands, or -1 if it stays where it is. `floor`: these cast a shadow.
-       `apart`: each letter on sheets of its own, so that they can land one after another. Otherwise all share three, which
-       is quicker, for instance while someone types */
+       `apart`: each letter that lands is on sheets of its own, so that they can land one after another. Neighbors that stay
+       share a sheet, and without `apart` all share three: fewer sheets are quicker while someone types */
     function draw(parent, letters, { point, color, unit, apart }) {
-        const css = getComputedStyle(parent), ink = name => css.getPropertyValue(name).trim(), scale = Math.min(devicePixelRatio || 1, 3);
+        // Read once, before anything is put on the page: after that, each question makes the browser work the page out again
+        const css = getComputedStyle(parent), inks = Object.fromEntries(['--title-side', '--title-edge', '--title-halo', '--title-hatch', '--title-line', '--title-big', '--title-small'].map(name => [name, css.getPropertyValue(name).trim()]));
+        const ink = name => inks[name], scale = Math.min(devicePixelRatio || 1, 3);
         const { from, shadow } = LIGHT[color] || LIGHT.sunday, side = ink('--title-side'), roll = dice(11);
         parent.replaceChildren();
         letters.forEach(item => Object.assign(item, sides(item, point)));
@@ -139,8 +141,21 @@
         const everything = letters.flatMap(item => [...item.rings, ...item.list.map(s => s.shape), ...(item.gap ? [item.gap] : [])]).flat();
         const shared = name => apart ? null : sheet(parent, name, around(everything, 6 * unit), scale, 0), allSides = shared('side');
         const byDistance = [...letters].sort((a, b) => (b.list[0]?.far || 0) - (a.list[0]?.far || 0));
+        // Gives each letter its sheet. `room` is what one letter needs. The order in which they cover each other stays the same
+        const sheets = (list, name, room, spare) => {
+            const pens = new Map();
+            for (let i = 0; i < list.length;) {
+                let end = i + 1;
+                if (list[i].order < 0) while (list[end]?.order < 0) end++;
+                const group = list.slice(i, end), pen = sheet(parent, name, around(group.flatMap(room), spare * unit), scale, list[i].order);
+                group.forEach(item => pens.set(item, pen));
+                i = end;
+            }
+            return pens;
+        };
+        const ownSides = apart && sheets(byDistance, 'side', item => [...item.list.flatMap(s => s.shape), ...item.rings[0], ...(item.gap || [])], 2);
         byDistance.forEach(item => {
-            const pen = allSides || sheet(parent, 'side', around([...item.list.flatMap(s => s.shape), ...item.rings[0], ...(item.gap || [])], 2 * unit), scale, item.order);
+            const pen = allSides || ownSides.get(item);
             fill(pen, [...item.mouth, ...(item.gap ? [item.gap] : [])], side);
             pen.lineWidth = .6 * unit;
             item.list.forEach(({ p, q, shape }) => {
@@ -157,9 +172,9 @@
             });
         });
         // The faces: the color is printed a touch out of place under the brush line
-        const allFaces = shared('face');
+        const allFaces = shared('face'), ownFaces = apart && sheets(letters, 'face', item => item.rings[0], 6);
         letters.forEach((item, i) => {
-            const pen = allFaces || sheet(parent, 'face', around(item.rings[0], 6 * unit), scale, item.order);
+            const pen = allFaces || ownFaces.get(item);
             fill(pen, item.rings, ink('--title-halo'), 'evenodd');
             pen.save(); pen.translate(1.2 * unit, .8 * unit); fill(pen, item.rings, ink(item.ink), 'evenodd'); pen.restore();
             item.rings.forEach((ring, r) => brush(pen, ring, item.weight * unit, from, i * 7 + r + 3, ink('--title-line')));
@@ -188,16 +203,21 @@
     // The place of an element in the big panel, without the page's own movements
     const spot = el => { const a = el.getBoundingClientRect(), b = hero.getBoundingClientRect(); return { left: a.left - b.left, top: a.top - b.top, right: a.right - b.left, bottom: a.bottom - b.top }; };
 
-    function title(landing = false) {
+    /* Drawing the letters is the slowest part, so while someone types it waits until what was typed is on the screen.
+       The next key takes the place of a drawing that has not been made yet */
+    let frame = 0, timer = 0, awake = false;        // awake: the page has been painted once in this style
+    const drop = () => { cancelAnimationFrame(frame); clearTimeout(timer); };
+
+    function title(landing = false, later = false) {
         const answer = App.answer(), words = answer ? Calc.toLong(answer.rdd).toUpperCase() : '';
-        if (!words || !inView(hero)) { letters.replaceChildren(); drawn = ''; last = []; art.set(hero, 'data-cut', null); art.set(screen, '--tall', null); return; }
+        if (!words || !inView(hero)) { drop(); letters.replaceChildren(); drawn = ''; last = []; art.set(hero, 'data-cut', null); art.set(screen, '--tall', null); return; }
         const [weekday, month, day, year] = words.split(' '), width = hero.clientWidth, height = hero.clientHeight, px = pixel();
         // On a phone the letters make their own height. On a desktop they fill what the signs, the notes and the dog leave free
         const single = innerWidth < 704, tail = spot(wag), s = (tail.right - tail.left) / 48 || px, head = spot(hero.querySelector('h2'));
         const facts = single ? [] : [...stats.children].map(spot);
         const signs = [...notes.children].filter(inView).map(spot);
         const foot = single ? 0 : Math.min(height - 72 * s, (signs.length ? Math.min(...signs.map(n => n.top)) : height) - 24 * s);
-        const key = [words, width, height, foot, s, art.color(), devicePixelRatio, ...facts.map(f => f.left | 0)].join();
+        const key = [words, width, height, foot, s, art.color(), devicePixelRatio, document.fonts.check('400 1em "Comic Title"'), ...facts.map(f => f.left | 0)].join();
         if (key === drawn && !landing) return;
         drawn = key;
 
@@ -250,7 +270,6 @@
         const unit = Math.max(.62 * px, big / 142);
         // Only letters that were not there before land. The others stay in sight
         const before = last;
-        again = before.length > 0;
         last = [weekday, date.replace(' ', ''), year];
         const set = (list, { first, line, ...more }) => list.map((item, i) => ({ ...item, ...more, order: before[line]?.[i] === item.letter ? -1 : first + i }));
         const all = [
@@ -258,7 +277,9 @@
             ...set(years.letters, { deep: .09, ink: '--title-small', weight: 2.45, line: 2, first: 3 + months.letters.length }),
             ...set(weekdays.letters, { deep: .15, ink: '--title-small', weight: 2.45, line: 0, first: 0 })
         ];
-        draw(letters, all, { point, color: art.color(), unit, apart: landing });
+        const go = () => { again = before.length > 0; draw(letters, all, { point, color: art.color(), unit, apart: landing }); };
+        drop();
+        if (later && awake) frame = requestAnimationFrame(() => { timer = setTimeout(go); }); else go();
         art.set(hero, 'data-cut', '');
         art.set(screen, '--tall', single ? `${Math.ceil(yearBase + big * .1)}px` : null);
 
@@ -385,9 +406,9 @@
     }
 
 
-    function settle(landing) {
+    function settle(landing, later) {
         rows();
-        title(landing === true);
+        title(landing === true, later === true);
         speak();
         point();
         // When the page is taller than the window, the message keys stay in view on their own strip of paper
@@ -399,6 +420,8 @@
     Art.style('comic', {
         enter(kit) {
             art = kit;
+            awake = false;
+            requestAnimationFrame(() => setTimeout(() => { awake = true; }));
             const $ = id => document.getElementById(id);
             screen = document.querySelector('.screen');
             hero = screen.querySelector('.hero');
@@ -424,14 +447,15 @@
         /* A new date slams in, letter by letter. The same date again, such as Enter pressed twice, leaves it alone */
         date(answer, fresh) {
             const words = answer ? Calc.toLong(answer.rdd) : '';
-            if (words === shown) return settle();
+            if (words === shown) return settle(false, true);
             const landing = Boolean(words && (fresh || shown) && art.moving());
             shown = words;
             screen.classList.toggle('arrive', landing);
-            settle(landing);
+            settle(landing, true);
         },
         look() { settle(); },
         leave() {
+            drop();
             drawn = shown = undefined;
             last = [];
             screen.classList.remove('arrive');

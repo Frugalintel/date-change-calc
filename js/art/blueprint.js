@@ -245,6 +245,7 @@
         const r = rem, sheet = crt.getBoundingClientRect(), W = narrow ? plan.clientWidth : sheet.width;
         let H = sheet.height, from = { left: 0, top: 0 };       // on a phone the drawing has its place in the column, and `from` is where
         const set = (name, value) => art.set(crt, name, `${n(value)}px`), put = (name, side, value) => set(name, from[side] + value);
+        const setNotes = (wide, left) => { art.set(notes, '--notes-wide', `${n(wide)}px`); art.set(notes, '--notes-left', `${n(left)}px`); };
         const edge = narrow ? 0 : 14 * r, close = narrow ? 0 : limit((H / r - 600) / 170, 0, 1);          // a short window has everything closer together
         const step = { numbers: 27 + 6 * close, line: 48 + 10 * close, spread: 65 + 15 * close, words: 70 + 17 * close, gap: 14 + 5 * close };
 
@@ -257,9 +258,9 @@
         let half = transit.offsetWidth / 2 + 9 * r;
         // The days in Alaska stand under the transit time where the page is too narrow for one line
         const note = el('transit-note'), noteTall = note.textContent && getComputedStyle(note).position === 'absolute' ? 16 * r : 0;
-        const portName = (document.querySelector('.route-key .port')?.parentElement.offsetWidth || 0) / 2, loadWide = el('route-load').offsetWidth, rddWide = rdd.offsetWidth;
+        const spreadWide = spread.offsetWidth, portName = (document.querySelector('.route-key .port')?.parentElement.offsetWidth || 0) / 2, loadWide = el('route-load').offsetWidth, rddWide = rdd.offsetWidth;
         if (answer) {
-            const wish = narrow ? xLoad : limit(W * .3, spread.offsetWidth + 34 * r, 240 * r), part = load / last;
+            const wish = narrow ? xLoad : limit(W * .3, spreadWide + 34 * r, 240 * r), part = load / last;
             if (x0 + (x1 - x0) * part < wish) x0 = (wish - part * x1) / (1 - part);
             day = (x1 - x0) / last;
             xLoad = x0 + load * day;
@@ -329,8 +330,10 @@
             const copy = words(el('copy-dates')), messageLeft = words(document.querySelector('.message')).left - sheet.left, below = words(document.querySelector('.types')).top - sheet.top > 60 * r;
             copyEnd = copy.bottom - sheet.top + 6 * r;
             if (answer) {
-                const spreadLeft = Math.max(edge, Math.min(x(step.first), xLoad - 14 * r - spread.offsetWidth)), seasonWide = Math.max(season.offsetWidth, loadWide + 11 * r), beside = xDue - xLoad - 40 * r - seasonWide, down = season.offsetHeight + 4 * r;
-                const lay = ({ wide, left, name }) => { set('--notes-wide', wide); set('--notes-left', left); notes.classList.toggle('aside', name === 'aside'); };
+                const spreadLeft = Math.max(edge, Math.min(x(step.first), xLoad - 14 * r - spreadWide)), seasonWide = Math.max(season.offsetWidth, loadWide + 11 * r), beside = xDue - xLoad - 40 * r - seasonWide, down = season.offsetHeight + 4 * r;
+                // On the notes and the key themselves, because these are measured several times: on the whole panel every day and every
+                // line would be worked out again
+                const lay = ({ wide, left, name }) => { setNotes(wide, left); notes.classList.toggle('aside', name === 'aside'); };
                 /* The notes: beside the RDD, on rows of their own under the season, or on the left under the house. Where they take
                    the least height, and in this order if it is the same. Across the pickup line only when that saves a row on a low window, or two on a tall one */
                 const places = [
@@ -364,15 +367,15 @@
                         { wide: xDue - xLoad - 22 * r, left: first, top: own }
                     ]) {
                         if (place.wide < 190 * r && place.top !== own) continue;
-                        set('--key-wide', place.wide);
+                        art.set(holidays, '--key-wide', `${n(place.wide)}px`);
                         const tall = holidays.offsetHeight, all = Math.max(before, place.top + tall);
                         if (alone && !place.top && tall > down) continue;       // the RDD stands on the row below
                         if (all < least) { least = all; chosen = place; }
                     }
-                    set('--key-wide', chosen.wide); set('--key-left', chosen.left);
+                    art.set(holidays, '--key-wide', `${n(chosen.wide)}px`); set('--key-left', chosen.left);
                     step.key = chosen.top; wordsTall = least;
                 }
-            } else { set('--notes-wide', W * .6); set('--notes-left', edge); }
+            } else setNotes(W * .6, edge);
             transitAt = H - 27 * r - noteTall - transitDrop; step.pack = transitAt - 16 * r;
             wordsAt = transitAt - step.gap * r - wordsTall; ground = wordsAt - step.words * r;
 
@@ -508,7 +511,7 @@
             put('--load', 'left', xLoad); put('--words', 'top', wordsAt); put('--rdd-words', 'top', wordsAt + step.rdd); if (!narrow) set('--notes-top', wordsAt + step.notes);
             if (holidays && !narrow) set('--key-top', wordsAt + step.key);
             put('--transit', 'top', transitAt + transitDrop); put('--transit-at', 'left', transitDrop ? limit(middle, words + 4 * r, W - words - 4 * r) : middle);
-            put('--pack-at', 'left', narrow ? 8 * r : Math.max(edge, Math.min(x(step.first), xLoad - 14 * r - spread.offsetWidth))); put('--pack-top', 'top', step.pack);
+            put('--pack-at', 'left', narrow ? 8 * r : Math.max(edge, Math.min(x(step.first), xLoad - 14 * r - spreadWide))); put('--pack-top', 'top', step.pack);
             return out;
         }
         if (!answer && !narrow) set('--notes-top', wordsAt);
@@ -522,7 +525,7 @@
         rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
         const before = narrow, lettered = here && Boolean(rows);
         narrow = !desktop.matches;
-        if (before !== narrow) { plan.style.height = ''; ['--notes-wide', '--notes-left', '--notes-top', '--spread', '--pack-wide', '--key-wide', '--key-left', '--key-top'].forEach(name => art.set(crt, name, null)); }
+        if (before !== narrow) { plan.style.height = ''; ['--notes-top', '--spread', '--pack-wide', '--key-left', '--key-top'].forEach(name => art.set(crt, name, null)); ['--notes-wide', '--notes-left'].forEach(name => art.set(el('notes'), name, null)); }
         art.set(crt, 'data-drawn', '');
         art.set(hero, 'data-lettered', lettered ? '' : null);
         art.set(hero, 'data-laid', rows ? '' : null);
@@ -551,8 +554,8 @@
     function load() {
         here = inked = false;
         const again = () => { if (crt && shown !== null) draw(); };
+        art.pictures(['ink'], ok => { inked = ok; again(); });        // first, because the lines under the date are ruled once, with the letters
         art.pictures(['letters-big', 'letters-small'], ok => { here = ok; again(); });
-        art.pictures(['ink'], ok => { inked = ok; again(); });
     }
 
     Art.style('blueprint', {

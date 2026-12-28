@@ -477,7 +477,7 @@
 [data-theme="artbox"][data-art="paper"] .text-button::after { content: ""; position: absolute; inset: -.6rem -.5rem; }     /* easier to hit */
 [data-theme="artbox"][data-art="paper"] .message-text { margin-top: .4rem; line-height: 1.38; color: var(--on-message); }
 [data-theme="artbox"][data-art="paper"] .message-text b { color: inherit; }
-[data-theme="artbox"][data-art="paper"] .message-text[style*="max-height"] { overflow-y: auto; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
+[data-theme="artbox"][data-art="paper"] .message-text[style*="--most"] { max-height: var(--most); overflow-y: auto; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
 [data-theme="artbox"][data-art="paper"] .message[data-short]::before { border-image-repeat: stretch repeat; }
 [data-theme="artbox"][data-art="paper"] [data-state="empty"] .message-text, [data-theme="artbox"][data-art="paper"] [data-state="empty"] .message-text b { color: var(--on-message-soft); font-weight: 400; }
 [data-theme="artbox"][data-art="paper"] .stamp { position: absolute; right: 1.6rem; top: 44%; margin: 0; padding: .1rem .7rem; font: 400 1.75rem/1.1 var(--font-cut); letter-spacing: .05em; color: var(--accent); border: .1875rem solid; background: var(--sheet); }

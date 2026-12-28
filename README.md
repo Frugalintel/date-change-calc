@@ -29,7 +29,7 @@ Open Settings and pick a theme. Its own options appear underneath, and each them
 | Wasteland | Screen color, housing paint, glow, scan lines |
 | Neon 80s | Two neon colors, sky, grid speed, glow, flickering sign |
 | Intake | Four rooms (hall, records, dock, corridor), time of day, haze, the figure at the window, failing lights |
-| Art Box | A style of art, and a color setting for each style |
+| Art Box | Eight styles, each with four colors. Kids' art: cut paper, sidewalk chalk, paint project, art table. Studio art: watercolor, newspaper comic, blueprint, leaded glass |
 
 In Intake, the Auto time of day follows your computer's clock: morning from 5, midday from 10, evening from 4 PM, night from 8 PM.
 

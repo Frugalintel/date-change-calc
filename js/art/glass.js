@@ -105,13 +105,13 @@
         const img = pictures[sheet];
         const xs = shape.map(p => p[0]), ys = shape.map(p => p[1]);
         const x = Math.min(...xs), y = Math.min(...ys), w = Math.max(...xs) - x, h = Math.max(...ys) - y;
-        const scale = Math.min(2, img.naturalWidth / w, img.naturalHeight / h);
+        const scale = Math.min(2, img.width / w, img.height / h);
         const at = (seed, room) => (n * seed % 97) / 97 * Math.max(0, room);
         c.save();
         c.beginPath();
         shape.forEach(p => c.lineTo(...p));
         c.clip();
-        c.drawImage(img, at(37, img.naturalWidth - w * scale), at(53, img.naturalHeight - h * scale), w * scale, h * scale, x, y, w, h);
+        c.drawImage(img, at(37, img.width - w * scale), at(53, img.height - h * scale), w * scale, h * scale, x, y, w, h);
         // No two pieces let through quite the same light
         const shade = (n * 29 % 11) / 11 - .5;
         c.fillStyle = shade > 0 ? `rgb(255 250 235 / ${shade * .12})` : `rgb(8 6 14 / ${-shade * .16})`;
@@ -352,11 +352,21 @@
             if (color !== art.color()) return;      // the color changed again meanwhile
             if (!ok) return clear();
             const images = GLASS.map(name => Object.assign(new Image(), { src: `images/art/glass/${color}/${name}.webp?v=${VERSION}` }));
-            Promise.all(images.map(img => img.decode())).then(() => {
-                if (!art || color !== art.color()) return;
+            const here = () => art && color === art.color();
+            // Drawn once each, one at a time and with a breath in between: the first drawing unpacks a picture,
+            // and the page would stand still while all of them are
+            const unpack = async () => {
+                const pad = document.createElement('canvas').getContext('2d');
+                for (const img of images) {
+                    pad.drawImage(img, 0, 0, 8, 8, 0, 0, 8, 8);
+                    (await createImageBitmap(pad.canvas, 0, 0, 1, 1)).close();
+                    await new Promise(done => setTimeout(done));
+                    if (!here()) return;
+                }
                 pictures = Object.fromEntries(GLASS.map((name, i) => [name, images[i]]));
                 show(false);
-            }, () => { if (art && color === art.color()) clear(); });
+            };
+            Promise.all(images.map(img => img.decode())).then(unpack).catch(() => { if (here()) clear(); });
         });
     }
     function show(reveal) {
@@ -435,20 +445,21 @@
             packAt = null;
             if (packed) { at = desk ? between(pad, under(cell, load), end - size - 24) : pad; from = at + size; }
         }
-        put(output, '--pickup-at', `${at}px`);
-        put(output, '--pack-at', packAt === null ? null : `${packAt}px`);
+        put(load, '--pickup-at', `${at}px`);
+        put(document.getElementById('route-top'), '--pack-at', packAt === null ? null : `${packAt}px`);
         if (!desk) return;
         if (list.length && width + 40 <= end - from) {
             put(notes, 'data-beside', '');
-            put(output, '--note-at', `${from + (end - from - width) / 2}px`);
+            put(notes, '--note-at', `${from + (end - from - width) / 2}px`);
         }
-        const beside = wide - Math.max(facts, crowded ? own + 40 : 0) - 16, room = root.scrollHeight <= innerHeight;
+        const beside = wide - Math.max(facts, crowded ? own + 40 : 0) - 16;
         const below = () => {
             put(output, 'data-key', 'below');
             put(output, '--key-high', `${key.offsetHeight + parseFloat(getComputedStyle(key).marginTop)}px`);
             return root.scrollHeight <= innerHeight;
         };
         if (words <= beside) return;
+        const room = root.scrollHeight <= innerHeight;
         // With the names of the holidays it goes below the days, if the page has room for that or scrolls anyway. Else without them
         if (key.querySelector('[data-short]')) {
             if (below() ? key.offsetHeight < 2 * parseFloat(getComputedStyle(key).lineHeight) : !room) return;

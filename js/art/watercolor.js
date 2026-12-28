@@ -152,7 +152,9 @@
         let size = most, small, top = from + .1 * rem, line;
         if (wide) {
             const end = skyline.offsetTop - hero.offsetTop;
-            set(order, '--beside', 0);
+            // On the facts and the notes themselves: on the whole answer, every letter and day under it would be worked out again
+            const stand = (name, value) => [facts, notes].forEach(el => set(el, name, value));
+            stand('--beside', 0);
             const css = getComputedStyle(order), title = hero.querySelector('.abbr'), heading = hero.offsetLeft + title.offsetLeft + title.offsetWidth + rem;
             const free = order.clientWidth, needs = facts.offsetWidth + 2 + css.getPropertyValue('--clear') * rem, inset = hero.offsetLeft;
             // The church is the one roof that stands above the others. No comma or tail may come down on it
@@ -162,13 +164,15 @@
             const ends = () => Math.max(size * .92 - end, over() - peak) + line;     // how far it is past the roofs. Less than 0: it fits
             // The facts and the notes stand beside the weekday. Long notes may wrap, but no shorter than the facts over them
             const below = {};
+            let placed;
             const beside = () => {
                 const at = Math.min(Math.max(inset + 22.6 * rem, inset + rows.weekday.width * small + 1.1 * rem), Math.max(free - needs, inset + rows.weekday.width * small + 1.1 * rem)).toFixed(1);
-                if (order.style.getPropertyValue('--beside') === `${at}px`) return at;
-                put(order, '--beside', `${at}px`);
+                if (placed === at) return at;
+                placed = at;
+                stand('--beside', +at);
                 // Under the heading, if they would run into it
-                set(order, '--facts-at', at < heading ? from - .5 * rem : 0);
-                set(order, '--notes-at', facts.offsetTop + facts.offsetHeight + .45 * rem);
+                set(facts, '--facts-at', at < heading ? from - .5 * rem : 0);
+                set(notes, '--notes-at', facts.offsetTop + facts.offsetHeight + .45 * rem);
                 const last = notes.hidden ? facts : notes;
                 below[at] = last.offsetTop + last.offsetHeight - hero.offsetTop;
                 return at;
@@ -193,7 +197,7 @@
             }
             // Many notes push the date down: the weekday grows into the gap that leaves over it, and moves closer
             if (line - top > apart(small, size) + 1) {
-                const large = Math.max(small, Math.min(size * .85, (order.style.getPropertyValue('--beside').slice(0, -2) - inset - 1.1 * rem) / rows.weekday.width));
+                const large = Math.max(small, Math.min(size * .85, (placed - inset - 1.1 * rem) / rows.weekday.width));
                 small = [1, .8, .6, .4, .2, 0].map(share => small + (large - small) * share).find(next => apart(next, size) <= line - top) ?? small;
                 top += (line - top - apart(small, size)) * .6;
             }
@@ -248,23 +252,25 @@
         const pack = document.querySelector('#route-top span:not(.month)'), packed = document.querySelector('#route-days .pack');
         // A dab is as wide as its day, up to a point
         const wide = Math.min(cell.offsetWidth, 5.5 * rem);
-        put(route, '--wide', (wide / (2.4375 * rem) * .985).toFixed(3));
+        const dabs = () => put(route, '--wide', (wide / (2.4375 * rem) * .985).toFixed(3));
         const edge = (cell.offsetWidth - wide) / 2;
         if (!wideWindow()) {            // a phone has a line for each
             const at = (day, tag) => `${Math.max(0, Math.min(day.offsetLeft + edge, strip.offsetWidth - tag.offsetWidth)).toFixed(1)}px`;
-            if (route.dataset.rows !== '1') return;
-            put(route, '--load-at', at(cell, load));
-            if (pack) put(route, '--pack-at', packed ? at(packed, pack) : null);
-            return;
+            if (route.dataset.rows === '1') {
+                const loadAt = at(cell, load), packAt = packed && pack ? at(packed, pack) : null;
+                put(load, '--load-at', loadAt);
+                if (pack) put(pack, '--pack-at', packAt);
+            }
+            return dabs();
         }
         const end = route.dataset.rows === '2' ? strip.offsetWidth : strip.offsetWidth - rdd.offsetWidth - rem;
         let at = Math.min(cell.offsetLeft + edge, end - load.offsetWidth);
         if (pack) {
             const to = packed ? Math.max(0, Math.min(packed.offsetLeft + packed.offsetWidth - edge - pack.offsetWidth, end - pack.offsetWidth - load.offsetWidth - rem)) : 0;
             at = Math.max(at, to + pack.offsetWidth + rem);
-            put(route, '--pack-at', `${to.toFixed(1)}px`);
+            put(pack, '--pack-at', `${to.toFixed(1)}px`);
         }
-        put(route, '--load-at', `${Math.max(0, at).toFixed(1)}px`);
+        put(load, '--load-at', `${Math.max(0, at).toFixed(1)}px`);
         // The key goes in what is left of that line, with the holidays by name if they fit too
         const two = route.dataset.rows === '2', key = document.getElementById('route-key'), named = [...key.children].filter(item => item.dataset.short);
         const from = two ? 0 : at + load.offsetWidth + 1.75 * rem, gap = strip.offsetWidth - rdd.offsetWidth - 1.75 * rem - from;
@@ -273,7 +279,8 @@
         names(true);
         if (key.offsetWidth > gap) names(false);
         if (key.offsetWidth > gap) put(route, 'data-key', null);
-        put(route, '--key-at', `calc(${from.toFixed(1)}px + .875rem)`);
+        put(key, '--key-at', `calc(${from.toFixed(1)}px + .875rem)`);
+        dabs();
     }
 
     const over = () => document.documentElement.scrollHeight - innerHeight;

@@ -129,7 +129,7 @@
        and clear of the sun. In a single column only the width counts, and the letters make their own height. */
     function fit() {
         if (!rows) return;
-        const [first, second] = rows, box = hero.getBoundingClientRect(), wide = innerWidth >= 960;
+        const [first, second] = rows, wide = innerWidth >= 960;
         const from = hero.querySelector('h2').offsetHeight + 8, width = hero.clientWidth;
         const [truck, sun] = [...document.querySelectorAll('.stats > div')].map(el => ({ left: el.offsetLeft - hero.offsetLeft, top: el.offsetTop - hero.offsetTop, size: el.offsetHeight }));
         // At night an owl looks over the truck
@@ -187,51 +187,56 @@
     /* The tags hang under the road. The pack date's is left of the pickup's, or right of it when that date is too early
        for the strip. What is left between the tags is for the notes, or for what the kinds of paper mean */
     function tuck() {
-        const box = id => $id(id).getBoundingClientRect(), key = $id('route-key'), load = box('route-load'), rdd = box('route-rdd');
-        const pack = document.querySelector('#route-top span:not(.month)'), packed = document.querySelector('#route-days .pack');
-        ['data-pack', 'data-key', '--pack-at', '--key-at'].forEach(name => art.set(route, name, null));
+        const wide = innerWidth >= 960 && !route.hidden, box = id => $id(id).getBoundingClientRect(), key = $id('route-key'), top = $id('route-top');
+        const pack = top.querySelector('span:not(.month)'), packed = document.querySelector('#route-days .pack'), list = [...notes.children];
+        // Everything is put where it can be measured first, and read in one go: each time the page changes in between, the browser works it out again
+        art.set(route, 'data-pack', pack && wide ? '' : null);
+        art.set(route, 'data-key', wide ? 'beside' : null);
+        art.set(top, '--pack-at', null);
+        art.set(key, '--key-at', null);
         ['data-beside', '--beside'].forEach(name => art.set(notes, name, null));
         [...key.children].filter(item => item.textContent.includes(' (')).forEach(item => art.set(item, 'data-short', item.textContent.split(' (')[0]));
-        if (!load.width || innerWidth < 960) return;
+        const load = box('route-load'), rdd = box('route-rdd');
+        if (!load.width || !wide) return;
+        const { left } = route.getBoundingClientRect(), width = key.offsetWidth, line = pack ? pack.offsetWidth : 0, mark = pack && packed?.getBoundingClientRect();
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), high = list.some(note => note.offsetHeight > rdd.height * 1.3);
+        const all = list.reduce((sum, note) => sum + note.getBoundingClientRect().width + 20, -20);
         let from = load.right;
         if (pack) {
-            art.set(route, 'data-pack', '');
-            const left = route.getBoundingClientRect().left, wide = pack.offsetWidth, mark = packed?.getBoundingClientRect();
-            const at = mark ? Math.min(load.left - left - wide - 14, mark.left - left - 8) : load.right - left + 24;
+            const at = mark ? Math.min(load.left - left - line - 14, mark.left - left - 8) : load.right - left + 24;
             if (at + left < 12) art.set(route, 'data-pack', null);          // no room for it
             else {
-                art.set(route, '--pack-at', `${at}px`);
-                if (!mark) from = left + at + wide;
+                art.set(top, '--pack-at', `${at}px`);
+                if (!mark) from = left + at + line;
             }
         }
-        const gap = rdd.left - from - 40, list = [...notes.children];
+        const gap = rdd.left - from - 40;
         // Where something `width` wide goes to stand in the gap
         const middle = width => from + 20 + (gap - width) * .6;
-        if (list.length) {
-            const width = list.reduce((sum, note) => sum + note.getBoundingClientRect().width + 20, -20);
-            if (width <= gap && !list.some(note => note.offsetHeight > rdd.height * 1.3)) {
-                art.set(notes, 'data-beside', '');
-                art.set(notes, '--beside', `${middle(width)}px`);
-            }
+        if (list.length && all <= gap && !high) {
+            art.set(notes, 'data-beside', '');
+            art.set(notes, '--beside', `${middle(all)}px`);
         }
         // The key shares that line when there is no note, and gets one of its own where the window is tall
-        art.set(route, 'data-key', 'beside');
-        const width = key.offsetWidth;
-        if (!list.length && width <= gap) return art.set(route, '--key-at', `${middle(width) - route.getBoundingClientRect().left}px`);
-        art.set(route, 'data-key', innerHeight / parseFloat(getComputedStyle(document.documentElement).fontSize) >= 50 ? 'below' : null);
-        if (over() > 0) art.set(route, 'data-key', null);
+        if (!list.length && width <= gap) return art.set(key, '--key-at', `${middle(width) - left}px`);
+        const below = innerHeight / rem >= 50;
+        art.set(route, 'data-key', below ? 'below' : null);
+        if (below && over() > 0) art.set(route, 'data-key', null);
     }
     const over = () => document.documentElement.scrollHeight - innerHeight;
 
     /* The visitor's own wording can be longer than the paper. Then it scrolls inside the message, so the road and the
-       tags stay in view. The wording that comes with the page always shows in full */
+       tags stay in view. The wording that comes with the page always shows in full. The height goes through a variable that
+       only paper.css reads, so print shows long wording in full too */
     function trim() {
-        const text = $id('message-text'), message = text.parentElement, rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-        art.set(text, 'max-height', null);
-        const extra = over(), room = text.offsetHeight - extra;
-        if (innerWidth >= 960 && extra > 0 && App.type() in App.ownWording && room > rem * 9) art.set(text, 'max-height', `${room - 1}px`);
+        const text = $id('message-text'), message = text.parentElement, wide = innerWidth >= 960, rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+        art.set(text, '--most', null);
+        if (wide && App.type() in App.ownWording) {
+            const extra = over(), room = text.offsetHeight - extra;
+            if (extra > 0 && room > rem() * 9) art.set(text, '--most', `${room - 1}px`);
+        }
         // On a phone a short message would squeeze its woven border, so there the border is cut off instead
-        art.set(message, 'data-short', innerWidth < 960 && message.offsetHeight < rem * 17.5 ? '' : null);
+        art.set(message, 'data-short', !wide && message.offsetHeight < rem() * 17.5 ? '' : null);
     }
 
     function settle() {
