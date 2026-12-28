@@ -102,6 +102,7 @@ const App = (() => {
         const date = halfTypedYear(id) ? null : Calc.parseDate($(id).value);
         const name = date ? date.toLocaleDateString('en-US', { weekday: 'long' }) : '';
         $(`${id}-day`).replaceChildren(name.slice(0, 3), make('span', 'day-rest', name.slice(3)));
+        $(`${id}-day`).parentElement.classList.toggle('dated', Boolean(date));     // lets a theme drop "optional" once a day shows
         $(`${id}-day`).classList.toggle('off', Boolean(date && Calc.nonBusinessReason(date)));
     }
 
@@ -155,6 +156,7 @@ const App = (() => {
 
         if (!r) {
             put($('delivery-date'), '--');
+            $('delivery-date').style.removeProperty('--letters');
             ['transit-days', 'season', 'load-spread'].forEach(id => { $(id).textContent = '--'; });
             $('transit-note').textContent = '';
             $('route-days').replaceChildren();
@@ -234,9 +236,9 @@ const App = (() => {
         $('lead').classList.toggle('warn', Boolean(packWrong));
         $('lead-text').textContent = !$('undo').hidden ? 'Cleared. Ready for a new shipment.'
             : packWrong ? `${errors.packDate}.`
-            : needed.length === 3 ? 'Enter these three to get the date.'
+            : needed.length === 3 ? (Look.theme().ask || 'Enter these three to get the date.')
             : needed.length ? `Still needed: ${listed(needed)}.`
-            : 'Almost there.';
+            : (Look.theme().typing || 'Almost there.');
         document.querySelectorAll('#checklist li').forEach(item => {
             const id = item.dataset.need;
             const typing = document.activeElement === $(id) && $(`${id}-error`).hidden;
@@ -575,6 +577,9 @@ const App = (() => {
         document.addEventListener('keydown', skipBoot, true);
         document.addEventListener('pointerdown', endBoot, true);
         setTimeout(endBoot, Look.moving() ? 2600 : 1200);
+        // On a very short screen the start-up lines would be hidden behind the keys. Skip them
+        const title = [...boot.querySelectorAll('.boot-title')].find(line => line.offsetParent);
+        if (title && title.getBoundingClientRect().bottom > document.querySelector('.deck').getBoundingClientRect().top && innerWidth < 960) endBoot();
     }
 
     function start() {

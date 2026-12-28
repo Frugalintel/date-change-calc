@@ -117,7 +117,9 @@ const THEMES = [
         id: 'intake',               // theme-intake.css
         name: 'Intake',
         browserColor: '#17191a',
-        still: 'Motion is off, so the lights and the haze stay still.',
+        still: 'Motion is off, so the lights, the haze and the figure stay still.',
+        ask: 'Enter the pickup date, weight and distance.',      // replaces "Enter these three to get the date."
+        typing: 'Finish typing the date.',                     // replaces "Almost there."
         clock: true,
         options: [
             // Each room has four pictures in images/intake, one per time of day: hall-morning.webp and so on
