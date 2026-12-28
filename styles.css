@@ -2371,3 +2371,91 @@ h1, .season-status, #transit-days, #delivery-date {
         padding: 2px var(--spacing-sm);
     }
 }
+
+/* ==========================================================
+   Lightweight screen effects. Keep this block last in the file.
+   Text glow and text scanlines hold still. The only constant movement is on
+   three layers that change just transform or opacity, so the browser
+   doesn't have to redraw the page for every frame.
+   ========================================================== */
+
+/* No constant animation or blending on individual pieces of text */
+.top-bar *:not(.status-dot),
+.top-bar *::before,
+.calculator,
+.calculator *,
+.calculator *::before,
+.bottom-bar *,
+.bottom-bar *::before,
+.settings-menu,
+.settings-menu *,
+.settings-menu *::before,
+.settings-menu h2 {
+    animation: none !important;
+}
+
+.container *::before,
+.settings-menu *::before {
+    mix-blend-mode: normal !important;
+}
+
+/* The panel is opaque, so a blur behind it is never seen */
+.container {
+    animation: none;
+    backdrop-filter: none;
+}
+
+/* Power-on plays once, then releases its page-wide brightness filter */
+body {
+    z-index: 0;
+    animation-fill-mode: backwards;
+}
+
+/* Partly transparent black looks the same without a blend mode */
+html::before {
+    mix-blend-mode: normal;
+}
+
+body::before {
+    display: none;
+}
+
+/* Rolling scanlines: move the layer instead of repainting it */
+html::after {
+    top: -24px;
+    bottom: auto;
+    height: calc(100% + 24px);
+    mix-blend-mode: normal;
+    will-change: transform;
+    animation: crt-roll 3.5s steps(24) infinite;
+}
+
+@keyframes crt-roll {
+    to { transform: translateY(24px); }
+}
+
+/* Tint flicker beside the panel */
+body::after {
+    will-change: opacity;
+    animation: scanline-flicker 1.8s steps(6) infinite;
+}
+
+.status-dot {
+    will-change: opacity;
+}
+
+/* Animations switch in Settings */
+html:has(body.no-animations)::after,
+body.no-animations::after {
+    animation: none !important;
+}
+
+/* For people whose device asks for less motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

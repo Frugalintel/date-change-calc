@@ -78,7 +78,7 @@ To use this calculator from your spreadsheet:
 
 1. Create a hyperlink with this format:
    ```
-   https://frugalintel.github.io/transit-guide-calc/?loadDate=YYYY-MM-DD&weight=1000&distance=500
+   https://frugalintel.github.io/date-change-calc/?loadDate=YYYY-MM-DD&weight=1000&distance=500
    ```
 
 2. Replace the values with cell references in your spreadsheet
@@ -93,7 +93,7 @@ Visit [https://frugalintel.github.io/date-change-calc/](https://frugalintel.gith
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/frugalintel/transit-guide-calc.git
+   git clone https://github.com/frugalintel/date-change-calc.git
    ```
 
 2. Open `index.html` in your web browser
