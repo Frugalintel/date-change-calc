@@ -87,7 +87,7 @@ To use this calculator from your spreadsheet:
 
 ## Live Demo
 
-Visit [https://frugalintel.github.io/transit-guide-calc/](https://frugalintel.github.io/transit-guide-calc/) to try the calculator.
+Visit [https://frugalintel.github.io/date-change-calc/](https://frugalintel.github.io/date-change-calc/) to try the calculator.
 
 ## Local Development
 
