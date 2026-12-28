@@ -36,7 +36,9 @@ The application features an authentic Fallout-style boot sequence:
    - Distance (miles)
    - Alaska (off by default): turn it on for shipments to or from Alaska, then pick the location
 
-3. Click "Calculate RDD" to see the results
+   Type dates as MM/DD/YYYY (or MM/DD/YY), or click the calendar icon to pick one.
+
+3. Click "Calculate RDD" or press Enter to see the results
 
 4. Use the copy dropdown to select your preferred format:
    - DATES ONLY: Simple date format for general use

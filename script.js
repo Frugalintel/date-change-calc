@@ -10,24 +10,6 @@ window.addEventListener('DOMContentLoaded', function() {
         seasonStatusElement.classList.add('placeholder');
     }
 
-    function triggerDatePicker(input) {
-        if (!input) return;
-        input.addEventListener('click', () => {
-            if (typeof input.showPicker === 'function') {
-                try {
-                    input.showPicker();
-                } catch (e) {
-                    input.focus();
-                }
-            } else {
-                input.focus();
-            }
-        });
-    }
-
-    triggerDatePicker(packDateInput);
-    triggerDatePicker(loadDateInput);
-
     // Function to update date input color class
     function updateDateInputColor(input) {
         if (!input) return;
@@ -71,29 +53,41 @@ window.addEventListener('DOMContentLoaded', function() {
         calculateTransitTime();
     }
 
-    function validateDates() {
-        if (!packDateInput || !loadDateInput) return;
-        const packDate = packDateInput.value ? new Date(packDateInput.value) : null;
-        const loadDate = loadDateInput.value ? new Date(loadDateInput.value) : null;
-
-        if (packDate && loadDate && loadDate < packDate) {
-            loadDateInput.value = packDateInput.value;
-            updateDateInputColor(loadDateInput);
+    // Read a typed two-digit year as 20YY (07/15/26 -> 2026)
+    function expandShortYear(input) {
+        if (input && /^00\d{2}-/.test(input.value)) {
+            input.value = '20' + input.value.slice(2);
         }
     }
 
-    if (packDateInput) {
-        packDateInput.addEventListener('change', () => {
-            validateDates();
-            updateDateInputColor(packDateInput);
-        });
+    function finalizeDates() {
+        expandShortYear(packDateInput);
+        expandShortYear(loadDateInput);
+        if (!packDateInput || !loadDateInput) return;
+
+        // YYYY-MM-DD strings compare in date order
+        if (packDateInput.value && loadDateInput.value && loadDateInput.value < packDateInput.value) {
+            loadDateInput.value = packDateInput.value;
+        }
+        updateDateInputColor(packDateInput);
+        updateDateInputColor(loadDateInput);
     }
-    if (loadDateInput) {
-        loadDateInput.addEventListener('change', () => {
-            validateDates();
-            updateDateInputColor(loadDateInput);
-        });
-    }
+
+    // Check dates on leaving the field, not on 'change', which fires while the year is still being typed
+    [packDateInput, loadDateInput].forEach(input => {
+        if (input) input.addEventListener('blur', finalizeDates);
+    });
+
+    // Enter calculates from anywhere on the calculator, including the Alaska toggle.
+    // Other buttons and the copy format menu keep their normal Enter behavior.
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' || event.repeat) return;
+        if (event.target.closest('button:not(#alaska-toggle), select, .settings-menu')) return;
+        if (document.querySelector('.settings-menu.active')) return;
+        event.preventDefault();
+        finalizeDates();
+        calculateTransitTime();
+    });
 
     // Fallout-style boot sequence
     const bootSequence = document.querySelector('.boot-sequence');
