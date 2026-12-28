@@ -1,0 +1,766 @@
+/* LEADED GLASS
+   A window: an oak frame, a row of small lights for what you type, one large picture for the answer, and a stone sill.
+   The picture is drawn in units of --u, one 1440th of the window, and everything with words on it in rem. In a window
+   shaped 16 to 9 the two are the same. js/art/glass.js leads up the date and measures a few things.
+   Two kinds of pieces: flat panes, which carry words, and thick poured slabs with round corners, which can be pressed.
+   Both are pictures whose corners keep their size while the middle stretches. */
+
+/* ==========================================================================
+   COLORS. The pictures and glass colors of each color setting.
+   ========================================================================== */
+[data-theme="artbox"][data-art="glass"] {
+    --g-landscape: url("../../images/art/glass/noon/landscape.webp?v=2.3.0");
+    --g-tall: url("../../images/art/glass/noon/tall.webp?v=2.3.0");
+    --g-tall-shimmer: url("../../images/art/glass/noon/tall-shimmer.webp?v=2.3.0");
+    --g-bank: url("../../images/art/glass/noon/bank.webp?v=2.3.0");
+    --g-shimmer: url("../../images/art/glass/noon/shimmer.webp?v=2.3.0");
+    --g-rail-top: url("../../images/art/glass/noon/rail-top.webp?v=2.3.0");
+    --g-rail-mid: url("../../images/art/glass/noon/rail-mid.webp?v=2.3.0");
+    --g-stile-l: url("../../images/art/glass/noon/stile-l.webp?v=2.3.0");
+    --g-stile-r: url("../../images/art/glass/noon/stile-r.webp?v=2.3.0");
+    --g-sill: url("../../images/art/glass/noon/sill.webp?v=2.3.0");
+    --g-field: url("../../images/art/glass/noon/field.webp?v=2.3.0");
+    --g-band: url("../../images/art/glass/noon/band.webp?v=2.3.0");
+    --g-orn: url("../../images/art/glass/noon/orn.webp?v=2.3.0");
+    --g-orn-small: url("../../images/art/glass/noon/orn-small.webp?v=2.3.0");
+    --g-end: url("../../images/art/glass/noon/end.webp?v=2.3.0");
+    --g-post: url("../../images/art/glass/noon/post.webp?v=2.3.0");
+    --g-tag: url("../../images/art/glass/noon/tag.webp?v=2.3.0");
+    --g-pale: url("../../images/art/glass/noon/pale.webp?v=2.3.0");
+    --g-dim: url("../../images/art/glass/noon/dim.webp?v=2.3.0");
+    --g-opal: url("../../images/art/glass/noon/opal.webp?v=2.3.0");
+    --g-accent: url("../../images/art/glass/noon/accent.webp?v=2.3.0");
+    --g-came: url("../../images/art/glass/noon/came.webp?v=2.3.0");
+    --g-thin: url("../../images/art/glass/noon/thin.webp?v=2.3.0");
+    --g-key0: url("../../images/art/glass/noon/key0.webp?v=2.3.0");
+    --g-key1: url("../../images/art/glass/noon/key1.webp?v=2.3.0");
+    --g-key2: url("../../images/art/glass/noon/key2.webp?v=2.3.0");
+    --g-lit: url("../../images/art/glass/noon/lit.webp?v=2.3.0");
+    --g-lit-small: url("../../images/art/glass/noon/lit-small.webp?v=2.3.0");
+    --g-copy: url("../../images/art/glass/noon/copy.webp?v=2.3.0");
+    --g-copy-off: url("../../images/art/glass/noon/copy-off.webp?v=2.3.0");
+    --g-calc: url("../../images/art/glass/noon/calc.webp?v=2.3.0");
+    --g-pick: url("../../images/art/glass/noon/pick.webp?v=2.3.0");
+    --g-clear: url("../../images/art/glass/noon/clear.webp?v=2.3.0");
+    --g-slab: url("../../images/art/glass/noon/slab.webp?v=2.3.0");
+    --g-days: url("../../images/art/glass/noon/days.webp?v=2.3.0");
+    --g-jewel: url("../../images/art/glass/noon/jewel.webp?v=2.3.0");
+    --g-rondel: url("../../images/art/glass/noon/rondel.webp?v=2.3.0");
+
+    /* Words: on pale panes, on the oak, on the stone, on glass that is off, and on each kind of slab */
+    --ink: #23180f; --ink-soft: #4a3c2c; --gilt: #ffeec6; --gilt-off: #dcc59c; --jewel-glow: #ffb43caa; --stone-ink: #1a120a; --track: #16343c;
+    --dim-ink: #2f3a38; --off-ink: #140b04; --go-ink: #fff6e2; --lead: #17181b; --day-ink: #1f1a14; --rdd-ink: #fff6e6; --rdd-glow: #ff5a2299;
+    --rdd-rim: #ff8a3cd0; --pack-line: #1c5494; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #2a1503; --lit-glow: #ffb63caa; --cta-ink: #fff8ea;
+    --cta-glow: #e0301c; --panel-ink: #3a1008; --letter: #9c0c1a; --warn: #8c1410; --meadow: #5d8a35; --slab-flat: #17604a; --pane: #f3e7c8;
+    --back: #4a2a15;
+}
+[data-theme="artbox"][data-art="glass"][data-color="sunrise"] {
+    --g-landscape: url("../../images/art/glass/sunrise/landscape.webp?v=2.3.0");
+    --g-tall: url("../../images/art/glass/sunrise/tall.webp?v=2.3.0");
+    --g-tall-shimmer: url("../../images/art/glass/sunrise/tall-shimmer.webp?v=2.3.0");
+    --g-bank: url("../../images/art/glass/sunrise/bank.webp?v=2.3.0");
+    --g-shimmer: url("../../images/art/glass/sunrise/shimmer.webp?v=2.3.0");
+    --g-rail-top: url("../../images/art/glass/sunrise/rail-top.webp?v=2.3.0");
+    --g-rail-mid: url("../../images/art/glass/sunrise/rail-mid.webp?v=2.3.0");
+    --g-stile-l: url("../../images/art/glass/sunrise/stile-l.webp?v=2.3.0");
+    --g-stile-r: url("../../images/art/glass/sunrise/stile-r.webp?v=2.3.0");
+    --g-sill: url("../../images/art/glass/sunrise/sill.webp?v=2.3.0");
+    --g-field: url("../../images/art/glass/sunrise/field.webp?v=2.3.0");
+    --g-band: url("../../images/art/glass/sunrise/band.webp?v=2.3.0");
+    --g-orn: url("../../images/art/glass/sunrise/orn.webp?v=2.3.0");
+    --g-orn-small: url("../../images/art/glass/sunrise/orn-small.webp?v=2.3.0");
+    --g-end: url("../../images/art/glass/sunrise/end.webp?v=2.3.0");
+    --g-post: url("../../images/art/glass/sunrise/post.webp?v=2.3.0");
+    --g-tag: url("../../images/art/glass/sunrise/tag.webp?v=2.3.0");
+    --g-pale: url("../../images/art/glass/sunrise/pale.webp?v=2.3.0");
+    --g-dim: url("../../images/art/glass/sunrise/dim.webp?v=2.3.0");
+    --g-opal: url("../../images/art/glass/sunrise/opal.webp?v=2.3.0");
+    --g-accent: url("../../images/art/glass/sunrise/accent.webp?v=2.3.0");
+    --g-came: url("../../images/art/glass/sunrise/came.webp?v=2.3.0");
+    --g-thin: url("../../images/art/glass/sunrise/thin.webp?v=2.3.0");
+    --g-key0: url("../../images/art/glass/sunrise/key0.webp?v=2.3.0");
+    --g-key1: url("../../images/art/glass/sunrise/key1.webp?v=2.3.0");
+    --g-key2: url("../../images/art/glass/sunrise/key2.webp?v=2.3.0");
+    --g-lit: url("../../images/art/glass/sunrise/lit.webp?v=2.3.0");
+    --g-lit-small: url("../../images/art/glass/sunrise/lit-small.webp?v=2.3.0");
+    --g-copy: url("../../images/art/glass/sunrise/copy.webp?v=2.3.0");
+    --g-copy-off: url("../../images/art/glass/sunrise/copy-off.webp?v=2.3.0");
+    --g-calc: url("../../images/art/glass/sunrise/calc.webp?v=2.3.0");
+    --g-pick: url("../../images/art/glass/sunrise/pick.webp?v=2.3.0");
+    --g-clear: url("../../images/art/glass/sunrise/clear.webp?v=2.3.0");
+    --g-slab: url("../../images/art/glass/sunrise/slab.webp?v=2.3.0");
+    --g-days: url("../../images/art/glass/sunrise/days.webp?v=2.3.0");
+    --g-jewel: url("../../images/art/glass/sunrise/jewel.webp?v=2.3.0");
+    --g-rondel: url("../../images/art/glass/sunrise/rondel.webp?v=2.3.0");
+    --ink: #2a1520; --ink-soft: #54394a; --gilt: #ffe9d2; --gilt-off: #dcbfa8; --jewel-glow: #ff8c5caa; --stone-ink: #1c0e0a; --track: #3c2c4c;
+    --dim-ink: #352a36; --off-ink: #1c0a14; --go-ink: #fff4ea; --lead: #1a171b; --day-ink: #2a1520; --rdd-ink: #fff6f0; --rdd-glow: #ff5a7099;
+    --rdd-rim: #ffa08cd0; --pack-line: #36489a; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #3a0818; --lit-glow: #ff8a9caa; --cta-ink: #fff6f0;
+    --cta-glow: #d83058; --panel-ink: #3c1026; --letter: #3c2c84; --warn: #8c1230; --meadow: #2f6257; --slab-flat: #4c3478; --pane: #f9e6d6;
+    --back: #4f2b1c;
+}
+[data-theme="artbox"][data-art="glass"][data-color="sunset"] {
+    --g-landscape: url("../../images/art/glass/sunset/landscape.webp?v=2.3.0");
+    --g-tall: url("../../images/art/glass/sunset/tall.webp?v=2.3.0");
+    --g-tall-shimmer: url("../../images/art/glass/sunset/tall-shimmer.webp?v=2.3.0");
+    --g-bank: url("../../images/art/glass/sunset/bank.webp?v=2.3.0");
+    --g-shimmer: url("../../images/art/glass/sunset/shimmer.webp?v=2.3.0");
+    --g-rail-top: url("../../images/art/glass/sunset/rail-top.webp?v=2.3.0");
+    --g-rail-mid: url("../../images/art/glass/sunset/rail-mid.webp?v=2.3.0");
+    --g-stile-l: url("../../images/art/glass/sunset/stile-l.webp?v=2.3.0");
+    --g-stile-r: url("../../images/art/glass/sunset/stile-r.webp?v=2.3.0");
+    --g-sill: url("../../images/art/glass/sunset/sill.webp?v=2.3.0");
+    --g-field: url("../../images/art/glass/sunset/field.webp?v=2.3.0");
+    --g-band: url("../../images/art/glass/sunset/band.webp?v=2.3.0");
+    --g-orn: url("../../images/art/glass/sunset/orn.webp?v=2.3.0");
+    --g-orn-small: url("../../images/art/glass/sunset/orn-small.webp?v=2.3.0");
+    --g-end: url("../../images/art/glass/sunset/end.webp?v=2.3.0");
+    --g-post: url("../../images/art/glass/sunset/post.webp?v=2.3.0");
+    --g-tag: url("../../images/art/glass/sunset/tag.webp?v=2.3.0");
+    --g-pale: url("../../images/art/glass/sunset/pale.webp?v=2.3.0");
+    --g-dim: url("../../images/art/glass/sunset/dim.webp?v=2.3.0");
+    --g-opal: url("../../images/art/glass/sunset/opal.webp?v=2.3.0");
+    --g-accent: url("../../images/art/glass/sunset/accent.webp?v=2.3.0");
+    --g-came: url("../../images/art/glass/sunset/came.webp?v=2.3.0");
+    --g-thin: url("../../images/art/glass/sunset/thin.webp?v=2.3.0");
+    --g-key0: url("../../images/art/glass/sunset/key0.webp?v=2.3.0");
+    --g-key1: url("../../images/art/glass/sunset/key1.webp?v=2.3.0");
+    --g-key2: url("../../images/art/glass/sunset/key2.webp?v=2.3.0");
+    --g-lit: url("../../images/art/glass/sunset/lit.webp?v=2.3.0");
+    --g-lit-small: url("../../images/art/glass/sunset/lit-small.webp?v=2.3.0");
+    --g-copy: url("../../images/art/glass/sunset/copy.webp?v=2.3.0");
+    --g-copy-off: url("../../images/art/glass/sunset/copy-off.webp?v=2.3.0");
+    --g-calc: url("../../images/art/glass/sunset/calc.webp?v=2.3.0");
+    --g-pick: url("../../images/art/glass/sunset/pick.webp?v=2.3.0");
+    --g-clear: url("../../images/art/glass/sunset/clear.webp?v=2.3.0");
+    --g-slab: url("../../images/art/glass/sunset/slab.webp?v=2.3.0");
+    --g-days: url("../../images/art/glass/sunset/days.webp?v=2.3.0");
+    --g-jewel: url("../../images/art/glass/sunset/jewel.webp?v=2.3.0");
+    --g-rondel: url("../../images/art/glass/sunset/rondel.webp?v=2.3.0");
+    --ink: #2a1008; --ink-soft: #54301c; --gilt: #ffdc9c; --gilt-off: #c0966c; --jewel-glow: #ff9a2caa; --stone-ink: #f4dcbc; --track: #2c1430;
+    --dim-ink: #2c1a10; --off-ink: #160604; --go-ink: #fff2d8; --lead: #151113; --day-ink: #2a1008; --rdd-ink: #fff4dc; --rdd-glow: #ff6a1cb0;
+    --rdd-rim: #ffa83cd0; --pack-line: #5a2c74; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #2c0e02; --lit-glow: #ffa030aa; --cta-ink: #fff4dc;
+    --cta-glow: #c82c10; --panel-ink: #ffe2a4; --letter: #ffc648; --warn: #8a120c; --meadow: #5c4826; --slab-flat: #5c2458; --pane: #f0d09a;
+    --back: #2e130b;
+}
+[data-theme="artbox"][data-art="glass"][data-color="moonlight"] {
+    --g-landscape: url("../../images/art/glass/moonlight/landscape.webp?v=2.3.0");
+    --g-tall: url("../../images/art/glass/moonlight/tall.webp?v=2.3.0");
+    --g-tall-shimmer: url("../../images/art/glass/moonlight/tall-shimmer.webp?v=2.3.0");
+    --g-bank: url("../../images/art/glass/moonlight/bank.webp?v=2.3.0");
+    --g-shimmer: url("../../images/art/glass/moonlight/shimmer.webp?v=2.3.0");
+    --g-rail-top: url("../../images/art/glass/moonlight/rail-top.webp?v=2.3.0");
+    --g-rail-mid: url("../../images/art/glass/moonlight/rail-mid.webp?v=2.3.0");
+    --g-stile-l: url("../../images/art/glass/moonlight/stile-l.webp?v=2.3.0");
+    --g-stile-r: url("../../images/art/glass/moonlight/stile-r.webp?v=2.3.0");
+    --g-sill: url("../../images/art/glass/moonlight/sill.webp?v=2.3.0");
+    --g-field: url("../../images/art/glass/moonlight/field.webp?v=2.3.0");
+    --g-band: url("../../images/art/glass/moonlight/band.webp?v=2.3.0");
+    --g-orn: url("../../images/art/glass/moonlight/orn.webp?v=2.3.0");
+    --g-orn-small: url("../../images/art/glass/moonlight/orn-small.webp?v=2.3.0");
+    --g-end: url("../../images/art/glass/moonlight/end.webp?v=2.3.0");
+    --g-post: url("../../images/art/glass/moonlight/post.webp?v=2.3.0");
+    --g-tag: url("../../images/art/glass/moonlight/tag.webp?v=2.3.0");
+    --g-pale: url("../../images/art/glass/moonlight/pale.webp?v=2.3.0");
+    --g-dim: url("../../images/art/glass/moonlight/dim.webp?v=2.3.0");
+    --g-opal: url("../../images/art/glass/moonlight/opal.webp?v=2.3.0");
+    --g-accent: url("../../images/art/glass/moonlight/accent.webp?v=2.3.0");
+    --g-came: url("../../images/art/glass/moonlight/came.webp?v=2.3.0");
+    --g-thin: url("../../images/art/glass/moonlight/thin.webp?v=2.3.0");
+    --g-key0: url("../../images/art/glass/moonlight/key0.webp?v=2.3.0");
+    --g-key1: url("../../images/art/glass/moonlight/key1.webp?v=2.3.0");
+    --g-key2: url("../../images/art/glass/moonlight/key2.webp?v=2.3.0");
+    --g-lit: url("../../images/art/glass/moonlight/lit.webp?v=2.3.0");
+    --g-lit-small: url("../../images/art/glass/moonlight/lit-small.webp?v=2.3.0");
+    --g-copy: url("../../images/art/glass/moonlight/copy.webp?v=2.3.0");
+    --g-copy-off: url("../../images/art/glass/moonlight/copy-off.webp?v=2.3.0");
+    --g-calc: url("../../images/art/glass/moonlight/calc.webp?v=2.3.0");
+    --g-pick: url("../../images/art/glass/moonlight/pick.webp?v=2.3.0");
+    --g-clear: url("../../images/art/glass/moonlight/clear.webp?v=2.3.0");
+    --g-slab: url("../../images/art/glass/moonlight/slab.webp?v=2.3.0");
+    --g-days: url("../../images/art/glass/moonlight/days.webp?v=2.3.0");
+    --g-jewel: url("../../images/art/glass/moonlight/jewel.webp?v=2.3.0");
+    --g-rondel: url("../../images/art/glass/moonlight/rondel.webp?v=2.3.0");
+    --ink: #1e1410; --ink-soft: #3e2d1c; --gilt: #ffdfa6; --gilt-off: #b89c74; --jewel-glow: #ffac3caa; --stone-ink: #dfe2e4; --track: #0c1830;
+    --dim-ink: #0a141c; --off-ink: #0c0805; --go-ink: #fff2dc; --lead: #121318; --day-ink: #101824; --rdd-ink: #fff6e4; --rdd-glow: #ff8c3ca0;
+    --rdd-rim: #ffac54d0; --pack-line: #1c3478; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #2a1402; --lit-glow: #ffb04077; --cta-ink: #fff4e0;
+    --cta-glow: #a83218; --panel-ink: #eaf4f8; --letter: #dcebf0; --warn: #7c1408; --meadow: #143c3c; --slab-flat: #1c4470; --pane: #ecc88c;
+    --back: #281810;
+}
+
+
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; src: url("../../Fonts/ArtBox/AlegreyaSans-500.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url("../../Fonts/ArtBox/AlegreyaSans-700.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url("../../Fonts/ArtBox/AlegreyaSans-800.woff2") format("woff2"); font-display: block; }
+
+[data-theme="artbox"][data-art="glass"] {
+    --u: min(.0625rem, calc(100vw / 1440));
+    --font: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+    --size-small: .875rem;
+    --size-label: .9375rem;
+    --size-text: 1.0625rem;
+    --size-key: 1.0625rem;
+    --size-field: 1.25rem;
+    --text: var(--ink);
+    --text-soft: var(--ink-soft);
+    --focus: #0b1a4c;
+    /* A plain color hidden under each slab, so its words can be read if the pictures are missing */
+    --flat: linear-gradient(var(--slab-flat) 0 0) center / calc(100% - 1rem) calc(100% - .8rem) no-repeat;
+    --flat-lit: linear-gradient(var(--pane) 0 0) center / calc(100% - 1rem) calc(100% - .8rem) no-repeat;
+    --key-face: none;
+    --key-rim: none;
+    /* Frames: the lead round a pane, thin for the days, and the slabs */
+    --came: var(--g-came) 28 / .875rem stretch;
+    background: var(--back);
+}
+[data-theme="artbox"][data-art="glass"] body { overflow-x: clip; background: none; font-weight: 500; font-feature-settings: "lnum", "tnum"; }
+[data-theme="artbox"][data-art="glass"] :is(.scene, .figure) { display: none; }
+[data-theme="artbox"][data-art="glass"] :is(h1, h2, h3, h4, b, strong, dd) { font-weight: 800; }
+
+
+/* ---------- Panes and slabs ---------- */
+
+/* A pane of pale glass with lead round it. (:where keeps these lists weaker than the single rules further down) */
+[data-theme="artbox"][data-art="glass"] :is(.label-row, .field > :where(label), .well, .alaska-label, .lever, .region-key, .stats, .route-ends, .notes, .message, .checklist :where(li), .error, .boot-sequence, .calendar, .hatch, .nested, .theme-card, :where(.pictures, .swatches) .choice-key, .stamp) { position: relative; border: 0; border-radius: 0; box-shadow: none; color: var(--ink); background: var(--g-tag) 30% 20% / 60rem 6.25rem, var(--pane); }
+[data-theme="artbox"][data-art="glass"] :is(.label-row, .field > :where(label), .well, .alaska-label, .lever, .region-key, .stats, .route-ends, .notes, .message, .checklist :where(li), .error, .boot-sequence, .calendar, .hatch, .nested, .theme-card, :where(.pictures, .swatches) .choice-key, .stamp)::after { content: ""; position: absolute; inset: -.1875rem; border: 0 solid transparent; border-image: var(--came); pointer-events: none; }
+[data-theme="artbox"][data-art="glass"] :is(.well, .lever) { background: var(--g-pale) center / 37.5rem 6rem, var(--pane); }
+/* The sheet for longer reading is quieter in the middle, behind the words */
+[data-theme="artbox"][data-art="glass"] :is(.message, .boot-sequence, .calendar, .hatch) { background: var(--g-opal) 0 0 / 100% 100%, var(--pane); }
+
+/* A slab: thick glass, dark in the middle, with light caught along its lower edge */
+[data-theme="artbox"][data-art="glass"] :is(.key, .pick, .choice-key, .flip, .chip, .preset, .glass-button, .copy, .type-key :where(span)) { position: relative; border: 0 solid transparent; border-radius: .75rem; color: var(--key-ink); background: var(--flat); box-shadow: none; text-shadow: 0 1px 2px rgb(0 0 0 / .65); font-weight: 700; }
+[data-theme="artbox"][data-art="glass"] :is(.key, .choice-key, .flip, .chip, .preset, .glass-button) { border-image: var(--g-slab) 36 fill / 1.125rem / .25rem stretch; }
+/* Lit from behind: chosen, or on */
+[data-theme="artbox"][data-art="glass"] :is(.key[aria-selected="true"], .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .flip[aria-checked="true"]) { border-image-source: var(--g-lit-small); color: var(--lit-ink); background: var(--flat-lit); text-shadow: none; font-weight: 800; box-shadow: 0 0 .75rem .2rem var(--lit-glow); }
+[data-theme="artbox"][data-art="glass"] :is(.key, .pick, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .copy, .type-key :where(span)) { transition: transform .08s, filter .12s; }
+[data-theme="artbox"][data-art="glass"] :is(.key, .pick, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .copy, .type-key :where(span)):hover:not(:disabled, [aria-disabled="true"]) { background-color: transparent; filter: brightness(1.18); }
+[data-theme="artbox"][data-art="glass"] :is(.key, .pick, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .copy):active:not(:disabled, [aria-disabled="true"]), [data-theme="artbox"][data-art="glass"] .type-key:active :where(input) + span { transform: translateY(2px); filter: brightness(.82); }
+[data-theme="artbox"][data-art="glass"] .key:disabled { opacity: 1; color: var(--dim-ink); border-image: none; background: var(--g-dim) 0 0 / 100% 6.25rem, var(--pane); box-shadow: inset 0 0 0 .125rem var(--lead); border-radius: .4rem; text-shadow: none; }
+
+
+/* ---------- The top rail ---------- */
+
+[data-theme="artbox"][data-art="glass"] .device { position: relative; background: none; }
+[data-theme="artbox"][data-art="glass"] .top { position: relative; isolation: isolate; color: var(--gilt); }
+/* Its ends, where the uprights meet it, keep their shape */
+[data-theme="artbox"][data-art="glass"] .top::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 0 solid transparent; border-image: var(--g-rail-top) 0 88 fill / 0 calc(44 * var(--u)) stretch; }
+[data-theme="artbox"][data-art="glass"] h1 { font-size: 1.6875rem; letter-spacing: .012em; white-space: nowrap; text-shadow: 0 -1px 1px rgb(0 0 0 / .8), 0 1px 0 rgb(255 255 255 / .13); }
+[data-theme="artbox"][data-art="glass"] .maker { padding: 0; color: var(--gilt); background: none; box-shadow: none; transform: none; font-size: max(12px, .8125rem); font-weight: 700; letter-spacing: .125em; white-space: nowrap; text-shadow: 0 -1px 1px rgb(0 0 0 / .8); }
+/* Faceted jewels in lead collars */
+[data-theme="artbox"][data-art="glass"] .lamp { gap: .5rem; font-size: .9375rem; font-weight: 700; color: var(--gilt-off); text-shadow: 0 1px 1px #000; }
+[data-theme="artbox"][data-art="glass"] .lamp[data-on="true"] { color: var(--gilt); }
+[data-theme="artbox"][data-art="glass"] .lamp i { width: 1.1875rem; height: 1.1875rem; border-radius: 50%; background: var(--g-jewel) 0 0 / 200% 100%; box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] .lamp[data-on="true"] i { background: var(--g-jewel) 100% 0 / 200% 100%; box-shadow: 0 0 .5625rem 1px var(--jewel-glow); }
+[data-theme="artbox"][data-art="glass"] .settings-button { min-height: 1.9375rem; min-width: 7rem; padding: 0 .9rem; font-size: 1rem; gap: .5rem; }
+[data-theme="artbox"][data-art="glass"] .icon { stroke-width: 1.9; }
+
+
+/* ---------- The small lights: what you type ---------- */
+
+[data-theme="artbox"][data-art="glass"] .controls { color: var(--ink); --case-text: var(--ink); --case-text-soft: var(--ink); }
+[data-theme="artbox"][data-art="glass"] :is(.label-row, .field > label, .alaska-label) { display: flex; align-items: center; justify-content: space-between; height: 1.5625rem; margin: 0; padding: 0 .5625rem; font-size: .9375rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+[data-theme="artbox"][data-art="glass"] .label-row label { margin: 0; font-size: inherit; }
+[data-theme="artbox"][data-art="glass"] :is(.label-row .day, .optional) { font-size: .9375rem; font-weight: 500; }
+[data-theme="artbox"][data-art="glass"] .optional { margin-left: .15rem; font-size: .8125rem; color: inherit; }
+[data-theme="artbox"][data-art="glass"] .day { color: inherit; }
+[data-theme="artbox"][data-art="glass"] .well { height: 2.9375rem; }
+[data-theme="artbox"][data-art="glass"] .field:nth-child(2) .well { background-position: 20% 70%; }
+[data-theme="artbox"][data-art="glass"] .field:nth-child(3) .well { background-position: 70% 20%; }
+[data-theme="artbox"][data-art="glass"] .field:nth-child(4) .well { background-position: 100% 90%; }
+[data-theme="artbox"][data-art="glass"] .well input { padding: 0 0 0 .6875rem; font-size: 1.25rem; font-weight: 700; caret-color: var(--ink); }
+[data-theme="artbox"][data-art="glass"] .well input::placeholder { color: var(--ink-soft); font-size: 1.0625rem; font-weight: 500; }
+[data-theme="artbox"][data-art="glass"] .well input::selection { color: var(--key-ink); background: var(--slab-flat); }
+[data-theme="artbox"][data-art="glass"] .unit { padding-right: .6875rem; font-size: 1rem; color: inherit; }
+[data-theme="artbox"][data-art="glass"] .pick { z-index: 1; width: 2.75rem; height: calc(100% + .125rem); margin: -.0625rem -.0625rem 0 0; color: var(--go-ink); border-image: var(--g-pick) 36 fill / 1.125rem / .25rem stretch; }
+[data-theme="artbox"][data-art="glass"] .pick .icon { width: 1.125rem; height: 1.125rem; }
+[data-theme="artbox"][data-art="glass"] .well:focus-within { z-index: 1; }
+/* Wrong: a red came, and a pane below that says why */
+[data-theme="artbox"][data-art="glass"] .field.bad { z-index: 4; }
+[data-theme="artbox"][data-art="glass"] .field.bad .well { box-shadow: 0 0 0 .3125rem var(--warn), 0 0 0 .4375rem var(--pane); }
+[data-theme="artbox"][data-art="glass"] .field.bad .well::before { content: ""; position: absolute; left: 0; right: 0; bottom: .3rem; height: .1875rem; margin: 0 .6rem; background: var(--warn); }
+[data-theme="artbox"][data-art="glass"] .error { padding: .3125rem .5rem; font-size: max(12px, .84375rem); font-weight: 700; line-height: 1.12; color: var(--warn); background: var(--g-pale) 40% 60% / 37.5rem 6rem, var(--pane); }
+[data-theme="artbox"][data-art="glass"] .error .icon { width: 1rem; height: 1rem; }
+
+/* Alaska: a slot with a glass button that slides, and two panes that only let light through when it is on */
+[data-theme="artbox"][data-art="glass"] .alaska { margin: 0; padding: 0; border: 0; box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] .lever { width: 100%; height: 2.9375rem; min-height: 0; justify-content: center; gap: .5625rem; padding: 0; font-size: .96875rem; font-weight: 500; }
+[data-theme="artbox"][data-art="glass"] .lever :is(.lever-off, .lever-on) { padding: 0; color: inherit; background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] .lever[aria-checked="false"] .lever-off, [data-theme="artbox"][data-art="glass"] .lever[aria-checked="true"] .lever-on { color: inherit; background: none; box-shadow: none; font-weight: 800; text-decoration: underline .125rem; text-underline-offset: .2em; }
+[data-theme="artbox"][data-art="glass"] .lever-body { width: 3.875rem; height: 1.75rem; border-radius: .875rem; background: var(--track); box-shadow: inset 0 2px 4px rgb(0 0 0 / .7), 0 0 0 .1625rem var(--lead), 0 0 0 .2125rem rgb(255 255 255 / .2); }
+[data-theme="artbox"][data-art="glass"] .lever-bat { left: .0625rem; top: .0625rem; width: 1.625rem; height: 1.625rem; margin: 0; border-radius: 50%; background: var(--g-rondel) 0 0 / 200% 100%; transform: none; transition: transform .16s; }
+[data-theme="artbox"][data-art="glass"] .lever[aria-checked="true"] .lever-bat { background: var(--g-rondel) 100% 0 / 200% 100%; transform: translateX(2.125rem); }
+[data-theme="artbox"][data-art="glass"] .region-key { display: flex; align-items: center; gap: .625rem; min-height: 2.375rem; padding: 0 .625rem; font-size: max(12px, .84375rem); line-height: 1.06; }
+[data-theme="artbox"][data-art="glass"] .region-key span { text-wrap: balance; }
+[data-theme="artbox"][data-art="glass"] .region-key b { flex: 0 0 3.75rem; font-size: .9375rem; white-space: nowrap; }
+[data-theme="artbox"][data-art="glass"] [data-alaska="off"] .region input + .region-key { color: var(--dim-ink); background: var(--g-dim) 0 0 / 100% 6.25rem, var(--pane); box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] [data-alaska="off"] .region + .region input + .region-key { background-position: 0 -3.125rem; }
+[data-theme="artbox"][data-art="glass"] [data-alaska="on"] .region-key { background-position: 70% 0; }
+[data-theme="artbox"][data-art="glass"] [data-alaska="on"] .region input:checked + .region-key { color: var(--ink); background: var(--g-accent) 0 0 / 100% 200%, var(--pane); box-shadow: 0 0 .6rem .1rem var(--lit-glow); font-weight: 700; }
+[data-theme="artbox"][data-art="glass"] [data-alaska="on"] .region input:checked + .region-key b { text-decoration: underline .125rem; text-underline-offset: .2em; }
+[data-theme="artbox"][data-art="glass"] .region:hover .region-key { filter: brightness(1.06); }
+
+[data-theme="artbox"][data-art="glass"] :is([data-state="empty"], [data-state="ready"]) #calculate { min-height: 2.8125rem; padding: 0 .5rem; color: var(--go-ink); background: var(--flat); border-image: var(--g-calc) 48 fill / 1.5rem / .25rem stretch; font-size: 1.3125rem; font-weight: 800; white-space: nowrap; }
+/* It is the next thing to press, so there is a light behind it */
+[data-theme="artbox"][data-art="glass"] [data-state="empty"] #calculate { box-shadow: 0 0 .9rem .2rem var(--lit-glow); }
+[data-theme="artbox"][data-art="glass"] .actions kbd { display: none; }
+[data-theme="artbox"][data-art="glass"] #reset { min-height: 1.9375rem; padding: 0; font-size: 1.0625rem; border-image: var(--g-clear) 36 fill / 1.125rem / .25rem stretch; }
+[data-theme="artbox"][data-art="glass"] .source { color: var(--stone-ink); font-size: max(12px, .84375rem); }
+
+
+/* ---------- The answer ---------- */
+
+[data-theme="artbox"][data-art="glass"] .output { position: relative; }
+[data-theme="artbox"][data-art="glass"] .crt { margin: 0; border: 0; color: var(--ink); background: none; }
+[data-theme="artbox"][data-art="glass"] .screen { padding: 0; container-type: normal; }
+[data-theme="artbox"][data-art="glass"] .hero { position: relative; isolation: isolate; }
+[data-theme="artbox"][data-art="glass"] .screen .hero h2 { font-size: 1.0625rem; font-weight: 700; line-height: 1.6; }
+[data-theme="artbox"][data-art="glass"] .panel-glass { position: absolute; z-index: -1; left: calc(-26 * var(--u)); top: 0; width: calc(970 * var(--u)); height: calc(232 * var(--u)); }
+/* The real date. js/art/glass.js draws it in glass and then these words are clear, but they can still be selected.
+   Without the script, or without its pictures, they simply show */
+[data-theme="artbox"][data-art="glass"] .rdd, [data-theme="artbox"][data-art="glass"] .rdd-year { color: var(--letter); font-weight: 800; line-height: 1; text-shadow: none; margin: 0; }
+[data-theme="artbox"][data-art="glass"] .hero[data-cut] .rdd span, [data-theme="artbox"][data-art="glass"] .hero[data-cut] .rdd-year { color: transparent; }
+[data-theme="artbox"][data-art="glass"] [data-state="empty"] .rdd { display: none; }
+
+/* The facts share a pane */
+[data-theme="artbox"][data-art="glass"] .stats { display: flex; flex-wrap: nowrap; gap: 0 1.625rem; width: fit-content; margin: 0; padding: .3125rem 1rem .3rem; }
+[data-theme="artbox"][data-art="glass"] .stats div { display: block; }
+[data-theme="artbox"][data-art="glass"] .stats :is(dt, small) { font-size: .875rem; line-height: 1.12; color: inherit; white-space: nowrap; }
+[data-theme="artbox"][data-art="glass"] .stats dd { font-size: 1.09375rem; line-height: 1.12; white-space: nowrap; }
+[data-theme="artbox"][data-art="glass"] .stats small { font-weight: 500; }
+
+/* One pane for each day. Ribbed glass for days off, gold for the pickup spread, dimpled for the Alaska port days */
+[data-theme="artbox"][data-art="glass"] .route { margin: 0; font-size: .9375rem; }
+[data-theme="artbox"][data-art="glass"] .route-days { display: flex; gap: 1px; height: 3rem; }
+[data-theme="artbox"][data-art="glass"] .route-days i { --row: 0; --at: 0; position: relative; flex: 1 1 0; min-width: 0; display: grid; place-items: center; border: 0; overflow: visible; color: var(--day-ink); font-size: max(12px, .96875rem); font-weight: 700; line-height: 1; background: var(--g-days) calc(var(--at) * -5.3rem) calc(var(--row) * -3rem) / 30rem 27rem, var(--pane); box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] .route-days i::after { content: ""; position: absolute; inset: -.15rem; border: 0 solid transparent; border-image: var(--g-thin) 28 / .875rem .5rem stretch; pointer-events: none; }
+[data-theme="artbox"][data-art="glass"] .route-days i:nth-child(5n+2) { --at: 1; }
+[data-theme="artbox"][data-art="glass"] .route-days i:nth-child(5n+3) { --at: 2; }
+[data-theme="artbox"][data-art="glass"] .route-days i:nth-child(5n+4) { --at: 3; }
+[data-theme="artbox"][data-art="glass"] .route-days i:nth-child(5n) { --at: 4; }
+[data-theme="artbox"][data-art="glass"] .route-days i.off { --row: 1; }
+[data-theme="artbox"][data-art="glass"] .route-days i.spread { --row: 2; }
+[data-theme="artbox"][data-art="glass"] .route-days i.spread.off { --row: 3; }
+[data-theme="artbox"][data-art="glass"] .route-days i.port { --row: 7; }
+[data-theme="artbox"][data-art="glass"] .route-days i.port.off { --row: 8; }
+[data-theme="artbox"][data-art="glass"] .route-days i.pack { --row: 5; color: var(--day-ink); background: var(--g-days) calc(var(--at) * -5.3rem) calc(var(--row) * -3rem) / 30rem 27rem, var(--pane); box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] .route-days i.pack::before { content: ""; position: absolute; inset: .1875rem .22rem; border: .15rem solid var(--pack-line); border-radius: .5625rem; }
+[data-theme="artbox"][data-art="glass"] .route-days i.load { --row: 4; color: var(--load-ink); font-weight: 800; background: var(--g-days) calc(var(--at) * -5.3rem) calc(var(--row) * -3rem) / 30rem 27rem, var(--slab-flat); }
+[data-theme="artbox"][data-art="glass"] .route-days i.due { --row: 6; flex: 0 0 3.625rem; z-index: 1; color: var(--rdd-ink); font-size: 1.6875rem; font-weight: 800; background: linear-gradient(rgb(50 0 10 / var(--deep, 0)) 0 0), radial-gradient(66% 74% at 50% 50%, transparent 45%, var(--rdd-rim)), var(--g-days) calc(var(--at) * -5.3rem) calc(var(--row) * -3rem) / 30rem 27rem, var(--cta-glow); box-shadow: 0 0 1.375rem .5rem var(--rdd-glow); }
+[data-theme="artbox"][data-art="glass"] .route-days i.due::after { inset: -.1875rem; border-image: var(--came); }
+/* Long shipments: the same panes in two courses */
+[data-theme="artbox"][data-art="glass"] [data-long="true"] .route-days { flex-wrap: wrap; align-content: stretch; }
+[data-theme="artbox"][data-art="glass"] [data-long="true"] .route-days i { flex: 0 0 calc((100% - var(--half, 40) * 1px) / var(--half, 40)); height: calc(50% - .5px); font-size: max(12px, .84375rem); }
+[data-theme="artbox"][data-art="glass"] [data-long="true"] .route-days i::after { border-image: var(--g-thin) 16 14 / .5rem .4375rem stretch; }
+[data-theme="artbox"][data-art="glass"] [data-long="true"] .route-days i.due { flex-grow: 1; font-size: 1.125rem; }
+[data-theme="artbox"][data-art="glass"] [data-long="true"] .route-days i.pack::before { inset: .1rem .12rem; border-width: .125rem; border-radius: .375rem; }
+/* And one strip below for the words */
+[data-theme="artbox"][data-art="glass"] .route-ends { display: flex; height: 1.5625rem; margin: 0; padding: 0 .875rem; line-height: 1.5rem; background-position: 0 50%; }
+[data-theme="artbox"][data-art="glass"] .route-ends span { font-weight: 700; }
+[data-theme="artbox"][data-art="glass"] #route-rdd { font-weight: 800; }
+[data-theme="artbox"][data-art="glass"] .route-key { display: none; }
+[data-theme="artbox"][data-art="glass"] .notes { gap: .1rem 1.4rem; margin: 0; padding: .15rem .875rem; font-size: .9375rem; line-height: 1.3; background-position: 60% 80%; }
+[data-theme="artbox"][data-art="glass"] .notes li { gap: .45rem; }
+[data-theme="artbox"][data-art="glass"] .notes .icon { width: 1rem; height: 1rem; }
+[data-theme="artbox"][data-art="glass"] .notes li:not(:has([href="#i-warn"])) .icon { display: none; }
+[data-theme="artbox"][data-art="glass"] .notes li:has([href="#i-warn"]) { font-weight: 700; }
+[data-theme="artbox"][data-art="glass"] .glass-button { min-height: 1.625rem; padding: 0 .8rem; font-size: .875rem; }
+[data-theme="artbox"][data-art="glass"] .notes .glass-button { min-height: 1.3rem; border-image-width: .7rem; border-image-outset: .15rem; }
+
+/* Before there is a date: what is still needed, set in the empty panel */
+[data-theme="artbox"][data-art="glass"] :is(.lead, .checklist) { position: relative; z-index: 1; }
+[data-theme="artbox"][data-art="glass"] .lead { min-height: 0; margin: 0; font-size: 1.5rem; font-weight: 800; line-height: 1.1; color: var(--panel-ink); }
+[data-theme="artbox"][data-art="glass"] .lead.warn { color: var(--panel-ink); }
+[data-theme="artbox"][data-art="glass"] .lead .glass-button { min-height: 1.9rem; font-size: 1rem; }
+[data-theme="artbox"][data-art="glass"] .checklist { margin: 0; gap: 1rem; }
+[data-theme="artbox"][data-art="glass"] .checklist li { padding: .55rem .9rem; font-size: 1.1875rem; font-weight: 800; line-height: 1.15; background: var(--g-pale) 0 40% / 37.5rem 6rem, var(--pane); }
+[data-theme="artbox"][data-art="glass"] .checklist li + li { background-position: 50% 80%; }
+[data-theme="artbox"][data-art="glass"] .checklist i { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: var(--g-jewel) 0 0 / 200% 100%; box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] .checklist b { font-size: .96875rem; font-weight: 500; color: inherit; }
+[data-theme="artbox"][data-art="glass"] .checklist [data-status="ok"] i { background: var(--g-jewel) 100% 0 / 200% 100%; box-shadow: 0 0 .5rem .1rem var(--jewel-glow); }
+[data-theme="artbox"][data-art="glass"] .checklist [data-status="ok"] b { color: inherit; }
+[data-theme="artbox"][data-art="glass"] .checklist [data-status="check"] b { font-weight: 800; color: var(--warn); text-decoration: underline; }
+
+/* The message */
+[data-theme="artbox"][data-art="glass"] .message { margin: 0; padding: .625rem 1.25rem .875rem; min-height: 0; }
+[data-theme="artbox"][data-art="glass"] .message-head { min-height: 1.9rem; flex-wrap: wrap; gap: 0 .5rem; padding-bottom: .1875rem; border-bottom: .1rem solid var(--ink); }
+[data-theme="artbox"][data-art="glass"] .screen .message-head h2 { font-size: 1.25rem; font-weight: 800; white-space: nowrap; }
+[data-theme="artbox"][data-art="glass"] .text-button { min-height: 1.875rem; padding: 0; font-size: .9375rem; font-weight: 700; color: inherit; white-space: nowrap; }
+[data-theme="artbox"][data-art="glass"] .text-button .icon { display: none; }
+[data-theme="artbox"][data-art="glass"] .text-button:hover { color: var(--warn); }
+[data-theme="artbox"][data-art="glass"] .message-text { margin-top: .625rem; font-size: 1.09375rem; line-height: 1.315; color: var(--ink); }
+[data-theme="artbox"][data-art="glass"] .message-text b { font-weight: 700; color: inherit; background: none; }
+[data-theme="artbox"][data-art="glass"] [data-state="empty"] .message-text, [data-theme="artbox"][data-art="glass"] [data-state="empty"] .message-text b { color: var(--ink-soft); font-weight: 500; }
+[data-theme="artbox"][data-art="glass"] .stamp { margin: 0 .3rem 0 auto; padding: .1rem .5rem; font-size: .9375rem; font-weight: 800; letter-spacing: .02em; line-height: 1.15; text-transform: none; transform: rotate(-3deg); color: var(--lit-ink); background: var(--g-accent) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="glass"] .stamp::after { inset: -.15rem; border-image: var(--g-thin) 28 / .6rem stretch; }
+
+
+/* ---------- Message keys and Copy ---------- */
+
+[data-theme="artbox"][data-art="glass"] .deck { background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="artbox"][data-art="glass"] .type-keys { gap: .6rem; padding: 0; background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] .type-key span { min-height: 0; height: var(--key-tall, 3.75rem); font-size: 1.3125rem; font-weight: 800; border-image: var(--g-key0) 48 fill / 1.5rem / .25rem stretch; }
+[data-theme="artbox"][data-art="glass"] .type-key:nth-child(3n+2) span { border-image-source: var(--g-key1); }
+[data-theme="artbox"][data-art="glass"] .type-key:nth-child(3n) span { border-image-source: var(--g-key2); }
+[data-theme="artbox"][data-art="glass"] .type-key:hover input:not(:checked) + span { background: var(--flat); filter: brightness(1.2); }
+/* The chosen key has a light behind it, which also falls on the glass around it */
+[data-theme="artbox"][data-art="glass"] .type-key input:checked + span { z-index: 1; color: var(--lit-ink); background: var(--flat-lit); border-image-source: var(--g-lit); border-radius: .875rem; box-shadow: 0 0 1.5rem .5625rem var(--lit-glow); text-shadow: none; transform: none; }
+/* The light line around the ring, which the glow would take the place of */
+[data-theme="artbox"][data-art="glass"] :is(.key, .flip, .chip, .preset, .glass-button):focus-visible, [data-theme="artbox"][data-art="glass"] .deck #copy-dates[aria-disabled]:focus-visible, [data-theme="artbox"][data-art="glass"] .panel :is(.theme-card, .choice-key)[aria-pressed]:focus-visible, [data-theme="artbox"][data-art="glass"] .type-key input:checked:focus-visible + span { box-shadow: 0 0 0 2px var(--focus-gap), 0 0 0 7px var(--focus-gap); }
+[data-theme="artbox"][data-art="glass"] .copy { min-height: var(--copy-tall, 5.375rem); margin: 0; padding: 0 1rem; gap: 1rem; border-image: var(--g-copy-off) 48 fill / 1.5rem / .25rem stretch; color: var(--ink); text-shadow: none; }
+[data-theme="artbox"][data-art="glass"] #copy-dates { color: var(--off-ink); background: var(--flat-lit); box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] #copy-dates[aria-disabled="false"] { color: var(--cta-ink); background: var(--flat); border-image-source: var(--g-copy); text-shadow: 0 1px 2px rgb(60 0 0 / .8); }
+[data-theme="artbox"][data-art="glass"] .copy .icon { width: 1.75rem; height: 1.75rem; stroke-width: 1.7; }
+[data-theme="artbox"][data-art="glass"] .copy-words { font-size: 1.5rem; font-weight: 800; line-height: 1; white-space: nowrap; }
+[data-theme="artbox"][data-art="glass"] .copy-words small { margin-top: .15rem; font-size: .9375rem; font-weight: 700; line-height: 1.2; }
+[data-theme="artbox"][data-art="glass"] [data-copied="true"] #copy-dates[aria-disabled="false"] { color: var(--lit-ink); background: var(--flat-lit); border-image-source: var(--g-lit); border-radius: .875rem; box-shadow: 0 0 1.5rem .5rem var(--lit-glow); text-shadow: none; }
+
+
+/* ---------- Start-up, calendar and Settings ---------- */
+
+[data-theme="artbox"][data-art="glass"] .booting .screen { visibility: visible; }
+[data-theme="artbox"][data-art="glass"] .booting .screen > * { visibility: hidden; }
+[data-theme="artbox"][data-art="glass"] .booting .panel-glass { visibility: visible; }
+[data-theme="artbox"][data-art="glass"] .boot-sequence { position: absolute; inset: calc(12 * var(--u)) auto auto calc(26 * var(--u)); z-index: 2; width: fit-content; max-width: calc(100% - 3rem); padding: .9rem 2rem 1rem 1.5rem; overflow: visible; font-size: 1.125rem; line-height: 1.5; color: var(--ink); }
+[data-theme="artbox"][data-art="glass"] .boot-title { font-size: min(3.75rem, 11vw); font-weight: 800; line-height: 1.1; white-space: nowrap; }
+[data-theme="artbox"][data-art="glass"] .skip-hint { color: var(--ink-soft); }
+
+[data-theme="artbox"][data-art="glass"] .calendar { position: fixed; overflow: visible; color: var(--ink); filter: drop-shadow(0 .5rem .6rem rgb(0 0 0 / .45)); }
+[data-theme="artbox"][data-art="glass"] .cal-head { font-size: 1.1875rem; }
+[data-theme="artbox"][data-art="glass"] .cal-head .key { min-height: 2.5rem; width: 2.75rem; }
+[data-theme="artbox"][data-art="glass"] .cal-grid span { font-weight: 700; color: var(--ink-soft); }
+[data-theme="artbox"][data-art="glass"] .cal-day { border-radius: 0; font-weight: 700; }
+[data-theme="artbox"][data-art="glass"] .cal-day:is(.weekend, .holiday) { color: var(--ink); background: repeating-linear-gradient(90deg, rgb(0 0 0 / .13) 0 1px, transparent 1px 4px), rgb(0 0 0 / .06); background-clip: content-box; padding: .15rem; }
+[data-theme="artbox"][data-art="glass"] .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--ink); }
+[data-theme="artbox"][data-art="glass"] .cal-day.other { box-shadow: inset 0 -4px 0 var(--pack-line); }
+[data-theme="artbox"][data-art="glass"] .cal-day:hover { background: var(--g-accent) 50% 50% / 7rem 3.5rem; box-shadow: none; }
+[data-theme="artbox"][data-art="glass"] .cal-day[aria-pressed="true"] { color: var(--load-ink); background: var(--g-days) -4rem -12.1rem / 30rem 27rem; box-shadow: 0 0 0 .125rem var(--lead); font-weight: 800; }
+[data-theme="artbox"][data-art="glass"] .cal-bottom .key { min-height: 2.25rem; }
+[data-theme="artbox"][data-art="glass"] .cal-foot { font-weight: 500; }
+
+[data-theme="artbox"][data-art="glass"] .hatch { position: fixed; overflow: visible; color: var(--ink); --case-text: var(--ink); --case-text-soft: var(--ink-soft); filter: drop-shadow(0 .5rem .8rem rgb(0 0 0 / .5)); }
+[data-theme="artbox"][data-art="glass"] .hatch h2 { font-size: 1.625rem; }
+[data-theme="artbox"][data-art="glass"] .hatch .key { min-height: 2.375rem; }
+[data-theme="artbox"][data-art="glass"] .tabs { gap: .7rem; margin-top: .7rem; }
+[data-theme="artbox"][data-art="glass"] .tabs .key { transform: none; }
+[data-theme="artbox"][data-art="glass"] .nested { background: rgb(255 255 255 / .22); }
+[data-theme="artbox"][data-art="glass"] .nested::after { border-image: var(--g-thin) 28 / .875rem stretch; }
+[data-theme="artbox"][data-art="glass"] :is(.theme-card, .pictures .choice-key, .swatches .choice-key) { border-image: none; text-shadow: none; font-weight: 700; color: var(--ink); background: var(--g-pale) 30% 40% / 37.5rem 6rem, var(--pane); }
+[data-theme="artbox"][data-art="glass"] :is(.themes, .pictures, .swatches) { gap: .8rem .75rem; }
+/* The chosen picture: gold glass, and a second line round it */
+[data-theme="artbox"][data-art="glass"] :is(.theme-card[aria-pressed="true"], .pictures .choice-key[aria-pressed="true"], .swatches .choice-key[aria-pressed="true"]) { color: var(--ink); font-weight: 800; background: var(--g-accent) 0 0 / 200% 200%, var(--pane); box-shadow: 0 0 0 .3125rem var(--lit-ink), 0 0 .8rem .4rem var(--lit-glow); }
+[data-theme="artbox"][data-art="glass"] :is(.theme-card, .pictures, .preset, .swatches) i { border-radius: 0; box-shadow: 0 0 0 1px rgb(0 0 0 / .5); }
+[data-theme="artbox"][data-art="glass"] .segments { gap: .8rem; }
+[data-theme="artbox"][data-art="glass"] #edit-types { gap: .6rem; }
+[data-theme="artbox"][data-art="glass"] .choice { border-color: rgb(0 0 0 / .25); }
+[data-theme="artbox"][data-art="glass"] .hatch-foot { border-top: .1rem solid var(--ink); color: var(--ink); }
+[data-theme="artbox"][data-art="glass"] textarea { border-radius: 0; color: var(--ink); background: rgb(255 255 255 / .55); box-shadow: 0 0 0 .15rem var(--lead), inset 0 2px 4px rgb(0 0 0 / .25); }
+[data-theme="artbox"][data-art="glass"] textarea::placeholder { color: var(--ink-soft); }
+[data-theme="artbox"][data-art="glass"] .hint { color: var(--ink-soft); }
+[data-theme="artbox"][data-art="glass"] .hint.warn { color: var(--warn); background: none; font-weight: 700; }
+
+
+/* ---------- Motion ---------- */
+
+/* Two sets of the bright pieces in the light on the water take turns, very slowly and in steps */
+[data-theme="artbox"][data-art="glass"] .crt::before, [data-theme="artbox"][data-art="glass"] .crt::after { content: ""; position: absolute; z-index: -1; left: calc(756 * var(--u)); top: calc(288 * var(--u)); width: calc(256 * var(--u)); height: calc(120 * var(--u)); background: var(--g-shimmer) 0 0 / 200% 100%; opacity: 0; pointer-events: none; }
+[data-theme="artbox"][data-art="glass"] .crt::after { background-position: 100% 0; }
+[data-theme="artbox"][data-art="glass"][data-motion="on"] .crt::before { animation: glass-shimmer 5.2s steps(10) infinite alternate; }
+[data-theme="artbox"][data-art="glass"][data-motion="on"] .crt::after { animation: glass-shimmer 6.8s steps(12) -4s infinite alternate-reverse; }
+@keyframes glass-shimmer { from { opacity: 0; } to { opacity: 1; } }
+
+
+/* ---------- The panel beside the sun: tablets and desktop ---------- */
+
+@media (min-width: 37.5rem) {
+    /* The first piece of glass in the panel is the heading's own. The leads right and below are drawn by the script */
+    [data-theme="artbox"][data-art="glass"] .screen .hero h2 { position: absolute; left: calc(-26 * var(--u)); top: 0; width: calc(318.4 * var(--u)); padding-left: calc(26 * var(--u)); line-height: calc(28.5 * var(--u)); white-space: nowrap; background: var(--g-tag) 10% 60% / 60rem 6.25rem, var(--pane); box-shadow: inset -.3rem -.3rem .35rem -.3rem rgb(10 8 14 / .5); }
+    [data-theme="artbox"][data-art="glass"] .rdd span { position: absolute; left: calc(2 * var(--u)); line-height: 1; }
+    [data-theme="artbox"][data-art="glass"] .rdd-weekday { top: calc(30 * var(--u)); font-size: calc(50 * var(--u)); }
+    [data-theme="artbox"][data-art="glass"] .rdd-date { top: calc(100 * var(--u)); font-size: calc(104 * var(--u)); }
+    [data-theme="artbox"][data-art="glass"] .rdd-year { font-size: .55em; }
+    [data-theme="artbox"][data-art="glass"] [data-state="empty"] .lead { margin: calc(34 * var(--u)) 0 0 calc(2 * var(--u)); height: calc(43 * var(--u)); align-self: start; flex-wrap: nowrap; white-space: nowrap; }
+    [data-theme="artbox"][data-art="glass"] .checklist { width: calc(700 * var(--u)); margin: calc(116 * var(--u)) 0 0; align-self: start; }
+    [data-theme="artbox"][data-art="glass"] .checklist li { min-height: calc(76 * var(--u)); align-content: center; }
+}
+
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 60rem) {
+    [data-theme="artbox"][data-art="glass"] { font-size: calc(clamp(87.5%, min(1.111vw, 1.975vh), 165%) * var(--text-size)); --rail: 3.125rem; --lights: 7.5rem; --bar: .875rem; --sill: 3.875rem; --post: calc(22 * var(--u)); --pad: .5625rem; --mid: 98rem; }
+    [data-theme="artbox"][data-art="glass"] .device { width: auto; max-width: var(--mid); min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); margin: 0 auto; padding: 0; border-radius: 0; }
+    [data-theme="artbox"][data-art="glass"] .top { height: var(--rail); min-height: 0; padding: 0 2.5rem .3125rem 3rem; gap: 0; }
+    [data-theme="artbox"][data-art="glass"] .nameplate { flex-direction: row-reverse; align-items: baseline; gap: 1rem; }
+    [data-theme="artbox"][data-art="glass"] .lamps { gap: 1.5rem; margin: 0 1.875rem 0 auto; }
+
+    [data-theme="artbox"][data-art="glass"] .body { position: relative; display: flex; flex-direction: column; gap: 0; container: desk / inline-size; }
+    /* The sill, with the picture's colors lying on it */
+    [data-theme="artbox"][data-art="glass"] .body::after { content: ""; flex: none; height: var(--sill); background: var(--g-sill) 0 0 / 100% 100%; }
+    [data-theme="artbox"][data-art="glass"] .source { position: absolute; z-index: 2; right: 2.5rem; bottom: .25rem; margin: 0; padding: 0; gap: 0 1.375rem; line-height: 1.2; }
+
+    /* Seven lights side by side. Each has its own cut of the same glass, lead on its left and a row of small pieces below */
+    [data-theme="artbox"][data-art="glass"] .controls { display: grid; grid-template-columns: calc(13 * var(--u)) minmax(0, 194fr) minmax(0, 188fr) minmax(0, 132fr) minmax(0, 149fr) minmax(0, 182fr) minmax(0, 272fr) minmax(0, 257fr) calc(9 * var(--u)); min-height: var(--lights); padding: 0 var(--post); background: var(--g-stile-l) 0 0 / var(--post) calc(698 * var(--u)) no-repeat, var(--g-stile-r) 100% 0 / var(--post) calc(698 * var(--u)) no-repeat, var(--g-band) 0 100% / 30rem 1.5rem repeat-x content-box, var(--g-field) 0 0 / auto 100% content-box; }
+    [data-theme="artbox"][data-art="glass"] :is(.fields, .alaska) { display: contents; }
+    [data-theme="artbox"][data-art="glass"] :is(.field, .alaska-row, .regions, .actions, .grille) { position: relative; display: block; min-width: 0; margin: 0; padding: var(--pad) .4375rem 1.875rem; background: var(--g-field) var(--cut, 0) 40% / 43.75rem 7.75rem; }
+    [data-theme="artbox"][data-art="glass"] .field:nth-child(1) { grid-column: 2; padding-left: .8125rem; --cut: -3rem; }
+    [data-theme="artbox"][data-art="glass"] .field:nth-child(2) { --cut: -17rem; }
+    [data-theme="artbox"][data-art="glass"] .field:nth-child(3) { --cut: -30rem; }
+    [data-theme="artbox"][data-art="glass"] .field:nth-child(4) { --cut: -9rem; padding-right: .875rem; }
+    [data-theme="artbox"][data-art="glass"] .alaska-row { --cut: -23rem; padding-left: .875rem; padding-right: .5rem; }
+    [data-theme="artbox"][data-art="glass"] .regions { --cut: -1rem; padding-left: .5rem; padding-right: .625rem; }
+    [data-theme="artbox"][data-art="glass"] .actions { --cut: -26rem; padding-left: .625rem; padding-right: .5625rem; }
+    [data-theme="artbox"][data-art="glass"] .grille { max-height: none; padding: 0; --cut: -40rem; }
+    [data-theme="artbox"][data-art="glass"] :is(.field, .alaska-row, .regions, .actions, .grille)::after { content: ""; position: absolute; z-index: 0; left: -.375rem; top: 0; bottom: 0; width: .75rem; background: var(--g-post) 0 0 / 100% 10rem; pointer-events: none; }
+    [data-theme="artbox"][data-art="glass"] :is(.field, .alaska-row, .regions, .actions, .grille)::before { content: ""; position: absolute; left: 0; right: 0; bottom: .21875rem; height: 1.5rem; background: var(--g-orn) 50% 0 / 7rem 100% no-repeat, var(--g-end) .3rem 0 / 1.5rem 100% no-repeat, var(--g-end) calc(100% - .3rem) 0 / 1.5rem 100% no-repeat, var(--g-band) var(--cut) 0 / 30rem 100%; }
+    [data-theme="artbox"][data-art="glass"] .field:is(:nth-child(3), :nth-child(4))::before { background: var(--g-orn-small) 50% 0 / 4.5rem 100% no-repeat, var(--g-end) .1rem 0 / 1.5rem 100% no-repeat, var(--g-end) calc(100% - .1rem) 0 / 1.5rem 100% no-repeat, var(--g-band) var(--cut) 0 / 30rem 100%; }
+    [data-theme="artbox"][data-art="glass"] .grille::before { background: var(--g-band) 0 0 / 30rem 100%; }
+    [data-theme="artbox"][data-art="glass"] .controls > *, [data-theme="artbox"][data-art="glass"] .alaska > *, [data-theme="artbox"][data-art="glass"] .fields > * { z-index: 1; }
+    [data-theme="artbox"][data-art="glass"] .day-rest, [data-theme="artbox"][data-art="glass"] .dated .optional { display: none; }
+    [data-theme="artbox"][data-art="glass"] .error { position: absolute; z-index: 5; left: .4375rem; right: .4375rem; top: calc(var(--pad) + 4.6875rem); display: block; margin: 0; }
+    [data-theme="artbox"][data-art="glass"] .field:nth-child(1) .error { left: .8125rem; }
+    [data-theme="artbox"][data-art="glass"] .field:nth-child(4) .error { right: .875rem; }
+    [data-theme="artbox"][data-art="glass"] .error .icon { float: left; margin-right: .35rem; }
+    [data-theme="artbox"][data-art="glass"] .field:is(:nth-child(3), :nth-child(4)) .error { padding-inline: .4rem .2rem; }
+    [data-theme="artbox"][data-art="glass"] .field:is(:nth-child(3), :nth-child(4)) .error .icon { position: absolute; float: none; margin: 0; right: .45rem; top: -4.4rem; }   /* no room beside the words, so it stands in the pane with the name */
+    [data-theme="artbox"][data-art="glass"] .regions { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .1875rem; }
+    [data-theme="artbox"][data-art="glass"] .actions { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .3125rem; }
+
+    /* The picture. It starts at the upper left, and shows more on the right and below as the window allows */
+    [data-theme="artbox"][data-art="glass"] .output { flex: 1; z-index: 1; gap: 0; margin-top: var(--bar); padding: 0 var(--post); background: var(--g-stile-l) 0 100% / var(--post) 123.8% no-repeat, var(--g-stile-r) 100% 100% / var(--post) 123.8% no-repeat, var(--g-landscape) var(--post) 0 / calc(1524 * var(--u)) calc(700 * var(--u)) no-repeat, var(--more, none), var(--meadow); }
+    [data-theme="artbox"][data-art="glass"][data-deep="true"] { --more: var(--g-bank) var(--post) calc(700 * var(--u)) / calc(1524 * var(--u)) calc(240 * var(--u)) repeat-y; }
+    [data-theme="artbox"][data-art="glass"] .output::before { content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: calc(-1 * var(--bar)); height: var(--bar); border: 0 solid transparent; border-image: var(--g-rail-mid) 0 88 fill / 0 calc(44 * var(--u)) stretch; box-shadow: 0 2px 3px rgb(0 0 0 / .4); }
+    [data-theme="artbox"][data-art="glass"] .crt { flex: 1; }
+    [data-theme="artbox"][data-art="glass"] .screen { display: grid; grid-template: calc(228 * var(--u)) minmax(.25rem, 1fr) auto auto auto / minmax(0, 58.5rem) minmax(1.25rem, 4.25rem) minmax(21.75rem, 1fr); padding: 0 1.125rem 0 calc(26 * var(--u)); }
+    [data-theme="artbox"][data-art="glass"] :is(.hero, .lead, .checklist) { grid-area: 1 / 1; }
+    [data-theme="artbox"][data-art="glass"] .stats { grid-area: 3 / 1; margin-bottom: 1rem; }
+    [data-theme="artbox"][data-art="glass"] .route { position: relative; grid-area: 4 / 1; }
+    [data-theme="artbox"][data-art="glass"] .route-ends { margin-top: .25rem; }
+    [data-theme="artbox"][data-art="glass"] #route-load { margin-left: 0 !important; position: absolute; left: var(--pickup-at, 1rem); }
+    [data-theme="artbox"][data-art="glass"] .route-top { display: none; }
+    /* A pack date far before pickup has no day in the row, so it is named on the strip */
+    [data-theme="artbox"][data-art="glass"] .route:not(:has(.route-days .pack)) .route-top:has(span:not(.month)) { display: block; position: absolute; z-index: 1; left: var(--pack-at, 12rem); bottom: 0; height: 1.5625rem; }
+    /* No room for it there: a small pane of its own, above the days */
+    [data-theme="artbox"][data-art="glass"] .output[data-crowded] .route .route-top:has(span:not(.month)) { position: relative; left: 0; width: fit-content; margin-bottom: .4rem; padding: 0 .875rem; background: var(--g-tag) 30% 20% / 60rem 6.25rem, var(--pane); box-shadow: 0 0 0 .15rem var(--lead); }
+    [data-theme="artbox"][data-art="glass"] .route-top .month { display: none; }
+    [data-theme="artbox"][data-art="glass"] .route-top span { position: static; color: var(--ink); font-weight: 500; line-height: 1.5rem; }
+    [data-theme="artbox"][data-art="glass"] .notes { grid-area: 5 / 1; margin-top: .3125rem; }
+    [data-theme="artbox"][data-art="glass"] .notes[data-beside] { grid-area: 4 / 1; align-self: end; justify-self: start; flex-wrap: nowrap; height: 1.5625rem; margin-top: 0; padding: 0; background: none; transform: translateX(var(--note-at)); white-space: nowrap; }
+    [data-theme="artbox"][data-art="glass"] .notes[data-beside]::after { content: none; }
+    /* As tall as the picture beside it, or as its words (--words, from the script). A long wording of the visitor's own scrolls inside */
+    [data-theme="artbox"][data-art="glass"] .message { grid-area: 1 / 3 / 6 / 4; margin-top: 3.5rem; }
+    [data-theme="artbox"][data-art="glass"] .message-text { flex: 1 0 0; min-height: var(--words, 14rem); margin-right: -.625rem; padding-right: .625rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent; }
+
+    [data-theme="artbox"][data-art="glass"] .deck { position: relative; bottom: auto; z-index: 1; display: grid; grid-template-columns: minmax(0, 58.5rem) minmax(1.25rem, 4.25rem) minmax(21.75rem, 1fr); gap: 0; align-items: end; margin: 0; padding: .875rem 1.125rem .625rem calc(26 * var(--u)); }
+    [data-theme="artbox"][data-art="glass"] .copy { grid-column: 3; }
+    /* Copy is taller than the keys, so the days come down beside it */
+    [data-theme="artbox"][data-art="glass"] :is(.route, .notes) { margin-bottom: calc(var(--key-tall, 3.75rem) - var(--copy-tall, 5.375rem) + .0625rem); }
+    [data-theme="artbox"][data-art="glass"] .screen:has(.notes:not([hidden], [data-beside])) .route { margin-bottom: 0; }
+    /* Their light on the sill */
+    [data-theme="artbox"][data-art="glass"] .type-key::after, [data-theme="artbox"][data-art="glass"] .copy::after { --spill: var(--slab-flat); content: ""; position: absolute; z-index: -1; left: -1%; right: -1%; top: calc(100% + .65rem); height: calc(var(--sill) * .5); background: linear-gradient(var(--spill), transparent); -webkit-mask: linear-gradient(90deg, transparent, #000 10% 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10% 90%, transparent); opacity: .55; pointer-events: none; }
+    [data-theme="artbox"][data-art="glass"] .type-key:has(input:checked)::after { --spill: var(--lit-glow); opacity: 1; }
+    [data-theme="artbox"][data-art="glass"] .copy[aria-disabled="false"]::after { --spill: var(--cta-glow); opacity: .6; }
+    [data-theme="artbox"][data-art="glass"] [data-copied="true"] .copy[aria-disabled="false"]::after { --spill: var(--lit-glow); opacity: 1; }
+    [data-theme="artbox"][data-art="glass"] .copy[aria-disabled="true"]::after { content: none; }
+    /* Taller than the window: the keys stay in view, on a strip of the bank with lead along its top */
+    [data-theme="artbox"][data-art="glass"][data-tall="true"] .deck { position: sticky; bottom: 0; background: var(--g-landscape) calc(-60 * var(--u)) 100% / calc(1524 * var(--u)) calc(700 * var(--u)), var(--meadow); box-shadow: 0 -.2rem 0 var(--lead), 0 -.3rem .4rem rgb(0 0 0 / .5); }
+    [data-theme="artbox"][data-art="glass"][data-tall="true"] :is(.route, .notes) { margin-bottom: 1rem; }
+    [data-theme="artbox"][data-art="glass"][data-tall="true"] .message { margin-bottom: 1rem; }
+    [data-theme="artbox"][data-art="glass"][data-tall="true"] :is(.type-key, .copy)::after { content: none; }
+
+    [data-theme="artbox"][data-art="glass"] .hatch { inset: 1.2rem 1.6rem 1.6rem auto; }
+}
+
+/* Wider than the picture: another window on each side, so the oak becomes a post between them */
+@media (min-width: 60rem) and (min-width: 1373px) and (min-aspect-ratio: 194 / 100), (min-width: 2588px) {
+    [data-theme="artbox"][data-art="glass"] { --g-side: url("../../images/art/glass/noon/side.webp?v=2.3.0"); }
+    [data-theme="artbox"][data-art="glass"][data-color="sunrise"] { --g-side: url("../../images/art/glass/sunrise/side.webp?v=2.3.0"); }
+    [data-theme="artbox"][data-art="glass"][data-color="sunset"] { --g-side: url("../../images/art/glass/sunset/side.webp?v=2.3.0"); }
+    [data-theme="artbox"][data-art="glass"][data-color="moonlight"] { --g-side: url("../../images/art/glass/moonlight/side.webp?v=2.3.0"); }
+    [data-theme="artbox"][data-art="glass"] .device > .screw { display: block; left: 100%; right: auto; top: 0; bottom: 0; width: max(0px, calc((100vw - var(--mid)) / 2)); height: auto; margin: 0; border-radius: 0; box-shadow: none; --lit-top: calc(var(--rail) + var(--lights));
+        background: var(--g-rail-top) -20rem 0 / 90rem var(--rail) no-repeat, var(--g-rail-mid) -20rem var(--lit-top) / 90rem var(--bar) no-repeat, var(--g-sill) 0 100% / 90rem var(--sill) no-repeat, var(--g-band) 0 calc(var(--lit-top) - 1.71875rem) / 30rem 1.5rem repeat-x, linear-gradient(var(--meadow) 0 0) 0 calc(var(--lit-top) + var(--bar) + 700 * var(--u)) / 100% 100% no-repeat, var(--g-side) 0 calc(var(--lit-top) + var(--bar)) / calc(480 * var(--u)) calc(700 * var(--u)) repeat-x, var(--g-field) 0 var(--rail) / 43.75rem 7.75rem; }
+    [data-theme="artbox"][data-art="glass"] .device > .screw.s1 { left: auto; right: 100%; transform: scaleX(-1); }
+}
+
+
+/* ---------- Window sizes ---------- */
+
+/* These go by the room there is in letters, so they also cover larger text.
+   Alaska has a row of its own, and the message and Copy are narrower */
+@container desk (max-width: 85.9rem) {
+    [data-theme="artbox"][data-art="glass"] .controls { grid-template-columns: calc(13 * var(--u)) minmax(0, 194fr) minmax(0, 188fr) minmax(0, 136fr) minmax(0, 149fr) minmax(0, 240fr) calc(9 * var(--u)); }
+    [data-theme="artbox"][data-art="glass"] .actions { grid-area: 1 / 6; }
+    [data-theme="artbox"][data-art="glass"] .alaska-row { grid-area: 2 / 2 / 3 / 3; padding-left: .8125rem; }
+    [data-theme="artbox"][data-art="glass"] .regions { grid-area: 2 / 3 / 3 / 7; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    [data-theme="artbox"][data-art="glass"] .region-key { min-height: 4.5rem; }
+    [data-theme="artbox"][data-art="glass"] .grille { grid-column: 7; grid-row: 1 / 3; }
+    [data-theme="artbox"][data-art="glass"] .screen, [data-theme="artbox"][data-art="glass"] .deck { grid-template-columns: minmax(0, 1fr) 1.5rem 19.75rem; }
+    [data-theme="artbox"][data-art="glass"] .type-keys { gap: .4rem; }
+    [data-theme="artbox"][data-art="glass"] .type-key span { font-size: 1.125rem; }
+    [data-theme="artbox"][data-art="glass"] .copy-words { font-size: 1.3125rem; }
+    [data-theme="artbox"][data-art="glass"] .stats { gap: 0 1rem; padding-inline: .75rem; }
+}
+@media (min-width: 60rem) and (max-width: 74rem) {
+    [data-theme="artbox"][data-art="glass"] .lamps { gap: .9rem; margin-right: 1rem; }
+    [data-theme="artbox"][data-art="glass"] .maker { display: none; }
+    [data-theme="artbox"][data-art="glass"]:not([data-size="1"]) .lamps { display: none; }
+}
+@media (min-width: 60rem) {
+    [data-theme="artbox"][data-art="glass"][data-size="1.25"] .maker { display: none; }
+    [data-theme="artbox"][data-art="glass"][data-size="1.25"] .lamps { gap: .8rem; margin-right: 1.2rem; }
+}
+
+/* Short windows, such as a laptop with a lot of browser toolbar */
+@media (min-width: 60rem) and (max-height: 44.3rem) {
+    [data-theme="artbox"][data-art="glass"] { --rail: 2.75rem; --lights: 7.1875rem; --bar: .75rem; --sill: 2.25rem; --pad: .375rem; --key-tall: 3.25rem; --copy-tall: 4.5rem; }
+    [data-theme="artbox"][data-art="glass"] .settings-button { min-height: 1.75rem; }
+    [data-theme="artbox"][data-art="glass"] .message { margin-top: 1.5rem; }
+    [data-theme="artbox"][data-art="glass"] .stats { margin-bottom: .625rem; }
+    [data-theme="artbox"][data-art="glass"] .source { bottom: .1rem; }
+    [data-theme="artbox"][data-art="glass"] :is(.field, .alaska-row, .regions, .actions) { padding-bottom: 1.75rem; }
+}
+
+
+/* ---------- Phones and tablets: one column, in the same order ---------- */
+
+@media (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="glass"] { --side: .875rem; }
+    [data-theme="artbox"][data-art="glass"] .device { width: auto; max-width: none; margin: 0; padding: 0; border-radius: 0; }
+    [data-theme="artbox"][data-art="glass"] .top { min-height: 3.75rem; padding: .4rem var(--side) .55rem; }
+    [data-theme="artbox"][data-art="glass"] h1 { font-size: 1.5rem; line-height: 1.1; }
+    [data-theme="artbox"][data-art="glass"] .maker { font-size: max(12px, .75rem); line-height: 1.1; }
+    [data-theme="artbox"][data-art="glass"] .settings-button { min-height: 2.75rem; }
+    [data-theme="artbox"][data-art="glass"] .body { gap: 0; }
+
+    /* What you type: panes in one sheet of glass, with the gold band along its foot */
+    [data-theme="artbox"][data-art="glass"] .controls { position: relative; padding: .875rem var(--side) 2.75rem; background: var(--g-orn) 50% calc(100% - .25rem) / 7rem 1.5rem no-repeat, var(--g-end) .5rem calc(100% - .25rem) / 1.5rem 1.5rem no-repeat, var(--g-end) calc(100% - .5rem) calc(100% - .25rem) / 1.5rem 1.5rem no-repeat, var(--g-band) 50% calc(100% - .25rem) / 30rem 1.5rem repeat-x, var(--g-field) 50% 0 / 80rem 100%, var(--g-field) 0 0 / 43.75rem 7.75rem; }
+    [data-theme="artbox"][data-art="glass"] .fields { gap: .875rem .75rem; }
+    [data-theme="artbox"][data-art="glass"] .well { height: 3rem; }
+    [data-theme="artbox"][data-art="glass"] .pick { width: 3rem; }
+    [data-theme="artbox"][data-art="glass"] .error { margin-top: .4rem; }
+    [data-theme="artbox"][data-art="glass"] .alaska { margin-top: .875rem; }
+    [data-theme="artbox"][data-art="glass"] .alaska-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 .375rem; }
+    [data-theme="artbox"][data-art="glass"] .alaska :is(.alaska-label, .lever) { height: 2.875rem; }
+    [data-theme="artbox"][data-art="glass"] .regions { grid-template-columns: 1fr; gap: .5rem; margin: .75rem 0 0; }
+    [data-theme="artbox"][data-art="glass"] .region-key { min-height: 2.75rem; }
+    [data-theme="artbox"][data-art="glass"] .actions { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: .75rem; margin-top: 1rem; }
+    [data-theme="artbox"][data-art="glass"] #reset { min-height: 3rem; }
+
+    /* The answer, behind an oak rail */
+    [data-theme="artbox"][data-art="glass"] .output { gap: 0; margin-top: .75rem; }
+    [data-theme="artbox"][data-art="glass"] .output::before { content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: -.75rem; height: .75rem; background: var(--g-rail-mid) 50% 0 / 90rem 100%; box-shadow: 0 2px 3px rgb(0 0 0 / .4); }
+    [data-theme="artbox"][data-art="glass"] .crt { scroll-margin-top: .75rem; }
+    [data-theme="artbox"][data-art="glass"] .screen { gap: .75rem; padding: 0 var(--side) 1.25rem; }
+    [data-theme="artbox"][data-art="glass"] .stats { width: auto; padding: .4rem .875rem .45rem; }
+    [data-theme="artbox"][data-art="glass"] .route-top { display: none; }
+    /* A pack date far before pickup has no day in the row, so it has a pane above it */
+    [data-theme="artbox"][data-art="glass"] .route:not(:has(.route-days .pack)) .route-top:has(span:not(.month)) { display: block; width: fit-content; height: auto; margin-bottom: .5rem; padding: .1rem .75rem; background: var(--g-tag) 30% 20% / 60rem 6.25rem, var(--pane); box-shadow: 0 0 0 .15rem var(--lead); }
+    [data-theme="artbox"][data-art="glass"] .route-top .month { display: none; }
+    [data-theme="artbox"][data-art="glass"] .route-top span { position: static; color: var(--ink); font-weight: 700; }
+    [data-theme="artbox"][data-art="glass"] .route-days i.due { --deep: .16; box-shadow: 0 0 .75rem .125rem var(--rdd-glow); }       /* less light, because there are days above it too */
+    [data-theme="artbox"][data-art="glass"] .route-ends { justify-content: space-between; margin-top: .3rem; }
+    [data-theme="artbox"][data-art="glass"] #route-load { margin-left: 0 !important; }
+    [data-theme="artbox"][data-art="glass"] .notes { padding: .4rem .875rem; line-height: 1.25; }
+    [data-theme="artbox"][data-art="glass"] .notes .glass-button { min-height: 2.75rem; border-image-width: 1.125rem; border-image-outset: .25rem; }
+    [data-theme="artbox"][data-art="glass"] .message { padding: .4rem 1rem .9rem; }
+    [data-theme="artbox"][data-art="glass"] .text-button { min-height: 2.75rem; padding: 0 .25rem; }
+    [data-theme="artbox"][data-art="glass"] [data-state="empty"] .lead .glass-button { min-height: 2.75rem; }
+
+    /* The keys lie on the lower rail of the window, which stays under the thumb */
+    [data-theme="artbox"][data-art="glass"] .deck { gap: .7rem; margin: 0; padding: .7rem var(--side) calc(.75rem + env(safe-area-inset-bottom)); background: var(--g-rail-top) 0 50% / 90rem 100%, var(--back); box-shadow: 0 -.15rem 0 var(--lead), 0 -.35rem .5rem rgb(0 0 0 / .45); }
+    [data-theme="artbox"][data-art="glass"] .type-keys { gap: .5rem; }
+    [data-theme="artbox"][data-art="glass"] .type-key span { height: 2.875rem; font-size: 1rem; letter-spacing: -.01em; border-image-width: 1.25rem; }
+    [data-theme="artbox"][data-art="glass"] .type-key input:checked + span { box-shadow: 0 0 1rem .3rem var(--lit-glow); }
+    [data-theme="artbox"][data-art="glass"] .copy { min-height: 4.25rem; margin: 0; }
+}
+
+/* Tablets have the wide picture too, as far as its tree. Below it the bank goes on */
+@media (min-width: 37.5rem) and (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="glass"] { --u: calc(100vw / 1034); --side: 1.25rem; }
+    [data-theme="artbox"][data-art="glass"] .top { min-height: 3.5rem; }
+    [data-theme="artbox"][data-art="glass"] .nameplate { flex-direction: row-reverse; align-items: baseline; gap: 1rem; }
+    [data-theme="artbox"][data-art="glass"] .output { background: var(--g-landscape) 0 0 / calc(1524 * var(--u)) calc(700 * var(--u)) no-repeat, var(--g-bank) 0 calc(700 * var(--u)) / calc(1524 * var(--u)) calc(240 * var(--u)) repeat-y, var(--meadow); }
+    [data-theme="artbox"][data-art="glass"] .screen { padding-left: calc(26 * var(--u)); padding-right: calc(26 * var(--u)); }
+    [data-theme="artbox"][data-art="glass"] .hero { height: calc(228 * var(--u)); margin-bottom: calc(112 * var(--u)); }
+    [data-theme="artbox"][data-art="glass"] .screen .hero h2 { font-size: min(1.0625rem, calc(24 * var(--u))); }
+    [data-theme="artbox"][data-art="glass"] :is(.lead, .checklist) { position: absolute; left: calc(26 * var(--u)); top: 0; }
+    [data-theme="artbox"][data-art="glass"] .lead { font-size: min(1.5rem, calc(34 * var(--u))); }
+    [data-theme="artbox"][data-art="glass"] .checklist li { padding-block: 0; }
+    [data-theme="artbox"][data-art="glass"] .stats { flex-direction: row; justify-content: space-between; }
+    [data-theme="artbox"][data-art="glass"] .stats div { display: block; }
+    /* More than four weeks: two rows of days */
+    [data-theme="artbox"][data-art="glass"] .route:not([data-dense="no"]) .route-days { flex-wrap: wrap; align-content: stretch; height: 4.5rem; }
+    [data-theme="artbox"][data-art="glass"] .route:not([data-dense="no"]) .route-days i { flex: 0 0 calc((100% - var(--half, 40) * 1px) / var(--half, 40)); height: calc(50% - .5px); font-size: max(12px, .84375rem); }
+    [data-theme="artbox"][data-art="glass"] .route:not([data-dense="no"]) .route-days i::after { border-image: var(--g-thin) 16 14 / .5rem .4375rem stretch; }
+    [data-theme="artbox"][data-art="glass"] .route:not([data-dense="no"]) .route-days i.due { flex-grow: 1; font-size: 1.25rem; }
+}
+@media (min-width: 45rem) and (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="glass"] .deck { grid-template-columns: minmax(0, 1fr) 17.5rem; align-items: center; gap: 1rem; }
+    [data-theme="artbox"][data-art="glass"] .type-key span { height: 3.25rem; }
+    [data-theme="artbox"][data-art="glass"] .copy-words { font-size: 1.25rem; }
+    [data-theme="artbox"][data-art="glass"]:not([data-size="1.25"]) .fields { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    [data-theme="artbox"][data-art="glass"]:not([data-size="1.25"]) .dated .optional { display: none; }
+    [data-theme="artbox"][data-art="glass"] .day-rest { display: none; }
+    [data-theme="artbox"][data-art="glass"] .controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 .75rem; }
+    [data-theme="artbox"][data-art="glass"] .fields { grid-column: span 2; }
+    [data-theme="artbox"][data-art="glass"] .actions { align-content: start; margin-top: .875rem; }
+    [data-theme="artbox"][data-art="glass"] .actions .key { min-height: 2.875rem; }
+}
+
+/* Phones have a tall picture: the date stands in three rows, with the sun beside the day */
+@media (max-width: 37.49rem) {
+    [data-theme="artbox"][data-art="glass"] { --v: calc(100vw / 390); --head: 1.9rem; }
+    [data-theme="artbox"][data-art="glass"] .output { background: var(--g-tall) 0 var(--head) / calc(390 * var(--v)) calc(720 * var(--v)) no-repeat, var(--g-bank) 0 calc(var(--head) + 720 * var(--v)) / calc(1524 * var(--v)) calc(240 * var(--v)) repeat-y, var(--meadow); }
+    [data-theme="artbox"][data-art="glass"] .hero { height: calc(var(--head) + 216 * var(--v)); margin: 0 calc(-1 * var(--side)) calc(102 * var(--v) - .75rem); }
+    [data-theme="artbox"][data-art="glass"] .screen .hero h2 { height: var(--head); padding: 0 1rem; line-height: 1.85rem; background: var(--g-tag) 10% 60% / 60rem 6.25rem, var(--pane); box-shadow: 0 .1rem 0 .05rem var(--lead); }
+    [data-theme="artbox"][data-art="glass"] .panel-glass { left: 0; top: var(--head); width: calc(390 * var(--v)); height: calc(218 * var(--v)); }
+    [data-theme="artbox"][data-art="glass"] .rdd :is(span, b) { position: absolute; left: calc(16 * var(--v)); white-space: nowrap; }
+    [data-theme="artbox"][data-art="glass"] .rdd-weekday { top: calc(var(--head) + 3 * var(--v)); font-size: calc(38 * var(--v)); }
+    [data-theme="artbox"][data-art="glass"] .rdd-date { top: calc(var(--head) + 60 * var(--v)); font-size: calc(48 * var(--v)); }
+    [data-theme="artbox"][data-art="glass"] .rdd .rdd-year { left: calc(215 * var(--v)); top: calc(96 * var(--v)); width: calc(128 * var(--v)); font-size: calc(44 * var(--v)); text-align: center; color: var(--lit-ink); }
+    [data-theme="artbox"][data-art="glass"] .stats { display: grid; gap: .15rem; }
+    [data-theme="artbox"][data-art="glass"] .stats div { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0 .75rem; }
+
+    /* The days in rows. The delivery date fills the last one */
+    [data-theme="artbox"][data-art="glass"] .route { --across: 9; }
+    [data-theme="artbox"][data-art="glass"] .route[data-dense="yes"] { --across: 11; }
+    [data-theme="artbox"][data-art="glass"] .route[data-dense="very"] { --across: 12; }
+    [data-theme="artbox"][data-art="glass"] .route-days { flex-wrap: wrap; gap: 0; height: auto; }
+    [data-theme="artbox"][data-art="glass"] .route-days i, [data-theme="artbox"][data-art="glass"] [data-long="true"] .route-days i { flex: 0 0 calc(100% / var(--across)); height: 2.375rem; }
+    [data-theme="artbox"][data-art="glass"] .route:not([data-dense="no"]) .route-days i { height: 2rem; font-size: max(12px, .875rem); }
+    [data-theme="artbox"][data-art="glass"] .route-days i.due, [data-theme="artbox"][data-art="glass"] [data-long="true"] .route-days i.due { flex: 1 0 calc(100% / var(--across)); font-size: 1.5rem; }
+
+    /* Before there is a date */
+    [data-theme="artbox"][data-art="glass"] .lead { margin: 0; font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="glass"] [data-state="empty"] .hero { height: var(--head); margin-bottom: 0; }
+    [data-theme="artbox"][data-art="glass"] [data-state="empty"] .screen { row-gap: .5rem; }
+    [data-theme="artbox"][data-art="glass"] .checklist { gap: .625rem; margin-bottom: calc(206 * var(--v)); }       /* the sun and the water stay in sight */
+    [data-theme="artbox"][data-art="glass"] .checklist li { padding: .5rem; column-gap: .4rem; font-size: 1rem; }
+    [data-theme="artbox"][data-art="glass"] .checklist i { width: 1.25rem; height: 1.25rem; }
+    [data-theme="artbox"][data-art="glass"] .checklist b { font-size: .875rem; }
+    [data-theme="artbox"][data-art="glass"] .well input { padding-left: .5625rem; }
+    [data-theme="artbox"][data-art="glass"] .well input::placeholder { font-size: .9375rem; }
+
+    [data-theme="artbox"][data-art="glass"] .crt::before, [data-theme="artbox"][data-art="glass"] .crt::after { left: calc(220 * var(--v)); top: calc(var(--head) + 262 * var(--v)); width: calc(160 * var(--v)); height: calc(60 * var(--v)); background-image: var(--g-tall-shimmer); }
+}
+@media (max-width: 22.49rem) {
+    [data-theme="artbox"][data-art="glass"] .type-keys { gap: .3rem; }
+    [data-theme="artbox"][data-art="glass"] .type-key span { font-size: .875rem; border-image-width: 1rem; }
+}
+
+/* Large text on narrow phones: what stands side by side may go below each other */
+@media (max-width: 24.3rem) {
+    [data-theme="artbox"][data-art="glass"]:is([data-size="1.12"], [data-size="1.25"]) .type-keys { gap: .3rem; }
+    [data-theme="artbox"][data-art="glass"]:is([data-size="1.12"], [data-size="1.25"]) .type-key span { font-size: .875rem; border-image-width: 1rem; }
+    [data-theme="artbox"][data-art="glass"]:is([data-size="1.12"], [data-size="1.25"]) h1 { font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="glass"]:is([data-size="1.12"], [data-size="1.25"]) .settings-button { padding-inline: .375rem; }
+    [data-theme="artbox"][data-art="glass"]:is([data-size="1.12"], [data-size="1.25"]) .stats div { flex-wrap: wrap; }
+    [data-theme="artbox"][data-art="glass"]:is([data-size="1.12"], [data-size="1.25"]) .stats dd { margin-left: auto; }
+    [data-theme="artbox"][data-art="glass"]:is([data-size="1.12"], [data-size="1.25"]) .actions { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .5rem; }
+    [data-theme="artbox"][data-art="glass"]:is([data-size="1.12"], [data-size="1.25"]) .copy-words { font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="glass"][data-size="1.25"] .alaska-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 21.5rem) {
+    [data-theme="artbox"][data-art="glass"][data-size="1.25"] .settings-button { min-width: 0; }
+    [data-theme="artbox"][data-art="glass"][data-size="1.25"] .route-ends { padding-inline: .5rem; font-size: .8125rem; }
+    [data-theme="artbox"][data-art="glass"][data-size="1.25"] #calculate { font-size: 1.125rem; }
+}

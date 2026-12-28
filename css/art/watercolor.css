@@ -1,0 +1,694 @@
+/* WATERCOLOR
+   A painting taped to a board: a harbor, an autumn road, a storm or a moonlit town, one for each color.
+   The boxes are whites left in the sky, the message is a sheet of its own, and the days are a test strip of paint.
+   js/art/watercolor.js letters the date with the brush and fits it to the room between the boxes and the roofs.
+
+   The pictures are in images/art/watercolor/<color>. How they are laid is below, at each of them. */
+@font-face { font-family: "Kaushan Script"; src: url("../../Fonts/ArtBox/KaushanScript.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; src: url("../../Fonts/ArtBox/AlegreyaSans-500.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url("../../Fonts/ArtBox/AlegreyaSans-700.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url("../../Fonts/ArtBox/AlegreyaSans-800.woff2") format("woff2"); font-display: swap; }
+
+
+/* ---------- Colors ---------- */
+
+[data-theme="artbox"][data-art="watercolor"] {
+    --font: "Alegreya Sans", "Gill Sans", Calibri, "Segoe UI", sans-serif;
+    --font-brush: "Kaushan Script", "Segoe Script", "Alegreya Sans", cursive;
+    --size-small: .8125rem; --size-label: .9375rem; --size-text: 1rem; --size-key: 1.0625rem; --size-field: 1.125rem; --size-title: 1.5rem;
+    --round: 0;
+    /* One unit of the painting, which is 1860 wide with 1440 of it always in view. It grows until it covers the window */
+    --px: max(100vw / 1860, 100vh / 950, min(100vw / 1440, 100vh / 760));
+
+    /* --head: words at the top of the sky. --sky: words lower down in it. --text: words on paper */
+    --text: #1b2434; --text-soft: #4b5566; --head: #0b1730; --head-soft: #12233f; --sky: #141f35; --sky-soft: #26334b;
+    --accent: #a23a17; --pencil: #2a3f66; --paint: #1c3c84;
+    --on-key: #14264a; --on-chosen: #fffaf0; --on-calc: #fffaf0; --on-main: #fffaf0; --on-lift: #13233f; --on-full: #fffaf0;
+    --sheet: #f7f3ea; --glass: var(--sheet);
+    --warning: #9c1f10; --warning-back: var(--sheet);
+    --focus: var(--text); --focus-gap: #fffdf6;
+
+    --key-text: var(--text); --case: var(--sheet); --case-text: var(--text); --case-text-soft: var(--text-soft);
+    --lit: var(--text); --dim: var(--text-soft); --soft: var(--text);
+    --line: rgb(from var(--pencil) r g b / .35); --tint: rgb(from var(--pencil) r g b / .1);
+    background: #caa67b;
+}
+[data-theme="artbox"][data-art="watercolor"][data-color="autumn"] {
+    --text: #2b1d14; --text-soft: #5d4837; --head: #1d100a; --head-soft: #2b1912; --sky: #27180f; --sky-soft: #4a3426;
+    --accent: #8a2c1c; --pencil: #4a3423; --paint: #8d2a18;
+    --on-key: #33200f; --on-chosen: #fff8ec; --on-calc: #fff8ec; --on-main: #120803; --on-lift: #2b1a10; --on-full: #fff8ec;
+}
+[data-theme="artbox"][data-art="watercolor"][data-color="storm"] {
+    --text: #17222d; --text-soft: #46535e; --head: #f4f6f4; --head-soft: #d8e0e4; --sky: #121d28; --sky-soft: #33414d;
+    --accent: #8c2f1d; --pencil: #2a3a49; --paint: #22303e;
+    --on-key: #14202b; --on-chosen: #f7f8f5; --on-calc: #14202b; --on-main: #fff8ef; --on-lift: #101b26; --on-full: #fff8ef;
+}
+[data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] {
+    --text: #18233a; --text-soft: #4a566d; --head: #f3f5f8; --head-soft: #ccd7e8; --sky: #f6f3e8; --sky-soft: #d3dced;
+    --accent: #8a4310; --pencil: #24365a; --paint: #f8f2e0;
+    --on-key: #f4f6fa; --on-chosen: #1a1c2c; --on-calc: #131d35; --on-main: #1a1c2c; --on-lift: #0f1a33; --on-full: #fffaf0;
+}
+/* Where the land starts, its roofs and its boat, in units of the painting. Then the pictures */
+[data-theme="artbox"][data-art="watercolor"][data-color="morning"] {
+    --land: 310; --skyline: 268; --boat-x: 828; --boat-end: 628; --boat-wide: 128; --boat-tall: 162;
+    --p-board: url("../../images/art/watercolor/morning/board.webp?v=2.3.0"); --p-paper: url("../../images/art/watercolor/morning/paper.webp?v=2.3.0"); --p-frame: url("../../images/art/watercolor/morning/frame.webp?v=2.3.0"); --p-sky: url("../../images/art/watercolor/morning/sky.webp?v=2.3.0"); --p-land: url("../../images/art/watercolor/morning/land.webp?v=2.3.0"); --p-boat: url("../../images/art/watercolor/morning/boat.webp?v=2.3.0"); --p-note: url("../../images/art/watercolor/morning/note.webp?v=2.3.0"); --p-strip: url("../../images/art/watercolor/morning/strip.webp?v=2.3.0"); --p-tape1: url("../../images/art/watercolor/morning/tape1.webp?v=2.3.0"); --p-tape2: url("../../images/art/watercolor/morning/tape2.webp?v=2.3.0"); --p-box1: url("../../images/art/watercolor/morning/box1.webp?v=2.3.0"); --p-box2: url("../../images/art/watercolor/morning/box2.webp?v=2.3.0"); --p-slot: url("../../images/art/watercolor/morning/slot.webp?v=2.3.0"); --p-knob0: url("../../images/art/watercolor/morning/knob0.webp?v=2.3.0"); --p-knob1: url("../../images/art/watercolor/morning/knob1.webp?v=2.3.0"); --p-lamps: url("../../images/art/watercolor/morning/lamps.webp?v=2.3.0"); --p-days: url("../../images/art/watercolor/morning/days.webp?v=2.3.0"); --p-date: url("../../images/art/watercolor/morning/date.webp?v=2.3.0"); --p-calc: url("../../images/art/watercolor/morning/calc.webp?v=2.3.0"); --p-copy: url("../../images/art/watercolor/morning/copy.webp?v=2.3.0"); --p-copy-off: url("../../images/art/watercolor/morning/copy-off.webp?v=2.3.0"); --p-clear: url("../../images/art/watercolor/morning/clear.webp?v=2.3.0"); --p-set: url("../../images/art/watercolor/morning/set.webp?v=2.3.0"); --p-rule: url("../../images/art/watercolor/morning/rule.webp?v=2.3.0"); --p-key0: url("../../images/art/watercolor/morning/key0.webp?v=2.3.0"); --p-key1: url("../../images/art/watercolor/morning/key1.webp?v=2.3.0"); --p-key2: url("../../images/art/watercolor/morning/key2.webp?v=2.3.0"); --p-key3: url("../../images/art/watercolor/morning/key3.webp?v=2.3.0"); --p-key4: url("../../images/art/watercolor/morning/key4.webp?v=2.3.0"); --p-key5: url("../../images/art/watercolor/morning/key5.webp?v=2.3.0"); --p-keyon: url("../../images/art/watercolor/morning/keyon.webp?v=2.3.0"); --p-patch: url("../../images/art/watercolor/morning/patch.webp?v=2.3.0"); --p-patch-on: url("../../images/art/watercolor/morning/patch-on.webp?v=2.3.0");
+}
+[data-theme="artbox"][data-art="watercolor"][data-color="autumn"] {
+    --land: 330; --skyline: 248; --boat-x: 1176; --boat-end: 540; --boat-wide: 24; --boat-tall: 20;
+    --p-board: url("../../images/art/watercolor/autumn/board.webp?v=2.3.0"); --p-paper: url("../../images/art/watercolor/autumn/paper.webp?v=2.3.0"); --p-frame: url("../../images/art/watercolor/autumn/frame.webp?v=2.3.0"); --p-sky: url("../../images/art/watercolor/autumn/sky.webp?v=2.3.0"); --p-land: url("../../images/art/watercolor/autumn/land.webp?v=2.3.0"); --p-boat: url("../../images/art/watercolor/autumn/boat.webp?v=2.3.0"); --p-note: url("../../images/art/watercolor/autumn/note.webp?v=2.3.0"); --p-strip: url("../../images/art/watercolor/autumn/strip.webp?v=2.3.0"); --p-tape1: url("../../images/art/watercolor/autumn/tape1.webp?v=2.3.0"); --p-tape2: url("../../images/art/watercolor/autumn/tape2.webp?v=2.3.0"); --p-box1: url("../../images/art/watercolor/autumn/box1.webp?v=2.3.0"); --p-box2: url("../../images/art/watercolor/autumn/box2.webp?v=2.3.0"); --p-slot: url("../../images/art/watercolor/autumn/slot.webp?v=2.3.0"); --p-knob0: url("../../images/art/watercolor/autumn/knob0.webp?v=2.3.0"); --p-knob1: url("../../images/art/watercolor/autumn/knob1.webp?v=2.3.0"); --p-lamps: url("../../images/art/watercolor/autumn/lamps.webp?v=2.3.0"); --p-days: url("../../images/art/watercolor/autumn/days.webp?v=2.3.0"); --p-date: url("../../images/art/watercolor/autumn/date.webp?v=2.3.0"); --p-calc: url("../../images/art/watercolor/autumn/calc.webp?v=2.3.0"); --p-copy: url("../../images/art/watercolor/autumn/copy.webp?v=2.3.0"); --p-copy-off: url("../../images/art/watercolor/autumn/copy-off.webp?v=2.3.0"); --p-clear: url("../../images/art/watercolor/autumn/clear.webp?v=2.3.0"); --p-set: url("../../images/art/watercolor/autumn/set.webp?v=2.3.0"); --p-rule: url("../../images/art/watercolor/autumn/rule.webp?v=2.3.0"); --p-key0: url("../../images/art/watercolor/autumn/key0.webp?v=2.3.0"); --p-key1: url("../../images/art/watercolor/autumn/key1.webp?v=2.3.0"); --p-key2: url("../../images/art/watercolor/autumn/key2.webp?v=2.3.0"); --p-key3: url("../../images/art/watercolor/autumn/key3.webp?v=2.3.0"); --p-key4: url("../../images/art/watercolor/autumn/key4.webp?v=2.3.0"); --p-key5: url("../../images/art/watercolor/autumn/key5.webp?v=2.3.0"); --p-keyon: url("../../images/art/watercolor/autumn/keyon.webp?v=2.3.0"); --p-patch: url("../../images/art/watercolor/autumn/patch.webp?v=2.3.0"); --p-patch-on: url("../../images/art/watercolor/autumn/patch-on.webp?v=2.3.0");
+}
+[data-theme="artbox"][data-art="watercolor"][data-color="storm"] {
+    --land: 294; --skyline: 268; --boat-x: 692; --boat-end: 590; --boat-wide: 80; --boat-tall: 90; --boat-line: 90%;
+    --p-board: url("../../images/art/watercolor/storm/board.webp?v=2.3.0"); --p-paper: url("../../images/art/watercolor/storm/paper.webp?v=2.3.0"); --p-frame: url("../../images/art/watercolor/storm/frame.webp?v=2.3.0"); --p-sky: url("../../images/art/watercolor/storm/sky.webp?v=2.3.0"); --p-land: url("../../images/art/watercolor/storm/land.webp?v=2.3.0"); --p-boat: url("../../images/art/watercolor/storm/boat.webp?v=2.3.0"); --p-note: url("../../images/art/watercolor/storm/note.webp?v=2.3.0"); --p-strip: url("../../images/art/watercolor/storm/strip.webp?v=2.3.0"); --p-tape1: url("../../images/art/watercolor/storm/tape1.webp?v=2.3.0"); --p-tape2: url("../../images/art/watercolor/storm/tape2.webp?v=2.3.0"); --p-box1: url("../../images/art/watercolor/storm/box1.webp?v=2.3.0"); --p-box2: url("../../images/art/watercolor/storm/box2.webp?v=2.3.0"); --p-slot: url("../../images/art/watercolor/storm/slot.webp?v=2.3.0"); --p-knob0: url("../../images/art/watercolor/storm/knob0.webp?v=2.3.0"); --p-knob1: url("../../images/art/watercolor/storm/knob1.webp?v=2.3.0"); --p-lamps: url("../../images/art/watercolor/storm/lamps.webp?v=2.3.0"); --p-days: url("../../images/art/watercolor/storm/days.webp?v=2.3.0"); --p-date: url("../../images/art/watercolor/storm/date.webp?v=2.3.0"); --p-calc: url("../../images/art/watercolor/storm/calc.webp?v=2.3.0"); --p-copy: url("../../images/art/watercolor/storm/copy.webp?v=2.3.0"); --p-copy-off: url("../../images/art/watercolor/storm/copy-off.webp?v=2.3.0"); --p-clear: url("../../images/art/watercolor/storm/clear.webp?v=2.3.0"); --p-set: url("../../images/art/watercolor/storm/set.webp?v=2.3.0"); --p-rule: url("../../images/art/watercolor/storm/rule.webp?v=2.3.0"); --p-key0: url("../../images/art/watercolor/storm/key0.webp?v=2.3.0"); --p-key1: url("../../images/art/watercolor/storm/key1.webp?v=2.3.0"); --p-key2: url("../../images/art/watercolor/storm/key2.webp?v=2.3.0"); --p-key3: url("../../images/art/watercolor/storm/key3.webp?v=2.3.0"); --p-key4: url("../../images/art/watercolor/storm/key4.webp?v=2.3.0"); --p-key5: url("../../images/art/watercolor/storm/key5.webp?v=2.3.0"); --p-keyon: url("../../images/art/watercolor/storm/keyon.webp?v=2.3.0"); --p-patch: url("../../images/art/watercolor/storm/patch.webp?v=2.3.0"); --p-patch-on: url("../../images/art/watercolor/storm/patch-on.webp?v=2.3.0"); --p-head: url("../../images/art/watercolor/storm/head.webp?v=2.3.0");
+}
+[data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] {
+    --land: 310; --skyline: 268; --boat-x: 846; --boat-end: 628; --boat-wide: 120; --boat-tall: 160;
+    --p-board: url("../../images/art/watercolor/moonlight/board.webp?v=2.3.0"); --p-paper: url("../../images/art/watercolor/moonlight/paper.webp?v=2.3.0"); --p-frame: url("../../images/art/watercolor/moonlight/frame.webp?v=2.3.0"); --p-sky: url("../../images/art/watercolor/moonlight/sky.webp?v=2.3.0"); --p-land: url("../../images/art/watercolor/moonlight/land.webp?v=2.3.0"); --p-boat: url("../../images/art/watercolor/moonlight/boat.webp?v=2.3.0"); --p-note: url("../../images/art/watercolor/moonlight/note.webp?v=2.3.0"); --p-strip: url("../../images/art/watercolor/moonlight/strip.webp?v=2.3.0"); --p-tape1: url("../../images/art/watercolor/moonlight/tape1.webp?v=2.3.0"); --p-tape2: url("../../images/art/watercolor/moonlight/tape2.webp?v=2.3.0"); --p-box1: url("../../images/art/watercolor/moonlight/box1.webp?v=2.3.0"); --p-box2: url("../../images/art/watercolor/moonlight/box2.webp?v=2.3.0"); --p-slot: url("../../images/art/watercolor/moonlight/slot.webp?v=2.3.0"); --p-knob0: url("../../images/art/watercolor/moonlight/knob0.webp?v=2.3.0"); --p-knob1: url("../../images/art/watercolor/moonlight/knob1.webp?v=2.3.0"); --p-lamps: url("../../images/art/watercolor/moonlight/lamps.webp?v=2.3.0"); --p-days: url("../../images/art/watercolor/moonlight/days.webp?v=2.3.0"); --p-date: url("../../images/art/watercolor/moonlight/date.webp?v=2.3.0"); --p-calc: url("../../images/art/watercolor/moonlight/calc.webp?v=2.3.0"); --p-copy: url("../../images/art/watercolor/moonlight/copy.webp?v=2.3.0"); --p-copy-off: url("../../images/art/watercolor/moonlight/copy-off.webp?v=2.3.0"); --p-clear: url("../../images/art/watercolor/moonlight/clear.webp?v=2.3.0"); --p-set: url("../../images/art/watercolor/moonlight/set.webp?v=2.3.0"); --p-rule: url("../../images/art/watercolor/moonlight/rule.webp?v=2.3.0"); --p-key0: url("../../images/art/watercolor/moonlight/key0.webp?v=2.3.0"); --p-key1: url("../../images/art/watercolor/moonlight/key1.webp?v=2.3.0"); --p-key2: url("../../images/art/watercolor/moonlight/key2.webp?v=2.3.0"); --p-key3: url("../../images/art/watercolor/moonlight/key3.webp?v=2.3.0"); --p-key4: url("../../images/art/watercolor/moonlight/key4.webp?v=2.3.0"); --p-key5: url("../../images/art/watercolor/moonlight/key5.webp?v=2.3.0"); --p-keyon: url("../../images/art/watercolor/moonlight/keyon.webp?v=2.3.0"); --p-patch: url("../../images/art/watercolor/moonlight/patch.webp?v=2.3.0"); --p-patch-on: url("../../images/art/watercolor/moonlight/patch-on.webp?v=2.3.0"); --p-moon: url("../../images/art/watercolor/moonlight/moon.webp?v=2.3.0");
+}
+
+[data-theme="artbox"][data-art="watercolor"] body { position: relative; font: 500 1rem/1.25 var(--font); font-variant-numeric: lining-nums tabular-nums; color: var(--text); background: var(--p-board) 0 0 / 512px; }
+[data-theme="artbox"][data-art="watercolor"] :is(b, strong) { font-weight: 700; }
+[data-theme="artbox"][data-art="watercolor"] :is(button, input, textarea) { font-variant-numeric: inherit; }
+[data-theme="artbox"][data-art="watercolor"] .icon { stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+
+/* ---------- Brush strokes ----------
+   Everything to press is one stroke of paint. The picture is a little larger than the button, for the ragged ends */
+
+[data-theme="artbox"][data-art="watercolor"] :is(.actions .key, .settings-button, .copy, .region-key, .type-key span) { position: relative; z-index: 0; border-radius: 0; background: none !important; box-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] :is(.actions .key, .settings-button, .copy, .region-key, .type-key span)::before { content: ""; position: absolute; z-index: -1; inset: var(--spill, -.5625rem); background: var(--stroke) 0 0 / 100% 100%; }
+/* Small ones, whose middle stretches to fit the words */
+[data-theme="artbox"][data-art="watercolor"] :is(.hatch .key, .calendar .key, .choice-key, .preset, .chip, .flip, .theme-card, .glass-button) { position: relative; z-index: 0; border: 0; border-radius: 0; color: var(--on-key); background: none !important; box-shadow: none; font-weight: 700; }
+[data-theme="artbox"][data-art="watercolor"] :is(.hatch .key, .calendar .key, .choice-key, .preset, .chip, .flip, .theme-card, .glass-button)::before { content: ""; position: absolute; z-index: -1; inset: -.5rem; border: 1.1rem solid transparent; border-image: var(--p-patch) 38 40 fill / 1.1rem 1.15rem stretch; }
+[data-theme="artbox"][data-art="watercolor"] :is(.hatch .key[aria-selected="true"], .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .flip[aria-checked="true"], .cal-bottom .key) { color: var(--on-chosen); }
+[data-theme="artbox"][data-art="watercolor"] :is(.hatch .key[aria-selected="true"], .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .flip[aria-checked="true"], .cal-bottom .key)::before { border-image-source: var(--p-patch-on); }
+/* Under the pointer a second coat goes on, and a press pushes the whole stroke down */
+[data-theme="artbox"][data-art="watercolor"] :is(.actions .key, .settings-button, .copy, .type-key span)::after { content: ""; position: absolute; z-index: -1; inset: var(--spill, -.5625rem); background: var(--stroke) 0 0 / 100% 100%; opacity: 0; transition: opacity .12s; }
+[data-theme="artbox"][data-art="watercolor"] :is(.actions .key, .settings-button, .copy):hover::after { opacity: .55; }
+[data-theme="artbox"][data-art="watercolor"] .type-key:hover input:not(:checked) + span::after { opacity: .7; }
+[data-theme="artbox"][data-art="watercolor"] .type-key:hover input:not(:checked) + span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+[data-theme="artbox"][data-art="watercolor"] :is(.key, .choice-key, .chip, .preset, .flip, .theme-card, .glass-button):hover:not([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+[data-theme="artbox"][data-art="watercolor"] :is(.key, .choice-key, .chip, .preset, .flip, .theme-card, .glass-button, .type-key span):active { transform: translateY(2px); }
+/* A finger leaves no pointer behind, so nothing stays marked after a tap */
+@media (hover: none) {
+    [data-theme="artbox"][data-art="watercolor"] :is(.key, .choice-key, .chip, .preset, .flip, .theme-card, .glass-button, .copy, .type-key span):hover:hover { text-decoration: none; }
+    [data-theme="artbox"][data-art="watercolor"] :is(.actions .key, .settings-button, .copy):hover::after { opacity: 0; }
+}
+
+
+/* ---------- Header ---------- */
+
+[data-theme="artbox"][data-art="watercolor"] .top { color: var(--head); }
+[data-theme="artbox"][data-art="watercolor"] h1 { font: 400 1.875rem/1.2 var(--font-brush); letter-spacing: .01em; white-space: nowrap; }
+[data-theme="artbox"][data-art="watercolor"] .maker { padding: 0; color: var(--head); font-size: .8125rem; font-weight: 700; letter-spacing: .1em; transform: none; white-space: nowrap; }
+[data-theme="artbox"][data-art="watercolor"] .lamp { gap: .45rem; color: var(--head-soft); font-size: .96875rem; }
+/* Off is a pencil ring, on is a dot of paint */
+[data-theme="artbox"][data-art="watercolor"] .lamp i { width: .9375rem; height: .9375rem; box-shadow: inset 0 0 0 1.4px currentColor; }
+[data-theme="artbox"][data-art="watercolor"] .lamp[data-on="true"] { color: var(--head); font-weight: 700; }
+[data-theme="artbox"][data-art="watercolor"] .lamp[data-on="true"] i { width: 1.375rem; height: 1.375rem; margin: -.25rem -.25rem -.25rem -.1875rem; background: var(--p-lamps) 0 0 / 5.5rem 1.375rem; box-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] #lamp-ready[data-on="true"] i { background-position: -1.375rem 0; }
+[data-theme="artbox"][data-art="watercolor"] :is(#lamp-alaska, #lamp-peak)[data-on="true"] i { background-position: -2.75rem 0; }
+[data-theme="artbox"][data-art="watercolor"] .settings-button { --stroke: var(--p-set); --spill: -.5rem; gap: .45rem; min-height: 2rem; padding: 0 .9rem; color: var(--on-lift); font-size: 1.03125rem; font-weight: 700; }
+
+
+/* ---------- What you type: whites left in the sky ---------- */
+
+[data-theme="artbox"][data-art="watercolor"] .controls { color: var(--head); }
+[data-theme="artbox"][data-art="watercolor"] .field label, [data-theme="artbox"][data-art="watercolor"] .alaska-label { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+[data-theme="artbox"][data-art="watercolor"] .label-row { gap: .25rem; }
+[data-theme="artbox"][data-art="watercolor"] .controls .day { color: var(--head); font-size: .9375rem; }
+[data-theme="artbox"][data-art="watercolor"] .controls .optional { color: var(--head-soft); font-weight: 500; }
+[data-theme="artbox"][data-art="watercolor"] .well { height: 2.375rem; color: var(--text); background: none; box-shadow: none; isolation: isolate; }
+[data-theme="artbox"][data-art="watercolor"] .well::before { content: ""; position: absolute; z-index: -1; inset: -.4375rem; background: var(--p-box2) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="watercolor"] [data-field$="Date"] .well::before { background-image: var(--p-box1); }
+[data-theme="artbox"][data-art="watercolor"] .well input { padding: .05rem .2rem 0 .6875rem; font-weight: 700; caret-color: var(--text); }
+[data-theme="artbox"][data-art="watercolor"] .well input::placeholder { font-weight: 500; font-size: .96875rem; letter-spacing: .02em; }
+[data-theme="artbox"][data-art="watercolor"] .well input::selection { color: var(--sheet); background: var(--text); }
+[data-theme="artbox"][data-art="watercolor"] .unit { padding-right: .6875rem; font-size: .96875rem; }
+[data-theme="artbox"][data-art="watercolor"] .pick { width: 2.625rem; border-radius: 0; box-shadow: none; background: linear-gradient(var(--line) 0 0) 0 50% / 1px 60% no-repeat; }
+[data-theme="artbox"][data-art="watercolor"] .pick:hover { background: linear-gradient(var(--line) 0 0) 0 50% / 1px 60% no-repeat, radial-gradient(closest-side, var(--tint) 88%, transparent); }
+/* Wrong: a loaded brush of red around the box, and the reason on a slip of paper under it */
+[data-theme="artbox"][data-art="watercolor"] .field.bad .well { box-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] .field.bad .well::after { content: ""; position: absolute; z-index: -1; inset: -.2rem; border: .2rem solid var(--warning); border-radius: .5rem .2rem .45rem .15rem / .2rem .5rem .15rem .45rem; border-width: .22rem .17rem .26rem .2rem; }
+[data-theme="artbox"][data-art="watercolor"] .error { position: relative; z-index: 2; gap: .3rem; width: max-content; max-width: 100%; margin: .55rem 0 0 -.1rem; padding: .15rem .5rem .2rem; color: var(--warning); background: var(--sheet); font-size: .875rem; font-weight: 700; line-height: 1.15; box-shadow: 0 .1rem .3rem rgb(20 20 30 / .45); clip-path: none; }
+[data-theme="artbox"][data-art="watercolor"] .error .icon { width: 1rem; height: 1rem; }
+
+/* Alaska: a white slot with a drop of paint in it, and two places ruled in pencil. The chosen one is painted in */
+[data-theme="artbox"][data-art="watercolor"] .alaska { margin: 0; padding: 0; border: 0; box-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] .lever { gap: .5rem; padding: 0; font-size: 1rem; }
+[data-theme="artbox"][data-art="watercolor"] :is(.lever-off, .lever-on) { padding: 0; color: var(--head-soft); font-weight: 500; }
+[data-theme="artbox"][data-art="watercolor"] .lever[aria-checked="false"] .lever-off, [data-theme="artbox"][data-art="watercolor"] .lever[aria-checked="true"] .lever-on { color: var(--head); background: none; font-weight: 800; }
+[data-theme="artbox"][data-art="watercolor"] .lever-body { width: 3.75rem; height: 1.75rem; border-radius: 0; background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] .lever-body::before { content: ""; position: absolute; inset: -.4375rem; background: var(--p-slot) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="watercolor"] .lever .lever-bat { left: -.0625rem; top: -.0625rem; width: 1.875rem; height: 1.875rem; margin: 0; border-radius: 0; background: var(--p-knob0) 0 0 / 100% 100%; transform: none; transition: transform .15s; }
+[data-theme="artbox"][data-art="watercolor"] .lever[aria-checked="true"] .lever-bat { background-image: var(--p-knob1); transform: translateX(2rem); }
+[data-theme="artbox"][data-art="watercolor"] .region-key { --stroke: var(--p-rule); --spill: -.5rem; display: flex; align-items: center; gap: .625rem; min-height: 2.1875rem; padding: 0 .625rem; font-size: .84375rem; font-weight: 500; line-height: 1.05; text-wrap: balance; }
+[data-theme="artbox"][data-art="watercolor"] .region-key b { flex: none; width: 3.75rem; font-size: .96875rem; font-weight: 700; }
+[data-theme="artbox"][data-art="watercolor"] [data-alaska] .region input + .region-key { color: var(--head); }
+[data-theme="artbox"][data-art="watercolor"][data-art][data-art] [data-alaska="off"] .region input + .region-key { color: var(--head-soft); box-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] [data-alaska="on"] .region input:checked + .region-key { color: var(--on-chosen); }
+[data-theme="artbox"][data-art="watercolor"] [data-alaska="on"] .region input:checked + .region-key::before { inset: -.4rem -.5rem; background: none; border: 1.1rem solid transparent; border-image: var(--p-patch-on) 38 40 fill / 1.1rem 1.15rem stretch; }
+/* On the dark cloud a dark stroke would not show */
+[data-theme="artbox"][data-art="watercolor"][data-color="storm"] [data-alaska="on"] .region input:checked + .region-key { color: var(--on-lift); }
+[data-theme="artbox"][data-art="watercolor"][data-color="storm"] [data-alaska="on"] .region input:checked + .region-key::before { inset: -.5rem -1rem -.5rem -.9rem; border: 0; background: var(--p-calc) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="watercolor"] [data-alaska="on"] .region:hover input:not(:checked) + .region-key { text-decoration: underline; text-underline-offset: .2em; }
+
+[data-theme="artbox"][data-art="watercolor"] #calculate { --stroke: var(--p-calc); min-height: 2.625rem; padding: 0 .6rem; color: var(--on-calc); font-size: 1.1875rem; font-weight: 800; }
+[data-theme="artbox"][data-art="watercolor"] #calculate kbd { display: none; }
+[data-theme="artbox"][data-art="watercolor"] #reset { --stroke: var(--p-clear); --spill: -.5rem; min-height: 1.75rem; padding: 0 .6rem; color: var(--on-lift); font-size: 1.03125rem; font-weight: 800; }
+[data-theme="artbox"][data-art="watercolor"] #reset .icon { display: none; }
+[data-theme="artbox"][data-art="watercolor"] .source { color: var(--text); font-size: .8125rem; }
+
+
+/* ---------- The answer ---------- */
+
+[data-theme="artbox"][data-art="watercolor"] .crt { margin: 0; border: 0; color: var(--sky); background: none; isolation: auto; }
+[data-theme="artbox"][data-art="watercolor"] .screen { padding: 0; }
+[data-theme="artbox"][data-art="watercolor"] .screen h2 { font-size: 1.1875rem; font-weight: 700; line-height: 1.15; }
+/* The brush letters are drawn by the script. The real date lies on top of them, unseen, to be selected and read out */
+[data-theme="artbox"][data-art="watercolor"] .hero { position: relative; }
+[data-theme="artbox"][data-art="watercolor"] .rdd { margin: 0; color: var(--paint); font: 400 min(9rem, 14vw)/1 var(--font-brush); text-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] .rdd-weekday { font-size: .55em; line-height: 1.1; }
+[data-theme="artbox"][data-art="watercolor"] .rdd-year { font-size: .6em; font-weight: 400; }
+[data-theme="artbox"][data-art="watercolor"] .hero[data-cut] .rdd { position: absolute; inset: 0; color: transparent; }
+[data-theme="artbox"][data-art="watercolor"] .hero[data-cut] :is(.rdd-weekday, .rdd-date) { position: absolute; left: 0; line-height: 1; }
+[data-theme="artbox"][data-art="watercolor"] .hero[data-cut] .rdd-weekday { top: var(--weekday-at); font-size: var(--weekday-size); }
+[data-theme="artbox"][data-art="watercolor"] .hero[data-cut] .rdd-date { top: var(--date-at); font-size: var(--date-size); word-spacing: -.1em; letter-spacing: -.004em; }
+[data-theme="artbox"][data-art="watercolor"] .hero[data-cut] .rdd ::selection { color: transparent; background: rgb(from var(--pencil) r g b / .3); }
+[data-theme="artbox"][data-art="watercolor"] .brushed i { position: absolute; background: var(--p-date) no-repeat; }
+[data-theme="artbox"][data-art="watercolor"][data-color] [data-state="empty"] .rdd { display: none; }
+
+[data-theme="artbox"][data-art="watercolor"] .stats { gap: .3rem 2.125rem; margin: 0; }
+[data-theme="artbox"][data-art="watercolor"] .stats div { display: block; }
+[data-theme="artbox"][data-art="watercolor"] .stats dt { color: var(--sky-soft); font-size: .9375rem; line-height: 1.2; }
+[data-theme="artbox"][data-art="watercolor"] .stats dd { font-size: 1.1875rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+[data-theme="artbox"][data-art="watercolor"] .stats small { color: var(--sky); font-size: .9375rem; font-weight: 500; }
+[data-theme="artbox"][data-art="watercolor"] .notes { gap: .1rem 1.6rem; margin: 0; font-size: .96875rem; line-height: 1.2; }
+[data-theme="artbox"][data-art="watercolor"] .notes li { gap: .35rem; }
+/* Only the ones to check have a mark */
+[data-theme="artbox"][data-art="watercolor"] .notes .icon { width: 1.05rem; height: 1.05rem; stroke-width: 2; }
+[data-theme="artbox"][data-art="watercolor"] .notes .icon:has([href="#i-info"]) { display: none; }
+[data-theme="artbox"][data-art="watercolor"] .notes li:has([href="#i-warn"]) { font-weight: 700; }
+[data-theme="artbox"][data-art="watercolor"] .glass-button { min-height: 1.6rem; padding: 0 .7rem; font-size: .9375rem; }
+
+/* Before there is a date: three dabs of paint still to be made */
+[data-theme="artbox"][data-art="watercolor"] .lead { min-height: 0; margin: 0; color: var(--sky); font: 400 2.25rem/1.15 var(--font-brush); }
+[data-theme="artbox"][data-art="watercolor"] .lead .glass-button { min-height: 2.1rem; font: 700 1.0625rem/1 var(--font); }
+[data-theme="artbox"][data-art="watercolor"] .lead.warn { color: var(--sky); }
+[data-theme="artbox"][data-art="watercolor"] .checklist { gap: 1rem 2.25rem; margin: 0; }
+[data-theme="artbox"][data-art="watercolor"] .checklist li { column-gap: .75rem; padding: 0; border: 0; font-size: 1.1875rem; line-height: 1.15; }
+[data-theme="artbox"][data-art="watercolor"] .checklist span { align-self: end; font-weight: 700; }
+[data-theme="artbox"][data-art="watercolor"] .checklist b { align-self: start; color: var(--sky-soft); font-size: .96875rem; font-weight: 500; }
+[data-theme="artbox"][data-art="watercolor"] .checklist i { position: relative; width: 2.75rem; height: 2.875rem; border: 0; background: none; border-image: var(--p-slot) 16 fill / .5rem / .4375rem; }
+[data-theme="artbox"][data-art="watercolor"] .checklist [data-status="ok"] i { border-image: none; background: var(--p-days) -8.25rem -5.75rem / 33rem 11.5rem; box-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] .checklist [data-status="ok"] i::after { content: ""; position: absolute; left: .95rem; top: .65rem; width: .75rem; height: 1.25rem; border: solid var(--on-full); border-width: 0 .2rem .2rem 0; transform: rotate(42deg); }
+[data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] .checklist [data-status="ok"] i { --on-full: var(--text); background-position-x: 0; }
+[data-theme="artbox"][data-art="watercolor"] .checklist [data-status="ok"] b { color: var(--sky); }
+[data-theme="artbox"][data-art="watercolor"] .checklist [data-status="typing"] i::after { content: ""; position: absolute; left: .7rem; right: .7rem; top: 50%; border-top: .22rem dotted var(--text); }
+[data-theme="artbox"][data-art="watercolor"] .checklist [data-status="check"] i::after { content: "!"; position: absolute; inset: 0; color: var(--warning); font: 800 1.75rem/2.875rem var(--font); text-align: center; }
+[data-theme="artbox"][data-art="watercolor"] .checklist [data-status="check"] b { color: var(--sky); font-weight: 800; }
+
+
+/* ---------- The test strip ----------
+   One picture holds every dab, 12 across: days from the pickup's paint to the delivery's, the same on days off,
+   then spread, spread off, pack, pickup, RDD, and last the days at sea. The script says which with --c and --r */
+
+[data-theme="artbox"][data-art="watercolor"] .route { position: relative; margin: 0; padding: .5625rem .875rem 0; color: var(--text); font-size: .96875rem; font-weight: 700; line-height: 1.25; }
+[data-theme="artbox"][data-art="watercolor"] .route::before { content: ""; position: absolute; inset: -.75rem; background: var(--p-strip) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="watercolor"] .route > * { position: relative; }
+[data-theme="artbox"][data-art="watercolor"] .route-days { grid-auto-flow: row; grid-template-columns: repeat(var(--per, var(--days)), minmax(0, 1fr)); height: auto; }
+[data-theme="artbox"][data-art="watercolor"] .route-days i { position: relative; z-index: 0; height: 2.625rem; overflow: visible; color: #0e141f; background: none !important; border: 0 !important; box-shadow: none !important; font-size: 1.03125rem !important; line-height: 2.625rem; font-weight: 700; --c: 5; --r: 0; }
+[data-theme="artbox"][data-art="watercolor"] .route-days i::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 2.75rem; height: 2.875rem; background: var(--p-days) calc(var(--c) * -2.75rem) calc(var(--r) * -2.875rem) / 33rem 11.5rem; transform: translate(-50%, -50%) scale(var(--wide, 1.02), 1.02); }
+[data-theme="artbox"][data-art="watercolor"] .route-days i.off { --r: 1; }
+[data-theme="artbox"][data-art="watercolor"] .route-days i.spread { --c: 0; --r: 2; }
+[data-theme="artbox"][data-art="watercolor"] .route-days i.spread.off { --c: 1; }
+[data-theme="artbox"][data-art="watercolor"] .route-days i.port { --c: 0; --r: 3; }
+[data-theme="artbox"][data-art="watercolor"] .route-days i.port.off { --c: 2; }
+/* These three win over whatever else their day is */
+[data-theme="artbox"][data-art="watercolor"] .route-days i.pack.pack.pack { --c: 2; --r: 2; color: #0e141f; }
+[data-theme="artbox"][data-art="watercolor"] .route-days i.load.load.load { --c: 3; --r: 2; }
+[data-theme="artbox"][data-art="watercolor"] .route-days i.due.due.due { --c: 4; --r: 2; }
+[data-theme="artbox"][data-art="watercolor"] .route-days i:is(.load, .due) { color: var(--on-full); font-weight: 800; font-size: 1.125rem !important; }
+[data-theme="artbox"][data-art="watercolor"] .route-ends { height: 1.25rem; margin-top: .1875rem; }
+[data-theme="artbox"][data-art="watercolor"] #route-rdd { color: var(--accent); font-weight: 800; }
+[data-theme="artbox"][data-art="watercolor"] .route-top .month { display: none; }
+/* What the kinds of paint mean. The script shows it where there is room, and the names of holidays with it */
+[data-theme="artbox"][data-art="watercolor"] .route-key { display: none; gap: .1rem 1.1rem; margin: 0; color: var(--text-soft); font-size: .875rem; font-weight: 500; line-height: 1.2; }
+[data-theme="artbox"][data-art="watercolor"] .route-key span { gap: .4rem; }
+[data-theme="artbox"][data-art="watercolor"] .route-key span:has(.moved) { display: none; }
+[data-theme="artbox"][data-art="watercolor"] .route-key span[data-short] { font-size: 0; }
+[data-theme="artbox"][data-art="watercolor"] .route-key span[data-short]::after { content: attr(data-short); font-size: .875rem; }
+[data-theme="artbox"][data-art="watercolor"] .route-key i { --c: 0; --r: 2; position: relative; width: 1.125rem; height: 1.125rem; border: 0 !important; background: none !important; box-shadow: none !important; }
+[data-theme="artbox"][data-art="watercolor"] .route-key i::before { content: ""; position: absolute; left: 50%; top: 50%; width: 2.75rem; height: 2.875rem; background: var(--p-days) calc(var(--c) * -2.75rem) calc(var(--r) * -2.875rem) / 33rem 11.5rem; transform: translate(-50%, -50%) scale(.46, .44); }
+[data-theme="artbox"][data-art="watercolor"] .route-key i.off { --c: 5; --r: 1; }
+[data-theme="artbox"][data-art="watercolor"] .route-key i.port { --r: 3; }
+[data-theme="artbox"][data-art="watercolor"] .route-top { position: static; display: block; height: 0; color: var(--text); }
+[data-theme="artbox"][data-art="watercolor"] .route-top span { left: .875rem !important; bottom: .54rem; font-weight: 700; }
+
+
+/* ---------- The message, on a sheet of its own ---------- */
+
+[data-theme="artbox"][data-art="watercolor"] .message { flex: none; margin: 0; padding: 1.25rem 1.5rem 1.125rem; border: 0; color: var(--text); isolation: isolate; }
+[data-theme="artbox"][data-art="watercolor"] .message::before { content: ""; position: absolute; z-index: -1; inset: -.875rem; border: 2.5rem solid transparent; border-image: var(--p-note) 80 fill / 2.5rem stretch; }
+[data-theme="artbox"][data-art="watercolor"] .message::after { content: ""; position: absolute; left: 8.375rem; top: -.9375rem; width: 5.75rem; height: 1.9375rem; background: var(--p-tape1) 0 0 / 100% 100%; transform: rotate(-1.6deg); pointer-events: none; }
+[data-theme="artbox"][data-art="watercolor"] .message-head { gap: .5rem; min-height: 1.75rem; white-space: nowrap; }
+[data-theme="artbox"][data-art="watercolor"] .text-button { min-height: 1.75rem; padding: 0 .25rem; color: var(--pencil); font-size: .96875rem; text-decoration-thickness: 1.2px; }
+[data-theme="artbox"][data-art="watercolor"] .text-button:hover { color: var(--accent); text-decoration-thickness: 2px; }
+[data-theme="artbox"][data-art="watercolor"] .text-button .icon { display: none; }
+[data-theme="artbox"][data-art="watercolor"] .message-text { margin-top: .35rem; font-size: 1rem; line-height: 1.21875; }
+[data-theme="artbox"][data-art="watercolor"] .message-text[style*="max-height"] { overflow-y: auto; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
+[data-theme="artbox"][data-art="watercolor"] .message-text b { color: var(--text); }
+[data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .message-text, [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .message-text b { color: var(--text-soft); }
+[data-theme="artbox"][data-art="watercolor"] .stamp { margin-left: auto; padding: .15rem .45rem .1rem; border-radius: 0; font-size: .875rem; font-weight: 800; letter-spacing: .06em; }
+
+
+/* ---------- Message keys and Copy ---------- */
+
+[data-theme="artbox"][data-art="watercolor"] .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="artbox"][data-art="watercolor"] .type-keys { gap: 1.2rem; }
+[data-theme="artbox"][data-art="watercolor"] .type-key span { min-height: 2.875rem; padding: 0 .3rem; border-radius: 0; color: var(--on-key); font-size: 1.125rem; font-weight: 700; --stroke: var(--p-key0); }
+[data-theme="artbox"][data-art="watercolor"] .type-key:nth-child(6n + 2) span { --stroke: var(--p-key1); }
+[data-theme="artbox"][data-art="watercolor"] .type-key:nth-child(6n + 3) span { --stroke: var(--p-key2); }
+[data-theme="artbox"][data-art="watercolor"] .type-key:nth-child(6n + 4) span { --stroke: var(--p-key3); }
+[data-theme="artbox"][data-art="watercolor"] .type-key:nth-child(6n + 5) span { --stroke: var(--p-key4); }
+[data-theme="artbox"][data-art="watercolor"] .type-key:nth-child(6n) span { --stroke: var(--p-key5); }
+/* The chosen one has a second stroke, at full strength, right over the first */
+[data-theme="artbox"][data-art="watercolor"] .type-key input:checked + span { color: var(--on-chosen); font-size: 1.1875rem; font-weight: 800; transform: none; }
+[data-theme="artbox"][data-art="watercolor"] .type-key input:checked + span::after { inset: -.75rem -.6875rem; background-image: var(--p-keyon); opacity: 1; transition: none; }
+[data-theme="artbox"][data-art="watercolor"] .copy { --stroke: var(--p-copy); min-height: 4.125rem; margin: 0; padding: 0 1.2rem; gap: 1rem; color: var(--on-main) !important; font-size: 1.4375rem; font-weight: 800; line-height: 1; }
+[data-theme="artbox"][data-art="watercolor"] .copy .icon { width: 1.875rem; height: 1.875rem; }
+[data-theme="artbox"][data-art="watercolor"] .copy-words { gap: .05rem; }
+[data-theme="artbox"][data-art="watercolor"] .copy-words small { font-size: .96875rem; font-weight: 700; line-height: 1.1; }
+/* Nothing to copy yet: the stroke is only water */
+[data-theme="artbox"][data-art="watercolor"] .copy[aria-disabled="true"] { --stroke: var(--p-copy-off); color: var(--text) !important; }
+
+
+/* ---------- Start-up, calendar and Settings ---------- */
+
+/* The painting is already there while the start-up words show */
+[data-theme="artbox"][data-art="watercolor"] .boot-sequence { padding: 1rem 1.25rem; color: var(--sky); font-size: 1.1875rem; line-height: 1.5; }
+[data-theme="artbox"][data-art="watercolor"] .boot-title { font: 400 min(6rem, 13vw, 17vh)/1.1 var(--font-brush); white-space: nowrap; }
+[data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .boot-title { font-size: min(2.75rem, 13vw); }
+[data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .boot-sequence { line-height: 1.3; }
+@media (max-width: 75rem) { [data-theme="artbox"][data-art="watercolor"] .booting .sun { visibility: hidden; } }     /* the title needs the whole line */
+[data-theme="artbox"][data-art="watercolor"] .skip-hint { color: var(--sky-soft); }
+
+/* Sheets of the same paper. The edge is torn, the middle is the plain paper it is cut from */
+[data-theme="artbox"][data-art="watercolor"] :is(.calendar, .hatch) { overflow: visible; border-radius: 0; color: var(--text); background: none; box-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] :is(.calendar, .hatch)::before { content: ""; position: absolute; z-index: -1; inset: -.875rem; border: 2.5rem solid transparent; background: var(--p-paper) 50% 50% / 512px padding-box; border-image: var(--p-note) 80 / 2.5rem stretch; }
+[data-theme="artbox"][data-art="watercolor"] .calendar { isolation: isolate; font-weight: 500; }
+[data-theme="artbox"][data-art="watercolor"] .cal-head strong { font: 400 1.5rem/1 var(--font-brush); }
+[data-theme="artbox"][data-art="watercolor"] .cal-head .key { width: 2.5rem; min-height: 2.25rem; }
+[data-theme="artbox"][data-art="watercolor"] .cal-day { border-radius: 0; font-weight: 700; }
+[data-theme="artbox"][data-art="watercolor"] .cal-day.weekend { font-weight: 500; }
+[data-theme="artbox"][data-art="watercolor"] .cal-day:is(.weekend, .holiday) { background: repeating-linear-gradient(115deg, rgb(from var(--pencil) r g b / .2) 0 1px, transparent 1px 5px) content-box; padding: .2rem; }
+[data-theme="artbox"][data-art="watercolor"] .cal-day:hover { background: rgb(from var(--pencil) r g b / .16); box-shadow: inset 0 0 0 1.5px var(--pencil); }
+[data-theme="artbox"][data-art="watercolor"] .cal-day[aria-pressed="true"] { z-index: 0; color: var(--on-full); font-weight: 800; background: none; }
+[data-theme="artbox"][data-art="watercolor"] .cal-day[aria-pressed="true"]::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 2.75rem; height: 2.875rem; background: var(--p-days) -8.25rem -5.75rem / 33rem 11.5rem; transform: translate(-50%, -50%); }
+[data-theme="artbox"][data-art="watercolor"] .cal-foot { font-size: .9375rem; }
+
+[data-theme="artbox"][data-art="watercolor"] .hatch { overflow: visible; isolation: isolate; }
+[data-theme="artbox"][data-art="watercolor"] .hatch::backdrop { background: rgb(20 24 34 / .18); }
+[data-theme="artbox"][data-art="watercolor"] .hatch h2 { font: 400 1.75rem/1.2 var(--font-brush); }
+[data-theme="artbox"][data-art="watercolor"] .hatch :is(h3, h4, summary) { font-weight: 700; }
+[data-theme="artbox"][data-art="watercolor"] .hatch h3 { font-size: 1.0625rem; }
+[data-theme="artbox"][data-art="watercolor"] .hatch h4 { font-size: .9375rem; }
+[data-theme="artbox"][data-art="watercolor"] .tabs { gap: .9rem; margin-top: .6rem; }
+[data-theme="artbox"][data-art="watercolor"] .tabs .key { transform: none; }
+[data-theme="artbox"][data-art="watercolor"] :is(.themes, .pictures, .presets) { gap: .9rem .8rem; }
+[data-theme="artbox"][data-art="watercolor"] .segments { gap: .8rem; }
+[data-theme="artbox"][data-art="watercolor"] .chips { gap: .8rem; }
+[data-theme="artbox"][data-art="watercolor"] :is(.theme-card, .pictures .choice-key) { padding: .25rem .25rem .3rem; font-size: .9375rem; }
+[data-theme="artbox"][data-art="watercolor"] :is(.theme-card, .pictures, .preset, .swatches) i { border-radius: 0; box-shadow: 0 0 0 1px rgb(from var(--pencil) r g b / .5); }
+[data-theme="artbox"][data-art="watercolor"] .nested { border-radius: 0; background: rgb(from var(--pencil) r g b / .07); box-shadow: none; }
+[data-theme="artbox"][data-art="watercolor"] .choice { border-color: var(--line); }
+[data-theme="artbox"][data-art="watercolor"] .hatch-foot { border-top: 1px solid var(--line); }
+[data-theme="artbox"][data-art="watercolor"] textarea { border-radius: 0; background: #fffdf8; box-shadow: inset 0 0 0 1.2px var(--pencil); font-weight: 500; }
+[data-theme="artbox"][data-art="watercolor"] .hint { color: var(--text-soft); }
+[data-theme="artbox"][data-art="watercolor"] .hint.warn { color: var(--warning); font-weight: 700; }
+
+
+/* ---------- The painting ----------
+   Sheet, sky, land and frame lie behind the page in this order. The layouts below only say where each goes */
+
+[data-theme="artbox"][data-art="watercolor"] .scene { position: absolute; z-index: 0; inset: 0; height: auto; display: block; overflow: hidden; background: none; }
+[data-theme="artbox"][data-art="watercolor"] .scene::before { content: ""; position: absolute; display: block; height: auto; background: var(--p-paper) 0 0 / 512px; }
+[data-theme="artbox"][data-art="watercolor"] .scene .ridge, [data-theme="artbox"][data-art="watercolor"] .floor::after, [data-theme="artbox"][data-art="watercolor"] .stars::before, [data-theme="artbox"][data-art="watercolor"] .sun { display: none; }
+[data-theme="artbox"][data-art="watercolor"] .stars { position: absolute; overflow: hidden; background: var(--p-sky) 50% 100% / cover; }
+/* The storm's dark clouds are a piece of their own, so they always reach down behind the light words */
+[data-theme="artbox"][data-art="watercolor"][data-color="storm"] .stars::after { --s: max(var(--px), var(--entry, 9.4rem) / 142); --w: var(--s); content: ""; position: absolute; left: 50%; top: calc(20 * var(--px) - .9rem); width: calc(1860 * var(--w)); height: calc(400 * var(--s)); margin-left: calc(-930 * var(--w)); background: var(--p-head) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] .sun { --m: var(--px); position: absolute; display: block; left: auto; width: calc(580 * var(--m)); height: calc(380 * var(--m)); margin: 0; border-radius: 0; opacity: 1; -webkit-mask: none; mask: none; background: var(--p-moon) 0 0 / 100% 100%; }
+/* --middle is what stands in the middle of the window, in units of the painting */
+[data-theme="artbox"][data-art="watercolor"] .floor { position: absolute; perspective: none; box-shadow: none; inset: auto; height: calc(var(--land) * var(--px)); background: var(--p-land) calc(50% + (720 - var(--middle, 720)) * var(--px)) 100% / calc(1860 * var(--px)) auto no-repeat; }
+[data-theme="artbox"][data-art="watercolor"] .floor i { position: absolute; display: block; inset: auto; transform: none; left: calc(50% + (var(--boat-x) - var(--middle, 720)) * var(--px)); bottom: calc((730 - var(--boat-end)) * var(--px)); width: calc(var(--boat-wide) * var(--px)); height: calc(var(--boat-tall) * var(--px)); background: var(--p-boat) 0 0 / 100% 100%; transform-origin: 50% var(--boat-line, 94%); }
+/* The bare edge of the paper lies over the paint, so the picture under it can be any size */
+[data-theme="artbox"][data-art="watercolor"] .haze { position: absolute; border: 2.8125rem solid transparent; border-image: var(--p-frame) 68 / 2.8125rem round; }
+[data-theme="artbox"][data-art="watercolor"] .outage { position: absolute; inset: 0; }
+
+
+/* ---------- Motion ---------- */
+
+/* All of this stops with motion off (css/theme-artbox.css). One small thing in each picture never stops: a boat
+   rocks, or a leaf comes down. It moves a few times a second, which leaves the computer little to do */
+[data-theme="artbox"][data-art="watercolor"] .floor i { animation: watercolor-boat 7s steps(14) infinite alternate; }
+/* The leaf is only there while it falls */
+[data-theme="artbox"][data-art="watercolor"][data-color="autumn"] .floor i { opacity: 0; animation: watercolor-leaf 26s steps(56) infinite; }
+/* A new date is brushed on, one letter after another, in .3 seconds. When it changes, only the letters that differ dry in,
+   and they can be read all the while */
+[data-theme="artbox"][data-art="watercolor"] .arrive .brushed .new { animation: watercolor-stroke .15s ease-out backwards; animation-delay: calc(var(--i) * 7ms); }
+[data-theme="artbox"][data-art="watercolor"] .arrive .brushed.again .new { animation-name: watercolor-dry; }
+[data-theme="artbox"][data-art="watercolor"] .arrive .route-days i::before { animation: watercolor-dab .15s ease-out backwards; animation-delay: calc(var(--n) * 2.5ms); }
+@keyframes watercolor-boat { from { transform: translateY(-.6px) rotate(-1.3deg); } to { transform: translateY(1px) rotate(1.3deg); } }
+@keyframes watercolor-leaf { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 4% { opacity: 1; } 25% { transform: translate(-38px, 26px) rotate(70deg); } 50% { transform: translate(-22px, 62px) rotate(-20deg); } 75% { opacity: 1; transform: translate(-70px, 96px) rotate(60deg); } 80%, 100% { opacity: 0; transform: translate(-70px, 96px) rotate(60deg); } }
+@keyframes watercolor-stroke { from { clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); } to { clip-path: polygon(0 0, 140% 0, 110% 100%, -30% 100%); } }
+@keyframes watercolor-dry { from { opacity: .4; } }
+@keyframes watercolor-dab { from { opacity: .2; } }
+
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 60rem) {
+    /* The whole page grows with the window, up to twice the size */
+    [data-theme="artbox"][data-art="watercolor"] { font-size: calc(clamp(93.75%, min(1.111vw, 1.975vh), 200%) * var(--text-size)); --note: 22.25rem; --foot: 5.5rem; --drop: 0px; --clear: 1.4; --strip: 5.125rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] { --clear: 4.7; }      /* the moon is there */
+
+    /* The board, and the sheet taped to it */
+    [data-theme="artbox"][data-art="watercolor"] .scene::before { inset: .4375rem .6875rem .5rem; }
+    /* The sky, down to where the land covers everything */
+    [data-theme="artbox"][data-art="watercolor"] .stars { height: auto; inset: .9rem 1.1rem calc(var(--foot) - var(--drop) + 100 * var(--px)); }
+    /* The moon stays in the gap between the answer and the message */
+    [data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] .sun { right: calc(var(--note) + 5.35rem - 290 * var(--px)); top: calc(var(--entry, 9.4rem) + 4.9rem - 190 * var(--px)); }
+    /* The land hangs on the foot of the day strip */
+    [data-theme="artbox"][data-art="watercolor"] .floor { inset: auto 1.1rem auto; bottom: calc(var(--foot) - var(--drop) - 8 * var(--px)); }
+    [data-theme="artbox"][data-art="watercolor"] .haze { inset: -.5625rem -.3125rem -.5rem; }
+    [data-theme="artbox"][data-art="watercolor"] .scene::after, [data-theme="artbox"][data-art="watercolor"] .outage::before, [data-theme="artbox"][data-art="watercolor"] .outage::after { content: ""; position: absolute; width: 6.25rem; height: 2.125rem; background: var(--p-tape1) 0 0 / 100% 100%; }
+    [data-theme="artbox"][data-art="watercolor"] .scene::after { left: -1.375rem; top: 1rem; transform: rotate(-41deg); }
+    [data-theme="artbox"][data-art="watercolor"] .outage::before { right: -1.375rem; top: 1rem; transform: rotate(43deg); }
+    [data-theme="artbox"][data-art="watercolor"] .outage::after { right: -1.5625rem; bottom: .75rem; background-image: var(--p-tape2); transform: rotate(-40deg); }
+    [data-theme="artbox"][data-art="watercolor"] .device::after { content: ""; position: absolute; left: -1.4375rem; bottom: .875rem; width: 6.25rem; height: 2.125rem; background: var(--p-tape2) 0 0 / 100% 100%; transform: rotate(39deg); pointer-events: none; }
+
+    [data-theme="artbox"][data-art="watercolor"] .device { z-index: 1; width: auto; max-width: none; min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); margin: 0; padding: 0; border-radius: 0; overflow: clip; }
+    [data-theme="artbox"][data-art="watercolor"] .top { height: 2.25rem; min-height: 0; margin: 1.875rem 3rem 0 3.125rem; padding: 0; gap: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .nameplate { flex-direction: row-reverse; align-items: center; gap: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .maker { margin-top: .5rem; }
+    [data-theme="artbox"][data-art="watercolor"] .lamps { gap: 1.25rem; margin: 0 .9rem 0 auto; }
+    [data-theme="artbox"][data-art="watercolor"] .body { position: relative; display: flex; flex-direction: column; gap: 0; container: desk / inline-size; }
+
+    /* What you type runs along the top, so it comes before the answer */
+    [data-theme="artbox"][data-art="watercolor"] .controls { z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) 9.875rem; gap: 0 1.6rem; align-items: start; margin: .5rem 3rem 0 3.125rem; }
+    [data-theme="artbox"][data-art="watercolor"] .fields { grid-template-columns: 10.75rem 10.75rem 7rem 7rem; gap: 0 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .label-row, [data-theme="artbox"][data-art="watercolor"] .field > label { height: 1.1875rem; margin: 0 0 .25rem; align-items: baseline; }
+    [data-theme="artbox"][data-art="watercolor"] .label-row label { margin: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .day-rest { display: none; }
+    [data-theme="artbox"][data-art="watercolor"] .field { position: relative; }
+    /* Hung under its box, so nothing moves when it comes and goes */
+    [data-theme="artbox"][data-art="watercolor"] .error { position: absolute; top: 100%; left: 0; max-width: none; white-space: nowrap; margin-top: .45rem; }
+    [data-theme="artbox"][data-art="watercolor"] .alaska { display: grid; grid-template-columns: 8.75rem minmax(0, 19rem); gap: 0 .875rem; }
+    [data-theme="artbox"][data-art="watercolor"] .alaska-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .alaska-label { white-space: nowrap; }
+    [data-theme="artbox"][data-art="watercolor"] .lever { min-height: 2rem; margin-top: .4rem; }
+    [data-theme="artbox"][data-art="watercolor"] .regions { grid-template-columns: 1fr; gap: .375rem; margin: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .actions { grid-template-columns: 1fr; gap: .375rem; margin: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .grille { display: none; }
+
+    /* The answer in the sky with the strip under it, and the message beside them */
+    [data-theme="artbox"][data-art="watercolor"] .output { flex: 1; gap: 0; margin-top: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .screen { display: grid; grid-template-columns: minmax(0, 1fr) var(--note); gap: 0 1.125rem; padding: 0 1.625rem .75rem 1.875rem; }
+    [data-theme="artbox"][data-art="watercolor"] .order { position: relative; display: grid; grid-template: minmax(calc(var(--least, 11.5rem) + var(--skyline) * var(--px) - var(--strip) - var(--drop)), 1fr) auto / minmax(0, 1fr); }
+    [data-theme="artbox"][data-art="watercolor"] .hero { grid-area: 1 / 1; margin: .3125rem 1.6rem 0 1.25rem; }
+    /* js/art/watercolor.js moves these two next to the weekday. --clear is what stays free to the right of them, in rem */
+    [data-theme="artbox"][data-art="watercolor"] .order > .stats { grid-area: 1 / 1; align-self: start; margin: calc(1.1875rem + var(--facts-at, 0px)) 0 0 var(--beside, 26rem); width: max-content; max-width: calc(100% - var(--beside, 26rem) - var(--clear) * 1rem); }
+    [data-theme="artbox"][data-art="watercolor"] .notes { grid-area: 1 / 1; align-self: start; margin: var(--notes-at, 4.6rem) 0 0 var(--beside, 26rem); max-width: calc(100% - var(--beside, 26rem) - var(--clear) * 1rem); }
+    [data-theme="artbox"][data-art="watercolor"] .lead { grid-area: 1 / 1; align-self: start; margin: 3.4rem 1.4rem 0 1.25rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist { grid-area: 1 / 1; align-self: start; justify-self: start; margin: 7.4rem 0 0 1.25rem; grid-template-columns: repeat(3, auto); }
+    [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .notes { margin: 11.4rem 0 0 1.25rem; }
+    [data-theme="artbox"][data-art="watercolor"] .route { grid-area: 2 / 1; height: var(--strip); }
+    /* Longest shipments take two rows, with the first two tags over them */
+    [data-theme="artbox"][data-art="watercolor"]:has(.route[data-rows="2"]:not([hidden])) { --strip: 7.75rem; }
+    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] { padding-top: 1.75rem; }
+    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-ends { position: static; }
+    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] #route-rdd { position: relative; }
+    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-days i { height: 2.05rem; line-height: 2.05rem; font-size: .875rem !important; }
+    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-days i:is(.load, .due) { font-size: .9375rem !important; }
+    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-days i::before { transform: translate(-50%, -50%) scale(var(--wide, .7), .76); }
+    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] #route-load, [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-top span { position: absolute; left: .875rem; bottom: auto; top: .4375rem; }
+    [data-theme="artbox"][data-art="watercolor"] .route[data-key] .route-key { position: absolute; left: var(--key-at); bottom: .5rem; align-items: center; height: 1.25rem; display: flex; flex-wrap: nowrap; white-space: nowrap; }
+    [data-theme="artbox"][data-art="watercolor"] #route-load { margin-left: 0 !important; transform: translateX(var(--load-at, 9rem)); }
+    [data-theme="artbox"][data-art="watercolor"] .route-top span { transform: translateX(var(--pack-at, 0)); }
+    /* Before there is a date the strip isn't laid out yet, but its place is kept */
+    [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .order { padding-bottom: 5.125rem; }
+    /* The roofs start here. The date stops above them */
+    [data-theme="artbox"][data-art="watercolor"] .skyline { position: absolute; bottom: calc(-1 * var(--drop)); height: calc(var(--skyline) * var(--px)); }
+    [data-theme="artbox"][data-art="watercolor"] .message { align-self: start; min-height: 18.75rem; margin: -.0625rem 0 2.1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .boot-sequence { inset: 0 auto auto 1.875rem; }
+
+    [data-theme="artbox"][data-art="watercolor"] .deck { position: relative; bottom: auto; z-index: 2; grid-template-columns: minmax(0, 1fr) 21.625rem; gap: 1.75rem; align-items: start; height: 4.75rem; margin: 0; padding: 0 2rem 0 2.375rem; background: none; }
+    [data-theme="artbox"][data-art="watercolor"] .copy { margin-top: -2.125rem; }
+    /* Taller than the window: the keys stay in view on a strip of the same paper */
+    [data-theme="artbox"][data-art="watercolor"][data-tall="true"] .deck { position: sticky; bottom: 0; height: 6.1rem; padding-top: .8rem; margin: 0 .6875rem; padding-inline: 1.7rem 1.3rem; background: var(--p-paper) 0 0 / 512px; box-shadow: 0 -1px 0 var(--line); }
+    [data-theme="artbox"][data-art="watercolor"][data-tall="true"] { --foot: 6.85rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-tall="true"] .source { bottom: .3rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-tall="true"] .copy { margin-top: -.3rem; }
+    [data-theme="artbox"][data-art="watercolor"] .source { position: absolute; z-index: 3; right: 2rem; bottom: 1.25rem; width: 21.625rem; margin: 0; padding: 0; line-height: 1.2; }
+
+    [data-theme="artbox"][data-art="watercolor"] .hatch { inset: 1.6rem auto 1.6rem 1.6rem; }
+}
+
+
+/* ---------- Window sizes ---------- */
+
+/* Short windows, such as a laptop with a lot of browser toolbar: the sheet closes up, and the land sinks a little
+   behind the day strip, so the date keeps its size */
+@media (min-width: 60rem) and (max-height: 42.5rem) {
+    /* The facts sit closer under the boxes here, so the cloud must not hang as low */
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] .stars::after { --s: max(var(--px), var(--entry, 9.4rem) / 150); }
+    [data-theme="artbox"][data-art="watercolor"] { --drop: 1.35rem; --least: 10rem; }
+    /* Ends above the lighthouse */
+    [data-theme="artbox"][data-art="watercolor"] .boot-sequence { padding-top: .4rem; line-height: 1.25; }
+    [data-theme="artbox"][data-art="watercolor"] .boot-title { font-size: min(4.6rem, 14vh); }
+    [data-theme="artbox"][data-art="watercolor"] .skip-hint { margin-top: 0; }
+    [data-theme="artbox"][data-art="watercolor"]:not(:has(.route[data-rows="2"]:not([hidden]))) { --strip: 4.875rem; }
+    [data-theme="artbox"][data-art="watercolor"] .top { margin-top: 1.6rem; }
+    [data-theme="artbox"][data-art="watercolor"] .controls { margin-top: .3rem; }
+    [data-theme="artbox"][data-art="watercolor"] .output { margin-top: .7rem; }
+    [data-theme="artbox"][data-art="watercolor"] .hero { margin-top: .0625rem; }
+    [data-theme="artbox"][data-art="watercolor"] .order > .stats { margin-top: calc(.75rem + var(--facts-at, 0px)); }
+    [data-theme="artbox"][data-art="watercolor"] .route { padding-top: .4375rem; }
+    [data-theme="artbox"][data-art="watercolor"] .route-top span { bottom: .415rem; }
+    [data-theme="artbox"][data-art="watercolor"] .route[data-key] .route-key { bottom: .375rem; }
+    [data-theme="artbox"][data-art="watercolor"] .message { min-height: 17rem; margin-top: .0625rem; padding-top: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .message-text { margin-top: .2rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist { margin-top: 6.6rem; }
+    [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .notes { margin-top: 10.4rem; }
+    [data-theme="artbox"][data-art="watercolor"] .lead { margin-top: 2.7rem; }
+}
+/* These go by the room the page has in letters, so they also cover larger text.
+   First: Alaska has a line of its own */
+@container desk (max-width: 83rem) {
+    [data-theme="artbox"][data-art="watercolor"] .controls { grid-template-columns: minmax(0, 1fr) 9.875rem; gap: .9rem 1.2rem; }
+    /* The cloud's ragged edge ends before the dark heading starts, and the lowest light words get a darker patch of it */
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] .controls { margin-bottom: .9rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] .alaska-label { background: rgb(18 29 40 / .3); box-shadow: 0 0 .5rem .3rem rgb(18 29 40 / .3); }
+    [data-theme="artbox"][data-art="watercolor"] .fields { grid-template-columns: minmax(0, 10.75fr) minmax(0, 10.75fr) minmax(0, 7fr) minmax(0, 7fr); max-width: 44rem; }
+    [data-theme="artbox"][data-art="watercolor"] .alaska { grid-area: 2 / 1 / 3 / -1; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.6rem; align-items: center; }
+    [data-theme="artbox"][data-art="watercolor"] .alaska-row { flex-direction: row; align-items: center; gap: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .lever { margin: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .regions { grid-template-columns: 1fr 1.15fr; gap: .9rem; max-width: 40rem; }
+    [data-theme="artbox"][data-art="watercolor"] .region-key b { width: 3.5rem; }
+    [data-theme="artbox"][data-art="watercolor"] .screen { --note: 20.5rem; }
+    [data-theme="artbox"][data-art="watercolor"] .message { padding-inline: 1.25rem 1.1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .deck { grid-template-columns: minmax(0, 1fr) 19.875rem; }
+    [data-theme="artbox"][data-art="watercolor"] .source { width: 19.875rem; }
+    [data-theme="artbox"][data-art="watercolor"] .type-keys { gap: .9rem; }
+    [data-theme="artbox"][data-art="watercolor"] .copy { font-size: 1.3125rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist { gap: 1rem 1.3rem; }
+    [data-theme="artbox"][data-art="watercolor"] .lead { font-size: 1.875rem; }
+}
+/* Last: the message goes under the strip */
+@container desk (max-width: 57rem) {
+    [data-theme="artbox"][data-art="watercolor"] .fields { grid-template-columns: repeat(2, minmax(0, 14rem)); gap: 1.6rem 1.4rem; }
+    [data-theme="artbox"][data-art="watercolor"] .field .well::before { background-image: var(--p-box1); }
+    [data-theme="artbox"][data-art="watercolor"] .regions { grid-template-columns: minmax(0, 23rem); gap: .375rem; }
+    [data-theme="artbox"][data-art="watercolor"] .screen { grid-template-columns: minmax(0, 1fr); }
+    [data-theme="artbox"][data-art="watercolor"] .message { margin: 1.8rem 1.2rem 2.4rem; min-height: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .deck { grid-template-columns: minmax(0, 1fr) 14.5rem; gap: 1.2rem; }
+    [data-theme="artbox"][data-art="watercolor"] .type-keys { gap: .7rem; }
+    [data-theme="artbox"][data-art="watercolor"] .type-key span { font-size: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .type-key input:checked + span { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="watercolor"] .copy { gap: .6rem; padding: 0 .6rem; font-size: 1.0625rem; }
+}
+@media (min-width: 60rem) and (max-width: 74rem) { [data-theme="artbox"][data-art="watercolor"] .maker { display: none; } [data-theme="artbox"][data-art="watercolor"] .lamps { gap: 1rem; } [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .lamps { display: none; } [data-theme="artbox"][data-art="watercolor"] .settings-button { margin-left: auto; } }
+@media (min-width: 60rem) { [data-theme="artbox"][data-art="watercolor"][data-size="1.25"] .maker { display: none; } }
+
+
+/* ---------- Phones and narrow windows ----------
+   The same painting on a tall sheet: the boxes and the date stand in the sky, the land lies at the foot of the answer
+   and the day strip hangs over the water. The message is taped to the bare paper below.
+   The script says where the strip starts with --shore, and where the boxes end with --entry */
+
+@media (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="watercolor"] { --px: max(100vw / 1150, min(100vw / 740, .56px)); --side: 1.3rem; --middle: 735; scroll-padding-bottom: 9.5rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-color="autumn"] { --middle: 850; }
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] { --px: max(100vw / 1150, min(100vw / 790, .54px)); --middle: 412; }
+
+    [data-theme="artbox"][data-art="watercolor"] .scene::before { inset: .3rem .3rem 0; }
+    [data-theme="artbox"][data-art="watercolor"] .stars { inset: .5rem .5rem auto; height: calc(var(--shore, 40rem) - 48 * var(--px)); }
+    [data-theme="artbox"][data-art="watercolor"] .floor { inset: auto .5rem auto; top: calc(var(--shore, 40rem) + (90 - var(--land)) * var(--px)); }
+    /* Before there is a date nothing hangs over the water, and the paint runs out over bare paper */
+    [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .stars { height: calc(var(--shore, 40rem) - 138 * var(--px)); }
+    [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .floor { top: calc(var(--shore, 40rem) - var(--land) * var(--px)); }
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] .stars::after { --s: calc(var(--entry, 18rem) / 150); --w: calc(var(--s) * .55); top: 0; }
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] .order { padding-top: 1.9rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] .sun { --m: calc(1.5 * var(--px)); right: calc(3.5rem - 290 * var(--m)); top: calc(var(--entry, 18rem) + 3.9rem - 190 * var(--m)); }
+    /* Beside the heading while the lead sentence needs the whole line */
+    [data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] [data-state="empty"] .sun { --m: calc(1.25 * var(--px)); top: calc(var(--entry, 18rem) + 1.35rem - 190 * var(--m)); }
+    [data-theme="artbox"][data-art="watercolor"] .haze { inset: -.3rem -.17rem -3rem; border-width: 1.5rem; border-image-width: 1.5rem; }
+
+    [data-theme="artbox"][data-art="watercolor"] .device { position: relative; z-index: 1; padding: 0 var(--side); background: none; overflow: clip; }
+    [data-theme="artbox"][data-art="watercolor"] .top { min-height: 0; padding: 1.1rem 0 .55rem; }
+    [data-theme="artbox"][data-art="watercolor"] h1 { font-size: 1.75rem; line-height: 1.1; }
+    [data-theme="artbox"][data-art="watercolor"] .maker { font-size: .75rem; }
+    [data-theme="artbox"][data-art="watercolor"] .settings-button { min-height: 2.75rem; --spill: -.35rem; }
+    [data-theme="artbox"][data-art="watercolor"] .body { gap: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem .9rem; }
+    [data-theme="artbox"][data-art="watercolor"] .label-row, [data-theme="artbox"][data-art="watercolor"] .field > label { height: 1.1875rem; min-height: 0; margin: 0 0 .35rem; align-items: baseline; }
+    [data-theme="artbox"][data-art="watercolor"] .label-row label { margin: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .well { height: 2.75rem; }
+    [data-theme="artbox"][data-art="watercolor"] .well::before { background-image: var(--p-box1); }
+    [data-theme="artbox"][data-art="watercolor"] .well input { font-size: 1.125rem; }
+    [data-theme="artbox"][data-art="watercolor"] .error { margin-top: .5rem; }
+    [data-theme="artbox"][data-art="watercolor"] .alaska { margin-top: .55rem; }
+    [data-theme="artbox"][data-art="watercolor"] .regions { grid-template-columns: 1fr; gap: .35rem; margin: .3rem 0 .5rem; }
+    [data-theme="artbox"][data-art="watercolor"] .region-key { min-height: 2.75rem; font-size: .9375rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] [data-alaska="on"] .region input:checked + .region-key::before { inset: -.4rem -.7rem; }
+    [data-theme="artbox"][data-art="watercolor"] .actions { gap: 1.1rem; margin-top: .35rem; }
+    [data-theme="artbox"][data-art="watercolor"] #calculate { min-height: 2.75rem; }
+    [data-theme="artbox"][data-art="watercolor"] #reset { min-height: 2.75rem; padding: 0 .9rem; }
+
+    [data-theme="artbox"][data-art="watercolor"] .output { gap: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .crt { margin: 0; scroll-margin-top: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .order { display: flex; flex-direction: column; padding-top: 1.25rem; }
+    [data-theme="artbox"][data-art="watercolor"] .hero[data-cut] { min-height: var(--tall, 10rem); }
+    [data-theme="artbox"][data-art="watercolor"] .stats { display: flex; flex-flow: row wrap; gap: .35rem 2rem; margin-top: .55rem; }
+    [data-theme="artbox"][data-art="watercolor"] .stats div:last-child { flex-basis: 100%; }
+    [data-theme="artbox"][data-art="watercolor"] .notes { order: 1; margin-top: .55rem; text-wrap: pretty; }
+    [data-theme="artbox"][data-art="watercolor"] .notes li { flex-wrap: nowrap; }
+    [data-theme="artbox"][data-art="watercolor"] .notes li > span { flex: 0 1 auto; min-width: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .notes .icon { flex: none; }
+
+    /* The strip: rows of days, as many to a row as leaves the numbers easy to read */
+    [data-theme="artbox"][data-art="watercolor"] .route { order: 2; margin: calc(184 * var(--px) + .5rem) .15rem 0; padding: .3rem .6rem .45rem; }
+    /* Its height changes with the shipment, so the torn edge is a border here */
+    [data-theme="artbox"][data-art="watercolor"] .route::before { inset: -.8rem -.75rem; border: 2.25rem solid transparent; background: none; border-image: var(--p-note) 80 fill / 2.25rem stretch; }
+    [data-theme="artbox"][data-art="watercolor"] .route-days { row-gap: .1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .route-days i { height: 1.75rem; line-height: 1.75rem; font-size: .875rem !important; }
+    [data-theme="artbox"][data-art="watercolor"] .route-days i:is(.load, .due) { font-size: 1rem !important; }
+    [data-theme="artbox"][data-art="watercolor"] .route-days i::before { transform: translate(-50%, -50%) scale(var(--wide, .6), .65); }
+    [data-theme="artbox"][data-art="watercolor"] .route-top { height: auto; min-height: .15rem; }
+    [data-theme="artbox"][data-art="watercolor"] .route-top span { position: relative; left: 0 !important; bottom: 0; display: block; padding-bottom: .2rem; white-space: normal; }
+    [data-theme="artbox"][data-art="watercolor"] .route-top .month { display: none; }
+    [data-theme="artbox"][data-art="watercolor"] .route-ends { height: auto; margin-top: .25rem; }
+    [data-theme="artbox"][data-art="watercolor"] #route-load { margin-left: 0 !important; }
+    [data-theme="artbox"][data-art="watercolor"] .route-key { display: flex; margin-top: .25rem; }
+
+    [data-theme="artbox"][data-art="watercolor"] .lead { margin: .5rem 0 0; font-size: 1.75rem; }
+    [data-theme="artbox"][data-art="watercolor"] .lead .glass-button { min-height: 2.75rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem .4rem; margin-top: 1.1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist li { column-gap: .5rem; font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist i { width: 2.2rem; height: 2.3rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist [data-status="ok"] i { background-position: -6.6rem -4.6rem; background-size: 26.4rem 9.2rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist [data-status="ok"] i::after { left: .75rem; top: .45rem; width: .6rem; height: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist [data-status="check"] i::after { line-height: 2.3rem; font-size: 1.5rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist [data-status="typing"] i::after { left: .5rem; right: .5rem; }
+    [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .order { padding-bottom: calc(290 * var(--px) + 1rem); }
+
+    [data-theme="artbox"][data-art="watercolor"] .message { margin: 2.6rem .4rem 1.4rem; padding: 1rem 1rem .9rem; }
+    [data-theme="artbox"][data-art="watercolor"] .message::after { left: calc(50% - 2.875rem); }
+    [data-theme="artbox"][data-art="watercolor"] .text-button { min-height: 2.75rem; }
+    [data-theme="artbox"][data-art="watercolor"] .message-text { margin-top: 0; }
+
+    /* The keys and Copy lie on a torn sheet of their own over the foot of the page */
+    [data-theme="artbox"][data-art="watercolor"] .deck { gap: .7rem; margin: 0 calc(-1 * var(--side)); padding: .7rem 1rem calc(.8rem + env(safe-area-inset-bottom)); background: none; box-shadow: none; border: 0 solid transparent; border-image: var(--p-note) 80 fill / 2.5rem / .8rem 1.6rem 2.5rem stretch; }
+    [data-theme="artbox"][data-art="watercolor"] .type-keys { gap: .45rem; }
+    [data-theme="artbox"][data-art="watercolor"] .type-key span { --spill: -.35rem -.3rem; min-height: 2.75rem; padding: 0; font-size: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .type-key input:checked + span { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="watercolor"] .type-key input:checked + span::after { inset: -.5rem -.4rem; }
+    [data-theme="artbox"][data-art="watercolor"] .copy { --spill: -.45rem; min-height: 3.5rem; margin: 0 .35rem; }
+    [data-theme="artbox"][data-art="watercolor"] .hatch { padding: 1rem 1.25rem; }
+    [data-theme="artbox"][data-art="watercolor"] .boot-sequence { padding: 1.1rem 0 0; font-size: 1.0625rem; line-height: 1.35; }
+    [data-theme="artbox"][data-art="watercolor"] .boot-title { font-size: min(12vw, 5rem); }
+    [data-theme="artbox"][data-art="watercolor"] .skip-hint { margin-top: .3rem; }
+    /* Larger text: what is only there for looks makes room */
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .type-key span { padding: 0; font-size: .875rem; }
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .type-key input:checked + span { font-size: .9375rem; }
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .checklist { justify-content: start; gap: .7rem 1.6rem; }
+}
+@media (max-width: 30rem) {
+    [data-theme="artbox"][data-art="watercolor"][data-size="1.25"] .fields { grid-template-columns: minmax(0, 1fr); }
+    [data-theme="artbox"][data-art="watercolor"][data-size="1.12"] .well input { padding-left: .5rem; font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-size="1.12"] .well input::placeholder { font-size: .8125rem; letter-spacing: 0; }
+    [data-theme="artbox"][data-art="watercolor"][data-size="1.12"] .pick { width: 2.3rem; }
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .settings-button .icon { display: none; }
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) h1 { font-size: 1.375rem; }
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .stamp { display: none; }      /* the Copy button says it too */
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .copy { gap: .7rem; padding: 0 .6rem; font-size: 1.1875rem; }
+}
+@media (max-width: 21.5rem) {
+    [data-theme="artbox"][data-art="watercolor"] .fields { grid-template-columns: minmax(0, 1fr); }
+    [data-theme="artbox"][data-art="watercolor"] h1 { font-size: 1.5rem; }
+    [data-theme="artbox"][data-art="watercolor"] .settings-button { padding: 0 .55rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist li { column-gap: .35rem; font-size: .9375rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist b { font-size: .875rem; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist i { width: 1.9rem; }
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) h1 { font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .maker { font-size: .6875rem; letter-spacing: .06em; }
+    [data-theme="artbox"][data-art="watercolor"]:not([data-size="1"]) .copy { font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="watercolor"] .stats { gap: .3rem .9rem; }
+    [data-theme="artbox"][data-art="watercolor"] .stats dt, [data-theme="artbox"][data-art="watercolor"] .stats small { font-size: .875rem; }
+    [data-theme="artbox"][data-art="watercolor"] .stats dd { font-size: 1.0625rem; }
+}
+/* The narrowest */
+@media (max-width: 23.4rem) {
+    [data-theme="artbox"][data-art="watercolor"] { --side: 1.2rem; }
+    [data-theme="artbox"][data-art="watercolor"] .route { margin-inline: 0; padding-inline: .5rem; }
+    [data-theme="artbox"][data-art="watercolor"] .well input { padding-left: .55rem; }
+    [data-theme="artbox"][data-art="watercolor"] .well input::placeholder { font-size: .9375rem; letter-spacing: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .type-keys { gap: .35rem; }
+    [data-theme="artbox"][data-art="watercolor"] .type-key span { font-size: .9375rem; }
+    [data-theme="artbox"][data-art="watercolor"] .type-key input:checked + span { font-size: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .stats { column-gap: 1.25rem; }
+}
+/* Tablets: the board shows round the sheet, and there is room to put things side by side */
+@media (min-width: 44rem) and (max-width: 59.99rem) {
+    /* The cloud ends between the Alaska question and the heading of the answer */
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] .stars::after { --s: calc(var(--entry, 13rem) / 136); }
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] .order { padding-top: 3.2rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] .boot-sequence { padding-top: 3.2rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] :is(.alaska-label, .lever-on, .lever-off) { background: rgb(18 29 40 / .3); box-shadow: 0 0 .5rem .3rem rgb(18 29 40 / .3); }
+    [data-theme="artbox"][data-art="watercolor"][data-color="storm"] [data-alaska="on"] .region input:checked + .region-key::before { inset: -.4rem -1rem -.4rem -1.3rem; }
+    [data-theme="artbox"][data-art="watercolor"] { --side: 2.6rem; }
+    [data-theme="artbox"][data-art="watercolor"] .scene::before { inset: .4375rem .6875rem 0; }
+    [data-theme="artbox"][data-art="watercolor"] .stars { inset: .9rem 1.1rem auto; }
+    [data-theme="artbox"][data-art="watercolor"] .floor { inset-inline: 1.1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .haze { inset: -.5625rem -.3125rem -3rem; border-width: 2.8125rem; border-image-width: 2.8125rem; }
+    [data-theme="artbox"][data-art="watercolor"] .scene::after, [data-theme="artbox"][data-art="watercolor"] .outage::before { content: ""; position: absolute; width: 5.5rem; height: 1.875rem; background: var(--p-tape1) 0 0 / 100% 100%; }
+    [data-theme="artbox"][data-art="watercolor"] .scene::after { left: -1.4rem; top: .8rem; transform: rotate(-41deg); }
+    [data-theme="artbox"][data-art="watercolor"] .outage::before { right: -1.4rem; top: .8rem; transform: rotate(43deg); }
+    [data-theme="artbox"][data-art="watercolor"] .top { padding-top: 2.1rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-size="1"] .fields { grid-template-columns: repeat(2, minmax(0, 1.4fr)) repeat(2, minmax(0, 1fr)); }
+    [data-theme="artbox"][data-art="watercolor"][data-size="1"] .field:nth-child(n + 3) .well::before { background-image: var(--p-box2); }
+    [data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] .sun { right: calc(7rem - 290 * var(--m)); }
+    [data-theme="artbox"][data-art="watercolor"] .alaska { margin-top: .9rem; }
+    [data-theme="artbox"][data-art="watercolor"] .regions { grid-template-columns: 1fr 1.15fr; gap: .9rem; }
+    [data-theme="artbox"][data-art="watercolor"] .actions { grid-template-columns: 14rem 7rem; justify-content: end; }
+    [data-theme="artbox"][data-art="watercolor"][data-size="1"] [data-alaska="off"] .controls { position: relative; }
+    [data-theme="artbox"][data-art="watercolor"][data-size="1"] [data-alaska="off"] .alaska-row { justify-content: flex-start; gap: 1.2rem; }
+    [data-theme="artbox"][data-art="watercolor"][data-size="1"] [data-alaska="off"] .actions { position: absolute; right: 0; bottom: 0; }
+    [data-theme="artbox"][data-art="watercolor"] .stats div:last-child { flex-basis: auto; }
+    [data-theme="artbox"][data-art="watercolor"] .checklist { justify-content: start; gap: 2.5rem; }
+    [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .order { padding-bottom: calc(290 * var(--px) + 7rem); }
+    [data-theme="artbox"][data-art="watercolor"] .message { margin: 2.8rem 1rem 2rem; padding: 1.25rem 1.5rem 1.1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .message::after { left: 8.375rem; }
+    [data-theme="artbox"][data-art="watercolor"] .deck { grid-template-columns: minmax(0, 1fr) 16.5rem; align-items: center; gap: 1.1rem; padding: .9rem 1.6rem 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .copy { padding: 0 .6rem; font-size: 1.25rem; white-space: nowrap; }
+}

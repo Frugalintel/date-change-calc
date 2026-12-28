@@ -56,6 +56,63 @@ const ART_STYLES = [
         // pictures can't be had, the page is plain, so list what the page can't do without and leave out what is seldom seen
         fonts: ['400 1em "Londrina Solid"', '400 1em "Andika"', '700 1em "Andika"'],
         pictures: color => ['letters-big', 'letters-small', 'sky', 'land', 'head', 'entry', 'message', 'grass', 'keys', 'copy'].map(name => `${color}/${name}`)
+    },
+    {
+        id: 'watercolor',
+        name: 'Watercolor',
+        heading: 'Studio art',
+        colors: [
+            { id: 'morning', name: 'Morning', bar: '#caa67b' },
+            { id: 'autumn', name: 'Autumn', bar: '#7a5031' },
+            { id: 'storm', name: 'Storm', bar: '#565c61' },
+            { id: 'moonlight', name: 'Moonlight', bar: '#232a37' }
+        ],
+        script: true,
+        fonts: ['400 1em "Kaushan Script"', ...[500, 700, 800].map(weight => `${weight} 1em "Alegreya Sans"`)],
+        pictures: color => ['date', 'sky', 'land', ...({ storm: ['head'], moonlight: ['moon'] }[color] || []), 'frame', 'board', 'note', 'strip', 'days', 'box1', 'box2', 'calc', 'clear', 'set', 'copy', 'patch', 'patch-on', 'keyon', 'key0', 'key1', 'key2', 'key3', 'key4', 'key5'].map(name => `${color}/${name}`)
+    },
+    {
+        id: 'comic',
+        name: 'Newspaper comic',
+        heading: 'Studio art',
+        colors: [
+            { id: 'sunday', name: 'Sunday color', bar: '#f1e7cf' },
+            { id: 'daily', name: 'Daily', bar: '#dfdcd2' },
+            { id: 'noir', name: 'Noir', bar: '#0f0d0d' },
+            { id: 'vintage', name: 'Vintage', bar: '#e4cd9d' }
+        ],
+        script: true,
+        fonts: ['700 1em "Comic Neue"', '400 1em "Comic Title"'],
+        pictures: color => ['street', 'mover', 'pack', 'load', 'weight', 'road', 'alaska', 'box0', 'box1', 'box2', 'boxopen', 'truck', 'strip'].map(name => `${color}/${name}`)
+    },
+    {
+        id: 'blueprint',
+        name: 'Blueprint',
+        heading: 'Studio art',
+        colors: [
+            { id: 'blueprint', name: 'Blueprint', bar: '#123c6d' },
+            { id: 'whiteprint', name: 'White print', bar: '#dfe2f1' },
+            { id: 'vellum', name: 'Vellum', bar: '#e6d5ab' },
+            { id: 'sepia', name: 'Sepia', bar: '#2c1710' }
+        ],
+        script: true,
+        fonts: ['400 1em "National Park"', '600 1em "National Park"'],
+        pictures: color => ['sheet', 'board', 'slip', 'cell', 'ink', 'truck', 'house', 'copy', 'calc', 'letters-big', 'letters-small'].map(name => `${color}/${name}`)
+    },
+    {
+        id: 'glass',
+        name: 'Leaded glass',
+        heading: 'Studio art',
+        colors: [
+            { id: 'noon', name: 'Noon', bar: '#4a2a15' },
+            { id: 'sunrise', name: 'Sunrise', bar: '#4f2b1c' },
+            { id: 'sunset', name: 'Sunset', bar: '#2e130b' },
+            { id: 'moonlight', name: 'Moonlight', bar: '#281810' }
+        ],
+        script: true,
+        fonts: ['500 1em "Alegreya Sans"', '700 1em "Alegreya Sans"', '800 1em "Alegreya Sans"'],
+        // Phones have a tall picture instead of the wide one (the same width as in css/art/glass.css)
+        pictures: color => [globalThis.matchMedia?.('(max-width: 37.49rem)').matches ? 'tall' : 'landscape', 'letters-big', 'letters-small', 'rail-top', 'field', 'opal', 'pale', 'tag', 'sill', 'ground', 'strip', 'accent', 'bar', 'post'].map(name => `${color}/${name}`)
     }
 ];
 const artStyle = id => ART_STYLES.find(style => style.id === id);
