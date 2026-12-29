@@ -17,9 +17,9 @@
         show only its middle half. One color should load no more than about 900 KB, all of it together.
      3. css/art/chalk.css: start every rule with [data-theme="artbox"][data-art="chalk"].
         Rules for one color start with [data-art="chalk"][data-color="dusk"]. Paths go up two folders,
-        and pictures end in ?v= and the VERSION in js/themes.js: url("../../images/art/chalk/dusk/sky.webp?v=2.5.0").
+        and pictures end in ?v= and the VERSION in js/themes.js: url("../../images/art/chalk/dusk/sky.webp?v=2.6.0").
         Names are shared by the whole page, and this stylesheet stays attached after the style comes off:
-        start the name of every @keyframes with "chalk-", and give no font a name that another style uses for another file.
+        start the name of every @keyframes with "chalk-" (the one that moves the truck: "ride-chalk", see "The trip" in css/styles.css), and give no font a name that another style uses for another file.
         Put a plain color under every picture that has words on it, so they can be read when it is late or missing.
         Don't write print or high contrast rules: this stylesheet isn't used for either.
      4. js/art/chalk.js, only if CSS can't do it all, with script: true in its entry.
@@ -32,7 +32,8 @@
      html   data-art, data-color, data-size (1, 1.12, 1.25), data-motion (on, off)
      body   data-state (empty, ready), data-alaska (on, off), data-copied (true, false, or reply after the agent button), .booting
      .agent-copy            the small button under the message. It copies the reply to the agent, and its words change to "Copied agent reply"
-     day strip cells: before travel port moved, plus off spread pack load due
+     .trip                  the steps under the date: pack, pickup and RDD. Its parts, and how to give them drawings and a drive
+                            of their own, stand at "THE TRIP" in styles.css. Print uses the plain line drawings
 
    What to check: 1366x633, 1366x768, 1280x720, 1440x900, 1536x864, 1920x1080 and 2560x1440 with no
    page scroll, phones from 320 wide, text at Largest, long dates (Wednesday, September 30), 60 day
@@ -56,7 +57,7 @@
     --key: #f2dfab; --key-light: #f7e9c4; --key-text: var(--text);
     --warning: #8c1f10; --warning-back: #fff;
     --lit: var(--text); --dim: var(--text-soft); --soft: var(--text); --ink: #fff;
-    --line: rgb(31 29 27 / .4); --mid: #f2dfab; --shade: #ddd5c0; --hatch: rgb(31 29 27 / .28); --tint: rgb(31 29 27 / .07);
+    --line: rgb(31 29 27 / .4); --mid: #f2dfab; --tint: rgb(31 29 27 / .07);
     --glass: #fff; --glass-lit: #fff;
     --halo: transparent; --glow: 0; --text-glow: none; --groove: none; --grain: none;
     --key-face: var(--key);
@@ -89,9 +90,6 @@
 [data-theme="artbox"] .lever-nut { display: none; }
 [data-theme="artbox"] .lever-bat { background: var(--text); box-shadow: none; }
 [data-theme="artbox"] .rdd { color: var(--accent); font-weight: 700; }
-[data-theme="artbox"] .route-days i { color: var(--text); }
-[data-theme="artbox"] .route-days i.load { color: #fff; background: var(--text); border-color: var(--text); }
-[data-theme="artbox"] .route-days i.due { color: #fff; background: var(--accent); border-color: var(--accent); }
 [data-theme="artbox"] .message-text b { font-weight: 700; background: none; }
 [data-theme="artbox"] .stamp { color: var(--accent); }
 [data-theme="artbox"] .boot-title { font-size: min(4rem, 8cqw); font-weight: 700; }
@@ -101,10 +99,7 @@
 [data-theme="artbox"] input[type="range"]::-moz-range-track { background: var(--text); box-shadow: none; }
 @media (max-width: 59.99rem) { [data-theme="artbox"] .deck { box-shadow: 0 -1px 0 var(--line); } }
 /* The plain page on a very narrow phone: its letters are wide, so the three things still needed go below each other */
-@media (max-width: 21.5rem) {
-    [data-theme="artbox"]:not([data-art]) .checklist { grid-template-columns: 1fr; }
-    [data-theme="artbox"]:not([data-art]) .route-top { font-size: .75rem; }
-}
+@media (max-width: 21.5rem) { [data-theme="artbox"]:not([data-art]) .checklist { grid-template-columns: 1fr; } }
 
 
 /* ---------- The same in every style ---------- */
@@ -166,7 +161,7 @@
 
 /* The other themes' small movements are not used here. A style brings its own */
 [data-theme="artbox"][data-motion] #lamp-power i::after { content: none; }
-[data-theme="artbox"][data-motion="on"] .reveal :is(.rdd, .route-days) { animation: none; }
+[data-theme="artbox"][data-motion="on"] .reveal .rdd { animation: none; }
 /* Motion off, here or on the visitor's computer, stops everything a style moves */
 [data-theme="artbox"][data-motion="off"] *, [data-theme="artbox"][data-motion="off"] ::before, [data-theme="artbox"][data-motion="off"] ::after { animation: none !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) { [data-theme="artbox"] *, [data-theme="artbox"] ::before, [data-theme="artbox"] ::after { animation: none !important; transition: none !important; } }
@@ -178,14 +173,12 @@
     /* Nothing to press on paper. A sheet of paper counts as a narrow window, where the message keys and Copy would lie over the message */
     [data-theme="artbox"] :is(.lamps, .settings-button, .pick, .actions, .text-button, .glass-button, .deck) { display: none; }
     [data-theme="artbox"] .device { min-height: 0; }
-    [data-theme="artbox"] :is(.route-days, .route-key i, .region-key, .lever, .key) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    [data-theme="artbox"] :is(.region-key, .lever, .key) { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 @media (forced-colors: active) {
     .art-bit { display: none !important; }
     [data-theme="artbox"] :is(.type-key input:focus-visible + span, .region input:focus-visible + .region-key, :focus-visible, .well:focus-within) { outline-color: CanvasText !important; }
     [data-theme="artbox"] .lamp i { background: Canvas; border: 1.5px solid CanvasText; }
     [data-theme="artbox"] .lamp[data-on="true"] i { background: CanvasText; }
-    [data-theme="artbox"] :is(.route-days, .route-key i) { forced-color-adjust: none; background-color: #fff; color: #000; }
-    [data-theme="artbox"] .route-days { border: 1px solid CanvasText; }
     [data-theme="artbox"][data-theme][data-theme] :is(.type-key input:checked + span, .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .key[aria-selected="true"], .flip[aria-checked="true"], [data-alaska="on"] .region input:checked + .region-key) { background: Highlight; color: HighlightText; }
 }

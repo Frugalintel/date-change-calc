@@ -75,8 +75,6 @@
     --dim: hsl(var(--hue) calc(var(--saturation) * .8) var(--dim-brightness));
     --line: hsl(var(--hue) calc(var(--saturation) * .7) var(--dim-brightness) / .42);
     --mid: hsl(var(--hue) calc(var(--saturation) * .75) calc(var(--dim-brightness) * .92));
-    --shade: hsl(var(--hue) calc(var(--saturation) * .6) 15%);
-    --hatch: hsl(var(--hue) calc(var(--saturation) * .6) var(--dim-brightness) / .7);
     --soft: hsl(var(--hue) calc(var(--saturation) * .8) calc(var(--text-brightness) * .9));
     --tint: hsl(var(--hue) var(--saturation) var(--brightness) / .09);
     --glass: hsl(var(--hue) calc(var(--saturation) * .5) 4%);
@@ -394,39 +392,23 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 .checklist [data-status="check"] i { border-color: var(--warning); }
 .checklist [data-status="check"] b { color: var(--warning); }
 
-/* The day strip. Each cell is one day */
-.route { margin-top: .7rem; font-size: var(--size-label); line-height: 1.25; }
-.route-top { position: relative; height: 1.3em; color: var(--dim); }
-.route-top span { position: absolute; white-space: nowrap; }
-.route-top .month::before { content: ""; position: absolute; left: 0; top: 1.15em; height: .3em; border-left: 1px solid var(--dim); }
-[data-top="false"] .route-top { display: none; }
-.route-days { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 1.7rem; }
-.route i { font-style: normal; font-size: 0; line-height: 1.7rem; text-align: center; overflow: hidden; color: var(--ink); box-shadow: inset 1px 0 0 var(--glass); }
-.route i.before { color: var(--dim); }
-.route i.travel { background: var(--mid); }
-.route i.off { color: var(--lit); background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 5px), var(--shade); }
-.route i.before.off { background: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 5px); }
-.route i.port { color: var(--lit); background: linear-gradient(180deg, transparent 0 20%, var(--mid) 20% 34%, transparent 34% 66%, var(--mid) 66% 80%, transparent 80%); }
-.route i.port.off { background: linear-gradient(180deg, transparent 0 20%, var(--shade) 20% 34%, transparent 34% 66%, var(--shade) 66% 80%, transparent 80%); }
-.route i.moved { color: var(--lit); background: none; box-shadow: inset 0 0 0 1px var(--mid); }
-.route i.spread { border: solid var(--lit); border-width: 0 0 3px; line-height: calc(1.7rem - 3px); }
-.route-days i.pack { color: var(--lit); background: none; box-shadow: inset 0 0 0 2px var(--lit); }
-.route-days i.load, .route-days i.due { color: var(--ink); background: var(--lit); border-color: var(--lit); }
-.route-days i.due { box-shadow: 0 0 .8rem var(--halo); }
-.route-ends { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-top: .2rem; white-space: nowrap; }
-#route-rdd { margin-left: auto; }
-.route-key { display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; margin-top: .15rem; font-size: var(--size-small); color: var(--dim); }
-.route-key span { display: flex; align-items: center; gap: .5rem; }
-.route-key i { flex: none; width: 1.1rem; height: .85rem; }
-/* Day numbers, where the cells are wide enough to read them */
-@container (min-width: 44rem) { [data-long="false"] .route-days i { font-size: var(--size-small); } }
-
-/* Wasteland draws the trip in place of the strip. --u is the size of one unit of the drawings, and lines are 2 units thick.
-   The road runs from the hand truck to the house. The ride is as wide as the road, with the truck at its far end */
-:root[data-theme="wasteland"] :is(.not-wasteland, .rdd-moved), :root[data-theme="wasteland"] .notes:not(:has(li:not(.rdd-moved))) { display: none; }
-.trip { --u: 1px; --from: 0s; margin-top: 1.1rem; font-size: var(--size-text); line-height: 1.5; white-space: nowrap; }
-.trip-line { display: grid; grid-template: calc(36 * var(--u)) auto / auto auto minmax(0, 1fr) auto; }
-.trip svg { grid-row: 1; height: calc(36 * var(--u)); overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; }
+/* THE TRIP, under the answer: the box, the loading, the road with the vehicle, the RDD.
+   Without more, a look gets the plain line drawings in its own ink. To give it drawings of its own, hide these
+   (.trip svg) and paint the parts: .trip-box .trip-wait .trip-loading .trip-carton .trip-vehicle .trip-road .trip-arrival.
+   Set on .trip-line, --u is the size of one unit of the drawings, and the rest follows from it:
+     --tall   how high the drawings stand           --long   the length of the vehicle
+     --start  where the road starts, after the loading    --end    where it ends, before the arrival
+     --drive  how long the drive takes, about 3 seconds
+     --ride --rock --carton --arrive   the @keyframes that move .trip-ride, .trip-body, .trip-carton and .trip-arrival, or none.
+   The ride is as wide as the road, with the vehicle at its far end, so it is at the RDD whenever nothing moves.
+   Its @keyframes need a name that starts with "ride": when they end, the drive is over (.go comes off .trip) */
+:is(.rdd-moved, .notes:not(:has(li:not(.rdd-moved)))) { display: none !important; }      /* the length says why the RDD moved */
+:root[data-theme="wasteland"] .not-wasteland { display: none; }
+.trip { container-type: inline-size; margin-top: 1.1rem; font-size: var(--size-text); line-height: 1.5; white-space: nowrap; }
+.trip-line { --u: 1px; --tall: calc(36 * var(--u)); --long: calc(70 * var(--u)); --start: calc(36 * var(--u)); --end: calc(47 * var(--u)); --drive: 2.9s; --from: 0s; --ride: ride; --rock: rock; --carton: carton; --arrive: none;
+    display: grid; grid-template: var(--tall) auto / auto auto minmax(0, 1fr) auto; }
+.trip-box, .trip-loading, .trip-arrival { grid-row: 1; }
+.trip svg { display: block; height: var(--tall); overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; }
 symbol .solid { fill: currentColor; stroke: none; }
 symbol .cut { stroke: var(--glass); }
 symbol circle.cut { fill: var(--glass); }
@@ -435,20 +417,22 @@ symbol circle.cut { fill: var(--glass); }
 .trip-stop b { font-weight: 400; color: var(--lit); }
 .trip-pack { grid-column: 1; }
 .trip-stop.trip-pack { padding-right: 2.25rem; }
-.trip.first { --from: -.146s; }
+.first .trip-line { --from: calc(var(--drive) * -.05034); }
 .trip-wait { grid-row: 1; margin: 0 calc(10 * var(--u)) 0 calc(48 * var(--u)); border-bottom: calc(2 * var(--u)) dashed var(--dim); }
 [data-pack="false"] .trip-pack { display: none; }
-.trip-dolly, .trip-carton, .trip-load { grid-column: 2; }
-.trip-road { grid-area: 1 / 2 / auto / 5; position: relative; margin: 0 calc(47 * var(--u)) 0 calc(36 * var(--u)); overflow: hidden; }
+.trip-loading, .trip-carton, .trip-load { grid-column: 2; }
+.trip-road { grid-area: 1 / 2 / auto / 5; position: relative; margin: 0 var(--end) 0 var(--start); overflow: hidden; }
 /* The road ahead, until the truck has driven it */
 .trip-road::before { content: ""; position: absolute; inset: auto 0 0; border-bottom: calc(2 * var(--u)) dashed var(--dim); }
 .trip-ride { position: relative; height: 100%; border-bottom: calc(2 * var(--u)) solid; }
-.trip-ride svg { position: absolute; right: 0; top: 0; transform-origin: 50% 83%; }     /* the body rocks on its wheels */
+.trip-vehicle { position: absolute; right: 0; top: 0; width: var(--long); height: var(--tall); }
+.trip-vehicle svg { position: absolute; right: 0; top: 0; transform-origin: 50% 83%; }     /* the body rocks on its wheels */
 .trip-days { grid-column: 3; justify-self: center; padding-inline: .75rem; }
 .trip-days span { display: inline-block; }
-.trip-house, .trip-rdd { grid-column: 4; justify-self: end; }
+.trip-arrival, .trip-rdd { grid-column: 4; justify-self: end; }
 /* The carton that goes into the truck is only there while it is loaded */
-.trip svg.trip-carton { align-self: start; height: calc(10 * var(--u)); margin-left: calc(8 * var(--u)); visibility: hidden; }
+.trip-carton { grid-row: 1; align-self: start; margin-left: calc(8 * var(--u)); visibility: hidden; }
+.trip-carton svg { height: calc(10 * var(--u)); }
 /* The length goes on a line of its own where it doesn't fit between the dates. data-room is how much it needs */
 @container (max-width: 57rem) { [data-room="most"] .trip-days { grid-area: 3 / 2 / auto / -1; } }
 @container (max-width: 51rem) { [data-room="much"] .trip-days { grid-area: 3 / 2 / auto / -1; } }
@@ -457,12 +441,13 @@ symbol circle.cut { fill: var(--glass); }
 @container (min-width: 51.01rem) and (max-width: 57rem) { [data-room="much"] .trip-stop.trip-pack { padding-right: 1.25rem; } }
 @container (min-width: 45.51rem) and (max-width: 47rem) { [data-room="some"] .trip-stop.trip-pack { padding-right: 1.25rem; } }
 @container (max-width: 40rem) {
-    .trip-line .trip-days { grid-area: 3 / 2 / auto / -1; white-space: normal; text-align: center; text-wrap: balance; }
+    .trip-line .trip-days { grid-area: 3 / 2 / auto / -1; white-space: normal; text-align: center; }
     :is([data-room="much"], [data-room="most"]) .trip-line .trip-days { grid-column-start: 1; }
+    :root[data-theme="wasteland"] .trip-days { text-wrap: balance; }
 }
 /* Phones: the date under its name, and the length may take two lines */
 @container (max-width: 26rem) {
-    .trip { line-height: 1.3; }
+    @media (max-width: 59.99rem) { .trip-line { line-height: 1.3; } }
     .trip-stop b { display: block; }
     .trip-stop.trip-pack { padding-right: 1.25rem; }
     .trip-rdd { text-align: right; }
@@ -701,10 +686,10 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     [data-motion="on"] .boot-sequence .skip-hint { animation: none; }
 
     [data-motion="on"] .reveal .rdd { animation: strike .3s ease-out; }
-    [data-motion="on"] .reveal .route-days { animation: type .4s ease-out; }
-    [data-motion="on"] .go .trip-ride { animation: ride 2.9s var(--from) linear; }
-    [data-motion="on"] .go .trip-body { animation: rock 2.9s var(--from) ease-in-out; }
-    [data-motion="on"] .go svg.trip-carton { animation: carton 2.9s var(--from) cubic-bezier(.45, 0, .3, 1); }
+    [data-motion="on"] .go .trip-ride { animation: var(--ride) var(--drive) var(--from) linear; }
+    [data-motion="on"] .go .trip-body { animation: var(--rock) var(--drive) var(--from) ease-in-out; }
+    [data-motion="on"] .go .trip-carton { animation: var(--carton) var(--drive) var(--from) cubic-bezier(.45, 0, .3, 1); }
+    [data-motion="on"] .go .trip-arrival { animation: var(--arrive) var(--drive) var(--from) linear; }
     :is([data-copied="true"], [data-copied="reply"]) .stamp { animation: stamp .16s ease-out; }
 }
 @media (prefers-reduced-motion: reduce) { .key, .lever-bat, .type-key span { transition: none !important; } }
@@ -721,9 +706,9 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
 @keyframes ride {
     0% { opacity: 1; transform: none; }
     4.5%, 5% { opacity: 0; transform: none; }
-    5.01%, 5.6% { opacity: 0; transform: translateX(calc(70 * var(--u) - 100%)); }
+    5.01%, 5.6% { opacity: 0; transform: translateX(calc(var(--long) - 100%)); }
     12% { opacity: 1; }
-    25% { transform: translateX(calc(70 * var(--u) - 100%)); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+    25% { transform: translateX(calc(var(--long) - 100%)); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
     97%, 100% { transform: none; }
 }
 /* Nose up as it pulls away, down as it brakes */
@@ -738,7 +723,7 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     html { font-size: calc(clamp(100%, 40% + min(.7vw, 1.25vh), 150%) * var(--text-size)); }
 }
 /* Tall windows have room for larger drawings and message text */
-@media (min-width: 88rem) and (min-height: 56.01rem) { .trip { --u: 1.5px; } }
+@media (min-width: 88rem) and (min-height: 56.01rem) { .trip-line { --u: 1.5px; } }
 @media (min-width: 60rem) and (min-height: 60rem) { :root[data-theme="wasteland"] .screen:has(.notes li:not(.rdd-moved)) .trip { margin-top: .5rem; } }
 @media (min-width: 60rem) and (min-height: 60rem) { .message-text { font-size: calc(var(--size-text) * 1.0625); line-height: 1.25; } }
 /* Wasteland between about 900 and 1050 pixels, such as a full HD screen less the browser's own bars */
@@ -765,10 +750,6 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .rdd { margin-top: .1rem; }
     .stats { margin-top: .25rem; }
     .stats dd { font-size: 1.125rem; }
-    .route { margin-top: .4rem; }
-    .route-days { height: 1.4rem; }
-    .route i { line-height: 1.4rem; }
-    .route i.spread { line-height: calc(1.4rem - 3px); }
     .notes { margin-top: .4rem; }
     .trip { margin-top: .7rem; line-height: 1.35; }
     :root[data-theme="wasteland"] .type-keys { --high: 2rem; }
@@ -798,7 +779,6 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .stats div { display: flex; gap: .6rem; align-items: baseline; }
     .stats { gap: 0 1.75rem; margin-top: .1rem; }
     .stats dd { font-size: 1rem; }
-    .route { margin-top: .2rem; }
     .notes { margin-top: .25rem; }
     .trip { margin-top: .6rem; line-height: 1.25; }
     :root[data-theme="wasteland"] .notes { margin-top: .15rem; }
@@ -810,7 +790,6 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .text-button { min-height: 1.5rem; }
     .message-text { font-size: calc(var(--size-text) * .9375); line-height: 1.2; margin-top: .2rem; }
     .rdd { font-size: min(var(--size-date), 6.1cqw); white-space: nowrap; }
-    .route-key { display: none; }
     .slider { min-height: 2.25rem; }
     .slider input { height: 2.25rem; }
     .panel { margin-top: .25rem; padding-bottom: .5rem; }
@@ -851,9 +830,8 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
 @media (max-width: 59.99rem) {
     .output { gap: .875rem; }
     html { scroll-padding-bottom: 10rem; }
-    /* Warnings come before the day strip, so the Copy bar never hides them */
-    .notes { order: 1; } :is(.route, .trip) { order: 2; } .message { order: 3; }
-    .route-key { display: none; }
+    /* Warnings come before the trip, so the Copy bar never hides them */
+    .notes { order: 1; } .trip { order: 2; } .message { order: 3; }
     .device { width: 100%; margin: 0; min-height: 100vh; min-height: 100dvh; padding: 0 .75rem; border-radius: 0; box-shadow: none; }
     .wear, .screw, .lamps, .grille, .source, .actions kbd { display: none; }
     .top { padding: .4rem 0; min-height: 3.375rem; justify-content: space-between; }
@@ -942,7 +920,7 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     symbol .cut { stroke: Canvas; }
     symbol circle.cut { fill: Canvas; }
     .field.bad .well { border-width: 3px; }
-    .route-days i, .route-key i, .preset i, .finishes i, .pictures i, .swatches i, .theme-card i, .lever-bat, .lever-nut, .lamp i { forced-color-adjust: none; }
+    .preset i, .finishes i, .pictures i, .swatches i, .theme-card i, .lever-bat, .lever-nut, .lamp i { forced-color-adjust: none; }
     .scanlines, .beam, .flicker, .wear, .tube-shine { display: none !important; }
 }
 

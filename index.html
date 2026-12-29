@@ -8,13 +8,13 @@
     <meta name="theme-color" content="#15170f">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d4332'/%3E%3Crect x='4' y='5' width='24' height='17' rx='4' fill='%23050a07'/%3E%3Cpath d='M8 13.5h12m-4-4 4 4-4 4M24 9v9' fill='none' stroke='%231ef297' stroke-width='2.5'/%3E%3Cpath d='M6 26.5h9m3 0h8' stroke='%23d9dcc8' stroke-width='2.5'/%3E%3C/svg%3E">
     <link rel="preload" href="Fonts/MonofontoRegular/font.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=2.5.0">
-    <link rel="stylesheet" href="css/theme-neon.css?v=2.5.0">
-    <link rel="stylesheet" href="css/theme-intake.css?v=2.5.0">
-    <link rel="stylesheet" href="css/theme-artbox.css?v=2.5.0">
-    <script src="js/themes.js?v=2.5.0"></script>
-    <script src="js/art.js?v=2.5.0"></script>
-    <script src="js/look.js?v=2.5.0"></script>
+    <link rel="stylesheet" href="css/styles.css?v=2.6.0">
+    <link rel="stylesheet" href="css/theme-neon.css?v=2.6.0">
+    <link rel="stylesheet" href="css/theme-intake.css?v=2.6.0">
+    <link rel="stylesheet" href="css/theme-artbox.css?v=2.6.0">
+    <script src="js/themes.js?v=2.6.0"></script>
+    <script src="js/art.js?v=2.6.0"></script>
+    <script src="js/look.js?v=2.6.0"></script>
 </head>
 <body data-alaska="off" data-state="empty">
 
@@ -34,13 +34,20 @@
     <symbol id="i-file" viewBox="0 0 20 20"><path d="M11.5 2.5H4v15h12V7zM11.5 2.5V7H16"/><path d="M7 12l2.2 2.2L13 10.2"/></symbol>
     <symbol id="i-later" viewBox="0 0 20 20"><path d="M2.5 10h10M8.5 5.5L13 10l-4.5 4.5M17 4v12"/></symbol>
     <symbol id="i-query" viewBox="0 0 20 20"><path d="M6 6.5C6 4 8 3 10 3s4 1.2 4 3.5C14 9.3 10 9.5 10 12.5M10 15.5V17"/></symbol>
-    <!-- The drawings of Wasteland's trip. Lines stand on even numbers, so they stay sharp at 1, 1.5 and 2 times the size -->
+    <!-- The plain drawings of the trip, which Wasteland wears. Lines stand on even numbers, so they stay sharp at 1, 1.5 and 2 times the size -->
     <symbol id="t-box" viewBox="0 0 40 36"><path d="M8 16h24v18H8zM8 16L2 8h12l6 8 6-8h12l-6 8M16 26h8"/></symbol>
     <symbol id="t-dolly" viewBox="0 0 36 36"><path d="M2 2h4v24M10 30h20M10 18h18v10H10zM10 10h14v8H10zM17 10v3M19 18v4"/><circle cx="6" cy="30" r="4"/></symbol>
     <symbol id="t-carton" viewBox="0 0 14 10"><path d="M2 2h10v8H2z"/></symbol>
     <symbol id="t-truck" viewBox="0 0 70 36"><path class="solid" d="M1 1h55v11h-7v17H1z"/><path class="cut" d="M7 8h36M7 14h22"/><path d="M48 12h12l8 8v8H48M54 16h5l4 4h-9z"/><circle class="cut" cx="14" cy="29" r="5.5"/><circle class="cut" cx="56" cy="29" r="5.5"/></symbol>
     <symbol id="t-wheels" viewBox="0 0 70 36"><circle cx="14" cy="30" r="4"/><circle cx="56" cy="30" r="4"/></symbol>
     <symbol id="t-house" viewBox="0 0 42 36"><path d="M8 14v20h26V14M2 18L21 3l19 15M18 34V24h8v10M30 9V4h4v8"/></symbol>
+    <!-- Neon's trip: glass tubes in the two neon colors. Each is drawn three times, as the light around it, the glow and the tube -->
+    <symbol id="n-box" viewBox="0 0 40 36"><path class="a" d="M8 15v16q0 2 2 2h20q2 0 2-2V15zM16 26.500h8"/><path class="b" d="M8 15L2.500 8.500q-1-1.500 1-1.500H13q2 0 3 1.500L20 15l4-6.500Q25 7 27 7h9.500q2 0 1 1.500L32 15"/></symbol>
+    <symbol id="n-mover" viewBox="0 0 34 36"><circle class="a" cx="11" cy="5" r="3"/><path class="a" d="M9.500 11.500l-2 10.500 5 5 .5 6M7.500 22L5.500 28 1 32.500M9.500 11.500q2 5.500 7 5.500"/><path class="b" d="M18.500 8.500h14v12h-14zM25.500 8.500V12"/></symbol>
+    <symbol id="n-carton" viewBox="0 0 14 12"><path class="b" d="M0 0h14v12H0zM7 0V3.500"/></symbol>
+    <symbol id="n-truck" viewBox="0 0 84 36"><path class="a dark" d="M9 26H5q-3 0-3-3V6q0-3 3-3h46q3 0 3 3v17q0 3-3 3H19.500"/><path class="b dark" d="M57.500 26V9q0-3 3-3h9q3 0 4 3l4 9q.5 1 .5 3v3q0 2-2 2M57.500 26h5M63 10.500h6l3.500 7.500H63z"/><path class="b thin" d="M7.500 19h12.500l8-10.500h21"/><path class="a thin" d="M23.500 21.500h10M27.500 17h13M31 12.700h18"/><circle class="b" cx="14" cy="29" r="4"/><circle class="b" cx="69" cy="29" r="4"/></symbol>
+    <symbol id="n-house" viewBox="0 0 38 36"><path class="b dark" d="M7 15v18h24V15M2 17.500L19 3l17 14.500"/><path class="a" d="M15.500 33V24q0-3.500 3.500-3.500t3.500 3.500v9"/></symbol>
+    <symbol id="n-palm" viewBox="0 0 20 36"><path class="a" d="M10 33q-1.500-10 1-18"/><path class="b" d="M11 14.500Q5.500 9 1 15M11 14.500Q8.500 6 2.500 6.500M11 14.500Q12.500 6 18 7M11 14.500q5.500-4.500 8.500 2"/></symbol>
 </svg>
 
 <!-- The view behind the Neon and Intake themes. Neon's shapes are drawn here, and Intake's pictures are in images/intake -->
@@ -147,7 +154,7 @@
             </div>
 
             <div class="grille" aria-hidden="true"></div>
-            <p class="source"><span id="source"></span><span>Version 2.5.0</span></p>
+            <p class="source"><span id="source"></span><span>Version 2.6.0</span></p>
         </section>
 
         <!-- RIGHT: the answer -->
@@ -190,28 +197,21 @@
                         <li data-need="distance"><i></i><span>Distance</span><b></b></li>
                     </ul>
 
-                    <!-- One cell per day. The words around it say the same thing, so screen readers skip the cells -->
-                    <div class="route" id="route" hidden>
-                        <div class="route-top" id="route-top"></div>
-                        <div class="route-days" id="route-days" aria-hidden="true"></div>
-                        <div class="route-ends"><span id="route-load"></span><span id="route-rdd"></span></div>
-                        <div class="route-key" id="route-key"></div>
-                    </div>
-
-                    <!-- Wasteland draws the trip instead: the packed box, the loading, and the truck at the RDD.
+                    <!-- The trip: the packed box, the loading, and the truck at the RDD.
+                         Each part holds the plain drawing, and a look puts its own in that place (see "The trip" in styles.css).
                          Screen readers get the sentence; the drawing repeats it -->
-                    <div class="trip" id="trip" data-for="wasteland" hidden>
+                    <div class="trip" id="trip" hidden>
                         <p class="vh" id="trip-words"></p>
                         <div class="trip-line" id="trip-line" aria-hidden="true">
-                            <svg class="trip-pack" viewBox="0 0 40 36"><use href="#t-box"/></svg>
+                            <i class="trip-box trip-pack"><svg viewBox="0 0 40 36"><use href="#t-box"/></svg><svg data-for="neon" viewBox="0 0 40 36"><use href="#n-box"/><use href="#n-box"/><use href="#n-box"/></svg></i>
                             <i class="trip-wait trip-pack"></i>
                             <span class="trip-stop trip-pack">Pack <b id="trip-pack"></b></span>
-                            <svg class="trip-dolly" viewBox="0 0 36 36"><use href="#t-dolly"/></svg>
-                            <svg class="trip-carton" viewBox="0 0 14 10"><use href="#t-carton"/></svg>
+                            <i class="trip-loading"><svg viewBox="0 0 36 36"><use href="#t-dolly"/></svg><svg data-for="neon" viewBox="0 0 34 36"><use href="#n-mover"/><use href="#n-mover"/><use href="#n-mover"/></svg></i>
+                            <i class="trip-carton"><svg viewBox="0 0 14 10"><use href="#t-carton"/></svg><svg data-for="neon" viewBox="0 0 14 12"><use href="#n-carton"/><use href="#n-carton"/><use href="#n-carton"/></svg></i>
                             <span class="trip-stop trip-load">Pickup <b id="trip-load"></b></span>
-                            <div class="trip-road"><div class="trip-ride" id="trip-ride"><svg class="trip-body" viewBox="0 0 70 36"><use href="#t-truck"/></svg><svg viewBox="0 0 70 36"><use href="#t-wheels"/></svg></div></div>
+                            <div class="trip-road"><div class="trip-ride"><i class="trip-vehicle"><svg class="trip-body" viewBox="0 0 70 36"><use href="#t-truck"/></svg><svg viewBox="0 0 70 36"><use href="#t-wheels"/></svg><svg data-for="neon" viewBox="0 0 84 36"><use href="#n-truck"/><use href="#n-truck"/><use href="#n-truck"/></svg></i></div></div>
                             <span class="trip-days" id="trip-days"></span>
-                            <svg class="trip-house" viewBox="0 0 42 36"><use href="#t-house"/></svg>
+                            <i class="trip-arrival"><svg viewBox="0 0 42 36"><use href="#t-house"/></svg><svg data-for="neon" viewBox="0 0 38 36"><use href="#n-house"/><use href="#n-house"/><use href="#n-house"/></svg><svg data-for="neon" viewBox="0 0 20 36"><use href="#n-palm"/><use href="#n-palm"/><use href="#n-palm"/></svg></i>
                             <span class="trip-stop trip-rdd">RDD <b id="trip-rdd"></b></span>
                         </div>
                     </div>
@@ -399,13 +399,13 @@
     <p class="vh" id="check-say" role="status"></p>
 </dialog>
 
-<script src="data/transit.js?v=2.5.0"></script>
-<script src="data/holidays.js?v=2.5.0"></script>
-<script src="data/messages.js?v=2.5.0"></script>
-<script src="js/calc.js?v=2.5.0"></script>
-<script src="js/app.js?v=2.5.0"></script>
-<script src="js/calendar.js?v=2.5.0"></script>
-<script src="js/settings.js?v=2.5.0"></script>
-<script src="js/check-key.js?v=2.5.0"></script>
+<script src="data/transit.js?v=2.6.0"></script>
+<script src="data/holidays.js?v=2.6.0"></script>
+<script src="data/messages.js?v=2.6.0"></script>
+<script src="js/calc.js?v=2.6.0"></script>
+<script src="js/app.js?v=2.6.0"></script>
+<script src="js/calendar.js?v=2.6.0"></script>
+<script src="js/settings.js?v=2.6.0"></script>
+<script src="js/check-key.js?v=2.6.0"></script>
 </body>
 </html>

@@ -24,9 +24,10 @@
    `still` is the note Settings shows when motion is off and some options have nothing to move,
    `clock: true` runs finish again every few minutes, for a theme that follows the time of day,
    `ready(now, again)` holds the new look back until its files are here (see art.js),
-   and `inView` names what has to be in sight after Calculate, next to the date and its notes. */
+   and `inView` names what has to be in sight after Calculate, next to the date, its notes and the trip.
+   "The trip" in styles.css says how to give the steps (pack, pickup, RDD) drawings and a drive of their own. */
 // Raise it here, in index.html and in css/art/*.css together (see README.md)
-const VERSION = '2.5.0';
+const VERSION = '2.6.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 
@@ -55,7 +56,7 @@ const ART_STYLES = [
         // Waited for before the page changes to this style, so nothing pops in late. The first is fetched first. If one of these
         // pictures can't be had, the page is plain, so list what the page can't do without and leave out what is seldom seen
         fonts: ['400 1em "Londrina Solid"', '400 1em "Andika"', '700 1em "Andika"'],
-        pictures: color => ['letters-big', 'letters-small', 'sky', 'land', 'head', 'entry', 'message', 'grass', 'keys', 'copy'].map(name => `${color}/${name}`)
+        pictures: color => ['letters-big', 'letters-small', 'sky', 'land', 'head', 'entry', 'message', 'grass', 'keys', 'copy', 'trip', 'dashes'].map(name => `${color}/${name}`)
     },
     {
         id: 'chalk',
@@ -69,7 +70,7 @@ const ART_STYLES = [
         ],
         script: true,
         fonts: ['400 1em "Darumadrop One"', ...['Mali', 'Chalk Figures'].flatMap(font => [`600 1em "${font}"`, `700 1em "${font}"`])],
-        pictures: color => ['letters-big', 'letters-small', 'ground', 'drawn', 'things', ...(color === 'streetlight' ? [] : ['message'])].map(name => `${color}/${name}`)
+        pictures: color => ['letters-big', 'letters-small', 'ground', 'drawn', 'trip', 'line', 'things', ...(color === 'streetlight' ? [] : ['message'])].map(name => `${color}/${name}`)
     },
     {
         id: 'paint',
@@ -83,8 +84,8 @@ const ART_STYLES = [
         ],
         script: true,
         fonts: ['400 1em "Caveat Brush"', '400 1em "Andika"', '700 1em "Andika"'],
-        // Letters, boxes and days, and the four large sheets, so that the page doesn't change under the reader's eyes. The rest can come late
-        pictures: color => ['letters-big', 'letters-small', 'well', 'tags', 'dabs', 'spread', 'table', 'entry', 'easel', 'msg'].map(name => `${color}/${name}`)
+        // Letters, boxes and the trip, and the four large sheets, so that the page doesn't change under the reader's eyes. The rest can come late
+        pictures: color => ['letters-big', 'letters-small', 'well', 'tags', 'trip', 'road', 'table', 'entry', 'easel', 'msg'].map(name => `${color}/${name}`)
     },
     {
         id: 'table',
@@ -99,7 +100,7 @@ const ART_STYLES = [
         script: true,
         fonts: ['400 1em "Londrina Solid"', '900 1em "Londrina Heavy"', '500 1em "Mali Table"', '700 1em "Mali Table"'],
         // The box, its papers and the tray can come later: there is a plain color under each
-        pictures: color => ['letters', 'ground', 'sheet', 'board', 'crayons', 'days'].map(name => `${color}/${name}`)
+        pictures: color => ['letters', 'ground', 'sheet', 'board', 'crayons', 'trip-truck', 'trip-box', 'trip-load', 'trip-house', 'trip-road', 'trip-wheel'].map(name => `${color}/${name}`)
     },
     {
         id: 'watercolor',
@@ -114,7 +115,7 @@ const ART_STYLES = [
         script: true,
         fonts: ['400 1em "Kaushan Script"', ...[500, 700, 800].map(weight => `${weight} 1em "Alegreya Sans"`)],
         // Strokes and paper can come later: there is a plain color under each
-        pictures: color => ['date', 'sky', 'land', ...(color === 'storm' ? ['head'] : [])].map(name => `${color}/${name}`)
+        pictures: color => ['date', 'sky', 'land', 'trip-truck', 'trip-box', 'trip-load', 'trip-house', 'trip-carton', 'trip-trail', ...(color === 'storm' ? ['head'] : [])].map(name => `${color}/${name}`)
     },
     {
         id: 'comic',
@@ -128,7 +129,7 @@ const ART_STYLES = [
         ],
         script: true,
         fonts: ['700 1em "Comic Neue"', '400 1em "Comic Title"'],
-        pictures: color => ['street', 'mover', 'pack', 'load', 'weight', 'road', 'alaska', 'box0', 'box1', 'box2', 'boxopen', 'truck', 'strip'].map(name => `${color}/${name}`)
+        pictures: color => ['street', 'mover', 'pack', 'load', 'weight', 'road', 'alaska', 'box0', 'box1', 'box2', 'boxopen', 'truck', 'trip-truck', 'trip-box', 'trip-load', 'trip-speed', 'trip-house', 'trip-land'].map(name => `${color}/${name}`)
     },
     {
         id: 'blueprint',
@@ -157,7 +158,7 @@ const ART_STYLES = [
         script: true,
         fonts: ['500 1em "Alegreya Sans"', '700 1em "Alegreya Sans"', '800 1em "Alegreya Sans"'],
         // Phones have a tall picture instead of the wide one (the same width as in css/art/glass.css)
-        pictures: color => [globalThis.matchMedia?.('(max-width: 37.49rem)').matches ? 'tall' : 'landscape', 'letters-big', 'letters-small', 'rail-top', 'field', 'opal', 'pale', 'tag', 'sill', 'ground', 'strip', 'accent', 'bar', 'post'].map(name => `${color}/${name}`)
+        pictures: color => [globalThis.matchMedia?.('(max-width: 37.49rem)').matches ? 'tall' : 'landscape', 'letters-big', 'letters-small', 'rail-top', 'field', 'opal', 'pale', 'tag', 'sill', 'ground', 'strip', 'accent', 'bar', 'post', 'trip', 'road'].map(name => `${color}/${name}`)
     }
 ];
 const artStyle = id => ART_STYLES.find(style => style.id === id);
@@ -168,7 +169,7 @@ const THEMES = [
         id: 'wasteland',            // styles.css
         name: 'Wasteland',
         browserColor: '#15170f',
-        inView: '.hero, #trip',     // on a phone, Calculate scrolls until these are clear of the Copy bar
+        inView: '.hero',            // on a phone, Calculate scrolls until these are clear of the Copy bar
         options: [
             {
                 type: 'presets', name: 'Screen color',
@@ -208,7 +209,7 @@ const THEMES = [
         id: 'neon',                 // theme-neon.css
         name: 'Neon 80s',
         browserColor: '#0d0221',
-        still: 'Motion is off, so the grid and the sign stay still.',
+        still: 'Motion is off, so the grid, the sign and the truck stay still.',
         options: [
             {
                 type: 'presets', name: 'Neon colors',
@@ -255,7 +256,7 @@ const THEMES = [
         id: 'intake',               // theme-intake.css
         name: 'Intake',
         browserColor: '#17191a',
-        still: 'Motion is off, so the lights, the haze and the figure stay still.',
+        still: 'Motion is off, so the lights, the haze, the figure and the truck stay still.',
         ask: 'Enter the pickup date, weight and distance.',      // replaces "Enter these three to get the date."
         typing: 'Finish typing to get the date.',              // replaces "Almost there."
         clock: true,

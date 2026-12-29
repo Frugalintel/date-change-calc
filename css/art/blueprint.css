@@ -8,25 +8,25 @@
    COLORS. The pictures and inks of each color setting.
    ========================================================================== */
 [data-theme="artbox"][data-art="blueprint"] {
-    --p-sheet: url("../../images/art/blueprint/blueprint/sheet.webp?v=2.5.0");
-    --p-board: url("../../images/art/blueprint/blueprint/board.webp?v=2.5.0");
-    --p-fold-v: url("../../images/art/blueprint/blueprint/fold-v.webp?v=2.5.0");
-    --p-fold-h: url("../../images/art/blueprint/blueprint/fold-h.webp?v=2.5.0");
-    --p-slip: url("../../images/art/blueprint/blueprint/slip.webp?v=2.5.0");
-    --p-tape: url("../../images/art/blueprint/blueprint/tape.webp?v=2.5.0");
-    --p-cell: url("../../images/art/blueprint/blueprint/cell.webp?v=2.5.0");
-    --p-knob: url("../../images/art/blueprint/blueprint/knob.webp?v=2.5.0");
-    --p-calc: url("../../images/art/blueprint/blueprint/calc.webp?v=2.5.0");
-    --p-calc-down: url("../../images/art/blueprint/blueprint/calc-down.webp?v=2.5.0");
-    --p-clear: url("../../images/art/blueprint/blueprint/clear.webp?v=2.5.0");
-    --p-copy: url("../../images/art/blueprint/blueprint/copy.webp?v=2.5.0");
-    --p-copy-down: url("../../images/art/blueprint/blueprint/copy-down.webp?v=2.5.0");
-    --p-pen: url("../../images/art/blueprint/blueprint/pen.webp?v=2.5.0");
-    --p-letters-big: url("../../images/art/blueprint/blueprint/letters-big.webp?v=2.5.0");
-    --p-letters-small: url("../../images/art/blueprint/blueprint/letters-small.webp?v=2.5.0");
-    --p-truck: url("../../images/art/blueprint/blueprint/truck.webp?v=2.5.0");
-    --p-house: url("../../images/art/blueprint/blueprint/house.webp?v=2.5.0");
-    --p-ground: url("../../images/art/blueprint/blueprint/ground.webp?v=2.5.0");
+    --p-sheet: url("../../images/art/blueprint/blueprint/sheet.webp?v=2.6.0");
+    --p-board: url("../../images/art/blueprint/blueprint/board.webp?v=2.6.0");
+    --p-fold-v: url("../../images/art/blueprint/blueprint/fold-v.webp?v=2.6.0");
+    --p-fold-h: url("../../images/art/blueprint/blueprint/fold-h.webp?v=2.6.0");
+    --p-slip: url("../../images/art/blueprint/blueprint/slip.webp?v=2.6.0");
+    --p-tape: url("../../images/art/blueprint/blueprint/tape.webp?v=2.6.0");
+    --p-cell: url("../../images/art/blueprint/blueprint/cell.webp?v=2.6.0");
+    --p-knob: url("../../images/art/blueprint/blueprint/knob.webp?v=2.6.0");
+    --p-calc: url("../../images/art/blueprint/blueprint/calc.webp?v=2.6.0");
+    --p-calc-down: url("../../images/art/blueprint/blueprint/calc-down.webp?v=2.6.0");
+    --p-clear: url("../../images/art/blueprint/blueprint/clear.webp?v=2.6.0");
+    --p-copy: url("../../images/art/blueprint/blueprint/copy.webp?v=2.6.0");
+    --p-copy-down: url("../../images/art/blueprint/blueprint/copy-down.webp?v=2.6.0");
+    --p-pen: url("../../images/art/blueprint/blueprint/pen.webp?v=2.6.0");
+    --p-letters-big: url("../../images/art/blueprint/blueprint/letters-big.webp?v=2.6.0");
+    --p-letters-small: url("../../images/art/blueprint/blueprint/letters-small.webp?v=2.6.0");
+    --p-truck: url("../../images/art/blueprint/blueprint/truck.webp?v=2.6.0");
+    --p-house: url("../../images/art/blueprint/blueprint/house.webp?v=2.6.0");
+    --p-ground: url("../../images/art/blueprint/blueprint/ground.webp?v=2.6.0");
     --line-ink: #eef4f9;        /* ruled lines, and words straight on the drawing */
     --text: #eef4f9;
     --text-soft: #c6d6e5;
@@ -43,82 +43,80 @@
     --on-tool: #2a1c0c;         /* engraved on the wooden scales */
     --on-clear: #1f2d42;
     --disc: #fff;               /* pickup and RDD on the dimension line */
-    --on-disc: #123a70;
-    --weekend: #dfeaf4;
     --accent: #a01c12;          /* the red pencil that marks mistakes */
     --shadow: rgb(2 15 38 / .6);
 }
 [data-theme="artbox"][data-art="blueprint"][data-color="whiteprint"] {
-    --p-sheet: url("../../images/art/blueprint/whiteprint/sheet.webp?v=2.5.0");
-    --p-board: url("../../images/art/blueprint/whiteprint/board.webp?v=2.5.0");
-    --p-fold-v: url("../../images/art/blueprint/whiteprint/fold-v.webp?v=2.5.0");
-    --p-fold-h: url("../../images/art/blueprint/whiteprint/fold-h.webp?v=2.5.0");
-    --p-slip: url("../../images/art/blueprint/whiteprint/slip.webp?v=2.5.0");
-    --p-tape: url("../../images/art/blueprint/whiteprint/tape.webp?v=2.5.0");
-    --p-cell: url("../../images/art/blueprint/whiteprint/cell.webp?v=2.5.0");
-    --p-knob: url("../../images/art/blueprint/whiteprint/knob.webp?v=2.5.0");
-    --p-calc: url("../../images/art/blueprint/whiteprint/calc.webp?v=2.5.0");
-    --p-calc-down: url("../../images/art/blueprint/whiteprint/calc-down.webp?v=2.5.0");
-    --p-clear: url("../../images/art/blueprint/whiteprint/clear.webp?v=2.5.0");
-    --p-copy: url("../../images/art/blueprint/whiteprint/copy.webp?v=2.5.0");
-    --p-copy-down: url("../../images/art/blueprint/whiteprint/copy-down.webp?v=2.5.0");
-    --p-pen: url("../../images/art/blueprint/whiteprint/pen.webp?v=2.5.0");
-    --p-letters-big: url("../../images/art/blueprint/whiteprint/letters-big.webp?v=2.5.0");
-    --p-letters-small: url("../../images/art/blueprint/whiteprint/letters-small.webp?v=2.5.0");
-    --p-truck: url("../../images/art/blueprint/whiteprint/truck.webp?v=2.5.0");
-    --p-house: url("../../images/art/blueprint/whiteprint/house.webp?v=2.5.0");
-    --p-ground: url("../../images/art/blueprint/whiteprint/ground.webp?v=2.5.0");
+    --p-sheet: url("../../images/art/blueprint/whiteprint/sheet.webp?v=2.6.0");
+    --p-board: url("../../images/art/blueprint/whiteprint/board.webp?v=2.6.0");
+    --p-fold-v: url("../../images/art/blueprint/whiteprint/fold-v.webp?v=2.6.0");
+    --p-fold-h: url("../../images/art/blueprint/whiteprint/fold-h.webp?v=2.6.0");
+    --p-slip: url("../../images/art/blueprint/whiteprint/slip.webp?v=2.6.0");
+    --p-tape: url("../../images/art/blueprint/whiteprint/tape.webp?v=2.6.0");
+    --p-cell: url("../../images/art/blueprint/whiteprint/cell.webp?v=2.6.0");
+    --p-knob: url("../../images/art/blueprint/whiteprint/knob.webp?v=2.6.0");
+    --p-calc: url("../../images/art/blueprint/whiteprint/calc.webp?v=2.6.0");
+    --p-calc-down: url("../../images/art/blueprint/whiteprint/calc-down.webp?v=2.6.0");
+    --p-clear: url("../../images/art/blueprint/whiteprint/clear.webp?v=2.6.0");
+    --p-copy: url("../../images/art/blueprint/whiteprint/copy.webp?v=2.6.0");
+    --p-copy-down: url("../../images/art/blueprint/whiteprint/copy-down.webp?v=2.6.0");
+    --p-pen: url("../../images/art/blueprint/whiteprint/pen.webp?v=2.6.0");
+    --p-letters-big: url("../../images/art/blueprint/whiteprint/letters-big.webp?v=2.6.0");
+    --p-letters-small: url("../../images/art/blueprint/whiteprint/letters-small.webp?v=2.6.0");
+    --p-truck: url("../../images/art/blueprint/whiteprint/truck.webp?v=2.6.0");
+    --p-house: url("../../images/art/blueprint/whiteprint/house.webp?v=2.6.0");
+    --p-ground: url("../../images/art/blueprint/whiteprint/ground.webp?v=2.6.0");
     --line-ink: #2b3190; --text: #2b3190; --text-soft: #444c8f; --off: #47508f; --paper: #e4e6f3; --desk: #96aca0;
     --slip: #fbfbfe; --on-slip: #232a80; --on-slip-soft: #474e8f; --mark: rgb(90 98 208 / .14); --field: #232a80; --tool: #3e40a8; --crease: 1; --on-tool: #fff; --on-clear: #232a80;
-    --disc: #2b3190; --on-disc: #fff; --weekend: #6872b4; --accent: #a0154a; --shadow: rgb(44 40 112 / .33);
+    --disc: #2b3190; --accent: #a0154a; --shadow: rgb(44 40 112 / .33);
 }
 [data-theme="artbox"][data-art="blueprint"][data-color="vellum"] {
-    --p-sheet: url("../../images/art/blueprint/vellum/sheet.webp?v=2.5.0");
-    --p-board: url("../../images/art/blueprint/vellum/board.webp?v=2.5.0");
-    --p-fold-v: url("../../images/art/blueprint/vellum/fold-v.webp?v=2.5.0");
-    --p-fold-h: url("../../images/art/blueprint/vellum/fold-h.webp?v=2.5.0");
-    --p-slip: url("../../images/art/blueprint/vellum/slip.webp?v=2.5.0");
-    --p-tape: url("../../images/art/blueprint/vellum/tape.webp?v=2.5.0");
-    --p-cell: url("../../images/art/blueprint/vellum/cell.webp?v=2.5.0");
-    --p-knob: url("../../images/art/blueprint/vellum/knob.webp?v=2.5.0");
-    --p-calc: url("../../images/art/blueprint/vellum/calc.webp?v=2.5.0");
-    --p-calc-down: url("../../images/art/blueprint/vellum/calc-down.webp?v=2.5.0");
-    --p-clear: url("../../images/art/blueprint/vellum/clear.webp?v=2.5.0");
-    --p-copy: url("../../images/art/blueprint/vellum/copy.webp?v=2.5.0");
-    --p-copy-down: url("../../images/art/blueprint/vellum/copy-down.webp?v=2.5.0");
-    --p-pen: url("../../images/art/blueprint/vellum/pen.webp?v=2.5.0");
-    --p-letters-big: url("../../images/art/blueprint/vellum/letters-big.webp?v=2.5.0");
-    --p-letters-small: url("../../images/art/blueprint/vellum/letters-small.webp?v=2.5.0");
-    --p-truck: url("../../images/art/blueprint/vellum/truck.webp?v=2.5.0");
-    --p-house: url("../../images/art/blueprint/vellum/house.webp?v=2.5.0");
-    --p-ground: url("../../images/art/blueprint/vellum/ground.webp?v=2.5.0");
+    --p-sheet: url("../../images/art/blueprint/vellum/sheet.webp?v=2.6.0");
+    --p-board: url("../../images/art/blueprint/vellum/board.webp?v=2.6.0");
+    --p-fold-v: url("../../images/art/blueprint/vellum/fold-v.webp?v=2.6.0");
+    --p-fold-h: url("../../images/art/blueprint/vellum/fold-h.webp?v=2.6.0");
+    --p-slip: url("../../images/art/blueprint/vellum/slip.webp?v=2.6.0");
+    --p-tape: url("../../images/art/blueprint/vellum/tape.webp?v=2.6.0");
+    --p-cell: url("../../images/art/blueprint/vellum/cell.webp?v=2.6.0");
+    --p-knob: url("../../images/art/blueprint/vellum/knob.webp?v=2.6.0");
+    --p-calc: url("../../images/art/blueprint/vellum/calc.webp?v=2.6.0");
+    --p-calc-down: url("../../images/art/blueprint/vellum/calc-down.webp?v=2.6.0");
+    --p-clear: url("../../images/art/blueprint/vellum/clear.webp?v=2.6.0");
+    --p-copy: url("../../images/art/blueprint/vellum/copy.webp?v=2.6.0");
+    --p-copy-down: url("../../images/art/blueprint/vellum/copy-down.webp?v=2.6.0");
+    --p-pen: url("../../images/art/blueprint/vellum/pen.webp?v=2.6.0");
+    --p-letters-big: url("../../images/art/blueprint/vellum/letters-big.webp?v=2.6.0");
+    --p-letters-small: url("../../images/art/blueprint/vellum/letters-small.webp?v=2.6.0");
+    --p-truck: url("../../images/art/blueprint/vellum/truck.webp?v=2.6.0");
+    --p-house: url("../../images/art/blueprint/vellum/house.webp?v=2.6.0");
+    --p-ground: url("../../images/art/blueprint/vellum/ground.webp?v=2.6.0");
     --line-ink: #2b292b; --text: #2b292b; --text-soft: #4c443a; --off: #4f463b; --paper: #e6d5ab; --desk: #2e4034;
     --slip: #f5dd95; --on-slip: #2b2620; --on-slip-soft: #554a38; --mark: rgb(184 40 28 / .11); --field: #262426; --tool: #8a3a24; --crease: 1; --on-tool: #fff6e6; --on-clear: #3a0f08;
-    --disc: #a81e18; --on-disc: #fff8ec; --weekend: #5d554d; --accent: #96150f; --shadow: rgb(74 48 16 / .4);
+    --disc: #a81e18; --accent: #96150f; --shadow: rgb(74 48 16 / .4);
 }
 [data-theme="artbox"][data-art="blueprint"][data-color="sepia"] {
-    --p-sheet: url("../../images/art/blueprint/sepia/sheet.webp?v=2.5.0");
-    --p-board: url("../../images/art/blueprint/sepia/board.webp?v=2.5.0");
+    --p-sheet: url("../../images/art/blueprint/sepia/sheet.webp?v=2.6.0");
+    --p-board: url("../../images/art/blueprint/sepia/board.webp?v=2.6.0");
     --p-fold-v: none;
     --p-fold-h: none;
-    --p-slip: url("../../images/art/blueprint/sepia/slip.webp?v=2.5.0");
-    --p-tape: url("../../images/art/blueprint/sepia/tape.webp?v=2.5.0");
-    --p-cell: url("../../images/art/blueprint/sepia/cell.webp?v=2.5.0");
-    --p-knob: url("../../images/art/blueprint/sepia/knob.webp?v=2.5.0");
-    --p-calc: url("../../images/art/blueprint/sepia/calc.webp?v=2.5.0");
-    --p-calc-down: url("../../images/art/blueprint/sepia/calc-down.webp?v=2.5.0");
-    --p-clear: url("../../images/art/blueprint/sepia/clear.webp?v=2.5.0");
-    --p-copy: url("../../images/art/blueprint/sepia/copy.webp?v=2.5.0");
-    --p-copy-down: url("../../images/art/blueprint/sepia/copy-down.webp?v=2.5.0");
-    --p-pen: url("../../images/art/blueprint/sepia/pen.webp?v=2.5.0");
-    --p-letters-big: url("../../images/art/blueprint/sepia/letters-big.webp?v=2.5.0");
-    --p-letters-small: url("../../images/art/blueprint/sepia/letters-small.webp?v=2.5.0");
-    --p-truck: url("../../images/art/blueprint/sepia/truck.webp?v=2.5.0");
-    --p-house: url("../../images/art/blueprint/sepia/house.webp?v=2.5.0");
-    --p-ground: url("../../images/art/blueprint/sepia/ground.webp?v=2.5.0");
+    --p-slip: url("../../images/art/blueprint/sepia/slip.webp?v=2.6.0");
+    --p-tape: url("../../images/art/blueprint/sepia/tape.webp?v=2.6.0");
+    --p-cell: url("../../images/art/blueprint/sepia/cell.webp?v=2.6.0");
+    --p-knob: url("../../images/art/blueprint/sepia/knob.webp?v=2.6.0");
+    --p-calc: url("../../images/art/blueprint/sepia/calc.webp?v=2.6.0");
+    --p-calc-down: url("../../images/art/blueprint/sepia/calc-down.webp?v=2.6.0");
+    --p-clear: url("../../images/art/blueprint/sepia/clear.webp?v=2.6.0");
+    --p-copy: url("../../images/art/blueprint/sepia/copy.webp?v=2.6.0");
+    --p-copy-down: url("../../images/art/blueprint/sepia/copy-down.webp?v=2.6.0");
+    --p-pen: url("../../images/art/blueprint/sepia/pen.webp?v=2.6.0");
+    --p-letters-big: url("../../images/art/blueprint/sepia/letters-big.webp?v=2.6.0");
+    --p-letters-small: url("../../images/art/blueprint/sepia/letters-small.webp?v=2.6.0");
+    --p-truck: url("../../images/art/blueprint/sepia/truck.webp?v=2.6.0");
+    --p-house: url("../../images/art/blueprint/sepia/house.webp?v=2.6.0");
+    --p-ground: url("../../images/art/blueprint/sepia/ground.webp?v=2.6.0");
     --line-ink: #f8e8cb; --text: #f8e8cb; --text-soft: #d9bf97; --off: #c3a880; --paper: #3d2217; --desk: #181413;
     --slip: #e6d3aa; --on-slip: #3a2012; --on-slip-soft: #5d4029; --mark: rgb(122 69 28 / .13); --field: #3a2012; --tool: #c08a34; --on-tool: #22120a; --on-clear: #2c1608;
-    --disc: #f8e8cb; --on-disc: #3a2012; --weekend: #dcc39c; --accent: #8d1a0c; --shadow: rgb(10 4 1 / .69);
+    --disc: #f8e8cb; --accent: #8d1a0c; --shadow: rgb(10 4 1 / .69);
 }
 
 
@@ -237,13 +235,9 @@
 [data-theme="artbox"][data-art="blueprint"] .screen h2 { font-size: 1.25rem; line-height: 1.625rem; white-space: nowrap; }
 [data-theme="artbox"][data-art="blueprint"] .rdd { margin: 0; line-height: 1.1; color: var(--text); text-shadow: none; }
 [data-theme="artbox"][data-art="blueprint"] [data-state="empty"] .rdd { display: none; }
-[data-theme="artbox"][data-art="blueprint"] :is(.stats, .route, .notes) { font-size: .9375rem; line-height: 1.125rem; }
+[data-theme="artbox"][data-art="blueprint"] :is(.stats, .trip, .notes) { font-size: .9375rem; line-height: 1.125rem; }
 [data-theme="artbox"][data-art="blueprint"] .stats :is(dt, dd, small) { font-size: inherit; line-height: inherit; color: inherit; }
 [data-theme="artbox"][data-art="blueprint"] .stats dd { font-weight: 600; }
-[data-theme="artbox"][data-art="blueprint"] .route-days i { color: var(--text); }
-[data-theme="artbox"][data-art="blueprint"] .route-days i.off { color: var(--text-soft); }
-[data-theme="artbox"][data-art="blueprint"] .route-days i.load { color: var(--on-disc); }
-[data-theme="artbox"][data-art="blueprint"] .route-days i.due { color: #fff; }
 [data-theme="artbox"][data-art="blueprint"] .notes li > span { text-wrap: balance; }
 [data-theme="artbox"][data-art="blueprint"] .notes li { align-items: start; gap: .35rem; line-height: 1.125rem; }
 [data-theme="artbox"][data-art="blueprint"] .notes .icon { display: none; }
@@ -318,7 +312,6 @@
 [data-theme="artbox"][data-art="blueprint"] .plan .ground { background: var(--p-ground) 0 0 / 12rem 1.3125rem repeat-x; }
 [data-theme="artbox"][data-art="blueprint"] .plan .solid { fill: var(--line-ink); stroke: none; }
 [data-theme="artbox"][data-art="blueprint"] .plan .disc { fill: var(--disc); stroke: none; }
-[data-theme="artbox"][data-art="blueprint"] .plan text { fill: currentColor; stroke: none; font-size: .8125rem; text-anchor: middle; }
 [data-theme="artbox"][data-art="blueprint"] .letters { position: absolute; left: 0; top: 0; z-index: 0; }
 [data-theme="artbox"][data-art="blueprint"] .letters i { position: absolute; display: block; background: var(--p-letters-small) no-repeat; }
 [data-theme="artbox"][data-art="blueprint"] .letters i.big { background-image: var(--p-letters-big); }
@@ -335,34 +328,27 @@
 [data-theme="artbox"][data-art="blueprint"] .hero[data-lettered] .rdd ::selection { color: transparent !important; background: Highlight; }
 
 
-/* The words of the dimension line. The script measures them and says where each one goes */
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route { display: contents; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) { position: absolute; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .3em; width: max-content; left: var(--transit-at); top: calc(var(--transit) - .8125rem); transform: translateX(-50%); font-size: 1.4375rem; line-height: 1.625rem; white-space: nowrap; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) small { font-size: .9375rem; font-weight: 400; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-days { position: absolute; z-index: 1; left: var(--strip); top: calc(var(--numbers) - .625rem); width: var(--strip-wide); height: 1.25rem; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-days i { position: relative; z-index: 0; display: grid; place-content: center; overflow: visible; border: 0; font-size: var(--number); line-height: 1.25rem; background: none; box-shadow: none; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-days i.quiet { font-size: 0; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-days i:is(.load, .due) { z-index: 1; font-size: 1.0625rem; font-weight: 600; color: var(--on-disc); }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-days i.due { font-size: 1.3125rem; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-days i.pack { color: var(--text); font-size: max(12px, var(--number)); translate: var(--pack-shift, 0); }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-days i.pack.load { color: var(--on-disc); translate: none; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-ends { display: contents; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-ends span { position: absolute; z-index: 1; top: var(--words); margin: 0 !important; font-size: 1.0625rem; font-weight: 600; white-space: nowrap; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] #route-load { left: calc(var(--load) + .6875rem); }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] #route-rdd { top: var(--rdd-words); right: calc(100% - var(--due) + .6875rem); }
-/* The strip's own legend and labels repeat the drawing, so they are there for screen readers only */
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] :is(.route-top, .route-key) { display: contents; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] :is(.route-top, .route-key) span { display: block; position: absolute; left: 0 !important; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font-size: .5px; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key i, [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-top .month::before { display: none; }
-/* The Alaska days get a dimension of their own, if there is room for it: the transit time says the same */
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span:has(.port) { z-index: 1; left: var(--port-at) !important; top: calc(var(--transit) + .375rem); width: auto; height: auto; overflow: visible; transform: translateX(-50%); font-size: .875rem; line-height: 1rem; color: var(--text); white-space: nowrap; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn]:not([data-port]) .route-key span:has(.port) { visibility: hidden; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-port] .route-key span:has(.port) { clip-path: none; }
-/* Which of the hatched days are holidays */
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span[data-holidays] { z-index: 1; left: var(--key-left) !important; top: var(--key-top); width: var(--key-wide); height: auto; overflow: visible; clip-path: none; font-size: .8125rem; line-height: 1.125rem; color: var(--text); text-wrap: pretty; }
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span[data-holidays] i { display: inline-block; width: 1.25rem; height: .5rem; margin-right: .4rem; border: 0; border-bottom: 1px solid var(--weekend); background: repeating-linear-gradient(135deg, var(--weekend) 0 1px, transparent 1px 4px); box-shadow: none; }
-/* A pack date too long ago to be on the strip is written beside it */
-[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route:not(:has(.route-days .pack)) .route-top span:not(.month) { left: var(--pack-at) !important; top: var(--pack-top); width: var(--pack-wide); z-index: 1; height: auto; overflow: visible; clip-path: none; font-size: .875rem; line-height: 1rem; color: var(--text); white-space: normal; text-wrap: balance; }
+/* The words of the trip. The script measures them and says where each one goes. --m is one unit of the drawing, 52 to the meter:
+   the van is 859 long. It stands at the RDD, and drives there from the walk board */
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) { display: none; }       /* the dimension line says it */
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .trip { grid-area: auto; align-self: auto; position: absolute; z-index: 1; left: var(--trip-left); top: var(--trip-top); width: var(--trip-wide); height: var(--trip-tall); margin: 0; font-size: 1.0625rem; line-height: 1.25rem; pointer-events: none; }
+[data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .trip-line { --m: var(--van); --long: calc(859 * var(--m)); --ride: ride-blueprint; --rock: none; --carton: blueprint-carton; --arrive: blueprint-arrive; display: block; font-size: inherit; line-height: inherit; }
+[data-theme="artbox"][data-art="blueprint"] .first .trip-line { --ride: ride-blueprint-first; }
+[data-theme="artbox"][data-art="blueprint"] .trip :is(svg, .trip-box, .trip-wait, .trip-loading), [data-theme="artbox"][data-art="blueprint"] .trip-road::before { display: none; }
+[data-theme="artbox"][data-art="blueprint"] .trip :is(.trip-stop, .trip-days, .trip-carton, .trip-road, .trip-arrival) { position: absolute; margin: 0; padding: 0; }
+[data-theme="artbox"][data-art="blueprint"] .trip-stop { top: var(--stops); font-weight: 600; color: inherit; }
+[data-theme="artbox"][data-art="blueprint"] .trip-stop b { display: inline; font-weight: 600; color: inherit; }
+[data-theme="artbox"][data-art="blueprint"] .trip-stop.trip-pack { left: var(--pack-at); }
+[data-theme="artbox"][data-art="blueprint"] .trip-load { left: calc(var(--load-at) + .6875rem); }
+[data-theme="artbox"][data-art="blueprint"] .trip-rdd { right: calc(var(--right) + .6875rem); margin-top: var(--rdd-drop) !important; }
+[data-theme="artbox"][data-art="blueprint"] .trip .trip-days { left: var(--length-at); top: var(--line); font-size: var(--length); font-weight: 600; line-height: 1.25; white-space: nowrap; transform: translate(-50%, -50%); }
+[data-theme="artbox"][data-art="blueprint"] [data-under] .trip .trip-days { width: var(--length-wide); top: calc(var(--line) + .5rem); text-align: center; white-space: normal; text-wrap: balance; transform: translateX(-50%); }
+[data-theme="artbox"][data-art="blueprint"] .trip-road { left: var(--load-at); top: 0; width: var(--road); height: calc(var(--ground) + 18.2 * var(--m)); overflow: visible; }
+[data-theme="artbox"][data-art="blueprint"] .trip-ride { border: 0; }
+[data-theme="artbox"][data-art="blueprint"] .trip-vehicle { right: calc(-22.4 * var(--m)); top: auto; bottom: 0; width: calc(899.6 * var(--m)); height: calc(249.6 * var(--m)); background: var(--p-truck) 0 0 / 100% 100%; }
+/* A box goes from the hand truck into the van, and the RDD is marked when the van stands at it */
+[data-theme="artbox"][data-art="blueprint"] .trip-carton { left: calc(var(--load-at) - 46 * var(--m)); top: calc(var(--ground) - 88 * var(--m)); width: calc(36 * var(--m)); height: calc(26 * var(--m)); border: 1.5px solid var(--line-ink); background: linear-gradient(var(--line-ink) 0 0) 50% 0 / calc(8 * var(--m)) 40% no-repeat, var(--paper); }
+[data-theme="artbox"][data-art="blueprint"] .trip-arrival { right: calc(var(--right) - 5 * var(--home)); top: calc(var(--line) + var(--home)); width: calc(10 * var(--home)); height: calc(16 * var(--home)); background: var(--disc); }
 
 
 /* ---------- Start-up, calendar and Settings ---------- */
@@ -414,6 +400,10 @@
 [data-theme="artbox"][data-art="blueprint"] .drawing .letters svg { animation: blueprint-rule .29s cubic-bezier(.3, 0, .3, 1) backwards; }
 [data-theme="artbox"][data-art="blueprint"] .drawing .pen { animation: blueprint-pen .29s cubic-bezier(.3, 0, .3, 1); }
 [data-theme="artbox"][data-art="blueprint"] .drawing .dimensions { animation: blueprint-fill .29s ease-out backwards; }
+@keyframes ride-blueprint { 0% { opacity: 1; transform: none; } 5% { opacity: 0; transform: none; } 5.01%, 5.6% { opacity: 0; transform: translateX(calc(var(--long) - 100%)); } 13% { opacity: 1; } 25% { transform: translateX(calc(var(--long) - 100%)); animation-timing-function: cubic-bezier(.45, 0, .3, 1); } 96%, 100% { transform: none; } }
+@keyframes ride-blueprint-first { 0%, 25% { transform: translateX(calc(var(--long) - 100%)); animation-timing-function: cubic-bezier(.45, 0, .3, 1); } 96%, 100% { transform: none; } }
+@keyframes blueprint-carton { 0%, 7% { visibility: visible; opacity: 0; transform: none; } 11% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .5, 1); } 23% { opacity: 1; transform: translateX(calc(80 * var(--m))); } 25%, 100% { visibility: visible; opacity: 0; transform: translateX(calc(80 * var(--m))); } }
+@keyframes blueprint-arrive { 0% { opacity: 1; } 5%, 84% { opacity: 0; } 95%, 100% { opacity: 1; } }
 @keyframes blueprint-fill { from { opacity: .35; } }
 @keyframes blueprint-rule { from { clip-path: inset(-2rem 100% -2rem 0); } to { clip-path: inset(-2rem 0 -2rem 0); } }
 @keyframes blueprint-pen { from { transform: translateX(calc(-1 * var(--stroke))); } }
@@ -457,7 +447,7 @@
 
     /* The drawing: the date on the left, the message on the right, the van and its dimensions below both */
     [data-theme="artbox"][data-art="blueprint"] .output { grid-area: 1 / 2 / -1 / 3; position: relative; display: grid; grid-template: 2.0625rem var(--message-tall) auto minmax(var(--drawing-least, 14rem), 1fr) / minmax(0, 1fr) var(--message-wide); gap: 0; min-height: 0; margin-top: .5rem; }
-    [data-theme="artbox"][data-art="blueprint"] :is(.crt, .screen, .order, .deck, .stats, .route) { display: contents; }
+    [data-theme="artbox"][data-art="blueprint"] :is(.crt, .screen, .order, .deck, .stats) { display: contents; }
     [data-theme="artbox"][data-art="blueprint"] .hero { min-height: var(--tall); grid-area: 1 / 1 / 5 / 2; align-self: start; position: relative; margin: .125rem 1rem 0 .75rem; }
     [data-theme="artbox"][data-art="blueprint"] .lead { grid-area: 1 / 1 / 5 / 2; align-self: start; position: relative; z-index: 1; margin: 2.6rem 1rem 0 .75rem; font-size: 1.4375rem; line-height: 1.75rem; }
     [data-theme="artbox"][data-art="blueprint"] .checklist { grid-area: 1 / 1 / 5 / 2; align-self: start; width: 28rem; margin: 5.4rem 0 0 .75rem; }
@@ -482,10 +472,9 @@
     [data-theme="artbox"][data-art="blueprint"] .rdd span { display: block; }
     [data-theme="artbox"][data-art="blueprint"] .hero:not([data-laid]) .rdd-date { white-space: normal; }
     /* Without the script these stand in rows under the date */
-    [data-theme="artbox"][data-art="blueprint"] .crt:not([data-drawn]) .route-days i.travel:not(.load) { color: var(--on-slip); }
     [data-theme="artbox"][data-art="blueprint"] .booting .plan { visibility: visible; }       /* the start-up words have the room of the date */
     [data-theme="artbox"][data-art="blueprint"] .stats { display: flex; grid-area: 4 / 1 / 5 / 3; align-self: start; margin: 1.5rem .75rem 0; }
-    [data-theme="artbox"][data-art="blueprint"] .route { display: block; grid-area: 4 / 1 / 5 / 3; align-self: center; margin: 0 .75rem; }
+    [data-theme="artbox"][data-art="blueprint"] .trip { grid-area: 4 / 1 / 5 / 3; align-self: center; margin: 0 .75rem; }
     [data-theme="artbox"][data-art="blueprint"] .notes { grid-area: 4 / 1 / 5 / 3; align-self: end; margin: 0 .75rem .6rem; }
 
     /* With it, .crt is the drawing itself and lies over all of the grid, so its corner is where everything is measured from */
@@ -495,12 +484,10 @@
     [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats { display: contents; }
     [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div { position: absolute; z-index: 1; display: flex; flex-wrap: wrap; gap: 0 .3em; top: var(--words); white-space: nowrap; }
     [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(2) { left: var(--load); padding: 1.1875rem 0 0 .6875rem; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(3) { left: var(--spread); display: block; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(3) dd { font-size: 1rem; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .notes { grid-area: auto; position: absolute; z-index: 1; margin: 0; left: var(--notes-left); top: var(--notes-top); width: var(--notes-wide); gap: 0 1rem; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .notes:not(.aside) { justify-content: flex-end; text-align: right; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .notes:has(li:nth-child(3)) { font-size: .84375rem; line-height: 1.0625rem; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .notes:has(li:nth-child(3)) li { line-height: 1.0625rem; }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(3) { left: var(--load); padding: 2.375rem 0 0 .6875rem; }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .notes { grid-area: auto; position: absolute; z-index: 1; margin: 0; left: var(--notes-left); top: var(--notes-top); width: var(--notes-wide); gap: 0 1rem; justify-content: flex-end; text-align: right; }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .notes:has(li:not(.rdd-moved):nth-child(n+3)) { font-size: .84375rem; line-height: 1.0625rem; }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .notes:has(li:not(.rdd-moved):nth-child(n+3)) li { line-height: 1.0625rem; }
 
     [data-theme="artbox"][data-art="blueprint"] .hatch { inset: .75rem auto .75rem .75rem; padding: 1.1rem 1.6rem 1rem; }
 }
@@ -536,9 +523,6 @@
     [data-theme="artbox"][data-art="blueprint"] .types { grid-row: 2; }
     [data-theme="artbox"][data-art="blueprint"] .message { grid-row: 3; }
     [data-theme="artbox"][data-art="blueprint"] #copy-dates { grid-row: 4; }
-    /* The days in Alaska go under the transit time instead of beside it */
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) small { position: absolute; left: 50%; top: calc(100% - .125rem); transform: translateX(-50%); line-height: 1.125rem; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) small:empty, [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span:has(.port) { display: none; }
 }
 
 /* Laptop height, about 768 pixels, and every wide window, which has the same room in letters */
@@ -661,15 +645,10 @@
     [data-theme="artbox"][data-art="blueprint"] .plan { order: 1; position: relative; inset: auto; flex: none; margin: 0 -.5625rem; }
     [data-theme="artbox"][data-art="blueprint"] .stats { order: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 1.5rem; margin: 0; }
     [data-theme="artbox"][data-art="blueprint"] .stats > div:nth-child(n+2) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .75rem; padding: .4rem 0 .35rem; font-size: 1rem; line-height: 1.25rem; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats > div:nth-child(1) { font-size: min(1.25rem, 5.6vw); }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) small { font-size: min(.9375rem, 4vw); position: absolute; left: 50%; top: calc(100% - .125rem); transform: translateX(-50%); line-height: 1.125rem; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) small:empty { display: none; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span:has(.port) { display: none; }       /* the transit time says it */
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route:not(:has(.route-days .pack)) .route-top span:not(.month) { width: auto; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-key span[data-holidays] { order: 4; position: static; width: auto; margin: .7rem 0 0; font-size: .875rem; line-height: 1.2rem; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-ends span { font-size: min(.9375rem, 4.4vw); }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] #route-load { left: calc(var(--load) + .5rem); }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] #route-rdd { right: calc(100% - var(--due) + .5rem); }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .trip { font-size: min(.9375rem, 4.4vw); line-height: 1.125rem; }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .trip-load { left: calc(var(--load-at) + .5rem); }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .trip-rdd { right: calc(var(--right) + .5rem); text-align: right; }
+    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .trip-stop b { display: block; }
     [data-theme="artbox"][data-art="blueprint"] .notes { order: 3; margin: .7rem 0 0; font-size: 1rem; line-height: 1.25rem; }
     [data-theme="artbox"][data-art="blueprint"] .notes li { line-height: 1.25rem; }
     [data-theme="artbox"][data-art="blueprint"] .notes li > span { text-wrap: pretty; }
@@ -699,11 +678,21 @@
     [data-theme="artbox"][data-art="blueprint"] #copy-dates[aria-disabled="true"] { margin: .35rem 0 0; }
     [data-theme="artbox"][data-art="blueprint"] .boot-sequence { inset: .8rem 0 auto; }
 }
+/* On a phone the van is drawn by the script, with fewer and heavier lines: the picture's would run together to a gray haze */
+@media (max-width: 36.99rem) {
+    [data-theme="artbox"][data-art="blueprint"] :is(.trip-vehicle, .plan .truck) { background-image: none; }
+    [data-theme="artbox"][data-art="blueprint"] .trip-vehicle svg { width: 100%; height: 100%; fill: none; overflow: visible; }
+    [data-theme="artbox"][data-art="blueprint"] .trip .trip-vehicle .small-van svg { display: block; }
+    /* Behind the load the same shade as in the picture, on sepia the same light */
+    [data-theme="artbox"][data-art="blueprint"] :is(.trip-vehicle, .plan .truck) { --van-inside: rgb(9 25 63 / .3); stroke: var(--line-ink); }
+    [data-theme="artbox"][data-art="blueprint"][data-color="whiteprint"] :is(.trip-vehicle, .plan .truck) { --van-inside: rgb(43 49 144 / .1); }
+    [data-theme="artbox"][data-art="blueprint"][data-color="vellum"] :is(.trip-vehicle, .plan .truck) { --van-inside: rgb(43 41 43 / .16); }
+    [data-theme="artbox"][data-art="blueprint"][data-color="sepia"] :is(.trip-vehicle, .plan .truck) { --van-inside: #f4b760; }
+    [data-theme="artbox"][data-art="blueprint"] :is(.trip-vehicle, .plan .truck) .inside { fill: var(--van-inside); fill-rule: evenodd; stroke: none; }
+    [data-theme="artbox"][data-art="blueprint"][data-color="sepia"] :is(.trip-vehicle, .plan .truck) .loose { stroke: var(--paper); }
+}
 /* A tablet has room for more on a line */
 @media (min-width: 37rem) and (max-width: 59.99rem) {
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats > div:nth-child(1) { font-size: 1.4375rem; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .stats div:nth-child(1) small { position: static; transform: none; line-height: inherit; }
-    [data-theme="artbox"][data-art="blueprint"] .crt[data-drawn] .route-ends span { font-size: 1.0625rem; }
 }
 @media (max-width: 24.5rem) {
     [data-theme="artbox"][data-art="blueprint"] .fields { column-gap: 1.125rem; }

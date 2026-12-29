@@ -6,7 +6,7 @@
      enter(art)            the style was just put on. `art` is the kit described below
      date(answer, fresh)   the page has redrawn the answer, or has none (null). Runs after every change to the form,
                            and once after enter. `fresh` is true when a date was just worked out: the moment to animate.
-                           The day strip is rebuilt each time, so anything drawn on it has to be drawn again here
+                           The words of the trip are in place, and it drives off right after this, so measure here
      look()                the color, text size or motion setting changed while this style stayed on
      leave()               the style is coming off. Everything done through the kit is already undone
 
@@ -157,7 +157,7 @@ const Art = (() => {
                 return el;
             },
             set(el, name, value) {
-                // Cells of old day strips are gone for good
+                // The words of dates before this one are gone for good
                 if (!given.has(el) && given.size > 150) given.forEach((names, old) => { if (!old.isConnected) given.delete(old); });
                 if (!given.has(el)) given.set(el, new Set());
                 given.get(el).add(name);

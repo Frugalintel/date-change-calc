@@ -1,6 +1,6 @@
 /* WATERCOLOR
    A painting taped to a board: a harbor, an autumn road, a storm or a moonlit town, one for each color.
-   The boxes are whites left in the sky, the message is a sheet of its own, and the days are a test strip of paint.
+   The boxes are whites left in the sky, the message is a sheet of its own, and the trip runs along a torn strip of paper.
    js/art/watercolor.js letters the date with the brush and fits it to the room between the boxes and the roofs.
 
    The pictures are in images/art/watercolor/<color>. How they are laid is below, at each of them. */
@@ -34,7 +34,7 @@
     /* Under every picture with words on it lies its color, a little smaller than the picture. So the words can be read
        while the picture is on its way, or when it never comes */
     --flat-sky: #c7d7dd; --flat-key: #bcd8ef; --flat-on: #1d3573; --flat-calc: #213b79; --flat-lift: transparent; --flat-main: #91270b; --flat-off: #cae0f3;
-    --flat-load: #1b3169; --flat-due: #91260b;
+    --flat-load: #1b3169;
     --flat: var(--flat-key);
     background: #caa67b;
 }
@@ -42,14 +42,14 @@
     --text: #2b1d14; --text-soft: #5d4837; --head: #1d100a; --head-soft: #2b1912; --sky: #27180f; --sky-soft: #4a3426;
     --accent: #8a2c1c; --pencil: #4a3423; --paint: #8d2a18;
     --on-key: #33200f; --on-chosen: #fff8ec; --on-calc: #fff8ec; --on-main: #120803; --on-lift: #2b1a10; --on-full: #fff8ec;
-    --sheet: #f8f1e2; --flat-sky: #dccbae; --flat-key: #f2d89d; --flat-on: #6f403a; --flat-calc: #5f5832; --flat-main: #d99330; --flat-off: #f5e0b0; --flat-load: #5d6023; --flat-due: #722514;
+    --sheet: #f8f1e2; --flat-sky: #dccbae; --flat-key: #f2d89d; --flat-on: #6f403a; --flat-calc: #5f5832; --flat-main: #d99330; --flat-off: #f5e0b0; --flat-load: #5d6023;
     background: #7a5031;
 }
 [data-theme="artbox"][data-art="watercolor"][data-color="storm"] {
     --text: #17222d; --text-soft: #46535e; --head: #f4f6f4; --head-soft: #d8e0e4; --sky: #121d28; --sky-soft: #33414d;
     --accent: #8c2f1d; --pencil: #2a3a49; --paint: #22303e;
     --on-key: #14202b; --on-chosen: #f7f8f5; --on-calc: #14202b; --on-main: #fff8ef; --on-lift: #101b26; --on-full: #fff8ef;
-    --sheet: #f3f2ec; --flat-sky: #c3c8c2; --flat-key: #becad1; --flat-on: #40556e; --flat-calc: #eee8d3; --flat-lift: #a0adb5; --flat-main: #762813; --flat-off: #ccd5db; --flat-load: #2f445f; --flat-due: #8a3a21;
+    --sheet: #f3f2ec; --flat-sky: #c3c8c2; --flat-key: #becad1; --flat-on: #40556e; --flat-calc: #eee8d3; --flat-lift: #a0adb5; --flat-main: #762813; --flat-off: #ccd5db; --flat-load: #2f445f;
     --flat-cloud: #2b3a4b;
     background: #565c61;
 }
@@ -57,25 +57,25 @@
     --text: #18233a; --text-soft: #4a566d; --head: #f3f5f8; --head-soft: #ccd7e8; --sky: #f6f3e8; --sky-soft: #d3dced;
     --accent: #8a4310; --pencil: #24365a; --paint: #f8f2e0;
     --on-key: #f4f6fa; --on-chosen: #1a1c2c; --on-calc: #131d35; --on-main: #1a1c2c; --on-lift: #0f1a33; --on-full: #fffaf0;
-    --sheet: #eef0ee; --flat-sky: #192d58; --flat-key: #2a4673; --flat-on: #f0d593; --flat-calc: #e4eaef; --flat-lift: #a0b2ce; --flat-main: #f1d591; --flat-off: #96aeca; --flat-load: #1a2e5c; --flat-due: #8f3f1e;
+    --sheet: #eef0ee; --flat-sky: #192d58; --flat-key: #2a4673; --flat-on: #f0d593; --flat-calc: #e4eaef; --flat-lift: #a0b2ce; --flat-main: #f1d591; --flat-off: #96aeca; --flat-load: #1a2e5c;
     background: #232a37;
 }
 /* Where the land starts, its roofs and its boat, in units of the painting. Then the pictures */
 [data-theme="artbox"][data-art="watercolor"][data-color="morning"] {
     --land: 310; --skyline: 268; --spire: 546; --spire-low: 24; --boat-x: 828; --boat-end: 628; --boat-wide: 128; --boat-tall: 162;
-    --p-board: url("../../images/art/watercolor/morning/board.webp?v=2.5.0"); --p-paper: url("../../images/art/watercolor/morning/paper.webp?v=2.5.0"); --p-frame: url("../../images/art/watercolor/morning/frame.webp?v=2.5.0"); --p-sky: url("../../images/art/watercolor/morning/sky.webp?v=2.5.0"); --p-land: url("../../images/art/watercolor/morning/land.webp?v=2.5.0"); --p-boat: url("../../images/art/watercolor/morning/boat.webp?v=2.5.0"); --p-note: url("../../images/art/watercolor/morning/note.webp?v=2.5.0"); --p-strip: url("../../images/art/watercolor/morning/strip.webp?v=2.5.0"); --p-tape1: url("../../images/art/watercolor/morning/tape1.webp?v=2.5.0"); --p-tape2: url("../../images/art/watercolor/morning/tape2.webp?v=2.5.0"); --p-box1: url("../../images/art/watercolor/morning/box1.webp?v=2.5.0"); --p-box2: url("../../images/art/watercolor/morning/box2.webp?v=2.5.0"); --p-slot: url("../../images/art/watercolor/morning/slot.webp?v=2.5.0"); --p-knob0: url("../../images/art/watercolor/morning/knob0.webp?v=2.5.0"); --p-knob1: url("../../images/art/watercolor/morning/knob1.webp?v=2.5.0"); --p-lamps: url("../../images/art/watercolor/morning/lamps.webp?v=2.5.0"); --p-days: url("../../images/art/watercolor/morning/days.webp?v=2.5.0"); --p-date: url("../../images/art/watercolor/morning/date.webp?v=2.5.0"); --p-calc: url("../../images/art/watercolor/morning/calc.webp?v=2.5.0"); --p-copy: url("../../images/art/watercolor/morning/copy.webp?v=2.5.0"); --p-copy-off: url("../../images/art/watercolor/morning/copy-off.webp?v=2.5.0"); --p-clear: url("../../images/art/watercolor/morning/clear.webp?v=2.5.0"); --p-set: url("../../images/art/watercolor/morning/set.webp?v=2.5.0"); --p-rule: url("../../images/art/watercolor/morning/rule.webp?v=2.5.0"); --p-key0: url("../../images/art/watercolor/morning/key0.webp?v=2.5.0"); --p-key1: url("../../images/art/watercolor/morning/key1.webp?v=2.5.0"); --p-key2: url("../../images/art/watercolor/morning/key2.webp?v=2.5.0"); --p-key3: url("../../images/art/watercolor/morning/key3.webp?v=2.5.0"); --p-key4: url("../../images/art/watercolor/morning/key4.webp?v=2.5.0"); --p-key5: url("../../images/art/watercolor/morning/key5.webp?v=2.5.0"); --p-keyon: url("../../images/art/watercolor/morning/keyon.webp?v=2.5.0"); --p-patch: url("../../images/art/watercolor/morning/patch.webp?v=2.5.0"); --p-patch-on: url("../../images/art/watercolor/morning/patch-on.webp?v=2.5.0");
+    --p-board: url("../../images/art/watercolor/morning/board.webp?v=2.6.0"); --p-paper: url("../../images/art/watercolor/morning/paper.webp?v=2.6.0"); --p-frame: url("../../images/art/watercolor/morning/frame.webp?v=2.6.0"); --p-sky: url("../../images/art/watercolor/morning/sky.webp?v=2.6.0"); --p-land: url("../../images/art/watercolor/morning/land.webp?v=2.6.0"); --p-boat: url("../../images/art/watercolor/morning/boat.webp?v=2.6.0"); --p-note: url("../../images/art/watercolor/morning/note.webp?v=2.6.0"); --p-strip: url("../../images/art/watercolor/morning/strip.webp?v=2.6.0"); --p-trip-box: url("../../images/art/watercolor/morning/trip-box.webp?v=2.6.0"); --p-trip-load: url("../../images/art/watercolor/morning/trip-load.webp?v=2.6.0"); --p-trip-truck: url("../../images/art/watercolor/morning/trip-truck.webp?v=2.6.0"); --p-trip-house: url("../../images/art/watercolor/morning/trip-house.webp?v=2.6.0"); --p-trip-trail: url("../../images/art/watercolor/morning/trip-trail.webp?v=2.6.0"); --p-trip-carton: url("../../images/art/watercolor/morning/trip-carton.webp?v=2.6.0"); --p-tape1: url("../../images/art/watercolor/morning/tape1.webp?v=2.6.0"); --p-tape2: url("../../images/art/watercolor/morning/tape2.webp?v=2.6.0"); --p-box1: url("../../images/art/watercolor/morning/box1.webp?v=2.6.0"); --p-box2: url("../../images/art/watercolor/morning/box2.webp?v=2.6.0"); --p-slot: url("../../images/art/watercolor/morning/slot.webp?v=2.6.0"); --p-knob0: url("../../images/art/watercolor/morning/knob0.webp?v=2.6.0"); --p-knob1: url("../../images/art/watercolor/morning/knob1.webp?v=2.6.0"); --p-lamps: url("../../images/art/watercolor/morning/lamps.webp?v=2.6.0"); --p-days: url("../../images/art/watercolor/morning/days.webp?v=2.6.0"); --p-date: url("../../images/art/watercolor/morning/date.webp?v=2.6.0"); --p-calc: url("../../images/art/watercolor/morning/calc.webp?v=2.6.0"); --p-copy: url("../../images/art/watercolor/morning/copy.webp?v=2.6.0"); --p-copy-off: url("../../images/art/watercolor/morning/copy-off.webp?v=2.6.0"); --p-clear: url("../../images/art/watercolor/morning/clear.webp?v=2.6.0"); --p-set: url("../../images/art/watercolor/morning/set.webp?v=2.6.0"); --p-rule: url("../../images/art/watercolor/morning/rule.webp?v=2.6.0"); --p-key0: url("../../images/art/watercolor/morning/key0.webp?v=2.6.0"); --p-key1: url("../../images/art/watercolor/morning/key1.webp?v=2.6.0"); --p-key2: url("../../images/art/watercolor/morning/key2.webp?v=2.6.0"); --p-key3: url("../../images/art/watercolor/morning/key3.webp?v=2.6.0"); --p-key4: url("../../images/art/watercolor/morning/key4.webp?v=2.6.0"); --p-key5: url("../../images/art/watercolor/morning/key5.webp?v=2.6.0"); --p-keyon: url("../../images/art/watercolor/morning/keyon.webp?v=2.6.0"); --p-patch: url("../../images/art/watercolor/morning/patch.webp?v=2.6.0"); --p-patch-on: url("../../images/art/watercolor/morning/patch-on.webp?v=2.6.0");
 }
 [data-theme="artbox"][data-art="watercolor"][data-color="autumn"] {
     --land: 330; --skyline: 248; --boat-x: 1176; --boat-end: 540; --boat-wide: 24; --boat-tall: 20;
-    --p-board: url("../../images/art/watercolor/autumn/board.webp?v=2.5.0"); --p-paper: url("../../images/art/watercolor/autumn/paper.webp?v=2.5.0"); --p-frame: url("../../images/art/watercolor/autumn/frame.webp?v=2.5.0"); --p-sky: url("../../images/art/watercolor/autumn/sky.webp?v=2.5.0"); --p-land: url("../../images/art/watercolor/autumn/land.webp?v=2.5.0"); --p-boat: url("../../images/art/watercolor/autumn/boat.webp?v=2.5.0"); --p-note: url("../../images/art/watercolor/autumn/note.webp?v=2.5.0"); --p-strip: url("../../images/art/watercolor/autumn/strip.webp?v=2.5.0"); --p-tape1: url("../../images/art/watercolor/autumn/tape1.webp?v=2.5.0"); --p-tape2: url("../../images/art/watercolor/autumn/tape2.webp?v=2.5.0"); --p-box1: url("../../images/art/watercolor/autumn/box1.webp?v=2.5.0"); --p-box2: url("../../images/art/watercolor/autumn/box2.webp?v=2.5.0"); --p-slot: url("../../images/art/watercolor/autumn/slot.webp?v=2.5.0"); --p-knob0: url("../../images/art/watercolor/autumn/knob0.webp?v=2.5.0"); --p-knob1: url("../../images/art/watercolor/autumn/knob1.webp?v=2.5.0"); --p-lamps: url("../../images/art/watercolor/autumn/lamps.webp?v=2.5.0"); --p-days: url("../../images/art/watercolor/autumn/days.webp?v=2.5.0"); --p-date: url("../../images/art/watercolor/autumn/date.webp?v=2.5.0"); --p-calc: url("../../images/art/watercolor/autumn/calc.webp?v=2.5.0"); --p-copy: url("../../images/art/watercolor/autumn/copy.webp?v=2.5.0"); --p-copy-off: url("../../images/art/watercolor/autumn/copy-off.webp?v=2.5.0"); --p-clear: url("../../images/art/watercolor/autumn/clear.webp?v=2.5.0"); --p-set: url("../../images/art/watercolor/autumn/set.webp?v=2.5.0"); --p-rule: url("../../images/art/watercolor/autumn/rule.webp?v=2.5.0"); --p-key0: url("../../images/art/watercolor/autumn/key0.webp?v=2.5.0"); --p-key1: url("../../images/art/watercolor/autumn/key1.webp?v=2.5.0"); --p-key2: url("../../images/art/watercolor/autumn/key2.webp?v=2.5.0"); --p-key3: url("../../images/art/watercolor/autumn/key3.webp?v=2.5.0"); --p-key4: url("../../images/art/watercolor/autumn/key4.webp?v=2.5.0"); --p-key5: url("../../images/art/watercolor/autumn/key5.webp?v=2.5.0"); --p-keyon: url("../../images/art/watercolor/autumn/keyon.webp?v=2.5.0"); --p-patch: url("../../images/art/watercolor/autumn/patch.webp?v=2.5.0"); --p-patch-on: url("../../images/art/watercolor/autumn/patch-on.webp?v=2.5.0");
+    --p-board: url("../../images/art/watercolor/autumn/board.webp?v=2.6.0"); --p-paper: url("../../images/art/watercolor/autumn/paper.webp?v=2.6.0"); --p-frame: url("../../images/art/watercolor/autumn/frame.webp?v=2.6.0"); --p-sky: url("../../images/art/watercolor/autumn/sky.webp?v=2.6.0"); --p-land: url("../../images/art/watercolor/autumn/land.webp?v=2.6.0"); --p-boat: url("../../images/art/watercolor/autumn/boat.webp?v=2.6.0"); --p-note: url("../../images/art/watercolor/autumn/note.webp?v=2.6.0"); --p-strip: url("../../images/art/watercolor/autumn/strip.webp?v=2.6.0"); --p-trip-box: url("../../images/art/watercolor/autumn/trip-box.webp?v=2.6.0"); --p-trip-load: url("../../images/art/watercolor/autumn/trip-load.webp?v=2.6.0"); --p-trip-truck: url("../../images/art/watercolor/autumn/trip-truck.webp?v=2.6.0"); --p-trip-house: url("../../images/art/watercolor/autumn/trip-house.webp?v=2.6.0"); --p-trip-trail: url("../../images/art/watercolor/autumn/trip-trail.webp?v=2.6.0"); --p-trip-carton: url("../../images/art/watercolor/autumn/trip-carton.webp?v=2.6.0"); --p-tape1: url("../../images/art/watercolor/autumn/tape1.webp?v=2.6.0"); --p-tape2: url("../../images/art/watercolor/autumn/tape2.webp?v=2.6.0"); --p-box1: url("../../images/art/watercolor/autumn/box1.webp?v=2.6.0"); --p-box2: url("../../images/art/watercolor/autumn/box2.webp?v=2.6.0"); --p-slot: url("../../images/art/watercolor/autumn/slot.webp?v=2.6.0"); --p-knob0: url("../../images/art/watercolor/autumn/knob0.webp?v=2.6.0"); --p-knob1: url("../../images/art/watercolor/autumn/knob1.webp?v=2.6.0"); --p-lamps: url("../../images/art/watercolor/autumn/lamps.webp?v=2.6.0"); --p-days: url("../../images/art/watercolor/autumn/days.webp?v=2.6.0"); --p-date: url("../../images/art/watercolor/autumn/date.webp?v=2.6.0"); --p-calc: url("../../images/art/watercolor/autumn/calc.webp?v=2.6.0"); --p-copy: url("../../images/art/watercolor/autumn/copy.webp?v=2.6.0"); --p-copy-off: url("../../images/art/watercolor/autumn/copy-off.webp?v=2.6.0"); --p-clear: url("../../images/art/watercolor/autumn/clear.webp?v=2.6.0"); --p-set: url("../../images/art/watercolor/autumn/set.webp?v=2.6.0"); --p-rule: url("../../images/art/watercolor/autumn/rule.webp?v=2.6.0"); --p-key0: url("../../images/art/watercolor/autumn/key0.webp?v=2.6.0"); --p-key1: url("../../images/art/watercolor/autumn/key1.webp?v=2.6.0"); --p-key2: url("../../images/art/watercolor/autumn/key2.webp?v=2.6.0"); --p-key3: url("../../images/art/watercolor/autumn/key3.webp?v=2.6.0"); --p-key4: url("../../images/art/watercolor/autumn/key4.webp?v=2.6.0"); --p-key5: url("../../images/art/watercolor/autumn/key5.webp?v=2.6.0"); --p-keyon: url("../../images/art/watercolor/autumn/keyon.webp?v=2.6.0"); --p-patch: url("../../images/art/watercolor/autumn/patch.webp?v=2.6.0"); --p-patch-on: url("../../images/art/watercolor/autumn/patch-on.webp?v=2.6.0");
 }
 [data-theme="artbox"][data-art="watercolor"][data-color="storm"] {
     --land: 294; --skyline: 268; --boat-x: 692; --boat-end: 590; --boat-wide: 80; --boat-tall: 90; --boat-line: 90%;
-    --p-board: url("../../images/art/watercolor/storm/board.webp?v=2.5.0"); --p-paper: url("../../images/art/watercolor/storm/paper.webp?v=2.5.0"); --p-frame: url("../../images/art/watercolor/storm/frame.webp?v=2.5.0"); --p-sky: url("../../images/art/watercolor/storm/sky.webp?v=2.5.0"); --p-land: url("../../images/art/watercolor/storm/land.webp?v=2.5.0"); --p-boat: url("../../images/art/watercolor/storm/boat.webp?v=2.5.0"); --p-note: url("../../images/art/watercolor/storm/note.webp?v=2.5.0"); --p-strip: url("../../images/art/watercolor/storm/strip.webp?v=2.5.0"); --p-tape1: url("../../images/art/watercolor/storm/tape1.webp?v=2.5.0"); --p-tape2: url("../../images/art/watercolor/storm/tape2.webp?v=2.5.0"); --p-box1: url("../../images/art/watercolor/storm/box1.webp?v=2.5.0"); --p-box2: url("../../images/art/watercolor/storm/box2.webp?v=2.5.0"); --p-slot: url("../../images/art/watercolor/storm/slot.webp?v=2.5.0"); --p-knob0: url("../../images/art/watercolor/storm/knob0.webp?v=2.5.0"); --p-knob1: url("../../images/art/watercolor/storm/knob1.webp?v=2.5.0"); --p-lamps: url("../../images/art/watercolor/storm/lamps.webp?v=2.5.0"); --p-days: url("../../images/art/watercolor/storm/days.webp?v=2.5.0"); --p-date: url("../../images/art/watercolor/storm/date.webp?v=2.5.0"); --p-calc: url("../../images/art/watercolor/storm/calc.webp?v=2.5.0"); --p-copy: url("../../images/art/watercolor/storm/copy.webp?v=2.5.0"); --p-copy-off: url("../../images/art/watercolor/storm/copy-off.webp?v=2.5.0"); --p-clear: url("../../images/art/watercolor/storm/clear.webp?v=2.5.0"); --p-set: url("../../images/art/watercolor/storm/set.webp?v=2.5.0"); --p-rule: url("../../images/art/watercolor/storm/rule.webp?v=2.5.0"); --p-key0: url("../../images/art/watercolor/storm/key0.webp?v=2.5.0"); --p-key1: url("../../images/art/watercolor/storm/key1.webp?v=2.5.0"); --p-key2: url("../../images/art/watercolor/storm/key2.webp?v=2.5.0"); --p-key3: url("../../images/art/watercolor/storm/key3.webp?v=2.5.0"); --p-key4: url("../../images/art/watercolor/storm/key4.webp?v=2.5.0"); --p-key5: url("../../images/art/watercolor/storm/key5.webp?v=2.5.0"); --p-keyon: url("../../images/art/watercolor/storm/keyon.webp?v=2.5.0"); --p-patch: url("../../images/art/watercolor/storm/patch.webp?v=2.5.0"); --p-patch-on: url("../../images/art/watercolor/storm/patch-on.webp?v=2.5.0"); --p-head: url("../../images/art/watercolor/storm/head.webp?v=2.5.0");
+    --p-board: url("../../images/art/watercolor/storm/board.webp?v=2.6.0"); --p-paper: url("../../images/art/watercolor/storm/paper.webp?v=2.6.0"); --p-frame: url("../../images/art/watercolor/storm/frame.webp?v=2.6.0"); --p-sky: url("../../images/art/watercolor/storm/sky.webp?v=2.6.0"); --p-land: url("../../images/art/watercolor/storm/land.webp?v=2.6.0"); --p-boat: url("../../images/art/watercolor/storm/boat.webp?v=2.6.0"); --p-note: url("../../images/art/watercolor/storm/note.webp?v=2.6.0"); --p-strip: url("../../images/art/watercolor/storm/strip.webp?v=2.6.0"); --p-trip-box: url("../../images/art/watercolor/storm/trip-box.webp?v=2.6.0"); --p-trip-load: url("../../images/art/watercolor/storm/trip-load.webp?v=2.6.0"); --p-trip-truck: url("../../images/art/watercolor/storm/trip-truck.webp?v=2.6.0"); --p-trip-house: url("../../images/art/watercolor/storm/trip-house.webp?v=2.6.0"); --p-trip-trail: url("../../images/art/watercolor/storm/trip-trail.webp?v=2.6.0"); --p-trip-carton: url("../../images/art/watercolor/storm/trip-carton.webp?v=2.6.0"); --p-tape1: url("../../images/art/watercolor/storm/tape1.webp?v=2.6.0"); --p-tape2: url("../../images/art/watercolor/storm/tape2.webp?v=2.6.0"); --p-box1: url("../../images/art/watercolor/storm/box1.webp?v=2.6.0"); --p-box2: url("../../images/art/watercolor/storm/box2.webp?v=2.6.0"); --p-slot: url("../../images/art/watercolor/storm/slot.webp?v=2.6.0"); --p-knob0: url("../../images/art/watercolor/storm/knob0.webp?v=2.6.0"); --p-knob1: url("../../images/art/watercolor/storm/knob1.webp?v=2.6.0"); --p-lamps: url("../../images/art/watercolor/storm/lamps.webp?v=2.6.0"); --p-days: url("../../images/art/watercolor/storm/days.webp?v=2.6.0"); --p-date: url("../../images/art/watercolor/storm/date.webp?v=2.6.0"); --p-calc: url("../../images/art/watercolor/storm/calc.webp?v=2.6.0"); --p-copy: url("../../images/art/watercolor/storm/copy.webp?v=2.6.0"); --p-copy-off: url("../../images/art/watercolor/storm/copy-off.webp?v=2.6.0"); --p-clear: url("../../images/art/watercolor/storm/clear.webp?v=2.6.0"); --p-set: url("../../images/art/watercolor/storm/set.webp?v=2.6.0"); --p-rule: url("../../images/art/watercolor/storm/rule.webp?v=2.6.0"); --p-key0: url("../../images/art/watercolor/storm/key0.webp?v=2.6.0"); --p-key1: url("../../images/art/watercolor/storm/key1.webp?v=2.6.0"); --p-key2: url("../../images/art/watercolor/storm/key2.webp?v=2.6.0"); --p-key3: url("../../images/art/watercolor/storm/key3.webp?v=2.6.0"); --p-key4: url("../../images/art/watercolor/storm/key4.webp?v=2.6.0"); --p-key5: url("../../images/art/watercolor/storm/key5.webp?v=2.6.0"); --p-keyon: url("../../images/art/watercolor/storm/keyon.webp?v=2.6.0"); --p-patch: url("../../images/art/watercolor/storm/patch.webp?v=2.6.0"); --p-patch-on: url("../../images/art/watercolor/storm/patch-on.webp?v=2.6.0"); --p-head: url("../../images/art/watercolor/storm/head.webp?v=2.6.0");
 }
 [data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] {
     --land: 310; --skyline: 268; --spire: 546; --spire-low: 24; --boat-x: 846; --boat-end: 628; --boat-wide: 120; --boat-tall: 160;
-    --p-board: url("../../images/art/watercolor/moonlight/board.webp?v=2.5.0"); --p-paper: url("../../images/art/watercolor/moonlight/paper.webp?v=2.5.0"); --p-frame: url("../../images/art/watercolor/moonlight/frame.webp?v=2.5.0"); --p-sky: url("../../images/art/watercolor/moonlight/sky.webp?v=2.5.0"); --p-land: url("../../images/art/watercolor/moonlight/land.webp?v=2.5.0"); --p-boat: url("../../images/art/watercolor/moonlight/boat.webp?v=2.5.0"); --p-note: url("../../images/art/watercolor/moonlight/note.webp?v=2.5.0"); --p-strip: url("../../images/art/watercolor/moonlight/strip.webp?v=2.5.0"); --p-tape1: url("../../images/art/watercolor/moonlight/tape1.webp?v=2.5.0"); --p-tape2: url("../../images/art/watercolor/moonlight/tape2.webp?v=2.5.0"); --p-box1: url("../../images/art/watercolor/moonlight/box1.webp?v=2.5.0"); --p-box2: url("../../images/art/watercolor/moonlight/box2.webp?v=2.5.0"); --p-slot: url("../../images/art/watercolor/moonlight/slot.webp?v=2.5.0"); --p-knob0: url("../../images/art/watercolor/moonlight/knob0.webp?v=2.5.0"); --p-knob1: url("../../images/art/watercolor/moonlight/knob1.webp?v=2.5.0"); --p-lamps: url("../../images/art/watercolor/moonlight/lamps.webp?v=2.5.0"); --p-days: url("../../images/art/watercolor/moonlight/days.webp?v=2.5.0"); --p-date: url("../../images/art/watercolor/moonlight/date.webp?v=2.5.0"); --p-calc: url("../../images/art/watercolor/moonlight/calc.webp?v=2.5.0"); --p-copy: url("../../images/art/watercolor/moonlight/copy.webp?v=2.5.0"); --p-copy-off: url("../../images/art/watercolor/moonlight/copy-off.webp?v=2.5.0"); --p-clear: url("../../images/art/watercolor/moonlight/clear.webp?v=2.5.0"); --p-set: url("../../images/art/watercolor/moonlight/set.webp?v=2.5.0"); --p-rule: url("../../images/art/watercolor/moonlight/rule.webp?v=2.5.0"); --p-key0: url("../../images/art/watercolor/moonlight/key0.webp?v=2.5.0"); --p-key1: url("../../images/art/watercolor/moonlight/key1.webp?v=2.5.0"); --p-key2: url("../../images/art/watercolor/moonlight/key2.webp?v=2.5.0"); --p-key3: url("../../images/art/watercolor/moonlight/key3.webp?v=2.5.0"); --p-key4: url("../../images/art/watercolor/moonlight/key4.webp?v=2.5.0"); --p-key5: url("../../images/art/watercolor/moonlight/key5.webp?v=2.5.0"); --p-keyon: url("../../images/art/watercolor/moonlight/keyon.webp?v=2.5.0"); --p-patch: url("../../images/art/watercolor/moonlight/patch.webp?v=2.5.0"); --p-patch-on: url("../../images/art/watercolor/moonlight/patch-on.webp?v=2.5.0"); --p-moon: url("../../images/art/watercolor/moonlight/moon.webp?v=2.5.0");
+    --p-board: url("../../images/art/watercolor/moonlight/board.webp?v=2.6.0"); --p-paper: url("../../images/art/watercolor/moonlight/paper.webp?v=2.6.0"); --p-frame: url("../../images/art/watercolor/moonlight/frame.webp?v=2.6.0"); --p-sky: url("../../images/art/watercolor/moonlight/sky.webp?v=2.6.0"); --p-land: url("../../images/art/watercolor/moonlight/land.webp?v=2.6.0"); --p-boat: url("../../images/art/watercolor/moonlight/boat.webp?v=2.6.0"); --p-note: url("../../images/art/watercolor/moonlight/note.webp?v=2.6.0"); --p-strip: url("../../images/art/watercolor/moonlight/strip.webp?v=2.6.0"); --p-trip-box: url("../../images/art/watercolor/moonlight/trip-box.webp?v=2.6.0"); --p-trip-load: url("../../images/art/watercolor/moonlight/trip-load.webp?v=2.6.0"); --p-trip-truck: url("../../images/art/watercolor/moonlight/trip-truck.webp?v=2.6.0"); --p-trip-house: url("../../images/art/watercolor/moonlight/trip-house.webp?v=2.6.0"); --p-trip-trail: url("../../images/art/watercolor/moonlight/trip-trail.webp?v=2.6.0"); --p-trip-carton: url("../../images/art/watercolor/moonlight/trip-carton.webp?v=2.6.0"); --p-tape1: url("../../images/art/watercolor/moonlight/tape1.webp?v=2.6.0"); --p-tape2: url("../../images/art/watercolor/moonlight/tape2.webp?v=2.6.0"); --p-box1: url("../../images/art/watercolor/moonlight/box1.webp?v=2.6.0"); --p-box2: url("../../images/art/watercolor/moonlight/box2.webp?v=2.6.0"); --p-slot: url("../../images/art/watercolor/moonlight/slot.webp?v=2.6.0"); --p-knob0: url("../../images/art/watercolor/moonlight/knob0.webp?v=2.6.0"); --p-knob1: url("../../images/art/watercolor/moonlight/knob1.webp?v=2.6.0"); --p-lamps: url("../../images/art/watercolor/moonlight/lamps.webp?v=2.6.0"); --p-days: url("../../images/art/watercolor/moonlight/days.webp?v=2.6.0"); --p-date: url("../../images/art/watercolor/moonlight/date.webp?v=2.6.0"); --p-calc: url("../../images/art/watercolor/moonlight/calc.webp?v=2.6.0"); --p-copy: url("../../images/art/watercolor/moonlight/copy.webp?v=2.6.0"); --p-copy-off: url("../../images/art/watercolor/moonlight/copy-off.webp?v=2.6.0"); --p-clear: url("../../images/art/watercolor/moonlight/clear.webp?v=2.6.0"); --p-set: url("../../images/art/watercolor/moonlight/set.webp?v=2.6.0"); --p-rule: url("../../images/art/watercolor/moonlight/rule.webp?v=2.6.0"); --p-key0: url("../../images/art/watercolor/moonlight/key0.webp?v=2.6.0"); --p-key1: url("../../images/art/watercolor/moonlight/key1.webp?v=2.6.0"); --p-key2: url("../../images/art/watercolor/moonlight/key2.webp?v=2.6.0"); --p-key3: url("../../images/art/watercolor/moonlight/key3.webp?v=2.6.0"); --p-key4: url("../../images/art/watercolor/moonlight/key4.webp?v=2.6.0"); --p-key5: url("../../images/art/watercolor/moonlight/key5.webp?v=2.6.0"); --p-keyon: url("../../images/art/watercolor/moonlight/keyon.webp?v=2.6.0"); --p-patch: url("../../images/art/watercolor/moonlight/patch.webp?v=2.6.0"); --p-patch-on: url("../../images/art/watercolor/moonlight/patch-on.webp?v=2.6.0"); --p-moon: url("../../images/art/watercolor/moonlight/moon.webp?v=2.6.0");
 }
 
 [data-theme="artbox"][data-art="watercolor"] body { position: relative; font: 500 1rem/1.25 var(--font); font-variant-numeric: lining-nums tabular-nums; color: var(--text); background: var(--p-board) 0 0 / 512px; }
@@ -230,41 +230,48 @@
 [data-theme="artbox"][data-art="watercolor"] .checklist [data-status="check"] b { color: var(--sky); font-weight: 800; }
 
 
-/* ---------- The test strip ----------
-   One picture holds every dab, 12 across: days from the pickup's paint to the delivery's, the same on days off,
-   then spread, spread off, pack, pickup, RDD, and last the days at sea. The script says which with --c and --r */
+/* ---------- The trip, along the edge of a strip of paper ----------
+   The box, the hand truck, the truck and the house stand on the torn edge, in front of the water and as large as its boats, and
+   only the words are on the strip. Each is painted with the white of the paper left round it, and has 5 units of room.
+   The truck leaves a wet trail behind it (.trip-ride::before) */
 
-[data-theme="artbox"][data-art="watercolor"] .route { position: relative; margin: 0; padding: .5625rem .875rem 0; color: var(--text); font-size: .96875rem; font-weight: 700; line-height: 1.25; }
-[data-theme="artbox"][data-art="watercolor"] .route::before { content: ""; position: absolute; inset: -.75rem; background: var(--p-strip) 0 0 / 100% 100%, linear-gradient(var(--sheet) 0 0) 50% 50% / calc(100% - 2rem) calc(100% - 2.8rem) no-repeat; }
-[data-theme="artbox"][data-art="watercolor"] .route > * { position: relative; }
-[data-theme="artbox"][data-art="watercolor"] .route-days { grid-auto-flow: row; grid-template-columns: repeat(var(--per, 31), minmax(0, 1fr)); height: auto; }
-[data-theme="artbox"][data-art="watercolor"] .route-days i { position: relative; z-index: 0; height: 2.625rem; overflow: visible; color: #0e141f; background: none !important; border: 0 !important; box-shadow: none !important; font-size: 1.03125rem !important; line-height: 2.625rem; font-weight: 700; --c: 5; --r: 0; }
-[data-theme="artbox"][data-art="watercolor"] .route-days i::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 2.75rem; height: 2.875rem; background: var(--p-days) calc(var(--c) * -2.75rem) calc(var(--r) * -2.875rem) / 33rem 11.5rem, linear-gradient(var(--dab, transparent) 0 0) 50% 50% / 62% 66% no-repeat; transform: translate(-50%, -50%) scale(var(--wide, 1.02), 1.02); }
-[data-theme="artbox"][data-art="watercolor"] .route-days i.off { --r: 1; }
-[data-theme="artbox"][data-art="watercolor"] .route-days i.spread { --c: 0; --r: 2; }
-[data-theme="artbox"][data-art="watercolor"] .route-days i.spread.off { --c: 1; }
-[data-theme="artbox"][data-art="watercolor"] .route-days i.port { --c: 0; --r: 3; }
-[data-theme="artbox"][data-art="watercolor"] .route-days i.port.off { --c: 2; }
-/* These three win over whatever else their day is */
-[data-theme="artbox"][data-art="watercolor"] .route-days i.pack.pack.pack { --c: 2; --r: 2; color: #0e141f; }
-[data-theme="artbox"][data-art="watercolor"] .route-days i.load.load.load { --dab: var(--flat-load); --c: 3; --r: 2; }
-[data-theme="artbox"][data-art="watercolor"] .route-days i.due.due.due { --dab: var(--flat-due); --c: 4; --r: 2; }
-[data-theme="artbox"][data-art="watercolor"] .route-days i:is(.load, .due) { color: var(--on-full); font-weight: 800; font-size: 1.125rem !important; }
-[data-theme="artbox"][data-art="watercolor"] .route-ends { height: 1.25rem; margin-top: .1875rem; }
-[data-theme="artbox"][data-art="watercolor"] #route-rdd { color: var(--accent); font-weight: 800; }
-[data-theme="artbox"][data-art="watercolor"] .route-top .month { display: none; }
-/* What the kinds of paint mean. The script shows it where there is room, and the names of holidays with it */
-[data-theme="artbox"][data-art="watercolor"] .route-key { display: none; gap: .1rem 1.1rem; margin: 0; color: var(--text-soft); font-size: .875rem; font-weight: 500; line-height: 1.2; }
-[data-theme="artbox"][data-art="watercolor"] .route-key span { gap: .4rem; }
-[data-theme="artbox"][data-art="watercolor"] .route-key span:has(.moved) { display: none; }
-[data-theme="artbox"][data-art="watercolor"] .route-key span[data-short] { font-size: 0; }
-[data-theme="artbox"][data-art="watercolor"] .route-key span[data-short]::after { content: attr(data-short); font-size: .875rem; }
-[data-theme="artbox"][data-art="watercolor"] .route-key i { --c: 0; --r: 2; position: relative; width: 1.125rem; height: 1.125rem; border: 0 !important; background: none !important; box-shadow: none !important; }
-[data-theme="artbox"][data-art="watercolor"] .route-key i::before { content: ""; position: absolute; left: 50%; top: 50%; width: 2.75rem; height: 2.875rem; background: var(--p-days) calc(var(--c) * -2.75rem) calc(var(--r) * -2.875rem) / 33rem 11.5rem; transform: translate(-50%, -50%) scale(.46, .44); }
-[data-theme="artbox"][data-art="watercolor"] .route-key i.off { --c: 5; --r: 1; }
-[data-theme="artbox"][data-art="watercolor"] .route-key i.port { --r: 3; }
-[data-theme="artbox"][data-art="watercolor"] .route-top { position: static; display: block; height: 0; color: var(--text); }
-[data-theme="artbox"][data-art="watercolor"] .route-top span { left: .875rem !important; bottom: .54rem; font-weight: 700; }
+[data-theme="artbox"][data-art="watercolor"] .trip { position: relative; margin: 0; padding: .5rem 1.25rem 0; color: var(--text-soft); font-size: 1rem; font-weight: 500; line-height: 1.25; }
+[data-theme="artbox"][data-art="watercolor"] .trip::before { content: ""; position: absolute; inset: -.75rem; background: var(--p-strip) 0 0 / 100% 100%, linear-gradient(var(--sheet) 0 0) 50% 50% / calc(100% - 2rem) calc(100% - 2.8rem) no-repeat; }
+[data-theme="artbox"][data-art="watercolor"] .trip svg, [data-theme="artbox"][data-art="watercolor"] .trip-wait { display: none; }
+[data-theme="artbox"][data-art="watercolor"] .trip-line { --u: .094rem; --tall: calc(52 * var(--u)); --long: calc(108 * var(--u)); --start: calc(53 * var(--u)); --end: calc(72 * var(--u)); --ride: ride-watercolor; --rock: none; --carton: watercolor-carton; position: relative; margin-top: calc(-1 * var(--tall) - .125rem); }
+[data-theme="artbox"][data-art="watercolor"] :is(.trip-box, .trip-loading, .trip-arrival) { position: relative; z-index: 1; width: calc(82 * var(--u)); height: calc(62 * var(--u)); margin: calc(-5 * var(--u)) 0 calc(-5 * var(--u)) calc(-9 * var(--u)); background: var(--p-trip-box) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="watercolor"] .trip-loading { width: calc(72 * var(--u)); margin: calc(-4 * var(--u)) 0 calc(-6 * var(--u)) calc(-7 * var(--u)); background-image: var(--p-trip-load); }
+[data-theme="artbox"][data-art="watercolor"] .trip-arrival { width: calc(86 * var(--u)); height: calc(64 * var(--u)); margin: calc(-5 * var(--u)) calc(-6 * var(--u)) calc(-7 * var(--u)) 0; background-image: var(--p-trip-house); }
+[data-theme="artbox"][data-art="watercolor"] .trip-carton { width: calc(32 * var(--u)); height: calc(27 * var(--u)); margin: calc(18 * var(--u)) 0 0 calc(24 * var(--u)); background: var(--p-trip-carton) 0 0 / 100% 100%; opacity: 0; visibility: visible; }
+[data-theme="artbox"][data-art="watercolor"] .trip-road { overflow: visible; overflow-x: clip; }
+[data-theme="artbox"][data-art="watercolor"] .trip-road::before { content: none; }
+[data-theme="artbox"][data-art="watercolor"] .trip-ride { border: 0; }
+[data-theme="artbox"][data-art="watercolor"] .trip-ride::before { content: ""; position: absolute; left: calc(-10 * var(--u)); right: calc(6 * var(--u)); bottom: calc(-3.5 * var(--u)); height: calc(11 * var(--u)); background: var(--p-trip-trail) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="watercolor"] .trip-vehicle { right: 0; top: calc(-3 * var(--u)); width: calc(114 * var(--u)); height: calc(60 * var(--u)); background: var(--p-trip-truck) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="watercolor"] .trip-stop { padding-top: .5rem; }
+[data-theme="artbox"][data-art="watercolor"] .trip-stop b { font-weight: 800; color: var(--text); }
+[data-theme="artbox"][data-art="watercolor"] .trip-rdd b { color: var(--accent); }
+[data-theme="artbox"][data-art="watercolor"] .trip-days { padding-top: .5rem; font-weight: 700; color: var(--text); }
+/* These letters are narrow: every length fits between the names from here on, the longest a little smaller at first */
+@container (min-width: 43rem) { [data-theme="artbox"][data-art="watercolor"] .trip .trip-line .trip-days { grid-area: 2 / 3; } }
+@container (min-width: 43rem) and (max-width: 47rem) { [data-theme="artbox"][data-art="watercolor"] :is([data-room="much"], [data-room="most"]) .trip-line .trip-days { font-size: .875rem; } }
+@container (max-width: 26rem) { [data-theme="artbox"][data-art="watercolor"] .trip-line { --u: .235cqw; } }
+/* The old trail dries away as the truck comes up at the pickup, and the new one is as long as the way it has made */
+@keyframes ride-watercolor {
+    0% { opacity: 1; transform: none; }
+    4.5%, 5% { opacity: 0; transform: none; }
+    5.01%, 5.6% { opacity: 0; transform: translateX(calc(var(--long) - 100%)); }
+    13% { opacity: 1; }
+    21% { transform: translateX(calc(var(--long) - 100%)); animation-timing-function: cubic-bezier(.4, 0, .35, 1); }
+    97%, 100% { transform: none; }
+}
+/* The top carton slides into the truck */
+@keyframes watercolor-carton {
+    0%, 7% { opacity: 0; transform: none; }
+    11% { opacity: 1; transform: none; }
+    21% { opacity: 1; transform: translateX(calc(30 * var(--u))); }
+    21.01%, 100% { opacity: 0; transform: translateX(calc(30 * var(--u))); }
+}
 
 
 /* ---------- The message, on a sheet of its own ---------- */
@@ -399,20 +406,20 @@
    and they can be read all the while */
 [data-theme="artbox"][data-art="watercolor"] .arrive .brushed .new { animation: watercolor-stroke .15s ease-out backwards; animation-delay: calc(var(--i) * 7ms); }
 [data-theme="artbox"][data-art="watercolor"] .arrive .brushed.again .new { animation-name: watercolor-dry; }
-[data-theme="artbox"][data-art="watercolor"] .arrive .route-days i::before { animation: watercolor-dab .15s ease-out backwards; animation-delay: calc(var(--n) * 2.5ms); }
 @keyframes watercolor-boat { from { transform: translateY(-.6px) rotate(-1.3deg); } to { transform: translateY(1px) rotate(1.3deg); } }
 @keyframes watercolor-leaf { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 4% { opacity: 1; } 25% { transform: translate(-38px, 26px) rotate(70deg); } 50% { transform: translate(-22px, 62px) rotate(-20deg); } 75% { opacity: 1; transform: translate(-70px, 96px) rotate(60deg); } 80%, 100% { opacity: 0; transform: translate(-70px, 96px) rotate(60deg); } }
 @keyframes watercolor-stroke { from { clip-path: polygon(0 0, 0 0, -30% 100%, -30% 100%); } to { clip-path: polygon(0 0, 140% 0, 110% 100%, -30% 100%); } }
 @keyframes watercolor-dry { from { opacity: .4; } }
-@keyframes watercolor-dab { from { opacity: .2; } }
 
 
 /* ---------- Desktop ---------- */
 
 @media (min-width: 60rem) {
     /* The whole page grows with the window, up to twice the size */
-    [data-theme="artbox"][data-art="watercolor"] { font-size: calc(clamp(93.75%, min(1.111vw, 1.975vh), 200%) * var(--text-size)); --note: 22.25rem; --foot: 5.5rem; --drop: 0px; --clear: 1.4; --strip: 5.125rem; }
+    [data-theme="artbox"][data-art="watercolor"] { font-size: calc(clamp(93.75%, min(1.111vw, 1.975vh), 200%) * var(--text-size)); --note: 22.25rem; --foot: 5.5rem; --drop: 0px; --clear: 1.4; --strip: 2.75rem; }
     [data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] { --clear: 4.7; }      /* the moon is there */
+    /* The nearest boat lies clear of the truck, off the end of the strip */
+    [data-theme="artbox"][data-art="watercolor"]:is([data-color="morning"], [data-color="moonlight"]) { --boat-x: 1138; }
 
     /* The board, and the sheet taped to it */
     [data-theme="artbox"][data-art="watercolor"] .scene::before { inset: .75rem 1rem .8rem; }
@@ -420,7 +427,7 @@
     [data-theme="artbox"][data-art="watercolor"] .stars { height: auto; inset: .9rem 1.1rem calc(var(--foot) - var(--drop) + 100 * var(--px)); }
     /* The moon stays in the gap between the answer and the message */
     [data-theme="artbox"][data-art="watercolor"][data-color="moonlight"] .sun { right: calc(var(--note) + 5.35rem - 290 * var(--px)); top: calc(var(--entry, 9.4rem) + 4.9rem - 190 * var(--px)); }
-    /* The land hangs on the foot of the day strip */
+    /* The land hangs on the foot of the strip */
     [data-theme="artbox"][data-art="watercolor"] .floor { inset: auto 1.1rem auto; bottom: calc(var(--foot) - var(--drop) - 8 * var(--px)); }
     [data-theme="artbox"][data-art="watercolor"] .haze { inset: -.5625rem -.3125rem -.5rem; }
     [data-theme="artbox"][data-art="watercolor"] .scene::after, [data-theme="artbox"][data-art="watercolor"] .outage::before, [data-theme="artbox"][data-art="watercolor"] .outage::after { content: ""; position: absolute; width: 6.25rem; height: 2.125rem; background: var(--p-tape1) 0 0 / 100% 100%; }
@@ -463,32 +470,12 @@
     [data-theme="artbox"][data-art="watercolor"] [data-state="empty"]:has(.field.bad) .hero { margin-top: .95rem; }
     [data-theme="artbox"][data-art="watercolor"] .order > .stats { grid-area: 1 / 1; align-self: start; margin: calc(1.1875rem + var(--facts-at, 0px)) 0 0 var(--beside, 26rem); width: max-content; max-width: calc(100% - var(--beside, 26rem) - var(--clear) * 1rem); }
     [data-theme="artbox"][data-art="watercolor"] .notes { grid-area: 1 / 1; align-self: start; margin: var(--notes-at, 4.6rem) 0 0 var(--beside, 26rem); max-width: calc(100% - var(--beside, 26rem) - var(--clear) * 1rem); }
+    [data-theme="artbox"][data-art="watercolor"] .trip { grid-area: 2 / 1; min-height: var(--strip); padding-bottom: .4rem; }
     [data-theme="artbox"][data-art="watercolor"] .lead { grid-area: 1 / 1; align-self: start; margin: 3.4rem 1.4rem 0 1.25rem; }
     [data-theme="artbox"][data-art="watercolor"] .checklist { grid-area: 1 / 1; align-self: start; justify-self: start; margin: 7.4rem 0 0 1.25rem; grid-template-columns: repeat(3, auto); }
     [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .notes { margin: 11.4rem 0 0 1.25rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route { grid-area: 2 / 1; min-height: var(--strip); }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows] { height: var(--strip); }
-    [data-theme="artbox"][data-art="watercolor"] .route:not([data-rows]) :is(.route-top, .route-top span, #route-load) { position: relative; inset: auto !important; height: auto; transform: none; }
-    [data-theme="artbox"][data-art="watercolor"] .route:not([data-rows]) { padding-bottom: .5rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route:not([data-rows]) .route-days i { height: 2rem; line-height: 2rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route:not([data-rows]) .route-days i::before { transform: translate(-50%, -50%) scale(.68, .74); }
     /* Without the script: the facts beside the weekday, the notes under them, and the date below both */
     [data-theme="artbox"][data-art="watercolor"] .hero:not([data-laid]) .rdd-date { margin-top: 1.1rem; }
-    /* Longest shipments take two rows, with the first two tags over them */
-    [data-theme="artbox"][data-art="watercolor"]:has(.route[data-rows="2"]:not([hidden])) { --strip: 7.75rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] { padding-top: 1.75rem; }
-    /* The boat in front would be a sail or a cabin on the edge of the paper */
-    [data-theme="artbox"][data-art="watercolor"]:is([data-color="morning"], [data-color="moonlight"]):has(.route[data-rows="2"]:not([hidden])) .floor i { display: none; }
-    @media (max-height: 42.5rem) { [data-theme="artbox"][data-art="watercolor"][data-color="storm"]:has(.route[data-rows="2"]:not([hidden])) .floor i { display: none; } }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-ends { position: static; }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] #route-rdd { position: relative; }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-days i { height: 2.05rem; line-height: 2.05rem; font-size: .875rem !important; }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-days i:is(.load, .due) { font-size: .9375rem !important; }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-days i::before { transform: translate(-50%, -50%) scale(var(--wide, .7), .76); }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] #route-load, [data-theme="artbox"][data-art="watercolor"] .route[data-rows="2"] .route-top span { position: absolute; left: .875rem; bottom: auto; top: .4375rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-key] .route-key { position: absolute; left: var(--key-at); bottom: .5rem; align-items: center; height: 1.25rem; display: flex; flex-wrap: nowrap; white-space: nowrap; }
-    [data-theme="artbox"][data-art="watercolor"] #route-load { margin-left: 0 !important; transform: translateX(var(--load-at, 9rem)); }
-    [data-theme="artbox"][data-art="watercolor"] .route-top span { transform: translateX(var(--pack-at, 0)); }
     /* Before there is a date the strip isn't laid out yet, but its place is kept */
     [data-theme="artbox"][data-art="watercolor"] [data-state="empty"] .order { padding-bottom: 5.125rem; }
     /* The roofs start here. The date stops above them */
@@ -513,28 +500,22 @@
 /* ---------- Window sizes ---------- */
 
 /* Short windows, such as a laptop with a lot of browser toolbar: the sheet closes up, and the land sinks a little
-   behind the day strip, so the date keeps its size */
+   behind the strip, so the date keeps its size */
 @media (min-width: 60rem) and (max-height: 42.5rem) {
     /* The facts sit closer under the boxes here, so the cloud must not hang as low */
     [data-theme="artbox"][data-art="watercolor"][data-color="storm"] .stars::after { --s: max(var(--px), var(--entry, 9.4rem) / 150); }
-    [data-theme="artbox"][data-art="watercolor"] { --drop: 1.35rem; --least: 10rem; }
+    [data-theme="artbox"][data-art="watercolor"] { --drop: 1.35rem; --least: 10rem; --strip: 2.75rem; }
+    [data-theme="artbox"][data-art="watercolor"] .trip-line { --u: .083rem; }
     /* Ends above the lighthouse */
     [data-theme="artbox"][data-art="watercolor"] .boot-sequence { padding-top: .4rem; line-height: 1.25; }
     [data-theme="artbox"][data-art="watercolor"] .boot-title { font-size: min(4.6rem, 14vh); }
     [data-theme="artbox"][data-art="watercolor"] .skip-hint { margin-top: 0; }
-    [data-theme="artbox"][data-art="watercolor"]:not(:has(.route[data-rows="2"]:not([hidden]))) { --strip: 4.875rem; }
-    /* Two rows of days reach higher, so the land stays where it is, and what stands at their edge isn't cut off at the knees */
-    [data-theme="artbox"][data-art="watercolor"]:has(.route[data-rows="2"]:not([hidden])) { --drop: .8rem; }
-    [data-theme="artbox"][data-art="watercolor"][data-color="autumn"]:has(.route[data-rows="2"]:not([hidden])) { --drop: 0rem; }
     [data-theme="artbox"][data-art="watercolor"] [data-state="empty"]:has(.field.bad) .hero { margin-top: 1.1rem; }
     [data-theme="artbox"][data-art="watercolor"] .top { margin-top: 1.6rem; }
     [data-theme="artbox"][data-art="watercolor"] .controls { margin-top: .3rem; }
     [data-theme="artbox"][data-art="watercolor"] .output { margin-top: .7rem; }
     [data-theme="artbox"][data-art="watercolor"] .hero { margin-top: .0625rem; }
     [data-theme="artbox"][data-art="watercolor"] .order > .stats { margin-top: calc(.75rem + var(--facts-at, 0px)); }
-    [data-theme="artbox"][data-art="watercolor"] .route { padding-top: .4375rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route-top span { bottom: .415rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-key] .route-key { bottom: .375rem; }
     [data-theme="artbox"][data-art="watercolor"] .message { min-height: 17rem; margin-top: .0625rem; padding-top: 1rem; }
     [data-theme="artbox"][data-art="watercolor"] .message-text { margin-top: .2rem; }
     [data-theme="artbox"][data-art="watercolor"] .checklist { margin-top: 6.6rem; }
@@ -583,7 +564,7 @@
 
 /* ---------- Phones and narrow windows ----------
    The same painting on a tall sheet: the boxes and the date stand in the sky, the land lies at the foot of the answer
-   and the day strip hangs over the water. The message is taped to the bare paper below.
+   and the strip with the trip hangs over the water. The message is taped to the bare paper below.
    The script says where the strip starts with --shore, and where the boxes end with --entry */
 
 @media (max-width: 59.99rem) {
@@ -638,27 +619,9 @@
     [data-theme="artbox"][data-art="watercolor"] .notes li > span { flex: 0 1 auto; min-width: 0; }
     [data-theme="artbox"][data-art="watercolor"] .notes .icon { flex: none; }
 
-    /* The strip: rows of days, as many to a row as leaves the numbers easy to read */
-    [data-theme="artbox"][data-art="watercolor"] .route { order: 2; margin: calc(184 * var(--px) + .5rem) .15rem 0; padding: .3rem .6rem .45rem; }
-    /* Its height changes with the shipment, so the torn edge is a border here */
-    [data-theme="artbox"][data-art="watercolor"] .route::before { inset: -.8rem -.75rem; border: 2.25rem solid transparent; background: linear-gradient(var(--sheet) 0 0) 50% 50% / calc(100% - 2.1rem) calc(100% - 2.1rem) no-repeat border-box; border-image: var(--p-note) 80 fill / 2.25rem stretch; }
-    [data-theme="artbox"][data-art="watercolor"] .route-days { row-gap: .1rem; grid-template-columns: repeat(var(--per, 14), minmax(0, 1fr)); }
-    [data-theme="artbox"][data-art="watercolor"] .route-days i { height: 1.75rem; line-height: 1.75rem; font-size: .875rem !important; }
-    [data-theme="artbox"][data-art="watercolor"] .route-days i:is(.load, .due) { font-size: 1rem !important; }
-    [data-theme="artbox"][data-art="watercolor"] .route-days i::before { transform: translate(-50%, -50%) scale(var(--wide, .6), .65); }
-    [data-theme="artbox"][data-art="watercolor"] .route-top { height: auto; min-height: .15rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route-top span { position: relative; left: 0 !important; bottom: 0; display: block; padding-bottom: .2rem; white-space: normal; }
-    [data-theme="artbox"][data-art="watercolor"] .route-top .month { display: none; }
-    [data-theme="artbox"][data-art="watercolor"] .route-ends { height: auto; margin-top: .25rem; }
-    [data-theme="artbox"][data-art="watercolor"] #route-load { margin-left: 0 !important; }
-    [data-theme="artbox"][data-art="watercolor"] .route-key { display: flex; margin-top: .25rem; }
-    /* In one row each stands at its own day. With more rows it can't, so each begins with a dab of its paint */
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="1"] #route-load { transform: translateX(var(--load-at, 0)); }
-    [data-theme="artbox"][data-art="watercolor"] .route[data-rows="1"] .route-top span { width: max-content; transform: translateX(var(--pack-at, 0)); }
-    [data-theme="artbox"][data-art="watercolor"] .route:not([data-rows="1"]) :is(#route-load, .route-top span) { padding-left: 1.55rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route:not([data-rows="1"]) :is(#route-load, .route-top span)::before { content: ""; position: absolute; left: .6rem; top: .6rem; width: 2.75rem; height: 2.875rem; background: var(--p-days) calc(var(--c) * -2.75rem) -5.75rem / 33rem 11.5rem; transform: translate(-50%, -50%) scale(.46, .44); }
-    [data-theme="artbox"][data-art="watercolor"] .route-top span { --c: 2; }
-    [data-theme="artbox"][data-art="watercolor"] #route-load { --c: 3; position: relative; }
+    /* The strip. Its height changes with the size of the words, so the torn edge is a border here */
+    [data-theme="artbox"][data-art="watercolor"] .trip { order: 2; margin: calc(184 * var(--px) + .5rem) .15rem 0; padding: .6rem .7rem .5rem; font-size: 1rem; }
+    [data-theme="artbox"][data-art="watercolor"] .trip::before { inset: -.8rem -.75rem; border: 2.25rem solid transparent; background: linear-gradient(var(--sheet) 0 0) 50% 50% / calc(100% - 2.1rem) calc(100% - 2.1rem) no-repeat border-box; border-image: var(--p-note) 80 fill / 2.25rem stretch; }
 
     [data-theme="artbox"][data-art="watercolor"] .lead { margin: .5rem 0 0; font-size: 1.75rem; }
     [data-theme="artbox"][data-art="watercolor"] .lead .glass-button { min-height: 2.75rem; }
@@ -730,7 +693,6 @@
 /* The narrowest */
 @media (max-width: 23.4rem) {
     [data-theme="artbox"][data-art="watercolor"] { --side: 1.2rem; }
-    [data-theme="artbox"][data-art="watercolor"] .route { margin-inline: 0; padding-inline: .5rem; }
     [data-theme="artbox"][data-art="watercolor"] .well input { padding-left: .55rem; }
     [data-theme="artbox"][data-art="watercolor"] .well input::placeholder { font-size: .9375rem; letter-spacing: 0; }
     [data-theme="artbox"][data-art="watercolor"] .type-keys { gap: .35rem; }

@@ -1,4 +1,4 @@
-/* SIDEWALK CHALK: draws the letters of the date and gives every day of the hopscotch court its place.
+/* SIDEWALK CHALK: draws the letters of the date.
    css/art/chalk.css does the rest. How a style's script works is in js/art.js. */
 (() => {
     /* The two pictures of letters. For each letter: where it is and how large with the room around it, in pixels of the
@@ -31,7 +31,7 @@
     const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
     const wide = () => innerWidth >= 960;
     const textSize = () => parseFloat(document.documentElement.dataset.size) || 1;
-    let art, hero, stats, letters, route, wear, sway, words, shown, answered;
+    let art, hero, stats, letters, trip, wear, sway, words, shown;
     let here = false;       // the pictures of the letters are loaded
 
     /* ---------- The date ---------- */
@@ -130,7 +130,7 @@
             // Too narrow for the year beside the facts: then it stands above them. With larger text the facts have two lines and take less width
             const beside = innerWidth / r > (textSize() > 1 ? 70 : 74), facts = stats.offsetTop - hero.offsetTop;
             // The facts keep their size, and the year gets what they leave it
-            const wideFacts = Math.max(...[...stats.children].map(el => el.offsetLeft + el.offsetWidth)) - stats.firstElementChild.offsetLeft;
+            const wideFacts = Math.max(...[...stats.children].map(el => el.offsetLeft + el.offsetWidth)) - stats.firstElementChild.nextElementSibling.offsetLeft;
             small2 = measure(year, Math.min(r * 3.3, stats.offsetHeight * 1.02), beside ? Math.max(r * 2, room - wideFacts - r * 1.4) : room);
             yearRoom(beside ? px(small2.width + r * 1.3) : '0px');
             yearAt = beside ? facts + (stats.offsetHeight - small2.cap) * .35 : facts - small2.cap - r * .8;
@@ -167,187 +167,6 @@
         if (wide()) light(small.width, line + r * .5);
     }
 
-    /* ---------- The hopscotch court ---------- */
-
-    const set = (el, name, value) => art.set(el, name, value), monthName = date => date.toLocaleDateString('en-US', { month: 'short' });
-    function put(cell, i, x, y, r) {
-        set(cell, '--x', px(x + wobble(i + 9) * r * .04));
-        set(cell, '--y', px(y + wobble(i) * r * .06));
-        set(cell, '--turn', `${(wobble(i + 70) * 1.4).toFixed(2)}deg`);
-    }
-
-    /* The name of a month always belongs to its first day: over the square (`over`), or inside it when the place above is taken */
-    function name(cell, date, over) {
-        const both = parseFloat(route.style.getPropertyValue('--s')) >= 28;
-        set(cell, 'data-month', date ? monthName(date) : null);
-        set(cell, 'data-in', date && !over ? (both ? 'both' : 'only') : null);
-    }
-
-    /* One square for each day and a house for the RDD. A Saturday and its Sunday lie side by side, like the pairs of a real
-       court. A line of the court always falls on the gap between the slabs. When the squares would get too small for their
-       numbers the court gets a second row, and then, if they still are, rows without pairs */
-    function court(answer) {
-        const cells = [...$id('route-days').children], due = cells.findIndex(cell => cell.matches('.due'));
-        art.set(route, 'data-court', answer && due > 0 ? '' : null);
-        if (!route.hasAttribute('data-court')) { art.set(route, 'data-rows', null); return; }
-        const day = i => Calc.addDays(answer.rdd, i - due), days = cells.slice(0, due).map((cell, i) => ({ cell, i, date: day(i) }));
-        const pairs = [];
-        days.forEach(one => {
-            const last = pairs.at(-1);
-            if (one.date.getDay() === 0 && last?.at(-1).date.getDay() === 6) last.push(one); else pairs.push([one]);
-        });
-        $id('route-key').querySelectorAll('span').forEach(item => { if (item.textContent.includes(' (')) art.set(item, 'data-short', item.textContent.split(' (')[0]); });
-        // When the RDD itself is the only day that was moved it is drawn as the house, so no square has the dashed line to explain
-        const dashed = cells.some(cell => cell.matches('.moved:not(.due)'));
-        $id('route-key').querySelectorAll('span').forEach(item => { if (item.querySelector('.moved')) art.set(item, 'data-none', dashed ? null : ''); });
-        if (!wide()) return walk(cells[due], days, pairs);
-        const r = rem(), width = route.clientWidth, height = route.clientHeight, line = r * 1.35;       // a line for the names
-        const joint = document.querySelector('.controls').offsetWidth, tall = height - line, left = r * .75;
-        const house = Math.min(tall * 1.2, r * 9.75), right = width - r * .5 - house * .86;
-        // In a low window the buttons reach down into the court, so the squares begin below them
-        const from = route.getBoundingClientRect(), down = Math.max(0, $id('calculate').getBoundingClientRect().bottom + r * .3 - from.top), space = tall - down;
-        const plan = (columns, rows, high) => {
-            const per = Math.ceil((columns.length + rows - 1) / rows), most = Math.min(r * 3.1, space / (rows * high));
-            let step = 0, before = 0;
-            for (let n = 1; n <= per; n++) {
-                const size = Math.min(most, (joint - left) / n, n < per ? (right - joint) / (per - n) : most);
-                if (size > step - .01) { step = size; before = n; }
-            }
-            return { columns, rows, high, per, step, start: joint - before * step };
-        };
-        const single = days.map(one => [one]);
-        const plans = [plan(pairs, 1, 1.92), plan(pairs, 2, 1.96), plan(single, 2, 1.1), plan(single, 3, 1.02)];
-        const best = plans.find(({ step }) => step >= Math.max(25, r * 1.62)) || plans.reduce((a, b) => b.step > a.step ? b : a);
-        const { columns, rows, per, step, start } = best, row = rows > 1 ? space / rows : space;
-        const short = rows * per - columns.length, begin = [0];
-        // Only the last row goes up to the house. The others stop at least a square before it, clear of the roof
-        for (let n = 0; n < rows; n++) begin.push(begin[n] + per - (n < rows - 1 ? Math.floor((short + n) / (rows - 1)) : 0));
-        set(route, 'data-rows', rows > 1 ? String(rows) : null);
-        set(route, '--s', px(step));
-        // Larger text makes the squares smaller, but not the numbers in them
-        set(route, '--figure', px(Math.max(12, Math.min(step * Math.min(.56, .44 * textSize()), r * 1.35))));
-        const middle = n => rows > 1 ? down + row * (n + .5) : tall - step * .96;
-        const tag = Math.max(12, r * .875) + r * .3, half = column => (column.length === 2 ? .96 : .48) * step;       // how much height a month's name takes
-        let load;
-        columns.forEach((column, c) => {
-            const n = begin.findIndex((from, i) => c >= from && c < begin[i + 1]), x = start + (c - begin[n]) * step;
-            column.forEach(({ cell, i, date }, j) => {
-                const y = middle(n) + (column.length === 2 ? (j ? 0 : -step * .96) : -step * .48);
-                put(cell, i, x, y, r);
-                if (date.getDate() === 1) {
-                    // What is above it: the row before, the buttons, or nothing
-                    const before = n ? columns.slice(begin[n - 1], begin[n]).filter((_, k) => Math.abs(k - (c - begin[n])) < 2) : [];
-                    const taken = n ? middle(n - 1) + Math.max(0, ...before.map(half)) : x < joint ? down : 0;
-                    name(cell, date, !j && y - taken >= tag);
-                } else name(cell);
-                if (cell.matches('.load')) load = { x: x + step / 2, pair: [c - 2, c - 1, c, c + 1, c + 2].some(k => columns[k]?.length === 2) };
-            });
-        });
-        const end = start + per * step - house * .115, home = cells[due];
-        // The house gets smaller when the smoke from its chimney would rise into a fact or a note
-        const above = [...document.querySelectorAll('#stats > div, #notes:not([hidden]) li')].map(el => el.getBoundingClientRect());
-        const free = tall + from.top - Math.max(...above.filter(one => one.right - from.left > end + house * .6).map(one => one.bottom), -Infinity);
-        const size = Math.max(tall * .8, Math.min(house, step * 3.6, (free - r * .2) / 1.12));
-        set(route, '--house', px(size));
-        set(home, '--x', px(end + (house - size) * .115));
-        set(home, '--y', px(tall - size * 1.1195));
-        names({ r, width, joint, tall, load, rows, end: end + size * .5 });
-    }
-
-    /* On a phone the court goes back and forth over the walk: as many rows as it takes, with squares that are easy to read.
-       A trip of many weeks has no pairs, so its rows are lower. The names stand above and below, set by the stylesheet */
-    function walk(home, days, pairs) {
-        const r = rem(), width = Math.max($id('route-days').clientWidth, r * 12);
-        // The house is about two squares wide and ends the last row. As few rows as the smallest square allows
-        const plan = (columns, least) => {
-            for (let rows = 1; ; rows++) {
-                const per = Math.max(3, Math.ceil((columns.length + 2) / rows)), step = Math.min(r * 3.3, width / (per + .1));
-                if (step >= least || per === 3) return { columns, rows, per, step };
-            }
-        };
-        let best = plan(pairs, r * 2.2);
-        const single = best.rows > 5;
-        if (single) best = plan(days.map(one => [one]), r * 1.85);
-        const { columns, rows, per, step } = best, house = step * 2.05, begin = [0];
-        for (let n = 1; n <= rows; n++) begin.push(n === rows ? columns.length : Math.min(n * per, columns.length - (rows - n)));
-        let top = 0;
-        set(route, 'data-rows', null);
-        set(route, '--s', px(step));
-        set(route, '--figure', px(Math.max(12, Math.min(step * .42, r * 1.2))));
-        for (let n = 0; n < rows; n++) {
-            const row = columns.slice(begin[n], begin[n + 1]), tall = step * (single ? 1.08 : row.some(({ length }) => length === 2) ? 2.02 : 1.2);
-            // The name of a month needs room over its first square, and the roof over the last row
-            const named = (c, j) => row[c][j].date.getDate() === 1 || !n && !c && !j;
-            const room = Math.max(...row.map((column, c) => named(c, 0) ? r * 1.15 - (column.length === 1 && !single ? tall / 2 - step * .48 : 0) : 0), n === rows - 1 ? house * 1.12 - tall : 0, 0);
-            const middle = top + room + tall / 2;
-            row.forEach((column, c) => column.forEach(({ cell, i, date }, j) => {
-                put(cell, i, c * step, middle + (column.length === 2 ? (j ? 0 : -step * .96) : -step * .48), r);
-                name(cell, named(c, j) && date, !j);
-            }));
-            top += room + tall + r * .3;
-            if (n < rows - 1) continue;
-            set(home, '--x', px(row.length * step - house * .1));
-            set(home, '--y', px(top - r * .3 - house * 1.1195));
-            set(route, '--house', px(house));
-        }
-        set(route, '--court-tall', px(top));
-    }
-
-    /* The names under the court: pack date, pickup and RDD under their squares, and what the colors mean where there is room.
-       No name runs over the gap between the slabs */
-    function names({ r, width, joint, tall, load, rows, end }) {
-        const pickup = $id('route-load'), rdd = $id('route-rdd'), key = $id('route-key'), pack = route.querySelector('.route-top span:not(.month)');
-        const at = {}, put = (name, x, y) => { const el = { pack, pickup, rdd, key }[name]; at[name] = x; art.set(el, '--at-x', px(x)); art.set(el, '--at-y', px(y)); };
-        const clear = (x, size) => {
-            x = Math.max(r * .6, Math.min(x, width - size - r * .6));
-            if (x < joint - r * .4 && x + size > joint + r * .4) x = x + size / 2 < joint ? joint - size - r * .4 : joint + r * .5;
-            return x;
-        };
-        art.set(route, 'data-tight', null);
-        // Every name is measured once, before any of them moves
-        const measure = () => ({ pickup: pickup.offsetWidth, rdd: rdd.offsetWidth, pack: pack ? pack.offsetWidth : 0 });
-        let widths = measure();
-        const y = tall + r * .1, last = clear(end - widths.rdd / 2, widths.rdd);
-        put('rdd', last, y);
-        if (rows > 1) {
-            let from = r * .8;
-            if (pack) { put('pack', clear(from, widths.pack), y); from = clear(from, widths.pack) + widths.pack + r * 1.2; }
-            from = clear(from, widths.pickup);
-            put('pickup', from, y);
-        } else {
-            let x = clear(load.x - widths.pickup / 2, widths.pickup);
-            if (pack) {
-                // The pack date stands left of the pickup date, or right of it when it is too early for the court
-                const space = widths.pack + r * 1.1, packed = route.querySelector('.route-days .pack');
-                if (packed) {
-                    if (x - space < r * .6 && r * .6 + space + widths.pickup < joint) x = r * .6 + space;
-                    put('pack', Math.max(r * .6, x - space), y);
-                } else put('pack', clear(x + widths.pickup + r * 1.1, widths.pack), y);
-            }
-            put('pickup', x, y);
-        }
-        const ends = () => Math.max(at.pickup + widths.pickup, pack ? at.pack + widths.pack : 0);
-        // An early pack date has a long name. Without room for all three they stand close together, over the gap if they must
-        if (pack && ends() > last - r * .6) {
-            art.set(route, 'data-tight', '');
-            widths = measure();
-            put('pack', r * .6, y);
-            put('pickup', r * 1.4 + widths.pack, y);
-        }
-        const taken = ends() + r * 1.4;
-        // The key stands between the names, right of the gap, or right of the house after a short trip
-        const starts = [Math.max(taken, joint + r * .6), Math.max(last + widths.rdd + r * 1.6, end + r * 6)];
-        const room = [last - r * 1.2, width - r * .5];
-        art.set(key, 'data-snug', null);
-        let size = key.offsetWidth;
-        const place = () => starts.findIndex((x, i) => x + size <= room[i]);
-        let pick = place();
-        // A little smaller before it goes
-        if (pick < 0) { art.set(key, 'data-snug', ''); size = key.offsetWidth; pick = place(); }
-        art.set(key, 'data-fits', pick < 0 ? null : '');
-        if (pick >= 0) put('key', pick ? starts[1] : starts[0] + (room[0] - starts[0] - size) / 2, y);
-    }
-
     /* ---------- The message and the page ---------- */
 
     const over = () => document.documentElement.scrollHeight - innerHeight;
@@ -373,17 +192,16 @@
         art.set(document.documentElement, 'data-tall', over() > 1 ? 'true' : null);
     }
 
-    // A long note may reach the light over the court, or the puddle. Then that one isn't there. Its upper .85rem is only specks
+    // A long note may reach the light over the trip, or the puddle. Then that one isn't there. Its upper .85rem is only specks
     function makeRoom() {
         const css = getComputedStyle(document.documentElement), size = name => parseFloat(css.getPropertyValue(name)) * rem();
-        const last = document.querySelector('#notes:not([hidden]) li:last-child'), top = route.getBoundingClientRect().top + size('--sunk') - size('--mid-tall');
+        const last = [...document.querySelectorAll('#notes:not([hidden]) li:not(.rdd-moved)')].pop(), top = trip.getBoundingClientRect().top + size('--sunk') - size('--mid-tall');
         art.set(document.body, 'data-low-note', wide() && last && last.getBoundingClientRect().bottom > top + rem() * .85 ? '' : null);
     }
 
     function settle() {
         write();
         fit();
-        court(answered);
         makeRoom();
     }
     // The real date is hidden only while there are drawn letters to see in its place
@@ -409,7 +227,7 @@
             const screen = document.querySelector('.screen');
             hero = screen.querySelector('.hero');
             stats = $id('stats');
-            route = $id('route');
+            trip = $id('trip');
             wear = document.querySelector('.wear');
             shown = null;
             letters = art.add(hero, 'div', 'letters');
@@ -422,7 +240,6 @@
         // The same date again, such as Enter pressed twice, leaves the letters alone
         date(answer, fresh) {
             const first = !words, changed = build(answer);
-            answered = answer;
             if (changed) hero.classList.toggle('draw', Boolean(words) && (fresh || !first) && art.moving());
             dress();
             settle();

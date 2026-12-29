@@ -1,4 +1,4 @@
-/* PAINT PROJECT: the painted letters of the date, the day strip and how large the writing on the letter is.
+/* PAINT PROJECT: the painted letters of the date and how large the writing on the letter is.
    css/art/paint.css does the rest. How a style's script works is in js/art.js. */
 (() => {
     /* The two pictures of letters. For each piece: where it is (left, top), how wide with the room around it, and how wide
@@ -32,11 +32,9 @@
     };
 
     const $id = id => document.getElementById(id);
-    let art, screen, hero, letters, order, route, sweeps, message, text, rows, shown;
+    let art, screen, hero, letters, order, trip, message, text, rows, shown;
     const YEAR = .54;       // how tall the year is next to the day
     let aside = 1;          // how large the painted corner is on a phone or in a narrow window
-    let loose = 0;          // how much of the room left over goes to the day strip: 0 for none, up to 1.8
-    let marks = null;       // what label() found out about the strip
     let here = false;       // the pictures of the letters are loaded
 
     /* ---------- The date ---------- */
@@ -127,7 +125,7 @@
         const wideCut = number('--clear-wide') * em * number('--smaller'), tallCut = number('--clear-tall') * em * number('--smaller');
         const from = heading + em * (big ? .65 : .6), end = big ? tall : Infinity;
         const gap = big ? .27 : .36, beforeYear = .27;     // the room between two rows, and before the year
-        const down = 1.17, year2 = .72;         // the comma hangs down below the letters; how tall a year in its own line is
+        const down = 1.17, year2 = .72, air = em * .8;         // the comma hangs down below the letters; how tall a year in its own line is, and what stays free under it
         // How large the date can be with the corner painted at this size
         const plan = corner => {
             const right = Math.min(across, sheet - wideCut * corner - inset - em * (big ? 0 : .6)), under = tallCut * corner - above;
@@ -138,14 +136,14 @@
             // The year stands after the day, or in a line of its own where the sheet is narrow and high
             const beside = size => (second.width + beforeYear + year.width) * size <= across && start(size) + size * down <= end
                 && ((second.width + beforeYear + year.width) * size < right || start(size) + size * .45 >= under - 1);
-            const below = size => second.width * size <= across && start(size) + size * (1.12 + gap + year2) <= end;
+            const below = size => second.width * size <= across && start(size) + size * (1.12 + gap + year2) + air <= end;
             const largest = fits => { let size = Math.min(em * 11, across / 3); while (size > 24 && !fits(size)) size *= .985; return size; };
             const one = largest(beside), two = one < end * .2 && big ? largest(below) : 0, own = two > one * 1.15, size = own ? two : one;
             return { corner, right, own, size, least: least(size), line: start(size) };
         };
         const plans = (big ? [aside, aside * .86, aside * .74] : innerWidth < 640 ? [aside] : [aside, aside * .8, aside * .66]).map(plan), most = Math.max(...plans.map(({ size }) => size));
         let { corner, right, own, size, least, line } = plans.find(({ size }) => size > most * .95);
-        const foot = size * (own ? 1 + gap + year2 : down);
+        const foot = own ? size * (1 + gap + year2) + air : size * down;
         const small = Math.min(size * (own ? 1.35 : 1.1), right / first.width, Math.max(least, end - foot - from - size * gap));
         line = Math.max(line, from + small + size * gap);
         // What is left over makes a year in its own line larger, and then goes above, between and below
@@ -166,104 +164,6 @@
         set('--date-size', size); set('--date-at', line);
         set('--tall', line + size * 1.2);
         return left;
-    }
-
-    /* ---------- The day strip ---------- */
-
-    // One row of dabs as long as the numbers on them can be read, and two or three rows of smaller ones after that
-    function paintDays(answer) {
-        const strip = $id('route-days'), cells = [...strip.children];
-        sweeps.forEach(sweep => art.set(sweep, 'display', 'none'));
-        if (!cells.length || !route.clientWidth) return;
-        const em = rem(), room = route.clientWidth, low = wide() && innerHeight / em < 46, n = cells.length;
-        art.set(route, '--loose', loose.toFixed(3));
-        const count = room / n >= Math.max(17, em * 1.06) ? 1 : Math.ceil(n * em * (low ? 1.25 : wide() ? 1.45 : 1.9) / room);
-        const cols = Math.ceil(n / count), cell = Math.min(room / cols, em * 2.7), many = count > 1;
-        const dab = em * ((many ? (low ? 3 : 3.9) : low ? 4.5 : 5.5) + .8 * Math.min(1, loose)), row = dab * (many ? .78 : .7), set = (name, value) => art.set(route, name, `${value.toFixed(2)}px`);
-        art.set(route, '--cols', cols);
-        set('--cell', cell); set('--dab', dab); set('--row', row);
-        set('--number', Math.max(12, Math.min(em, cell * (many ? .56 : .62))));
-        art.set(route, '--squeeze', (cell / (dab * .322)).toFixed(3));      // a dab is as wide as its day
-        art.set(route, 'data-rows', count);
-
-        label(answer, cells, cols, cell, many);
-
-        // One long stroke for the pickup spread, or two where it goes on in the next row
-        const runs = [];
-        cells.forEach((day, i) => {
-            if (!day.matches('.spread')) return;
-            const last = runs.at(-1);
-            if (last && last.to === i - 1 && i % cols) last.to = i; else runs.push({ from: i, to: i });
-        });
-        const tops = runs.map(({ from }) => cells[from].offsetTop);
-        runs.slice(0, 2).forEach(({ from, to }, k) => {
-            const out = cell * .5, put = (name, value) => art.set(sweeps[k], name, `${value.toFixed(1)}px`);
-            // Its dry end is on the next day, unless that one has only thin paint to cover it
-            const next = cells[to + 1], beyond = (to + 1) % cols && next && !next.matches('.off, .moved') ? 2.7 : 2;
-            put('left', from % cols * cell - out); put('width', (to - from + 1) * cell + out * beyond);
-            put('top', tops[k] + (row - dab) / 2); put('height', dab);
-            art.set(sweeps[k], 'display', null);
-        });
-    }
-
-    /* The words go to the day they are about: the pack date over the strip, pickup and RDD under it. With more than one row
-       pickup goes over the first one too, next to the pack date or in a line of its own, and only RDD stands under the strip.
-       Two that would touch move apart as long as each is still over its day */
-    function label(answer, cells, cols, cell, many) {
-        const em = rem(), room = route.clientWidth + em * .6, gap = em * .9;
-        const load = $id('route-load'), rdd = $id('route-rdd'), pack = document.querySelector('#route-top span:not(.month)');
-        const words = [pack, load, rdd].filter(Boolean), index = name => cells.findIndex(day => day.matches(name));
-        const packDay = index('.pack'), loadDay = index('.load'), due = index('.due');
-        words.forEach(el => art.set(el, '--tag-size', null));
-        const size = parseFloat(getComputedStyle(load).fontSize), widths = new Map(words.map(el => [el, el.offsetWidth]));
-        // On a small phone with large text they are written smaller
-        const squeeze = (list, space) => {
-            const need = list.reduce((sum, el) => sum + widths.get(el), 0), small = Math.max(12, size * space / need - .2);
-            if (need > space) list.forEach(el => { widths.set(el, widths.get(el) * small / size); art.set(el, '--tag-size', `${small.toFixed(2)}px`); });
-        };
-        if (many) words.forEach(el => squeeze([el], room)); else { if (pack) squeeze([pack], room); squeeze([load, rdd], room - gap); }
-        const middle = i => (i % cols + .5) * cell, wideOf = el => widths.get(el);
-        const at = (el, i) => Math.max(0, Math.min(room - wideOf(el), middle(i) - wideOf(el) / 2));
-
-        // The first day of a month has its name, where that is clear of a word over the first row
-        const months = cells.map((_, i) => Calc.addDays(answer.rdd, i - due)).map((date, i) => date.getDate() === 1 ? [i, date.toLocaleDateString('en-US', { month: 'short' })] : null).filter(Boolean);
-        const clear = (x, el, row = 0) => ([i]) => Math.floor(i / cols) !== row || middle(i) + em * 1.1 < x || middle(i) - em * 1.1 > x + wideOf(el);
-
-        const row = Math.floor(loadDay / cols), over = many ? (row ? 'tape' : 'line') : null;
-        let packed = pack && packDay >= 0 ? at(pack, packDay) : 0, loaded = at(load, loadDay), lines = 1;
-        const next = over === 'line' ? loaded + wideOf(load) + gap : 0, need = () => over === 'line' ? packed + wideOf(pack) + gap - loaded : 0;
-        if (pack && packDay < 0) {
-            // A pack date that is before the strip is over no day, so it goes where there is room, and never in the place of a month
-            const spots = [...(need() > 0 ? [] : [0]), next, ...months.filter(([i]) => i < cols).map(([i]) => Math.max(next, middle(i) + em * 1.4))];
-            const free = spots.find(x => x + wideOf(pack) <= room && months.every(clear(x, pack)));
-            packed = free ?? 0;
-            if (free === undefined && over === 'line') lines = 2;
-        } else if (pack && need() > 0) {
-            const left = Math.max(0, packed - Math.max(0, middle(packDay) + cell * .3 - wideOf(pack))), right = Math.max(0, Math.min(room - wideOf(load), middle(loadDay) - cell * .3) - loaded);
-            if (left + right < need()) lines = 2;
-            else { const move = Math.min(right, Math.max(need() / 2, need() - left)), back = need() - move; loaded += move; packed -= back; }
-        }
-        const put = (el, x) => art.set(el, '--at', `${x.toFixed(1)}px`);
-        art.set(route, '--lines', lines);
-        art.set(load, 'data-over', over);
-        art.set(load, '--row-at', over === 'tape' ? row : null);
-        if (pack) put(pack, packed);
-        put(load, loaded);
-        put(rdd, many ? at(rdd, due) : Math.max(at(rdd, due), loaded + wideOf(load) + gap));
-
-        const named = months.filter(month => (!pack || lines > 1 || clear(packed, pack)(month)) && (!over || clear(loaded, load, row)(month)));
-        const key = [...$id('route-key').children], short = key.findIndex(item => item.dataset.short);
-        marks = { packed, named, small: pack && pack.style.getPropertyValue('--tag-size'), short: short < 0 ? null : [short, key[short].dataset.short] };
-        named.forEach(([i, name]) => art.set(cells[i], 'data-month', name));
-    }
-
-    // The same strip again: its days, the pack date and the key are new elements, and everything else is still in place
-    function again() {
-        const cells = $id('route-days').children, pack = document.querySelector('#route-top span:not(.month)');
-        if (!marks || !cells.length) return;
-        marks.named.forEach(([i, name]) => art.set(cells[i], 'data-month', name));
-        if (marks.short) art.set($id('route-key').children[marks.short[0]], 'data-short', marks.short[1]);
-        if (pack) { art.set(pack, '--at', `${marks.packed.toFixed(1)}px`); art.set(pack, '--tag-size', marks.small || null); }
     }
 
     /* ---------- The letter ---------- */
@@ -296,18 +196,6 @@
         most(height > rem() * 9 ? Math.floor(height) - 1 : null);
     }
 
-    // What the kinds of paint mean is told where the date can still be large. The names of holidays are left out if they don't fit
-    function explain() {
-        const key = $id('route-key'), long = [...key.children].find(item => item.textContent.includes(' ('));
-        art.set(route, 'data-key', !wide() || innerHeight / rem() > 49 ? '' : null);
-        if (long) {
-            art.set(long, 'data-short', null);
-            if (key.scrollHeight > key.clientHeight + 2 || key.scrollWidth > key.clientWidth) art.set(long, 'data-short', long.textContent.split(' (')[0]);
-        }
-        // The words under the strip stand above it, and it can take two lines on a phone
-        art.set(route, '--key-room', key.offsetHeight ? `${(key.offsetHeight + rem() * .3).toFixed(1)}px` : null);
-    }
-
     // On a phone or in a narrow window what is painted in the corner is as large as the heading next to it leaves room for
     function corner() {
         aside = 1;
@@ -333,17 +221,16 @@
         // Large text, or a window that isn't wide or stands upright: narrower columns ("some"), and then the message under the painting ("much")
         art.set(document.documentElement, 'data-narrow', !wide() || across > 76 ? null : across > 58 && innerHeight < innerWidth * 1.1 ? 'some' : 'much');
         art.set(document.documentElement, 'data-upright', innerHeight > innerWidth * .9 ? '' : null);
-        loose = 0;
-        explain();
-        if (answer) paintDays(answer);
+        ['--loose', '--air'].forEach(name => art.set(trip, name, null));
         rule();
         corner();
         const spare = fit();
-        // The date can't always use all the height, because the sheet isn't wide enough. Then the strip under it has more
+        // The date can't always use all the height, because the sheet isn't wide enough. Then the trip under it is larger
         if (answer && wide() && spare > em * 2) {
-            loose = Math.min('upright' in document.documentElement.dataset ? 1.8 : 1.6, (spare - em) / (em * 2.6));
-            paintDays(answer);
-            fit();
+            art.set(trip, '--loose', Math.min(1.6, (spare - em) / (em * 2)).toFixed(3));
+            const left = fit();
+            // What is still over goes above the facts and under them alike
+            if (left > em * 2) { art.set(trip, '--air', `${(left * .3).toFixed(1)}px`); fit(); }
         }
         // When the page is taller than the window, the message keys and Copy stay in view
         art.set(document.documentElement, 'data-tall', String(over() > 1));
@@ -358,11 +245,10 @@
             order = screen.querySelector('.order');
             hero = screen.querySelector('.hero');
             message = screen.querySelector('.message');
-            route = $id('route');
+            trip = $id('trip');
             text = $id('message-text');
             shown = null;
             letters = art.add(hero, 'div', 'letters');
-            sweeps = [art.add(route, 'i', 'sweep'), art.add(route, 'i', 'sweep')];
             art.add(order, 'i', 'doodle');
             art.add(message, 'i', 'doodle');
             art.add(document.querySelector('.controls'), 'i', 'hand');
@@ -379,12 +265,12 @@
             const first = !rows;
             if (build(answer)) screen.classList.toggle('arrive', Boolean(rows) && (fresh || !first) && art.moving());
             dress();
-            if (laid === state()) again(); else settle();
+            if (laid !== state()) settle();
         },
         look() { findLetters(); settle(); },
         leave() {
             shown = null;
-            rows = marks = null;
+            rows = null;
             laid = '';
             screen.classList.remove('arrive');
         }

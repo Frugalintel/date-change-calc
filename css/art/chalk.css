@@ -1,124 +1,132 @@
 /* SIDEWALK CHALK
    Three slabs of pavement seen from above, with a lawn along the top. What you type is drawn on the left slab, the date
-   on the middle one and the message on the right one. The days are a hopscotch court that runs over both left slabs.
+   on the middle one and the message on the right one. The trip is a road that runs over both left slabs.
    Everything drawn is a picture of chalk with see-through gaps, so the same pictures can lie anywhere on the ground.
-   What can be pressed is an object: a stick of chalk, a sponge, a pebble. js/art/chalk.js draws the letters of the date
-   and lays out the court. Without it the date is plain text and the days are a plain row of squares. */
+   What can be pressed is an object: a stick of chalk, a sponge, a pebble. js/art/chalk.js draws the letters of the date.
+   Without it the date is plain text. */
 
 /* ==========================================================================
    COLORS. The pictures and chalk colors of each color setting: shade, golden hour, after rain, streetlight.
    ========================================================================== */
 [data-theme="artbox"][data-art="chalk"] {
-    --p-ground: url("../../images/art/chalk/shade/ground.webp?v=2.5.0");
-    --p-joint: url("../../images/art/chalk/shade/joint.webp?v=2.5.0");
-    --p-gap: url("../../images/art/chalk/shade/gap.webp?v=2.5.0");
-    --p-grass: url("../../images/art/chalk/shade/grass.webp?v=2.5.0");
-    --p-tufts: url("../../images/art/chalk/shade/tufts.webp?v=2.5.0");
-    --p-things: url("../../images/art/chalk/shade/things.webp?v=2.5.0");
-    --p-drawn: url("../../images/art/chalk/shade/drawn.webp?v=2.5.0");
-    --p-big: url("../../images/art/chalk/shade/letters-big.webp?v=2.5.0");
-    --p-small: url("../../images/art/chalk/shade/letters-small.webp?v=2.5.0");
-    --p-box: url("../../images/art/chalk/shade/box.webp?v=2.5.0");
-    --p-box-on: url("../../images/art/chalk/shade/box-on.webp?v=2.5.0");
-    --p-blank: url("../../images/art/chalk/shade/blank.webp?v=2.5.0");
-    --p-sway: url("../../images/art/chalk/shade/sway.webp?v=2.5.0");
-    --p-message: url("../../images/art/chalk/shade/message.webp?v=2.5.0");
-    --p-light-top: url("../../images/art/chalk/shade/light-top.webp?v=2.5.0");
-    --p-light-mid: url("../../images/art/chalk/shade/light-mid.webp?v=2.5.0");
-    --p-light-keys: url("../../images/art/chalk/shade/light-keys.webp?v=2.5.0");
-    --p-light-copy: url("../../images/art/chalk/shade/light-copy.webp?v=2.5.0");
-    --p-rim-white: url("../../images/art/chalk/shade/rim-white.webp?v=2.5.0"); --p-copy-white: url("../../images/art/chalk/shade/copy-white.webp?v=2.5.0");
-    --p-rim-pink: url("../../images/art/chalk/shade/rim-pink.webp?v=2.5.0"); --p-copy-pink: url("../../images/art/chalk/shade/copy-pink.webp?v=2.5.0");
-    --p-rim-orange: url("../../images/art/chalk/shade/rim-orange.webp?v=2.5.0"); --p-copy-orange: url("../../images/art/chalk/shade/copy-orange.webp?v=2.5.0");
-    --p-rim-green: url("../../images/art/chalk/shade/rim-green.webp?v=2.5.0"); --p-copy-green: url("../../images/art/chalk/shade/copy-green.webp?v=2.5.0");
-    --p-rim-blue: url("../../images/art/chalk/shade/rim-blue.webp?v=2.5.0"); --p-copy-blue: url("../../images/art/chalk/shade/copy-blue.webp?v=2.5.0");
-    --p-rim-violet: url("../../images/art/chalk/shade/rim-violet.webp?v=2.5.0"); --p-copy-violet: url("../../images/art/chalk/shade/copy-violet.webp?v=2.5.0");
-    --p-copy-off: url("../../images/art/chalk/shade/copy-off.webp?v=2.5.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --p-ground: url("../../images/art/chalk/shade/ground.webp?v=2.6.0");
+    --p-joint: url("../../images/art/chalk/shade/joint.webp?v=2.6.0");
+    --p-gap: url("../../images/art/chalk/shade/gap.webp?v=2.6.0");
+    --p-grass: url("../../images/art/chalk/shade/grass.webp?v=2.6.0");
+    --p-tufts: url("../../images/art/chalk/shade/tufts.webp?v=2.6.0");
+    --p-things: url("../../images/art/chalk/shade/things.webp?v=2.6.0");
+    --p-drawn: url("../../images/art/chalk/shade/drawn.webp?v=2.6.0");
+    --p-big: url("../../images/art/chalk/shade/letters-big.webp?v=2.6.0");
+    --p-small: url("../../images/art/chalk/shade/letters-small.webp?v=2.6.0");
+    --p-box: url("../../images/art/chalk/shade/box.webp?v=2.6.0");
+    --p-box-on: url("../../images/art/chalk/shade/box-on.webp?v=2.6.0");
+    --p-blank: url("../../images/art/chalk/shade/blank.webp?v=2.6.0");
+    --p-trip: url("../../images/art/chalk/shade/trip.webp?v=2.6.0");
+    --p-line: url("../../images/art/chalk/shade/line.webp?v=2.6.0");
+    --p-sway: url("../../images/art/chalk/shade/sway.webp?v=2.6.0");
+    --p-message: url("../../images/art/chalk/shade/message.webp?v=2.6.0");
+    --p-light-top: url("../../images/art/chalk/shade/light-top.webp?v=2.6.0");
+    --p-light-mid: url("../../images/art/chalk/shade/light-mid.webp?v=2.6.0");
+    --p-light-keys: url("../../images/art/chalk/shade/light-keys.webp?v=2.6.0");
+    --p-light-copy: url("../../images/art/chalk/shade/light-copy.webp?v=2.6.0");
+    --p-rim-white: url("../../images/art/chalk/shade/rim-white.webp?v=2.6.0"); --p-copy-white: url("../../images/art/chalk/shade/copy-white.webp?v=2.6.0");
+    --p-rim-pink: url("../../images/art/chalk/shade/rim-pink.webp?v=2.6.0"); --p-copy-pink: url("../../images/art/chalk/shade/copy-pink.webp?v=2.6.0");
+    --p-rim-orange: url("../../images/art/chalk/shade/rim-orange.webp?v=2.6.0"); --p-copy-orange: url("../../images/art/chalk/shade/copy-orange.webp?v=2.6.0");
+    --p-rim-green: url("../../images/art/chalk/shade/rim-green.webp?v=2.6.0"); --p-copy-green: url("../../images/art/chalk/shade/copy-green.webp?v=2.6.0");
+    --p-rim-blue: url("../../images/art/chalk/shade/rim-blue.webp?v=2.6.0"); --p-copy-blue: url("../../images/art/chalk/shade/copy-blue.webp?v=2.6.0");
+    --p-rim-violet: url("../../images/art/chalk/shade/rim-violet.webp?v=2.6.0"); --p-copy-violet: url("../../images/art/chalk/shade/copy-violet.webp?v=2.6.0");
+    --p-copy-off: url("../../images/art/chalk/shade/copy-off.webp?v=2.6.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
     --ground: #595c61; --chalk: #fdfaf0; --date: #ffdc52; --yellow: #ffdc52; --pink: #ff8fb8; --orange: #ffa75c; --green: #9fdc7c; --blue: #7db9f0; --violet: #c8a2f0; --sponge: #e6cf96; --paper: #fdfaf0; --wrong: #ff9a86; --mark: #ffe06a; --off-stick: #aeb1b4; --sheet-color: #fdfaf0; --on-message: #26222b; --on-mark: #26222b; --day-off: #d9dfea;
 }
 [data-theme="artbox"][data-art="chalk"][data-color="golden"] {
-    --p-ground: url("../../images/art/chalk/golden/ground.webp?v=2.5.0");
-    --p-joint: url("../../images/art/chalk/golden/joint.webp?v=2.5.0");
-    --p-gap: url("../../images/art/chalk/golden/gap.webp?v=2.5.0");
-    --p-grass: url("../../images/art/chalk/golden/grass.webp?v=2.5.0");
-    --p-tufts: url("../../images/art/chalk/golden/tufts.webp?v=2.5.0");
-    --p-things: url("../../images/art/chalk/golden/things.webp?v=2.5.0");
-    --p-drawn: url("../../images/art/chalk/golden/drawn.webp?v=2.5.0");
-    --p-big: url("../../images/art/chalk/golden/letters-big.webp?v=2.5.0");
-    --p-small: url("../../images/art/chalk/golden/letters-small.webp?v=2.5.0");
-    --p-box: url("../../images/art/chalk/golden/box.webp?v=2.5.0");
-    --p-box-on: url("../../images/art/chalk/golden/box-on.webp?v=2.5.0");
-    --p-blank: url("../../images/art/chalk/golden/blank.webp?v=2.5.0");
-    --p-sway: url("../../images/art/chalk/golden/sway.webp?v=2.5.0");
-    --p-message: url("../../images/art/chalk/golden/message.webp?v=2.5.0");
-    --p-light-top: url("../../images/art/chalk/golden/light-top.webp?v=2.5.0");
-    --p-light-mid: url("../../images/art/chalk/golden/light-mid.webp?v=2.5.0");
-    --p-light-keys: url("../../images/art/chalk/golden/light-keys.webp?v=2.5.0");
-    --p-light-copy: url("../../images/art/chalk/golden/light-copy.webp?v=2.5.0");
-    --p-rim-white: url("../../images/art/chalk/golden/rim-white.webp?v=2.5.0"); --p-copy-white: url("../../images/art/chalk/golden/copy-white.webp?v=2.5.0");
-    --p-rim-pink: url("../../images/art/chalk/golden/rim-pink.webp?v=2.5.0"); --p-copy-pink: url("../../images/art/chalk/golden/copy-pink.webp?v=2.5.0");
-    --p-rim-orange: url("../../images/art/chalk/golden/rim-orange.webp?v=2.5.0"); --p-copy-orange: url("../../images/art/chalk/golden/copy-orange.webp?v=2.5.0");
-    --p-rim-green: url("../../images/art/chalk/golden/rim-green.webp?v=2.5.0"); --p-copy-green: url("../../images/art/chalk/golden/copy-green.webp?v=2.5.0");
-    --p-rim-blue: url("../../images/art/chalk/golden/rim-blue.webp?v=2.5.0"); --p-copy-blue: url("../../images/art/chalk/golden/copy-blue.webp?v=2.5.0");
-    --p-rim-violet: url("../../images/art/chalk/golden/rim-violet.webp?v=2.5.0"); --p-copy-violet: url("../../images/art/chalk/golden/copy-violet.webp?v=2.5.0");
-    --p-copy-off: url("../../images/art/chalk/golden/copy-off.webp?v=2.5.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --p-ground: url("../../images/art/chalk/golden/ground.webp?v=2.6.0");
+    --p-joint: url("../../images/art/chalk/golden/joint.webp?v=2.6.0");
+    --p-gap: url("../../images/art/chalk/golden/gap.webp?v=2.6.0");
+    --p-grass: url("../../images/art/chalk/golden/grass.webp?v=2.6.0");
+    --p-tufts: url("../../images/art/chalk/golden/tufts.webp?v=2.6.0");
+    --p-things: url("../../images/art/chalk/golden/things.webp?v=2.6.0");
+    --p-drawn: url("../../images/art/chalk/golden/drawn.webp?v=2.6.0");
+    --p-big: url("../../images/art/chalk/golden/letters-big.webp?v=2.6.0");
+    --p-small: url("../../images/art/chalk/golden/letters-small.webp?v=2.6.0");
+    --p-box: url("../../images/art/chalk/golden/box.webp?v=2.6.0");
+    --p-box-on: url("../../images/art/chalk/golden/box-on.webp?v=2.6.0");
+    --p-blank: url("../../images/art/chalk/golden/blank.webp?v=2.6.0");
+    --p-trip: url("../../images/art/chalk/golden/trip.webp?v=2.6.0");
+    --p-line: url("../../images/art/chalk/golden/line.webp?v=2.6.0");
+    --p-sway: url("../../images/art/chalk/golden/sway.webp?v=2.6.0");
+    --p-message: url("../../images/art/chalk/golden/message.webp?v=2.6.0");
+    --p-light-top: url("../../images/art/chalk/golden/light-top.webp?v=2.6.0");
+    --p-light-mid: url("../../images/art/chalk/golden/light-mid.webp?v=2.6.0");
+    --p-light-keys: url("../../images/art/chalk/golden/light-keys.webp?v=2.6.0");
+    --p-light-copy: url("../../images/art/chalk/golden/light-copy.webp?v=2.6.0");
+    --p-rim-white: url("../../images/art/chalk/golden/rim-white.webp?v=2.6.0"); --p-copy-white: url("../../images/art/chalk/golden/copy-white.webp?v=2.6.0");
+    --p-rim-pink: url("../../images/art/chalk/golden/rim-pink.webp?v=2.6.0"); --p-copy-pink: url("../../images/art/chalk/golden/copy-pink.webp?v=2.6.0");
+    --p-rim-orange: url("../../images/art/chalk/golden/rim-orange.webp?v=2.6.0"); --p-copy-orange: url("../../images/art/chalk/golden/copy-orange.webp?v=2.6.0");
+    --p-rim-green: url("../../images/art/chalk/golden/rim-green.webp?v=2.6.0"); --p-copy-green: url("../../images/art/chalk/golden/copy-green.webp?v=2.6.0");
+    --p-rim-blue: url("../../images/art/chalk/golden/rim-blue.webp?v=2.6.0"); --p-copy-blue: url("../../images/art/chalk/golden/copy-blue.webp?v=2.6.0");
+    --p-rim-violet: url("../../images/art/chalk/golden/rim-violet.webp?v=2.6.0"); --p-copy-violet: url("../../images/art/chalk/golden/copy-violet.webp?v=2.6.0");
+    --p-copy-off: url("../../images/art/chalk/golden/copy-off.webp?v=2.6.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
     --ground: #50474a; --chalk: #fff3df; --date: #ffc597; --yellow: #ffd35a; --pink: #ff96a4; --orange: #ffa464; --green: #b9d777; --blue: #8fc0e8; --violet: #dba9dc; --sponge: #e3bf86; --paper: #fff3df; --wrong: #ffa08a; --mark: #ffd06e; --off-stick: #b8a898; --sheet-color: #fff3df; --on-message: #2b2024; --on-mark: #2b2024; --day-off: #efd9c4;
 }
 [data-theme="artbox"][data-art="chalk"][data-color="rain"] {
-    --p-ground: url("../../images/art/chalk/rain/ground.webp?v=2.5.0");
-    --p-joint: url("../../images/art/chalk/rain/joint.webp?v=2.5.0");
-    --p-gap: url("../../images/art/chalk/rain/gap.webp?v=2.5.0");
-    --p-grass: url("../../images/art/chalk/rain/grass.webp?v=2.5.0");
-    --p-tufts: url("../../images/art/chalk/rain/tufts.webp?v=2.5.0");
-    --p-things: url("../../images/art/chalk/rain/things.webp?v=2.5.0");
-    --p-drawn: url("../../images/art/chalk/rain/drawn.webp?v=2.5.0");
-    --p-big: url("../../images/art/chalk/rain/letters-big.webp?v=2.5.0");
-    --p-small: url("../../images/art/chalk/rain/letters-small.webp?v=2.5.0");
-    --p-box: url("../../images/art/chalk/rain/box.webp?v=2.5.0");
-    --p-box-on: url("../../images/art/chalk/rain/box-on.webp?v=2.5.0");
-    --p-blank: url("../../images/art/chalk/rain/blank.webp?v=2.5.0");
-    --p-sway: url("../../images/art/chalk/rain/sway.webp?v=2.5.0");
-    --p-message: url("../../images/art/chalk/rain/message.webp?v=2.5.0");
-    --p-leaves: url("../../images/art/chalk/rain/leaves.webp?v=2.5.0");
-    --p-light-top: url("../../images/art/chalk/rain/light-top.webp?v=2.5.0");
-    --p-light-mid: url("../../images/art/chalk/rain/light-mid.webp?v=2.5.0");
-    --p-light-keys: url("../../images/art/chalk/rain/light-keys.webp?v=2.5.0");
-    --p-light-copy: url("../../images/art/chalk/rain/light-copy.webp?v=2.5.0");
-    --p-rim-white: url("../../images/art/chalk/rain/rim-white.webp?v=2.5.0"); --p-copy-white: url("../../images/art/chalk/rain/copy-white.webp?v=2.5.0");
-    --p-rim-pink: url("../../images/art/chalk/rain/rim-pink.webp?v=2.5.0"); --p-copy-pink: url("../../images/art/chalk/rain/copy-pink.webp?v=2.5.0");
-    --p-rim-orange: url("../../images/art/chalk/rain/rim-orange.webp?v=2.5.0"); --p-copy-orange: url("../../images/art/chalk/rain/copy-orange.webp?v=2.5.0");
-    --p-rim-green: url("../../images/art/chalk/rain/rim-green.webp?v=2.5.0"); --p-copy-green: url("../../images/art/chalk/rain/copy-green.webp?v=2.5.0");
-    --p-rim-blue: url("../../images/art/chalk/rain/rim-blue.webp?v=2.5.0"); --p-copy-blue: url("../../images/art/chalk/rain/copy-blue.webp?v=2.5.0");
-    --p-rim-violet: url("../../images/art/chalk/rain/rim-violet.webp?v=2.5.0"); --p-copy-violet: url("../../images/art/chalk/rain/copy-violet.webp?v=2.5.0");
-    --p-copy-off: url("../../images/art/chalk/rain/copy-off.webp?v=2.5.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --p-ground: url("../../images/art/chalk/rain/ground.webp?v=2.6.0");
+    --p-joint: url("../../images/art/chalk/rain/joint.webp?v=2.6.0");
+    --p-gap: url("../../images/art/chalk/rain/gap.webp?v=2.6.0");
+    --p-grass: url("../../images/art/chalk/rain/grass.webp?v=2.6.0");
+    --p-tufts: url("../../images/art/chalk/rain/tufts.webp?v=2.6.0");
+    --p-things: url("../../images/art/chalk/rain/things.webp?v=2.6.0");
+    --p-drawn: url("../../images/art/chalk/rain/drawn.webp?v=2.6.0");
+    --p-big: url("../../images/art/chalk/rain/letters-big.webp?v=2.6.0");
+    --p-small: url("../../images/art/chalk/rain/letters-small.webp?v=2.6.0");
+    --p-box: url("../../images/art/chalk/rain/box.webp?v=2.6.0");
+    --p-box-on: url("../../images/art/chalk/rain/box-on.webp?v=2.6.0");
+    --p-blank: url("../../images/art/chalk/rain/blank.webp?v=2.6.0");
+    --p-trip: url("../../images/art/chalk/rain/trip.webp?v=2.6.0");
+    --p-line: url("../../images/art/chalk/rain/line.webp?v=2.6.0");
+    --p-sway: url("../../images/art/chalk/rain/sway.webp?v=2.6.0");
+    --p-message: url("../../images/art/chalk/rain/message.webp?v=2.6.0");
+    --p-leaves: url("../../images/art/chalk/rain/leaves.webp?v=2.6.0");
+    --p-light-top: url("../../images/art/chalk/rain/light-top.webp?v=2.6.0");
+    --p-light-mid: url("../../images/art/chalk/rain/light-mid.webp?v=2.6.0");
+    --p-light-keys: url("../../images/art/chalk/rain/light-keys.webp?v=2.6.0");
+    --p-light-copy: url("../../images/art/chalk/rain/light-copy.webp?v=2.6.0");
+    --p-rim-white: url("../../images/art/chalk/rain/rim-white.webp?v=2.6.0"); --p-copy-white: url("../../images/art/chalk/rain/copy-white.webp?v=2.6.0");
+    --p-rim-pink: url("../../images/art/chalk/rain/rim-pink.webp?v=2.6.0"); --p-copy-pink: url("../../images/art/chalk/rain/copy-pink.webp?v=2.6.0");
+    --p-rim-orange: url("../../images/art/chalk/rain/rim-orange.webp?v=2.6.0"); --p-copy-orange: url("../../images/art/chalk/rain/copy-orange.webp?v=2.6.0");
+    --p-rim-green: url("../../images/art/chalk/rain/rim-green.webp?v=2.6.0"); --p-copy-green: url("../../images/art/chalk/rain/copy-green.webp?v=2.6.0");
+    --p-rim-blue: url("../../images/art/chalk/rain/rim-blue.webp?v=2.6.0"); --p-copy-blue: url("../../images/art/chalk/rain/copy-blue.webp?v=2.6.0");
+    --p-rim-violet: url("../../images/art/chalk/rain/rim-violet.webp?v=2.6.0"); --p-copy-violet: url("../../images/art/chalk/rain/copy-violet.webp?v=2.6.0");
+    --p-copy-off: url("../../images/art/chalk/rain/copy-off.webp?v=2.6.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
     --ground: #39424c; --chalk: #f3f6f4; --date: #8fd8e8; --yellow: #ffe25e; --pink: #f58db6; --orange: #f9a968; --green: #8fdcae; --blue: #86c5ee; --violet: #bca6ee; --sponge: #d8d3a4; --paper: #f3f6f4; --wrong: #f79a8a; --mark: #ffe678; --off-stick: #a4afb8; --sheet-color: #f3f6f4; --on-message: #1d2630; --on-mark: #1d2630; --day-off: #d3dde4;
 }
 [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] {
-    --p-ground: url("../../images/art/chalk/streetlight/ground.webp?v=2.5.0");
-    --p-joint: url("../../images/art/chalk/streetlight/joint.webp?v=2.5.0");
-    --p-gap: url("../../images/art/chalk/streetlight/gap.webp?v=2.5.0");
-    --p-grass: url("../../images/art/chalk/streetlight/grass.webp?v=2.5.0");
-    --p-tufts: url("../../images/art/chalk/streetlight/tufts.webp?v=2.5.0");
-    --p-things: url("../../images/art/chalk/streetlight/things.webp?v=2.5.0");
-    --p-drawn: url("../../images/art/chalk/streetlight/drawn.webp?v=2.5.0");
-    --p-big: url("../../images/art/chalk/streetlight/letters-big.webp?v=2.5.0");
-    --p-small: url("../../images/art/chalk/streetlight/letters-small.webp?v=2.5.0");
-    --p-box: url("../../images/art/chalk/streetlight/box.webp?v=2.5.0");
-    --p-box-on: url("../../images/art/chalk/streetlight/box-on.webp?v=2.5.0");
-    --p-blank: url("../../images/art/chalk/streetlight/blank.webp?v=2.5.0");
-    --p-sway: url("../../images/art/chalk/streetlight/sway.webp?v=2.5.0");
+    --p-ground: url("../../images/art/chalk/streetlight/ground.webp?v=2.6.0");
+    --p-joint: url("../../images/art/chalk/streetlight/joint.webp?v=2.6.0");
+    --p-gap: url("../../images/art/chalk/streetlight/gap.webp?v=2.6.0");
+    --p-grass: url("../../images/art/chalk/streetlight/grass.webp?v=2.6.0");
+    --p-tufts: url("../../images/art/chalk/streetlight/tufts.webp?v=2.6.0");
+    --p-things: url("../../images/art/chalk/streetlight/things.webp?v=2.6.0");
+    --p-drawn: url("../../images/art/chalk/streetlight/drawn.webp?v=2.6.0");
+    --p-big: url("../../images/art/chalk/streetlight/letters-big.webp?v=2.6.0");
+    --p-small: url("../../images/art/chalk/streetlight/letters-small.webp?v=2.6.0");
+    --p-box: url("../../images/art/chalk/streetlight/box.webp?v=2.6.0");
+    --p-box-on: url("../../images/art/chalk/streetlight/box-on.webp?v=2.6.0");
+    --p-blank: url("../../images/art/chalk/streetlight/blank.webp?v=2.6.0");
+    --p-trip: url("../../images/art/chalk/streetlight/trip.webp?v=2.6.0");
+    --p-line: url("../../images/art/chalk/streetlight/line.webp?v=2.6.0");
+    --p-sway: url("../../images/art/chalk/streetlight/sway.webp?v=2.6.0");
     --p-message: none;
     --p-light-top: none;
     --p-light-mid: none;
     --p-light-keys: none;
     --p-light-copy: none;
-    --p-rim-white: url("../../images/art/chalk/streetlight/rim-white.webp?v=2.5.0"); --p-copy-white: url("../../images/art/chalk/streetlight/copy-white.webp?v=2.5.0");
-    --p-rim-pink: url("../../images/art/chalk/streetlight/rim-pink.webp?v=2.5.0"); --p-copy-pink: url("../../images/art/chalk/streetlight/copy-pink.webp?v=2.5.0");
-    --p-rim-orange: url("../../images/art/chalk/streetlight/rim-orange.webp?v=2.5.0"); --p-copy-orange: url("../../images/art/chalk/streetlight/copy-orange.webp?v=2.5.0");
-    --p-rim-green: url("../../images/art/chalk/streetlight/rim-green.webp?v=2.5.0"); --p-copy-green: url("../../images/art/chalk/streetlight/copy-green.webp?v=2.5.0");
-    --p-rim-blue: url("../../images/art/chalk/streetlight/rim-blue.webp?v=2.5.0"); --p-copy-blue: url("../../images/art/chalk/streetlight/copy-blue.webp?v=2.5.0");
-    --p-rim-violet: url("../../images/art/chalk/streetlight/rim-violet.webp?v=2.5.0"); --p-copy-violet: url("../../images/art/chalk/streetlight/copy-violet.webp?v=2.5.0");
-    --p-copy-off: url("../../images/art/chalk/streetlight/copy-off.webp?v=2.5.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --p-rim-white: url("../../images/art/chalk/streetlight/rim-white.webp?v=2.6.0"); --p-copy-white: url("../../images/art/chalk/streetlight/copy-white.webp?v=2.6.0");
+    --p-rim-pink: url("../../images/art/chalk/streetlight/rim-pink.webp?v=2.6.0"); --p-copy-pink: url("../../images/art/chalk/streetlight/copy-pink.webp?v=2.6.0");
+    --p-rim-orange: url("../../images/art/chalk/streetlight/rim-orange.webp?v=2.6.0"); --p-copy-orange: url("../../images/art/chalk/streetlight/copy-orange.webp?v=2.6.0");
+    --p-rim-green: url("../../images/art/chalk/streetlight/rim-green.webp?v=2.6.0"); --p-copy-green: url("../../images/art/chalk/streetlight/copy-green.webp?v=2.6.0");
+    --p-rim-blue: url("../../images/art/chalk/streetlight/rim-blue.webp?v=2.6.0"); --p-copy-blue: url("../../images/art/chalk/streetlight/copy-blue.webp?v=2.6.0");
+    --p-rim-violet: url("../../images/art/chalk/streetlight/rim-violet.webp?v=2.6.0"); --p-copy-violet: url("../../images/art/chalk/streetlight/copy-violet.webp?v=2.6.0");
+    --p-copy-off: url("../../images/art/chalk/streetlight/copy-off.webp?v=2.6.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
     --ground: #23273c; --chalk: #f6f1e4; --date: #fff0b4; --yellow: #ffe48a; --pink: #f7a3c4; --orange: #ffbe84; --green: #aee0a0; --blue: #9cc9f2; --violet: #c9b3f2; --sponge: #e0c890; --paper: #f6f1e4; --wrong: #f7a294; --mark: #ffe48a; --off-stick: #9a9db0; --sheet-color: transparent; --on-message: #f6f1e4; --on-mark: #ffe48a; --day-off: #d6d8e4; --strip: rgb(14 18 44 / .84); --slab: linear-gradient(rgb(14 18 44 / .84) 0 0); --dark: radial-gradient(ellipse var(--pool, min(50rem, 56vw) 33rem) at var(--pool-at, 46% 40%), rgb(126 70 0 / .22) 0, rgb(96 50 8 / .32) 34%, rgb(50 30 44 / .46) 58%, rgb(15 15 42 / .72) 78%, rgb(9 12 34 / .9) 100%);
 }
 
@@ -147,12 +155,6 @@
     --key-rim: none;
     background: var(--ground);
     /* Where each drawing is in drawn.webp, and each object in things.webp: position / size, for an element as large as it */
-    --at-a1: 19.749% 60.664% / 1129.032% 1155%;
-    --at-a2: 29.624% 60.664% / 1129.032% 1155%;
-    --at-a3: 39.498% 60.664% / 1129.032% 1155%;
-    --at-b1: 59.248% 51.027% / 1129.032% 1155%;
-    --at-b2: 69.122% 51.027% / 1129.032% 1155%;
-    --at-b3: 78.997% 51.027% / 1129.032% 1155%;
     --at-bad1: 0% 29.695% / 271.318% 990%;
     --at-bad2: 47.963% 29.695% / 437.5% 990%;
     --at-c1: 0% 85.692% / 241.379% 1386%;
@@ -163,20 +165,10 @@
     --at-f4: 69.784% 69.64% / 486.111% 1283.333%;
     --at-g1: 0% 40.829% / 224.359% 1050%;
     --at-g2: 80.67% 40.829% / 224.359% 1050%;
-    --at-home: 0% 0% / 448.718% 376.63%;
-    --at-m1: 49.373% 60.664% / 1129.032% 1155%;
     --at-off1: 6.212% 100% / 1750% 1732.5%;
     --at-off2: 12.424% 100% / 1750% 1732.5%;
     --at-on1: 88.182% 92.19% / 1750% 1732.5%;
     --at-on2: 94.394% 92.19% / 1750% 1732.5%;
-    --at-p1: 9.875% 60.664% / 1129.032% 1155%;
-    --at-pk: 59.248% 60.664% / 1129.032% 1155%;
-    --at-q1: 0% 51.027% / 1129.032% 1155%;
-    --at-q2: 9.875% 51.027% / 1129.032% 1155%;
-    --at-q3: 19.749% 51.027% / 1129.032% 1155%;
-    --at-q4: 29.624% 51.027% / 1129.032% 1155%;
-    --at-q5: 39.498% 51.027% / 1129.032% 1155%;
-    --at-q6: 49.373% 51.027% / 1129.032% 1155%;
     --at-r1: 0% 77.76% / 241.379% 1386%;
     --at-r2: 70.976% 85.692% / 241.379% 1386%;
     --at-ring: 60.853% 0% / 380.435% 770%;
@@ -188,9 +180,6 @@
     --at-ul: 34.167% 95.608% / 700% 6930%;
     --at-v1: 90.988% 40.442% / 5833.333% 1155%;
     --at-v2: 92.878% 40.442% / 5833.333% 1155%;
-    --at-w1: 88.871% 51.027% / 1129.032% 1155%;
-    --at-w2: 98.746% 51.027% / 1129.032% 1155%;
-    --at-w3: 0% 60.664% / 1129.032% 1155%;
     --at-warn: 18.636% 100% / 1750% 1732.5%;
     --at-calc: 0% 0% / 226.757% 445%;
     --at-clear: 64.853% 0% / 312.5% 445%;
@@ -206,7 +195,7 @@
     --at-stone: 65.704% 98.608% / 746.269% 797.015%;
 }
 [data-theme="artbox"][data-art="chalk"] body { font-weight: 600; background: none; }
-[data-theme="artbox"][data-art="chalk"] :is(h1, h2, h3, h4, .maker, .lamp, .label-row, .field > label, .alaska-label, .lever, .key, .type-key span, .region-key b, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button, .stats, .lead, .notes, .checklist li, .route, .stamp, .cal-head strong) { font-family: var(--font-hand); font-weight: 400; }
+[data-theme="artbox"][data-art="chalk"] :is(h1, h2, h3, h4, .maker, .lamp, .label-row, .field > label, .alaska-label, .lever, .key, .type-key span, .region-key b, .choice-key, .flip, .chip, .preset, .theme-card, .glass-button, .text-button, .stats, .lead, .notes, .checklist li, .trip, .stamp, .cal-head strong) { font-family: var(--font-hand); font-weight: 400; }
 
 
 /* ---------- The ground ---------- */
@@ -220,8 +209,8 @@
 [data-theme="artbox"][data-art="chalk"] .s1 { display: block; background:
     var(--p-tufts) calc(100% - var(--right) + 2.75rem) 19rem / 5.5rem 50rem repeat-y,
     var(--p-gap) calc(var(--left) - .6875rem) 0 / 1.375rem 50rem repeat-y, var(--p-gap) calc(100% - var(--right) + .6875rem) 0 / 1.375rem 50rem repeat-y; }
-/* The court crosses the left gap, so grass grows there only above it: a day's number must not lie on leaves */
-[data-theme="artbox"][data-art="chalk"] .s1::before { content: ""; position: absolute; inset: 0 0 calc(var(--deck, 0rem) + var(--court, 0rem) - .5rem); background: var(--p-tufts) calc(var(--left) - 2.75rem) 0 / 5.5rem 50rem repeat-y; -webkit-mask: linear-gradient(#000 calc(100% - 1.5rem), transparent); mask: linear-gradient(#000 calc(100% - 1.5rem), transparent); }
+/* The road crosses the left gap, so grass grows there only above it */
+[data-theme="artbox"][data-art="chalk"] .s1::before { content: ""; position: absolute; inset: 0 0 calc(var(--deck, 0rem) + var(--trip, 0rem) - .5rem); background: var(--p-tufts) calc(var(--left) - 2.75rem) 0 / 5.5rem 50rem repeat-y; -webkit-mask: linear-gradient(#000 calc(100% - 1.5rem), transparent); mask: linear-gradient(#000 calc(100% - 1.5rem), transparent); }
 [data-theme="artbox"][data-art="chalk"] .s2 { display: block; background: var(--dark, none), var(--p-grass) 50% var(--lawn, 0) / 90rem 5.25rem repeat-x; }
 
 
@@ -240,7 +229,7 @@
 [data-theme="artbox"][data-art="chalk"] :is(.choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .flip[aria-checked="true"], .hatch .key[aria-selected="true"]) { color: var(--ink); background: linear-gradient(var(--chalk) 0 0) 50% 50% / calc(100% - .75rem) calc(100% - .75rem) no-repeat !important; }
 
 /* Under what has dark words on it lies a patch of its color, a little smaller. It is seen only where a picture is late or missing */
-[data-theme="artbox"][data-art="chalk"] :is(.settings-button, #calculate, #reset, .type-key span, #copy-dates, .well, .route-days i) { background: linear-gradient(var(--under, var(--chalk)) 0 0) 50% 50% / var(--patch, calc(100% - 1.25rem) calc(100% - 1rem)) no-repeat !important; background-position: var(--patch-at, 50%) !important; }
+[data-theme="artbox"][data-art="chalk"] :is(.settings-button, #calculate, #reset, .type-key span, #copy-dates, .well) { background: linear-gradient(var(--under, var(--chalk)) 0 0) 50% 50% / var(--patch, calc(100% - 1.25rem) calc(100% - 1rem)) no-repeat !important; background-position: var(--patch-at, 50%) !important; }
 [data-theme="artbox"][data-art="chalk"] #calculate { --under: var(--yellow); --patch: calc(100% - 2.5rem) calc(100% - 1.4rem); }
 [data-theme="artbox"][data-art="chalk"] #reset { --under: var(--sponge); --patch: calc(100% - 1.6rem) calc(100% - 1.4rem); }
 
@@ -359,6 +348,7 @@
 [data-theme="artbox"][data-art="chalk"] .stats :is(dt, small) { font-size: 1em; line-height: 1.25; color: var(--chalk); white-space: nowrap; }
 [data-theme="artbox"][data-art="chalk"] .stats dd { font-size: 1.34em; line-height: 1.3; white-space: nowrap; }
 [data-theme="artbox"][data-art="chalk"] .stats small { display: block; font-size: max(12px, .62em); line-height: 1.1; }
+[data-theme="artbox"][data-art="chalk"] .stats div:nth-child(1), [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(2)::before { display: none; }        /* the length stands under the road */
 [data-theme="artbox"][data-art="chalk"] .stats div + div::before { content: ""; position: absolute; left: -1.1em; top: -.4em; width: .75em; height: 3.75em; background: var(--p-drawn) var(--at-v1) no-repeat; }
 [data-theme="artbox"][data-art="chalk"] .stats div + div + div::before { background: var(--p-drawn) var(--at-v2) no-repeat; }
 
@@ -368,57 +358,30 @@
 [data-theme="artbox"][data-art="chalk"] .notes li:has([href="#i-warn"]) .icon { display: block; width: 1.1rem; height: 1.1rem; color: var(--orange); stroke-width: 2.4; }
 [data-theme="artbox"][data-art="chalk"] .notes .glass-button { min-height: 1.5rem; padding: 0 .7rem; font-size: .9375rem; }
 
-/* The court. js/art/chalk.js gives every square its place; this row of small squares is what there is without it */
-[data-theme="artbox"][data-art="chalk"] .route { margin: 0; font-size: 1rem; line-height: 1.25; color: var(--chalk); }
-[data-theme="artbox"][data-art="chalk"] .route-days { height: 2.5rem; }
-[data-theme="artbox"][data-art="chalk"] .route-days i { position: relative; isolation: isolate; display: grid; place-items: center; overflow: visible; font: 400 max(12px, .8125rem)/1 var(--font-hand); color: var(--chalk) !important; border: 0 !important; box-shadow: none !important; --under: transparent; --patch: 70% 70%; }
-/* Behind the number: what kind of day it is. Around it: the square, drawn six ways */
-[data-theme="artbox"][data-art="chalk"] .route-days i::before, [data-theme="artbox"][data-art="chalk"] .route-key i::before { content: ""; position: absolute; z-index: -1; inset: -14.6% -14.6% -15.2%; background: var(--ring, linear-gradient(transparent, transparent)), var(--line), var(--fill, linear-gradient(transparent, transparent)); }
-[data-theme="artbox"][data-art="chalk"] .route-days i { --line: var(--p-drawn) var(--at-q1) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n+2) { --line: var(--p-drawn) var(--at-q2) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n+3) { --line: var(--p-drawn) var(--at-q3) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n+4) { --line: var(--p-drawn) var(--at-q4) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n+5) { --line: var(--p-drawn) var(--at-q5) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i:nth-child(6n) { --line: var(--p-drawn) var(--at-q6) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] :is(.route-days, .route-key) i.off { --fill: var(--p-drawn) var(--at-w1) no-repeat; --under: var(--violet); color: var(--ink) !important; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.off:nth-child(3n) { --fill: var(--p-drawn) var(--at-w2) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.off:nth-child(3n+1) { --fill: var(--p-drawn) var(--at-w3) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] :is(.route-days, .route-key) i.port:not(.off) { --fill: var(--p-drawn) var(--at-a1) no-repeat; --under: var(--green); color: var(--ink) !important; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.port:not(.off):nth-child(3n) { --fill: var(--p-drawn) var(--at-a2) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.port:not(.off):nth-child(3n+1) { --fill: var(--p-drawn) var(--at-a3) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] :is(.route-days, .route-key) i.spread { --fill: var(--p-drawn) var(--at-b1) no-repeat; --under: var(--blue); color: var(--ink) !important; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.spread:nth-child(3n) { --fill: var(--p-drawn) var(--at-b2) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.spread:nth-child(3n+1) { --fill: var(--p-drawn) var(--at-b3) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.load.load.load { --fill: var(--p-drawn) var(--at-p1) no-repeat; --under: var(--chalk); }
-/* A day the RDD moved over: its lines are worn to dashes */
-[data-theme="artbox"][data-art="chalk"] :is(.route-days, .route-key) i.moved { --line: var(--p-drawn) var(--at-m1) no-repeat !important; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.pack { --ring: var(--p-drawn) var(--at-pk) no-repeat; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.pack:not(.spread, .off) { color: var(--chalk) !important; }
-/* The RDD is a house */
-[data-theme="artbox"][data-art="chalk"] .route-days i.due.due.due { --fill: var(--p-drawn) var(--at-home) no-repeat; --under: var(--yellow); --patch: 60% 36%; --patch-at: 42% 86%; color: var(--ink) !important; z-index: 1; }
-[data-theme="artbox"][data-art="chalk"] .route-days i.due.due::before { inset: 0; background: var(--fill); }
 
-/* With the script every square has its place, --s wide */
-[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days { display: block; }
-[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days i { position: absolute; left: var(--x); top: var(--y); width: calc(var(--s) * .985); height: calc(var(--s) * .95); rotate: var(--turn); font-size: var(--figure); }
-[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days i.due { width: var(--house); height: calc(var(--house) * 1.1795); padding-top: calc(var(--house) * .54); padding-right: calc(var(--house) * .015); rotate: none; font-size: calc(var(--house) * .4); }
-[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days i[data-month]::after { content: attr(data-month); position: absolute; left: 50%; bottom: calc(100% + .28rem); translate: -50% 0; font: 400 max(12px, .875rem)/1 var(--font-hand); color: var(--chalk); }
-/* No room above the first day of a month: then its name is in the square, over the number, or in very small squares instead of it */
-[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days i[data-in] { font-size: 0; }
-[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days i[data-in]::after { position: static; translate: 0 -.08em; white-space: pre; text-align: center; line-height: .95; font-size: max(12px, min(calc(var(--s) * .32), .9375rem)); color: inherit; }
-[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days i[data-in="both"]::after { content: attr(data-month) "\A 1"; }
-[data-theme="artbox"][data-art="chalk"] .route[data-court] .route-top .month { display: none; }
-[data-theme="artbox"][data-art="chalk"] .route-key span[data-short] { font-size: 0; }
-[data-theme="artbox"][data-art="chalk"] .route-key span[data-short]::after { content: attr(data-short); font-size: .875rem; }
 
-[data-theme="artbox"][data-art="chalk"] .route-top { color: var(--chalk); }
-[data-theme="artbox"][data-art="chalk"] .route :is(.route-top span, .route-ends span) { white-space: nowrap; }
-[data-theme="artbox"][data-art="chalk"] .route-key { margin: 0; gap: .2rem 1rem; font-size: .875rem; color: var(--chalk); }
-[data-theme="artbox"][data-art="chalk"] .route-key span { gap: .4rem; }
-[data-theme="artbox"][data-art="chalk"] .route-key span[data-none] { display: none; }
-[data-theme="artbox"][data-art="chalk"] .route-key i { position: relative; isolation: isolate; width: 1.05rem; height: 1rem; border: 0 !important; background: none !important; box-shadow: none !important; overflow: visible; --line: var(--p-drawn) var(--at-q1) no-repeat; }
 
-/* Before there is a date: what is still needed, in three boxes, and an empty court */
+/* The trip: an open box, a hand truck, and a truck that draws the road behind it on the way to the house. --u is one unit of the drawings and --v of the house,
+   --box, --load, --road and --home are the places of things, and all of them stand on one line. The names are under it.
+   .trip-ride is a window that ends at the front of the truck. The line in it moves the other way, so it lies still and is uncovered */
+[data-theme="artbox"][data-art="chalk"] .trip { position: relative; margin: 0; font-size: 1rem; line-height: 1.25rem; color: var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .trip svg, [data-theme="artbox"][data-art="chalk"] .trip-wait { display: none; }
+[data-theme="artbox"][data-art="chalk"] .trip-line { display: block; height: 100%; --ground: 1.75rem; --long: calc(169 * var(--u)); --ride: ride-chalk; --carton: chalk-carton; }
+[data-theme="artbox"][data-art="chalk"] :is(.trip-box, .trip-loading, .trip-carton, .trip-arrival, .trip-vehicle) { background: var(--p-trip) var(--at) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] :is(.trip-box, .trip-loading, .trip-carton, .trip-arrival) { position: absolute; bottom: calc(var(--ground) - 5 * var(--u)); margin: 0; }
+[data-theme="artbox"][data-art="chalk"] .trip-box { --at: calc(-88 * var(--u)) calc(-179 * var(--u)) / calc(339 * var(--u)) auto; left: var(--box); width: calc(99 * var(--u)); height: calc(83 * var(--u)); }
+[data-theme="artbox"][data-art="chalk"] .trip-loading { --at: 0 calc(-179 * var(--u)) / calc(339 * var(--u)) auto; left: var(--load); width: calc(86 * var(--u)); height: calc(90 * var(--u)); }
+[data-theme="artbox"][data-art="chalk"] .trip-carton { --at: calc(-303 * var(--u)) 0 / calc(339 * var(--u)) auto; z-index: 1; visibility: visible; opacity: 0; left: calc(var(--load) + 34 * var(--u)); bottom: calc(var(--ground) + 58 * var(--u)); width: calc(36 * var(--u)); height: calc(33 * var(--u)); }
+[data-theme="artbox"][data-art="chalk"] .trip-arrival { --at: calc(-171 * var(--v)) 0 / calc(339 * var(--v)) auto; bottom: calc(var(--ground) - 4 * var(--v)); right: var(--home); width: calc(130 * var(--v)); height: calc(153 * var(--v)); }
+[data-theme="artbox"][data-art="chalk"] .trip-road { position: absolute; left: var(--road); right: calc(var(--home) + 122 * var(--v)); bottom: calc(var(--ground) - 11 * var(--u)); margin: 0; height: calc(101 * var(--u)); overflow: visible; }
+[data-theme="artbox"][data-art="chalk"] :is(.trip-road, .trip-ride)::before { content: ""; position: absolute; inset: auto 0 0; height: calc(20 * var(--u)); border: 0; background: var(--p-line) 0 0 / max(100%, 700 * var(--u)) 200% no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .trip-ride::before { background-position-y: 100%; }
+[data-theme="artbox"][data-art="chalk"] .trip-ride { position: absolute; inset: 0; width: auto; height: auto; border: 0; overflow: hidden; }
+[data-theme="artbox"][data-art="chalk"] .trip-vehicle { --at: 0 0 / calc(339 * var(--u)) auto; inset: 0 0 auto auto; width: calc(169 * var(--u)); height: calc(92 * var(--u)); }
+[data-theme="artbox"][data-art="chalk"] :is(.trip-stop, .trip-days) { position: absolute; bottom: 0; padding: 0; white-space: nowrap; rotate: -.5deg; }
+[data-theme="artbox"][data-art="chalk"] .trip-stop b { font-weight: 700; color: inherit; }
+
+/* Before there is a date: what is still needed, in three boxes, and an empty road to a house that is not colored in */
 [data-theme="artbox"][data-art="chalk"] .lead { font-size: 1.5rem; line-height: 1.25; margin: 0; min-height: 0; }
 [data-theme="artbox"][data-art="chalk"] .lead.warn { color: var(--chalk); text-decoration: underline wavy var(--wrong) .1em; text-underline-offset: .3em; }
 [data-theme="artbox"][data-art="chalk"] .lead .glass-button { min-height: 2.25rem; padding: .1rem 1rem; font-size: 1.125rem; }
@@ -549,6 +512,11 @@
 /* All of this stops with motion off (css/theme-artbox.css). A new date: each letter that changed gets the last of its chalk,
    one after another within a third of a second, and can be read all the while */
 [data-theme="artbox"][data-art="chalk"] .draw .letters .new { animation: chalk-letter .14s steps(4) backwards; animation-delay: calc(var(--i) * 9ms); }
+/* The truck and its line are rubbed out at the house, are there again at the pickup, take a carton, and the line is drawn anew */
+[data-theme="artbox"][data-art="chalk"][data-motion="on"] .go .trip-ride::before { animation: chalk-line var(--drive) var(--from) linear; }
+@keyframes ride-chalk { 0% { opacity: 1; transform: none; } 6% { opacity: 0; transform: none; } 6.01% { opacity: 0; transform: translateX(calc(var(--long) - 100%)); } 13%, 25% { opacity: 1; transform: translateX(calc(var(--long) - 100%)); animation-timing-function: cubic-bezier(.4, 0, .3, 1); } 97%, 100% { opacity: 1; transform: none; } }
+@keyframes chalk-line { 0%, 6% { transform: none; } 6.01%, 25% { transform: translateX(calc(100% - var(--long))); animation-timing-function: cubic-bezier(.4, 0, .3, 1); } 97%, 100% { transform: none; } }
+@keyframes chalk-carton { 0%, 6.5% { opacity: 0; transform: none; } 10% { opacity: 1; transform: none; animation-timing-function: ease-in-out; } 15% { opacity: 1; transform: translate(calc(18 * var(--u)), calc(-9 * var(--u))) rotate(4deg); animation-timing-function: ease-in; } 22% { opacity: 1; transform: translate(calc(60 * var(--u)), calc(14 * var(--u))) rotate(8deg); } 24% { opacity: 0; transform: translate(calc(68 * var(--u)), calc(24 * var(--u))) rotate(8deg); } 24.01%, 100% { opacity: 0; transform: none; } }
 @keyframes chalk-letter { from { transform: translate(-.2rem, .14rem) rotate(-2deg) scale(.95); } }
 /* One small thing never stops, in small steps: a branch that sways, the ring of a drop, or a moth. js/art/chalk.js adds it */
 [data-theme="artbox"][data-art="chalk"] .sway { position: absolute; z-index: 0; background: var(--p-sway) 0 0 / 100% 100% no-repeat; will-change: transform; }
@@ -560,20 +528,20 @@
 
 @media (min-width: 60rem) {
     /* The whole picture grows with the window. --left and --right are the outer slabs; the middle one takes the rest.
-       --head, --court and --deck are the heights of the header, of the row with the hopscotch court and of the sticks */
-    [data-theme="artbox"][data-art="chalk"] { font-size: calc(clamp(100%, min(1.111vw, 1.975vh), 200%) * var(--text-size)); --left: 20.4rem; --right: 22.1rem; --sunk: 2.4rem; --mid-tall: 7rem; --head: 5.3rem; --court: 9.4rem; --deck: 6.7rem; --copy-room: 9.3rem; --spare: 5.6rem; --light-at: 4.4rem; }
+       --head, --trip and --deck are the heights of the header, of the row with the trip and of the sticks */
+    [data-theme="artbox"][data-art="chalk"] { font-size: calc(clamp(100%, min(1.111vw, 1.975vh), 200%) * var(--text-size)); --left: 20.4rem; --right: 22.1rem; --sunk: 2.4rem; --mid-tall: 7rem; --head: 5.3rem; --trip: 9.4rem; --deck: 6.7rem; --copy-room: 9.3rem; --spare: 5.6rem; --light-at: 4.4rem; }
     [data-theme="artbox"][data-art="chalk"] .device { width: auto; max-width: none; min-height: calc(100vh - 1px); min-height: calc(100dvh - 1px); margin: 0; padding: 0; border-radius: 0; overflow: clip; box-shadow: none; }
-    /* Lights: over the letters, behind the sticks and behind Copy. The one above the court is cut in two at the gap, because notes can take its right part */
+    /* Lights: over the letters, behind the sticks and behind Copy. The one above the trip is cut in two at the gap, because notes can take its right part */
     [data-theme="artbox"][data-art="chalk"] .wear { background:
         var(--p-light-top, none) calc(100% - var(--right)) var(--light-at) / var(--top-size, 27.5rem 11rem) no-repeat,
         var(--p-light-keys, none) -.375rem 100% / var(--beam) calc(var(--deck) + var(--keys-over, .2rem)) no-repeat,
         var(--p-light-copy, none) 100% calc(100% - 3.75rem) / 22.75rem 10.625rem no-repeat,
         var(--p-joint) calc(var(--left) - 3.75rem) 0 / 7.5rem 50rem repeat-y, var(--p-joint) calc(100% - var(--right) + 3.75rem) 0 / 7.5rem 50rem repeat-y; --beam: calc(100cqw - var(--right) + .75rem); }
-    [data-theme="artbox"][data-art="chalk"] .wear::before, [data-theme="artbox"][data-art="chalk"] .wear::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--deck) + var(--court) - var(--sunk)); height: var(--mid-tall); background: var(--p-light-mid, none) -.375rem 0 / var(--beam) 100% no-repeat; clip-path: inset(0 calc(100% - var(--left)) 0 0); }
+    [data-theme="artbox"][data-art="chalk"] .wear::before, [data-theme="artbox"][data-art="chalk"] .wear::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--deck) + var(--trip) - var(--sunk)); height: var(--mid-tall); background: var(--p-light-mid, none) -.375rem 0 / var(--beam) 100% no-repeat; clip-path: inset(0 calc(100% - var(--left)) 0 0); }
     [data-theme="artbox"][data-art="chalk"] .wear::after { clip-path: inset(0 0 0 var(--left)); }
-    [data-theme="artbox"][data-art="chalk"]:has(.notes li:nth-child(2)) .wear::after, [data-theme="artbox"][data-art="chalk"]:has(.hero:not([data-laid]) .rdd-date) .wear::before, [data-theme="artbox"][data-art="chalk"]:has(.hero:not([data-laid]) .rdd-date) .wear::after, [data-theme="artbox"][data-art="chalk"]:has([data-rows]) .wear::before, [data-theme="artbox"][data-art="chalk"]:has([data-rows]) .wear::after, [data-theme="artbox"][data-art="chalk"] [data-low-note] .wear::after { content: none; }
+    [data-theme="artbox"][data-art="chalk"]:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)) .wear::after, [data-theme="artbox"][data-art="chalk"]:has(.hero:not([data-laid]) .rdd-date) .wear::before, [data-theme="artbox"][data-art="chalk"]:has(.hero:not([data-laid]) .rdd-date) .wear::after, [data-theme="artbox"][data-art="chalk"] [data-low-note] .wear::after { content: none; }
     /* No puddle, no drop on it */
-    [data-theme="artbox"][data-art="chalk"][data-color="rain"]:is(:has(.notes li:nth-child(2)), :has([data-rows]), :has([data-low-note]), :has(.field.bad)) .sway { display: none; }
+    [data-theme="artbox"][data-art="chalk"][data-color="rain"]:is(:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)), :has([data-low-note]), :has(.field.bad)) .sway { display: none; }
 
     [data-theme="artbox"][data-art="chalk"] .top { align-items: flex-start; gap: 0; min-height: var(--head); padding: 2.55rem 1.25rem 0 1.5rem; }
     [data-theme="artbox"][data-art="chalk"] .nameplate { flex-direction: column-reverse; align-items: flex-start; gap: .1rem; width: calc(var(--left) - 1.5rem); margin-bottom: -1rem; }
@@ -582,15 +550,15 @@
     [data-theme="artbox"][data-art="chalk"] .settings-button { margin-top: -.55rem; }
 
     /* .output, .crt, .screen and .order leave their boxes out, so everything on the page lies on one grid */
-    [data-theme="artbox"][data-art="chalk"] .body { display: grid; grid-template: minmax(var(--hero-least, 14rem), 1fr) auto auto var(--court) var(--deck) / var(--left) minmax(0, 1fr) var(--right); gap: 0; }
+    [data-theme="artbox"][data-art="chalk"] .body { display: grid; grid-template: minmax(var(--hero-least, 14rem), 1fr) auto auto var(--trip) var(--deck) / var(--left) minmax(0, 1fr) var(--right); gap: 0; }
     [data-theme="artbox"][data-art="chalk"] :is(.output, .crt, .screen) { display: contents; }
     [data-theme="artbox"][data-art="chalk"] .controls { grid-area: 1 / 1 / 4 / 2; padding: 1.5rem 1.25rem 0 1.625rem; margin-bottom: -.75rem; }
     [data-theme="artbox"][data-art="chalk"] .fields { grid-template-columns: 8.125rem 8.125rem; gap: .4375rem .75rem; align-items: start; }
     [data-theme="artbox"][data-art="chalk"] .fields > .field:is([data-field="packDate"], [data-field="loadDate"]) { grid-column: 1 / 3; }
     [data-theme="artbox"][data-art="chalk"] .label-row { margin-right: 3.6rem; }
     [data-theme="artbox"][data-art="chalk"] .day-rest { display: none; }
-    /* With error lines the buttons move down over the empty court, so the page does not get taller */
-    [data-theme="artbox"][data-art="chalk"]:has(.field.bad) .controls { margin-bottom: calc(var(--court) * -1); }
+    /* With error lines the buttons move down over the empty road, so the page does not get taller */
+    [data-theme="artbox"][data-art="chalk"]:has(.field.bad) .controls { margin-bottom: calc(var(--trip) * -1); }
     [data-theme="artbox"][data-art="chalk"]:has(.field.bad) .wear::before, [data-theme="artbox"][data-art="chalk"]:has(.field.bad) [data-state] .order::before { content: none; }
     [data-theme="artbox"][data-art="chalk"] .alaska { margin-top: .95rem; }
     [data-theme="artbox"][data-art="chalk"] .regions { margin: .35rem -.75rem 0 -.375rem; }
@@ -603,30 +571,32 @@
     [data-theme="artbox"][data-art="chalk"] .stats { grid-area: 2 / 2; flex-wrap: nowrap; gap: 0 2.05em; margin: 0 0 0 calc(1.625rem + var(--year-room, 0rem)); font-size: clamp(12px, calc((100cqw - var(--left) - var(--right)) * .0211), 1.125rem); }
     [data-theme="artbox"][data-art="chalk"] .notes { grid-area: 3 / 2; margin: .7rem 1.1rem 0 1.625rem; gap: .15rem 1.6rem; min-height: var(--spare); align-content: flex-start; }
     /* One note stands under the facts. More of them take the whole width and may be smaller. The house stands at the right */
-    [data-theme="artbox"][data-art="chalk"] .notes:not(:has(li:nth-child(2))) { margin-left: calc(1.625rem + var(--year-room, 0rem)); }
-    [data-theme="artbox"][data-art="chalk"] .notes:has(li:nth-child(2)) { padding-right: 8rem; font-size: .9375rem; }
-    [data-theme="artbox"][data-art="chalk"] .screen:not(:has(.notes:not([hidden]))) .stats { margin-bottom: calc(var(--spare) - .7rem); }
+    [data-theme="artbox"][data-art="chalk"] .notes:not(:has(li:not(.rdd-moved) ~ li:not(.rdd-moved))) { margin-left: calc(1.625rem + var(--year-room, 0rem)); }
+    [data-theme="artbox"][data-art="chalk"] .notes:has(li:not(.rdd-moved) ~ li:not(.rdd-moved)) { padding-right: 8rem; font-size: .9375rem; }
+    [data-theme="artbox"][data-art="chalk"] .screen:not(:has(.notes:not([hidden]) li:not(.rdd-moved))) .stats { margin-bottom: calc(var(--spare) - .7rem); }
     [data-theme="artbox"][data-art="chalk"] .message { grid-area: 1 / 3 / 5 / 4; display: grid; grid-template-rows: auto minmax(0, 1fr); margin: .75rem .9rem calc(var(--copy-room) - var(--deck)) .95rem; }
 
-    [data-theme="artbox"][data-art="chalk"] .route { position: relative; grid-area: 4 / 1 / 5 / 3; z-index: 1; }
-    [data-theme="artbox"][data-art="chalk"] .route:not([data-court]) { margin: auto 1.5rem; }
-    /* With the script every square has its place, --s wide */
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] :is(.route-top, .route-ends) { position: static; height: 0; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days { height: 100%; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] :is(.route-top, .route-ends) span { position: absolute; left: var(--at-x, 0) !important; top: var(--at-y, 100%); margin: 0 !important; line-height: 1.25rem; font-size: 1rem; rotate: -.5deg; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-tight] :is(.route-top, .route-ends) span { font-size: max(12px, .875rem); }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-key { display: flex; position: absolute; left: var(--at-x, 0); top: var(--at-y, 100%); flex-wrap: nowrap; height: 1.25rem; white-space: nowrap; font-size: .875rem; visibility: hidden; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-key[data-fits] { visibility: visible; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-key[data-snug] { gap: .6rem; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-key[data-snug], [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-key[data-snug] span[data-short]::after { font-size: max(12px, .75rem); }
-    /* Each name has the sign of its square: the ring, and the white one */
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] :is(.route-top span:not(.month), #route-load) { padding-left: 1.45rem; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] :is(.route-top span:not(.month), #route-load)::before { content: ""; position: absolute; left: 0; top: .08rem; width: 1.1rem; height: 1.06rem; background: var(--p-drawn) var(--at-pk) no-repeat; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] #route-load::before { background: var(--p-drawn) var(--at-p1) no-repeat; }
+
+    /* The trip. Its road crosses the gap between the slabs */
+    [data-theme="artbox"][data-art="chalk"] .trip { grid-area: 4 / 1 / 5 / 3; z-index: 1; font-size: 1.15rem; }
+    [data-theme="artbox"][data-art="chalk"] .trip-line { --ground: calc(1.85rem + var(--lift, 0rem) + var(--second, 0rem)); --u: calc((var(--trip) - 2.1rem - var(--lift, 0rem) - var(--second, 0rem)) / 106); --v: calc(var(--u) * .8); --box: 1.6rem; --load: 11.4rem; --road: calc(12.2rem + 86 * var(--u)); --home: 1.4rem; }
+    [data-theme="artbox"][data-art="chalk"] [data-pack="false"] .trip-line { --load: 6.5rem; --road: calc(7.3rem + 86 * var(--u)); }
+    [data-theme="artbox"][data-art="chalk"] .trip-stop { bottom: calc(var(--lift, 0rem) + var(--second, 0rem)); }
+    [data-theme="artbox"][data-art="chalk"] .trip-days { bottom: var(--lift, 0rem); }
+    [data-theme="artbox"][data-art="chalk"] .trip-stop.trip-pack { left: calc(var(--box) - .3rem); }
+    [data-theme="artbox"][data-art="chalk"] .trip-load { left: calc(var(--load) - .6rem); }
+    [data-theme="artbox"][data-art="chalk"] .trip-rdd { right: calc(var(--home) - .1rem); }
+    [data-theme="artbox"][data-art="chalk"] .trip-days { left: calc(50% + var(--left) / 2 - 4rem); translate: -50% 0; }
+    /* A long length is written smaller, and where it still doesn't fit between the dates it gets a line of its own under them (--second).
+       What stands above is drawn smaller for that */
+    @container (max-width: 61rem) { [data-theme="artbox"][data-art="chalk"] :is([data-room="much"], [data-room="most"]) .trip-days { font-size: 1rem; } }
+    @container (max-width: 57rem) { [data-theme="artbox"][data-art="chalk"] :is([data-room="much"], [data-room="most"]) .trip-line { --second: 1.2rem; } [data-theme="artbox"][data-art="chalk"] :is([data-room="much"], [data-room="most"]) .trip-days { left: calc(50% + 4.75rem); } }
+    @container (max-width: 54rem) { [data-theme="artbox"][data-art="chalk"] [data-room="some"] .trip-line { --second: 1.2rem; } [data-theme="artbox"][data-art="chalk"] [data-room="some"] .trip-days { left: calc(50% + 4.75rem); } }
+    @container (max-width: 46.5rem) { [data-theme="artbox"][data-art="chalk"] .trip-line { --second: 1.2rem; } [data-theme="artbox"][data-art="chalk"] .trip-days { left: calc(50% + 4.75rem); } }
 
     [data-theme="artbox"][data-art="chalk"] .lead { grid-area: 1 / 2; align-self: start; margin: 3.6rem 1.2rem 0 1.75rem; }
     [data-theme="artbox"][data-art="chalk"] .checklist { grid-area: 1 / 2; align-self: start; margin: 7.4rem 3.5rem 0 1.75rem; gap: 1.1rem; max-width: 46rem; }
-    [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::before { content: ""; grid-area: 4 / 1 / 5 / 3; align-self: end; margin-bottom: .4rem; height: 11.875rem; margin-top: -4rem; background: var(--p-blank) 0 100% / 63.125rem 11.875rem no-repeat; }
+    [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::before { content: ""; grid-area: 4 / 1 / 5 / 3; --u: calc((var(--trip) - 2rem) / 128); align-self: end; height: calc(153 * var(--u)); margin: -6rem 1.4rem 1.6rem 1.6rem; background: var(--p-blank) 100% 0 / calc(130 * var(--u)) auto no-repeat, var(--p-line) 0 calc(100% + 18 * var(--u)) / calc(700 * var(--u)) auto repeat-x; }
 
     /* The sticks. Copy lies on the right slab, above the small print */
     [data-theme="artbox"][data-art="chalk"] .deck { position: sticky; bottom: 0; z-index: 3; grid-area: 1 / 1 / 6 / 4; align-self: end; display: block; height: var(--deck); pointer-events: none; }
@@ -644,9 +614,9 @@
     [data-theme="artbox"][data-art="chalk"] .booting .wear, [data-theme="artbox"][data-art="chalk"]:has(.hero:not([data-laid]) .rdd-date) .wear { --top-size: 0 0 !important; }
 
     [data-theme="artbox"][data-art="chalk"] .sway { right: calc(var(--right) - .6rem); top: calc(var(--light-at) + .4rem); width: var(--branch, 10rem); aspect-ratio: 13 / 8.05; transform-origin: 100% 30%; animation: chalk-branch 14s steps(28) infinite alternate; }
-    [data-theme="artbox"][data-art="chalk"][data-color="rain"] .sway { right: calc(var(--right) + 14rem); top: auto; bottom: calc(var(--deck) + var(--court) - .2rem); width: 5rem; height: 3rem; animation: chalk-drop 9s steps(45) infinite; }
+    [data-theme="artbox"][data-art="chalk"][data-color="rain"] .sway { right: calc(var(--right) + 14rem); top: auto; bottom: calc(var(--deck) + var(--trip) - .2rem); width: 5rem; height: 3rem; animation: chalk-drop 9s steps(45) infinite; }
     [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .sway { right: calc(var(--right) + 1.1rem); top: calc(var(--light-at) + .1rem); width: 3.6rem; height: 3.43rem; transform-origin: 40% 36%; animation: chalk-moth 11s steps(9) infinite; }
-    /* The puddle stays clear of the names under the court */
+    /* The puddle stays clear of the names under the road */
     [data-theme="artbox"][data-art="chalk"][data-color="rain"] { --keys-over: -.6rem; }
     /* Two wet leaves */
     [data-theme="artbox"][data-art="chalk"][data-color="rain"] .s2 { background: var(--p-leaves) calc(100% - var(--right) + .3rem) calc(var(--light-at) - .3rem) / 7.4rem 5.23rem no-repeat, var(--p-grass) 50% var(--lawn, 0) / 90rem 5.25rem repeat-x; }
@@ -664,8 +634,6 @@
 /* ---------- Phones and tablets: the slabs lie one after another, and the page goes along the walk ---------- */
 
 @media (max-width: 59.99rem) {
-    /* The day strip in rows of ten until the script has laid the hopscotch, or if it never comes */
-    [data-theme="artbox"][data-art="chalk"] .route:not([data-court]) .route-days { grid-auto-flow: row; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-auto-rows: 2.1rem; height: auto; }
     [data-theme="artbox"][data-art="chalk"] { --side: 1rem; --lawn: -1.7rem; --pool: 34rem 30rem; --pool-at: 50% 31rem; }
     [data-theme="artbox"][data-art="chalk"] .device { width: auto; max-width: none; margin: 0; padding: 0; border-radius: 0; overflow: clip; }
     [data-theme="artbox"][data-art="chalk"] :is(.wear, .s1) { display: none; }
@@ -677,8 +645,8 @@
 
     /* The gap between two slabs, with its grass. The pictures are of upright gaps, so they lie on their side here */
     [data-theme="artbox"][data-art="chalk"] .body { display: flex; flex-direction: column; gap: 0; padding: 0; }
-    [data-theme="artbox"][data-art="chalk"] :is(.output, .route:not([hidden]) + .notes + .message) { position: relative; }
-    [data-theme="artbox"][data-art="chalk"] .output::before, [data-theme="artbox"][data-art="chalk"] .route::after { content: ""; position: absolute; z-index: -1; left: calc(var(--side) * var(--in, 0) * -1); top: 0; width: 7.5rem; height: 100vw; transform-origin: 0 0; rotate: -90deg; translate: 0 3.75rem; pointer-events: none;
+    [data-theme="artbox"][data-art="chalk"] :is(.output, .trip:not([hidden]) + .notes + .message) { position: relative; }
+    [data-theme="artbox"][data-art="chalk"] .output::before, [data-theme="artbox"][data-art="chalk"] .trip::after { content: ""; position: absolute; z-index: -1; left: calc(var(--side) * var(--in, 0) * -1); top: 0; width: 7.5rem; height: 100vw; transform-origin: 0 0; rotate: -90deg; translate: 0 3.75rem; pointer-events: none;
         background: var(--p-tufts) 50% -1.5rem / 5.5rem 50rem repeat-y, var(--p-joint) 0 0 / 7.5rem 50rem repeat-y; }
 
     [data-theme="artbox"][data-art="chalk"] .controls { padding: .5rem var(--side) 2.9rem; isolation: isolate; position: relative; }
@@ -715,34 +683,33 @@
     [data-theme="artbox"][data-art="chalk"] .order { display: flex; flex-direction: column; }
     [data-theme="artbox"][data-art="chalk"] .hero[data-laid] { min-height: var(--tall); }
     /* The year is under the date, and the facts beside and below it */
-    [data-theme="artbox"][data-art="chalk"] .stats { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr); gap: .8rem 1rem; margin-top: .4rem; font-size: 1rem; }
+    [data-theme="artbox"][data-art="chalk"] .stats { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem 1rem; margin-top: .4rem; font-size: 1rem; }
     [data-theme="artbox"][data-art="chalk"] .stats div { display: block; }
     [data-theme="artbox"][data-art="chalk"] .stats dd { font-size: 1.25em; white-space: normal; text-wrap: balance; }
-    [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(1) { grid-column: 1 / 3; min-height: 3.1rem; }
-    [data-theme="artbox"][data-art="chalk"] .hero[data-laid] + .stats div:nth-child(1) { margin-left: calc(var(--year-room) + 1rem); }
-    [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(1)::before { content: ""; position: absolute; left: -1em; top: -.2em; width: .75em; height: 3.4em; background: var(--p-drawn) var(--at-v2) no-repeat; }
-    [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(2)::before { content: none; }
-    [data-theme="artbox"][data-art="chalk"] .hero:not([data-laid]) + .stats div:nth-child(1)::before { content: none; }
+    [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(2) { min-height: 3.1rem; }
+    [data-theme="artbox"][data-art="chalk"] .hero[data-laid] + .stats div:nth-child(2) { margin-left: calc(var(--year-room) + 1rem); }
+    [data-theme="artbox"][data-art="chalk"] .hero[data-laid] + .stats div:nth-child(2)::before { display: block; left: -1em; top: -.2em; width: .75em; height: 3.4em; }
+    [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(3)::before { content: none; }
     [data-theme="artbox"][data-art="chalk"] .notes { margin: .9rem 0 0; gap: .35rem; font-size: 1rem; }
 
-    /* The court has as many rows as it needs, below a patch of sun with an old drawing in it */
-    [data-theme="artbox"][data-art="chalk"] .route { --in: 1; position: relative; margin: 8.4rem 0 0; padding-bottom: 3.2rem; }
-    [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .route { margin-top: 1.6rem; }
-    [data-theme="artbox"][data-art="chalk"] .route::before { content: ""; position: absolute; z-index: -1; left: calc(var(--side) * -1); right: calc(var(--side) * -1); top: -8rem; height: 8rem; background: var(--p-light-mid, none) calc(50vw - 40rem) 0 / 68.75rem 8rem no-repeat; }
-    [data-theme="artbox"][data-art="chalk"][data-color="rain"] .route::before { background-position-x: calc(50vw - 43.9rem); }
-    [data-theme="artbox"][data-art="chalk"] .route::after { top: 100%; translate: 0 2rem; }
-    [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .output::before, [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .route::after { background: var(--p-tufts) 50% -1.5rem / 5.5rem 50rem repeat-y, var(--p-gap) 50% 0 / 1.375rem 50rem repeat-y; }     /* in the dark only the gap itself shows */
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] .route-days { position: relative; height: var(--court-tall); margin-top: .3rem; }
-    [data-theme="artbox"][data-art="chalk"] .route :is(.route-top, .route-ends) { position: static; height: auto; margin: 0; }
-    [data-theme="artbox"][data-art="chalk"] .route :is(.route-top, .route-ends) span { position: relative; left: 0 !important; margin: 0 !important; font-size: 1rem; }
-    [data-theme="artbox"][data-art="chalk"] .route .route-top .month { display: none; }
-    [data-theme="artbox"][data-art="chalk"] .route .route-top span { padding-left: 1.6rem; white-space: normal; }
-    [data-theme="artbox"][data-art="chalk"] .route .route-top span::before { content: ""; position: absolute; left: -.1rem; top: .05rem; width: 1.4rem; height: 1.35rem; background: var(--p-drawn) var(--at-pk) no-repeat; }
-    [data-theme="artbox"][data-art="chalk"] .route .route-ends { display: flex; margin-top: .5rem; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] #route-load { padding-left: 1.6rem; }
-    [data-theme="artbox"][data-art="chalk"] .route[data-court] #route-load::before { content: ""; position: absolute; left: 0; top: .1rem; width: 1.15rem; height: 1.11rem; background: var(--p-drawn) var(--at-p1) no-repeat; }
-    [data-theme="artbox"][data-art="chalk"] .route #route-rdd { margin-left: auto !important; }
-    [data-theme="artbox"][data-art="chalk"] .route-key { display: flex; justify-content: center; margin-top: .5rem; }
+    /* Below a patch of sun with an old drawing in it. The truck is a little smaller here, so it has a way to go */
+    [data-theme="artbox"][data-art="chalk"] .trip { --in: 1; margin: 8.4rem 0 0; padding-bottom: 3.2rem; }
+    [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .trip { margin-top: 1.6rem; }
+    [data-theme="artbox"][data-art="chalk"] .trip::before { content: ""; position: absolute; z-index: -1; left: calc(var(--side) * -1); right: calc(var(--side) * -1); top: -8rem; height: 8rem; background: var(--p-light-mid, none) calc(50vw - 40rem) 0 / 68.75rem 8rem no-repeat; }
+    [data-theme="artbox"][data-art="chalk"][data-color="rain"] .trip::before { background-position-x: calc(50vw - 43.9rem); }
+    [data-theme="artbox"][data-art="chalk"] .trip::after { top: 100%; translate: 0 2rem; }
+    [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .output::before, [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .trip::after { background: var(--p-tufts) 50% -1.5rem / 5.5rem 50rem repeat-y, var(--p-gap) 50% 0 / 1.375rem 50rem repeat-y; }     /* in the dark only the gap itself shows */
+
+    [data-theme="artbox"][data-art="chalk"] .trip-line { --u: min(.156cqw, .8px); --v: calc(var(--u) * .85); --box: 0rem; --load: 5rem; --road: calc(5rem + 88 * var(--u)); --home: 0rem; }
+    [data-theme="artbox"][data-art="chalk"] [data-pack="false"] .trip-line { --load: 0rem; --road: calc(88 * var(--u)); }
+    [data-theme="artbox"][data-art="chalk"] .trip-line { display: grid; grid-template: calc(112 * var(--u)) auto auto / auto auto 1fr; gap: .4rem .9rem; height: auto; position: relative; --ground: calc(8 * var(--u)); }
+    [data-theme="artbox"][data-art="chalk"] :is(.trip-box, .trip-loading, .trip-carton, .trip-road, .trip-arrival) { grid-area: 1 / 1 / 2 / -1; }
+    [data-theme="artbox"][data-art="chalk"] :is(.trip-stop, .trip-days) { position: static; grid-row: 2; }
+    [data-theme="artbox"][data-art="chalk"] .trip-stop b { display: block; }
+    [data-theme="artbox"][data-art="chalk"] .trip-load { grid-column: 2; }
+    [data-theme="artbox"][data-art="chalk"] .trip-rdd { grid-column: 3; text-align: right; }
+    [data-theme="artbox"][data-art="chalk"] [data-pack="false"] .trip-load { grid-column: 1; }
+    [data-theme="artbox"][data-art="chalk"] .trip-line .trip-days { grid-area: 3 / 1 / 4 / -1; justify-self: center; white-space: normal; text-align: center; }
 
     [data-theme="artbox"][data-art="chalk"] .message { margin-top: .6rem; }
     [data-theme="artbox"][data-art="chalk"] .message-head { flex-wrap: nowrap; padding-inline: .3rem; }
@@ -756,7 +723,7 @@
     [data-theme="artbox"][data-art="chalk"] .checklist li { padding: .7rem .2rem .7rem .45rem; font-size: 1.0625rem; column-gap: .15rem; }
     [data-theme="artbox"][data-art="chalk"] .checklist b { font-size: .8125rem; }
     [data-theme="artbox"][data-art="chalk"] .checklist i { width: 1.75rem; height: 1.75rem; margin-left: .1rem; }
-    [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::after { content: ""; height: 9rem; margin: 1rem calc(var(--side) * -1) .8rem; background: var(--p-blank) calc(100% + 5rem) 0 / 47.8rem 9rem no-repeat; order: 9; }
+    [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::after { content: ""; --u: .7px; height: calc(153 * var(--u)); margin: 1rem 0 1.6rem; background: var(--p-blank) 100% 0 / calc(130 * var(--u)) auto no-repeat, var(--p-line) 0 calc(100% + 18 * var(--u)) / calc(700 * var(--u)) auto repeat-x; order: 9; }
 
     /* The sticks and Copy lie on a slab of their own at the bottom of the screen, in the sun */
     [data-theme="artbox"][data-art="chalk"] .deck { gap: .55rem; margin: 0; padding: 1.1rem calc(var(--side) * .75) calc(1.1rem + env(safe-area-inset-bottom)); box-shadow: 0 -.25rem .7rem rgb(0 0 0 / .4); isolation: isolate; background: var(--p-light-keys, none) 78% 100% / 68.75rem 9.6rem no-repeat, linear-gradient(var(--strip, transparent) 0 0), var(--p-ground) 0 0 / 50rem 50rem, var(--ground); }
@@ -851,6 +818,8 @@
         [data-theme="artbox"][data-art="chalk"] .choice .segments { margin-top: .4rem; }
     }
 }
+/* Short phones: without the patch of sun the whole trip is above the sticks */
+@media (max-width: 43.99rem) and (max-height: 42rem) { [data-theme="artbox"][data-art="chalk"][data-color] .trip { margin-top: 1.2rem; } [data-theme="artbox"][data-art="chalk"] .trip::before { content: none; } }
 @media (max-width: 23.4rem) { [data-theme="artbox"][data-art="chalk"] .calendar { padding-inline: .7rem; } }
 /* Tablets: larger, and what is short stands side by side */
 @media (min-width: 37rem) and (max-width: 59.99rem) {
@@ -863,8 +832,8 @@
         [data-theme="artbox"][data-art="chalk"] .actions { grid-template-columns: minmax(0, 1fr) 7rem; margin: 0; }
         [data-theme="artbox"][data-art="chalk"] .actions::before { left: -1rem; right: calc(var(--side) * -1); background-position-x: 0; background-size: 30rem 7.6rem; }
         [data-theme="artbox"][data-art="chalk"] .stats { display: flex; flex-flow: row nowrap; justify-content: flex-start; gap: 0 1.9rem; font-size: .9375rem; }
-        [data-theme="artbox"][data-art="chalk"] .hero[data-laid] + .stats div:nth-child(1) { margin-left: calc(var(--year-room) + .6rem); }
-        [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(2)::before { content: ""; }
+        [data-theme="artbox"][data-art="chalk"] .hero[data-laid] + .stats div:nth-child(2) { margin-left: calc(var(--year-room) + .6rem); }
+        [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(3)::before { content: ""; }
         [data-theme="artbox"][data-art="chalk"] .stats dd { font-size: 1.16em; }
         [data-theme="artbox"][data-art="chalk"] .stats div:not(:last-child) dd { white-space: nowrap; }
         /* The sticks and Copy side by side */
@@ -877,7 +846,7 @@
 /* ---------- Window sizes ---------- */
 
 @media (min-width: 60rem) and (max-height: 50rem) {
-    [data-theme="artbox"][data-art="chalk"] { --head: 4.9rem; --court: 8.6rem; --deck: 6.1rem; --copy-room: 8.8rem; --spare: 5.2rem; --light-at: 4rem; --sunk: 2.8rem; }
+    [data-theme="artbox"][data-art="chalk"] { --head: 4.9rem; --trip: 8.6rem; --deck: 6.1rem; --copy-room: 8.8rem; --spare: 5.2rem; --light-at: 4rem; --sunk: 2.8rem; --keys-over: 0rem; }
     [data-theme="artbox"][data-art="chalk"] .top { padding-top: 2.2rem; }
     [data-theme="artbox"][data-art="chalk"] .types { bottom: 1.8rem; }
     [data-theme="artbox"][data-art="chalk"] .copy { bottom: 3.6rem; }
@@ -887,7 +856,7 @@
     [data-theme="artbox"][data-art="chalk"] .actions { margin-top: 1rem; }
 }
 @media (min-width: 60rem) and (max-height: 47rem) {
-    [data-theme="artbox"][data-art="chalk"] { --head: 4.5rem; --court: 8rem; --deck: 5.6rem; --spare: 1.6rem; --copy-room: 8.2rem; --hero-least: 11rem; --light-at: 3.8rem; --sunk: 2.4rem; --mid-tall: 6.2rem; }
+    [data-theme="artbox"][data-art="chalk"] { --head: 4.5rem; --trip: 8rem; --deck: 5.6rem; --spare: 1.6rem; --copy-room: 8.2rem; --hero-least: 11rem; --light-at: 3.8rem; --sunk: 2.4rem; --mid-tall: 6.2rem; --keys-over: -.15rem; }
     [data-theme="artbox"][data-art="chalk"] .top { padding-top: 1.95rem; }
     [data-theme="artbox"][data-art="chalk"] h1 { font-size: 2rem; }
     [data-theme="artbox"][data-art="chalk"] .wear::after, [data-theme="artbox"][data-art="chalk"][data-color="rain"] .sway { content: none; display: none; }
@@ -909,7 +878,7 @@
 }
 /* Short windows, such as a laptop with a lot of browser toolbar */
 @media (min-width: 60rem) and (max-height: 42rem) {
-    [data-theme="artbox"][data-art="chalk"] { --head: 3.4rem; --court: 7rem; --deck: 4.6rem; --spare: 1.35rem; --copy-room: 7.2rem; --sunk: .7rem; --mid-tall: 5.1rem; --lawn: -.75rem; --light-at: 3.3rem; }
+    [data-theme="artbox"][data-art="chalk"] { --lift: .3rem; --head: 3.4rem; --trip: 7.2rem; --deck: 4.6rem; --spare: 1.35rem; --copy-room: 7.2rem; --sunk: .7rem; --mid-tall: 5.1rem; --keys-over: -.3rem; --lawn: -.75rem; --light-at: 3.3rem; }
     [data-theme="artbox"][data-art="chalk"] .top { padding-top: 1.45rem; }
     [data-theme="artbox"][data-art="chalk"] .nameplate { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: .5rem; }
     [data-theme="artbox"][data-art="chalk"] h1 { font-size: 1.65rem; }
@@ -960,11 +929,10 @@
     [data-theme="artbox"][data-art="chalk"] .sorted { gap: .4rem .7rem; }
     [data-theme="artbox"][data-art="chalk"] .pictures:not(.sorted) .choice-key { padding-block: .4rem .55rem; line-height: 1.05; }
     [data-theme="artbox"][data-art="chalk"] .sorted .choice-key { min-height: 1.6rem; }
-    [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::before { height: 9.5rem; background-size: 50.5rem 9.5rem; }
 }
-/* Shorter still: the light over the court would reach the Alaska areas */
+/* Shorter still: the light over the trip would reach the Alaska areas */
 @media (min-width: 60rem) and (max-height: 38.9rem) {
-    [data-theme="artbox"][data-art="chalk"] { --head: 3.1rem; --court: 6.6rem; --deck: 4.4rem; --hero-least: 10rem; }
+    [data-theme="artbox"][data-art="chalk"] { --head: 3.1rem; --trip: 6.6rem; --deck: 4.4rem; --hero-least: 10rem; }
     [data-theme="artbox"][data-art="chalk"] .wear::before { content: none; }
     [data-theme="artbox"][data-art="chalk"] .controls { padding-top: .6rem; }
     [data-theme="artbox"][data-art="chalk"] .well { height: 2rem; }
@@ -988,22 +956,21 @@
         [data-theme="artbox"][data-art="chalk"] .lead { margin-top: 2.9rem; font-size: 1.1875rem; }
         [data-theme="artbox"][data-art="chalk"] .checklist { grid-template-columns: 1fr; gap: .4rem; max-width: 15rem; margin-top: 6.6rem; }
         [data-theme="artbox"][data-art="chalk"] .checklist li { padding-block: .35rem .6rem; }
-        [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .order::before { background-size: 100% auto; }
-        [data-theme="artbox"][data-art="chalk"] .notes:has(li:nth-child(2)) { padding-right: 0; }
+        [data-theme="artbox"][data-art="chalk"] .notes:has(li:not(.rdd-moved) ~ li:not(.rdd-moved)) { padding-right: 0; }
         [data-theme="artbox"][data-art="chalk"] .stats { flex-wrap: wrap; row-gap: .35rem; font-size: max(12px, .9375rem); }
         [data-theme="artbox"][data-art="chalk"] .wear::after { content: none; }
         [data-theme="artbox"][data-art="chalk"] .sway { display: none; }
         [data-theme="artbox"][data-art="chalk"] .stats div:nth-child(3)::before { content: none; }
         [data-theme="artbox"][data-art="chalk"][data-color="rain"] .s2 { background: var(--p-grass) 50% var(--lawn, 0) / 90rem 5.25rem repeat-x; }
     }
-    /* Large text in a narrow window: two slabs, and the message lies under the court */
+    /* Large text in a narrow window: two slabs, and the message lies under the trip */
     @container walk (max-width: 61rem) {
         [data-theme="artbox"][data-art="chalk"] .device > * { --right: 0rem; }
         [data-theme="artbox"][data-art="chalk"] .wear { background: var(--p-joint) calc(var(--left) - 3.75rem) 0 / 7.5rem 50rem repeat-y; }
         [data-theme="artbox"][data-art="chalk"] .wear::before { content: none; }
         [data-theme="artbox"][data-art="chalk"] .s1 { background: var(--p-gap) calc(var(--left) - .6875rem) 0 / 1.375rem 50rem repeat-y; }
         [data-theme="artbox"][data-art="chalk"] .s1::before { content: none; }
-        [data-theme="artbox"][data-art="chalk"] .body { grid-template: minmax(14rem, 1fr) auto auto var(--court) auto 11.5rem / var(--left) minmax(0, 1fr) 0; }
+        [data-theme="artbox"][data-art="chalk"] .body { grid-template: minmax(14rem, 1fr) auto auto var(--trip) auto 11.5rem / var(--left) minmax(0, 1fr) 0; }
         [data-theme="artbox"][data-art="chalk"] .message { grid-area: 5 / 1 / 6 / 4; margin: 1rem 1.2rem .6rem; }
         [data-theme="artbox"][data-art="chalk"] .deck, [data-theme="artbox"][data-art="chalk"][data-tall="true"] .deck { position: relative; grid-area: 6 / 1 / 7 / 4; height: 11.5rem; background: none; box-shadow: none; }
         [data-theme="artbox"][data-art="chalk"] .types { top: 0; bottom: auto; right: 1rem; }
@@ -1064,8 +1031,8 @@
 @media (min-width: 60rem) {
     [data-theme="artbox"][data-art="chalk"] :is(.check-about, .check-private) { translate: 0 .2rem; }
 }
-/* The court still to be drawn, below the empty boxes, where a window is high enough */
-@media (min-width: 60rem) and (min-height: 50rem) { [data-theme="artbox"][data-art="chalk"] #check[data-step="start"] .check-sheet::after { content: ""; position: absolute; right: 2.5rem; bottom: 1.5rem; width: 39rem; height: 7.4rem; background: var(--p-blank) 100% 100% / contain no-repeat; pointer-events: none; } }
+/* The road still to be drawn, below the empty boxes, where a window is high enough */
+@media (min-width: 60rem) and (min-height: 50rem) { [data-theme="artbox"][data-art="chalk"] #check[data-step="start"] .check-sheet::after { content: ""; position: absolute; right: 2.5rem; bottom: 1.5rem; width: 39rem; height: 8.4rem; background: var(--p-blank) 100% 0 / auto 8.4rem no-repeat, var(--p-line) 0 calc(100% + 1.1rem) / 43rem auto repeat-x; pointer-events: none; } }
 @media (max-width: 59.99rem) {
     [data-theme="artbox"][data-art="chalk"] #check { padding-top: 1.7rem; background-attachment: local; }
     [data-theme="artbox"][data-art="chalk"] #check h2 { font-size: 1.5rem; }

@@ -1,4 +1,4 @@
-/* CUT PAPER: the letters cut out for the date, and the bend of the road under the day strip.
+/* CUT PAPER: the letters cut out for the date.
    css/art/paper.css does the rest. How a style's script works is in js/art.js. */
 (() => {
     /* The two pictures of letters. For each piece: where it is (left, top), how wide with its shadow, and how wide
@@ -65,7 +65,7 @@
     }
 
     const $id = id => document.getElementById(id);
-    let art, screen, hero, letters, notes, route, rows, shown;
+    let art, screen, hero, letters, rows, shown;
     let here = false;       // the pictures of the letters are loaded
 
     // Returns true when the date on the page is a different one now
@@ -125,15 +125,14 @@
         });
     }
 
-    /* Sizes the date to the room it has: as wide as the sky left of the message, down to the roof of the truck,
+    /* Sizes the date to the room it has: as wide as the sky left of the message, down to the strip with the pickup spread,
        and clear of the sun. In a single column only the width counts, and the letters make their own height. */
     function fit() {
         if (!rows) return;
         const [first, second] = rows, wide = innerWidth >= 960;
         const from = hero.querySelector('h2').offsetHeight + 8, width = hero.clientWidth;
-        const [truck, sun] = [...document.querySelectorAll('.stats > div')].map(el => ({ left: el.offsetLeft - hero.offsetLeft, top: el.offsetTop - hero.offsetTop, size: el.offsetHeight }));
-        // At night an owl looks over the truck
-        const end = wide ? Math.min(hero.clientHeight, truck.top - (art.color() === 'night' ? 14 : 2)) : Infinity;
+        const [sun, spread] = [...document.querySelectorAll('.stats > div + div')].map(el => ({ left: el.offsetLeft - hero.offsetLeft, top: el.offsetTop - hero.offsetTop, size: el.offsetHeight }));
+        const end = wide ? Math.min(hero.clientHeight, spread.top - 2) : Infinity;
         // In a single column the sun is beside the date on a tablet and further down on a phone
         const beside = !wide && sun.top < 20;
         const sunLeft = wide || beside ? sun.left + sun.size * .05 : Infinity, sunEnd = sun.top + sun.size * .88;
@@ -159,70 +158,6 @@
         set('--tall', line + size * 1.08);
     }
 
-    // The road is a wave, so each day is moved and turned to follow it
-    function bend() {
-        const cells = [...$id('route-days').children];
-        if (!cells.length) return;
-        const strip = cells[0].parentElement.getBoundingClientRect(), px = innerWidth / 1440;
-        const wave = x => 12 * Math.sin((x - 60) / 1320 * 2 * Math.PI * 1.15 + .5);
-        cells.forEach((cell, i) => {
-            const x = (strip.left + strip.width * (i + .5) / cells.length) / px;
-            art.set(cell, '--bend', wave(x).toFixed(2));
-            art.set(cell, '--slope', `${(Math.atan((wave(x + 5) - wave(x - 5)) / 10) * 57.3).toFixed(2)}deg`);
-        });
-        // Under 12 pixels a number is no use to anyone
-        art.set(route, 'data-numbers', innerWidth >= 960 && strip.width / cells.length * .55 < 11.9 ? 'off' : 'on');
-    }
-
-    // The first piece of each month has the month's name on a tab. The marks for pack, pickup and RDD have tags instead
-    function months(answer) {
-        const cells = [...$id('route-days').children], due = cells.findIndex(cell => cell.matches('.due'));
-        const day = i => Calc.addDays(answer.rdd, i - due), plain = i => cells[i] && !cells[i].matches('.pack, .load, .due');
-        cells.forEach((cell, i) => {
-            const first = day(i).getDate() === 1, next = [1, 2].some(n => i + n < cells.length && day(i + n).getDate() === 1);
-            if (plain(i) && (first || (i === 0 && !next))) art.set(cell, 'data-month', day(i).toLocaleDateString('en-US', { month: 'short' }));
-        });
-    }
-
-    /* The tags hang under the road. The pack date's is left of the pickup's, or right of it when that date is too early
-       for the strip. What is left between the tags is for the notes, or for what the kinds of paper mean */
-    function tuck() {
-        const wide = innerWidth >= 960 && !route.hidden, box = id => $id(id).getBoundingClientRect(), key = $id('route-key'), top = $id('route-top');
-        const pack = top.querySelector('span:not(.month)'), packed = document.querySelector('#route-days .pack'), list = [...notes.children];
-        // Everything is put where it can be measured first, and read in one go: each time the page changes in between, the browser works it out again
-        art.set(route, 'data-pack', pack && wide ? '' : null);
-        art.set(route, 'data-key', wide ? 'beside' : null);
-        art.set(top, '--pack-at', null);
-        art.set(key, '--key-at', null);
-        ['data-beside', '--beside'].forEach(name => art.set(notes, name, null));
-        [...key.children].filter(item => item.textContent.includes(' (')).forEach(item => art.set(item, 'data-short', item.textContent.split(' (')[0]));
-        const load = box('route-load'), rdd = box('route-rdd');
-        if (!load.width || !wide) return;
-        const { left } = route.getBoundingClientRect(), width = key.offsetWidth, line = pack ? pack.offsetWidth : 0, mark = pack && packed?.getBoundingClientRect();
-        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize), high = list.some(note => note.offsetHeight > rdd.height * 1.3);
-        const all = list.reduce((sum, note) => sum + note.getBoundingClientRect().width + 20, -20);
-        let from = load.right;
-        if (pack) {
-            const at = mark ? Math.min(load.left - left - line - 14, mark.left - left - 8) : load.right - left + 24;
-            if (at + left < 12) art.set(route, 'data-pack', null);          // no room for it
-            else {
-                art.set(top, '--pack-at', `${at}px`);
-                if (!mark) from = left + at + line;
-            }
-        }
-        const gap = rdd.left - from - 40;
-        // Where something `width` wide goes to stand in the gap
-        const middle = width => from + 20 + (gap - width) * .6;
-        if (list.length && all <= gap && !high) {
-            art.set(notes, 'data-beside', '');
-            art.set(notes, '--beside', `${middle(all)}px`);
-        }
-        // The key shares that line when there is no note, and gets one of its own where the window is tall
-        if (!list.length && width <= gap) return art.set(key, '--key-at', `${middle(width) - left}px`);
-        const below = innerHeight / rem >= 50;
-        art.set(route, 'data-key', below ? 'below' : null);
-        if (below && over() > 0) art.set(route, 'data-key', null);
-    }
     const over = () => document.documentElement.scrollHeight - innerHeight;
 
     /* The visitor's own wording can be longer than the paper, and so can the blanks of a long message above marked boxes.
@@ -248,7 +183,6 @@
     }
 
     function settle() {
-        tuck();
         trim();
         stamp();
         fit();
@@ -261,11 +195,9 @@
             art = kit;
             screen = document.querySelector('.screen');
             hero = screen.querySelector('.hero');
-            notes = $id('notes');
-            route = $id('route');
             shown = null;
             letters = art.add(hero, 'div', 'letters');
-            art.watch(screen, () => { settle(); bend(); });
+            art.watch(screen, settle);
             art.watch(hero, settle);
             const words = new MutationObserver(stamp);      // another message, or another wording
             words.observe($id('message-text'), { childList: true });
@@ -277,20 +209,15 @@
            and a changed one can be read all the while */
         date(answer, fresh) {
             const first = !rows, changed = build(answer);
-            if (changed) {
-                screen.classList.toggle('arrive', Boolean(rows) && (fresh || !first) && art.moving());
-                if (!rows || first) screen.classList.toggle('drive', Boolean(rows) && fresh && art.moving());
-            }
+            if (changed) screen.classList.toggle('arrive', Boolean(rows) && (fresh || !first) && art.moving());
             dress();
-            if (answer) months(answer);
-            bend();
             settle();
         },
         look() { findLetters(); settle(); },
         leave() {
             shown = null;
             rows = null;
-            screen.classList.remove('arrive', 'drive');
+            screen.classList.remove('arrive');
         }
     });
 })();

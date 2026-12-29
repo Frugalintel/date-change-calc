@@ -1,4 +1,4 @@
-/* WATERCOLOR: the date lettered with a brush, and the dabs of paint on the day strip.
+/* WATERCOLOR: the date lettered with a brush, and the parts of the page laid round it.
    css/art/watercolor.css does the rest. How a style's script works is in js/art.js. */
 (() => {
     /* The picture of letters. For each letter: left, top, width, height, then where it goes from the start of the letter
@@ -35,11 +35,10 @@
     const length = text => [...text].reduce((sum, letter) => sum + advance(letter), 0);
     const LINE = .86;               // where the letters stand, from the top of their line
     const YEAR = .6, GAP = .16;     // the year is smaller than the day, and stands a little apart
-    const LONGEST_ROW = 31;         // more days than this take two rows, and on a phone as many as fit
     const wideWindow = () => innerWidth >= 960;
     const remSize = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 
-    let art, scene, order, hero, facts, notes, route, letters, skyline, rows, shown, answer;
+    let art, scene, order, hero, facts, notes, trip, letters, skyline, rows, shown, answer;
     let here = false;               // the picture of the letters is loaded
 
     // Sets a style or a data attribute, and only when it is another value: every change makes the browser work the page out again
@@ -56,6 +55,7 @@
         if (text === shown) return false;
         const last = rows ? [...rows.weekday.letters, ...rows.date.letters] : [];
         shown = text;
+        fitted = null;      // new letters have no size yet, also when it is the same date as before Clear
         letters.replaceChildren();
         rows = null;
         if (!text) return true;
@@ -173,7 +173,7 @@
                 // Under the heading, if they would run into it
                 set(facts, '--facts-at', at < heading ? from - .5 * rem : 0);
                 set(notes, '--notes-at', facts.offsetTop + facts.offsetHeight + .45 * rem);
-                const last = notes.hidden ? facts : notes;
+                const last = notes.offsetHeight ? notes : facts;       // nothing but the line that the trip says already: css hides it
                 below[at] = last.offsetTop + last.offsetHeight - hero.offsetTop;
                 return at;
             };
@@ -218,70 +218,7 @@
     }
 
 
-    /* ---------- The day strip ---------- */
-
-    // The paint goes from the pickup's color to the delivery's in twelve steps, however many days there are
-    function dab() {
-        const cells = [...document.getElementById('route-days').children];
-        if (!cells.length) return;
-        const spread = cells.findLastIndex(cell => cell.classList.contains('spread')), last = cells.length - 1;
-        cells.forEach((cell, i) => {
-            const has = name => cell.classList.contains(name);
-            put(cell, '--n', i);
-            if (has('spread') || has('pack') || has('load') || has('due')) return;
-            if (has('port')) put(cell, '--c', (has('off') ? 2 : 0) + i % 2);
-            else put(cell, '--c', Math.max(0, Math.min(11, Math.round((i - spread) / (last - spread) * 11.4))));
-        });
-        [...document.getElementById('route-key').children].filter(item => item.textContent.includes(' (')).forEach(item => put(item, 'data-short', item.textContent.split(' (')[0]));
-    }
-
-    function wrap() {
-        const strip = document.getElementById('route-days'), count = strip.children.length;
-        if (!count || !strip.offsetWidth) return;
-        const longest = wideWindow() ? LONGEST_ROW : Math.min(LONGEST_ROW, Math.floor(strip.offsetWidth / (1.45 * remSize())));
-        const lines = Math.min(Math.ceil(count / longest), wideWindow() ? 2 : 9);
-        put(route, 'data-rows', lines);
-        put(route, '--per', Math.ceil(count / lines));
-    }
-
-    // Each tag goes under its own day, and moves over where two would meet
-    function tag() {
-        const cell = document.querySelector('#route-days .load'), rem = remSize();
-        if (!cell) return;
-        const strip = cell.parentElement, load = document.getElementById('route-load'), rdd = document.getElementById('route-rdd');
-        const pack = document.querySelector('#route-top span:not(.month)'), packed = document.querySelector('#route-days .pack');
-        // A dab is as wide as its day, up to a point
-        const wide = Math.min(cell.offsetWidth, 5.5 * rem);
-        const dabs = () => put(route, '--wide', (wide / (2.4375 * rem) * .985).toFixed(3));
-        const edge = (cell.offsetWidth - wide) / 2;
-        if (!wideWindow()) {            // a phone has a line for each
-            const at = (day, tag) => `${Math.max(0, Math.min(day.offsetLeft + edge, strip.offsetWidth - tag.offsetWidth)).toFixed(1)}px`;
-            if (route.dataset.rows === '1') {
-                const loadAt = at(cell, load), packAt = packed && pack ? at(packed, pack) : null;
-                put(load, '--load-at', loadAt);
-                if (pack) put(pack, '--pack-at', packAt);
-            }
-            return dabs();
-        }
-        const end = route.dataset.rows === '2' ? strip.offsetWidth : strip.offsetWidth - rdd.offsetWidth - rem;
-        let at = Math.min(cell.offsetLeft + edge, end - load.offsetWidth);
-        if (pack) {
-            const to = packed ? Math.max(0, Math.min(packed.offsetLeft + packed.offsetWidth - edge - pack.offsetWidth, end - pack.offsetWidth - load.offsetWidth - rem)) : 0;
-            at = Math.max(at, to + pack.offsetWidth + rem);
-            put(pack, '--pack-at', `${to.toFixed(1)}px`);
-        }
-        put(load, '--load-at', `${Math.max(0, at).toFixed(1)}px`);
-        // The key goes in what is left of that line, with the holidays by name if they fit too
-        const two = route.dataset.rows === '2', key = document.getElementById('route-key'), named = [...key.children].filter(item => item.dataset.short);
-        const from = two ? 0 : at + load.offsetWidth + 1.75 * rem, gap = strip.offsetWidth - rdd.offsetWidth - 1.75 * rem - from;
-        const names = on => named.forEach(item => put(item, 'data-short', on ? null : item.textContent.split(' (')[0]));
-        put(route, 'data-key', '');
-        names(true);
-        if (key.offsetWidth > gap) names(false);
-        if (key.offsetWidth > gap) put(route, 'data-key', null);
-        put(key, '--key-at', `calc(${from.toFixed(1)}px + .875rem)`);
-        dabs();
-    }
+    /* ---------- The page ---------- */
 
     const over = () => document.documentElement.scrollHeight - innerHeight;
 
@@ -308,11 +245,9 @@
         if (root.dataset.tall === 'true' || !wideWindow()) put(root, 'data-tall', null);
         trim();
         if (wideWindow()) put(root, 'data-tall', String(over() > 1));
-        wrap();
         fit();
-        tag();
-        // On a phone the land hangs on the day strip, or on the end of the answer while there is none
-        if (!wideWindow()) put(scene, '--shore', `${Math.round((route.hidden ? order.getBoundingClientRect().bottom : route.getBoundingClientRect().top) + scrollY)}px`);
+        // On a phone the land hangs on the strip, or on the end of the answer while there is none
+        if (!wideWindow()) put(scene, '--shore', `${Math.round((trip.hidden ? order.getBoundingClientRect().bottom : trip.getBoundingClientRect().top) + scrollY)}px`);
         last = sizes();
     }
     // Most changes of size come from settle itself. A printed page is laid out without this style
@@ -325,11 +260,11 @@
             scene = document.querySelector('.scene');
             order = document.querySelector('.order');
             hero = order.querySelector('.hero');
-            [facts, notes, route] = ['stats', 'notes', 'route'].map(id => document.getElementById(id));
+            [facts, notes, trip] = ['stats', 'notes', 'trip'].map(id => document.getElementById(id));
             shown = fitted = last = null;
             letters = art.add(hero, 'div', 'brushed');
             skyline = art.add(order, 'i', 'skyline');
-            watched = [document.querySelector('.screen'), document.querySelector('.controls'), hero, route];
+            watched = [document.querySelector('.screen'), document.querySelector('.controls'), hero, trip];
             watched.forEach(el => art.watch(el, resettle));
             art.on(window, 'resize', resettle);
             document.fonts.ready.then(() => { if (shown !== null) { fitted = null; settle(); } });
@@ -344,7 +279,6 @@
             if (changed) letters.classList.toggle('again', !first);
             order.classList.toggle('arrive', changed && Boolean(rows) && (fresh || !first) && art.moving());
             dress();
-            dab();
             settle();
         },
         look() { fitted = null; findLetters(); settle(); },

@@ -168,18 +168,16 @@ const App = (() => {
     const dayCount = (from, to) => Math.round((to - from) / 864e5);
     const shortDate = date => `${date.toLocaleDateString('en-US', { weekday: 'short' })} ${Calc.toUS(date).slice(0, 5)}`;
 
-    // Wasteland draws the trip in place of the day strip, so each is only built where it is shown
-    const drawsTrip = () => Look.theme().id === 'wasteland';
+    // What the page wears right now. While a look is still loading that is the last one, so ask this and not Look.theme()
+    const worn = document.documentElement.dataset;
 
     function renderAnswer(errors, reveal) {
-        const r = result, trip = drawsTrip();
+        const r = result;
         body.dataset.state = r ? 'ready' : 'empty';
         $('lamp-ready').dataset.on = Boolean(r);
         $('lamp-peak').dataset.on = Boolean(r && r.peak);
         $('stats').hidden = !r;
-        $('route').hidden = !r || trip;
-        $('trip').hidden = !r || !trip;
-        if (!r || trip) $('route-days').replaceChildren();
+        $('trip').hidden = !r;
         $('checklist').hidden = Boolean(r);
 
         if (!r) {
@@ -204,9 +202,9 @@ const App = (() => {
         }
         put($('transit-days'), String(r.days));
         put($('transit-note'), r.portDays ? `(${r.baseDays} + ${r.portDays} Alaska)` : '');
-        put($('season'), `${r.peak ? 'Peak' : 'Non-peak'}${trip ? '' : ' season'}`);        // its heading says Season there
+        put($('season'), `${r.peak ? 'Peak' : 'Non-peak'}${worn.theme === 'wasteland' ? '' : ' season'}`);        // its heading says Season there
         put($('load-spread'), `${Calc.toUS(r.earliest)} to ${Calc.toUS(r.latest)}`);
-        if (trip) renderTrip(r); else renderRoute(r);
+        renderTrip(r);
         renderNotes(notesFor(r));
 
         if (reveal && Look.moving()) {
@@ -245,7 +243,7 @@ const App = (() => {
         shownNotes = text;
         $('notes').hidden = !notes.length;
         $('notes').replaceChildren(...notes.map(note => {
-            const item = make('li', note.moved ? 'rdd-moved' : '');     // Wasteland's trip says this one itself
+            const item = make('li', note.moved ? 'rdd-moved' : '');     // the trip says this one itself
             item.append(icon(note.warn ? 'warn' : 'info'), make('span', '', note.text));
             if (note.button) {
                 const button = makeButton('glass-button', note.button);
@@ -281,62 +279,7 @@ const App = (() => {
         if (!needed.length && !packWrong && document.querySelector('.field.bad')) $('lead-text').textContent = 'Fix the marked box to get the date.';
     }
 
-    /* The day strip: one cell for each day, from the first date that matters to the RDD */
-    function renderRoute(r) {
-        const packIsFar = r.pack && dayCount(r.pack, r.earliest) > 9;
-        const start = r.pack && !packIsFar && r.pack < r.earliest ? r.pack : r.earliest;
-        const total = dayCount(start, r.rdd) + 1;
-        const at = date => dayCount(start, date) / total * 100;
-        const travelEnd = Calc.addDays(r.load, r.baseDays);
-        const top = $('route-top'), holidays = [];
-        let hasOff = false;
-        top.replaceChildren();
-
-        const label = (className, text, percent) => {
-            const el = make('span', className, text);
-            el.style.left = `${percent}%`;
-            top.append(el);
-        };
-        const packAt = r.pack ? packIsFar ? 0 : at(r.pack) : null;
-        if (r.pack) label('', packIsFar ? `Pack ${Calc.toUS(r.pack)}, ${dayCount(r.pack, r.load)} days before pickup` : `Pack ${shortDate(r.pack)}`, packAt);
-
-        const cells = [];
-        for (let i = 0; i < total; i++) {
-            const day = Calc.addDays(start, i);
-            const reason = Calc.nonBusinessReason(day);
-            const cell = make('i', '', day.getDate());
-            const names = [day < r.load ? 'before' : day <= travelEnd ? 'travel' : day <= r.rawRdd ? 'port' : 'moved'];
-            if (reason) { names.push('off'); hasOff = true; }
-            if (day >= r.earliest && day <= r.latest) names.push('spread');
-            if (r.pack && +day === +r.pack) names.push('pack');
-            if (+day === +r.load) names.push('load');
-            if (+day === +r.rdd) names.push('due');
-            cell.className = names.join(' ');
-            cells.push(cell);
-            if (reason && !/^(Satur|Sun)day$/.test(reason)) holidays.push(`${reason} ${Calc.toUS(day).slice(0, 5)}`);
-            // Month names, where they don't run into the pack label
-            const clear = packAt === null || (!packIsFar && at(day) - packAt > 36);
-            if (day.getDate() === 1 && clear && at(day) < 93) label('month', day.toLocaleDateString('en-US', { month: 'short' }), at(day));
-        }
-        $('route').dataset.top = Boolean(top.children.length);
-        $('route').dataset.long = total > 38;
-        $('route').dataset.dense = total > 33 ? 'very' : total > 27 ? 'yes' : 'no';     // how much room the day numbers need
-        $('route').style.setProperty('--days', total);
-        $('route-days').replaceChildren(...cells);
-        $('route-load').textContent = `Pickup ${shortDate(r.load)}`;
-        $('route-load').style.marginLeft = `min(${at(r.load)}%, 45%)`;
-        $('route-rdd').textContent = `RDD ${shortDate(r.rdd)}`;
-
-        const keys = [];
-        const key = (className, text) => { const item = make('span'); item.append(make('i', className), text); keys.push(item); };
-        key('before spread', 'Pickup spread');
-        if (hasOff) key('travel off', holidays.length ? `Weekend or holiday (${holidays.join(', ')})` : 'Weekend');
-        if (r.portDays) key('port', `Alaska +${r.portDays}`);
-        if (r.rdd > r.rawRdd) key('moved', `Moved +${dayCount(r.rawRdd, r.rdd)}`);
-        $('route-key').replaceChildren(...keys);
-    }
-
-    /* Wasteland's own drawing: the packed box, the loading, and the road the truck takes to the RDD.
+    /* The trip: the packed box, the loading, and the road the truck takes to the RDD.
        The words under the road are the length of it: "18 days + 1 day (Sunday)". */
     const daysText = n => `${n} ${n === 1 ? 'day' : 'days'}`;
 
@@ -358,27 +301,36 @@ const App = (() => {
         put($('trip-pack'), r.pack ? shortDate(r.pack) : '');
         put($('trip-load'), shortDate(r.load));
         put($('trip-rdd'), shortDate(r.rdd));
-        // Where the words take two lines, the last part starts the second one: "+ 1 day (Sunday)"
-        const [, days, more] = words.match(/^(.*?)(\+[^+]*)?$/);
-        if ($('trip-days').textContent !== words) $('trip-days').replaceChildren(days, ...more ? [make('span', '', more)] : []);
+        // Where the words take two lines, the last part starts the second one: "+ 1 day (Sunday)". In a very narrow window
+        // "18 days + 16 Alaska" can break too, but only at the plus. Wasteland balances its two lines instead
+        const [, days, more] = words.match(/^(.*?)(\+[^+]*)?$/), whole = days.includes('+') && worn.theme !== 'wasteland' ? days.replace(/(\d) /g, '$1\u00a0') : days;
+        if ($('trip-days').textContent !== whole + (more || '')) $('trip-days').replaceChildren(whole, ...more ? [make('span', '', more)] : []);
         put($('trip-words'), `${r.pack ? `Pack ${shortDate(r.pack)}, pickup` : 'Pickup'} ${shortDate(r.load)}, RDD ${shortDate(r.rdd)}: ${words}.`);
     }
 
     // One drive from the pickup to the RDD. A truck that is already on its way goes on, and the dates are right all the while
     function drive(first) {
         const trip = $('trip').classList;
-        if (!drawsTrip() || !Look.moving() || trip.contains('go')) return;
+        if (!Look.moving() || trip.contains('go')) return;
         trip.toggle('first', first);        // nothing stood at the house before
         trip.add('go');
+        // A look can move something else, anywhere on the page. The one with a name that starts with "ride" is the drive
+        if (!document.getAnimations().some(a => isRide(a.animationName))) trip.remove('go');
     }
-    $('trip-ride').addEventListener('animationend', e => { if (e.animationName === 'ride') $('trip').classList.remove('go'); });
+    const isRide = name => /^ride/.test(name);
+    document.addEventListener('animationend', e => { if (isRide(e.animationName)) $('trip').classList.remove('go'); });
+    // Stopped on the way, by print or by the system's setting for motion: it doesn't start again when that is over
+    document.addEventListener('animationcancel', e => {
+        if (isRide(e.animationName) && !document.getAnimations().some(a => isRide(a.animationName))) $('trip').classList.remove('go');
+    });
 
-    // Another theme: the strip and the trip change places. Without motion the truck is at the RDD at once
-    let shownTheme = Look.theme().id;
+    // Another theme or style: some words differ, and the truck is at the RDD at once, as it is without motion
+    const wears = () => `${worn.theme} ${worn.art} ${worn.buzz}`;       // Neon's truck comes on in another way when its sign doesn't flicker
+    let shownTheme = wears();
     document.addEventListener('look', () => {
         if (!Look.moving()) $('trip').classList.remove('go');
-        if (shownTheme === Look.theme().id) return;
-        shownTheme = Look.theme().id;
+        if (shownTheme === wears()) return;
+        shownTheme = wears();
         $('trip').classList.remove('go');
         if (result) renderAnswer({}, false);
         renderCopy();       // the small line on the button differs too
@@ -416,7 +368,7 @@ const App = (() => {
         put($('copy-label'), done ? `Copied ${messageFor(type).name}` : `Copy ${messageFor(type).name} message`);
         put($('agent-label'), doneReply ? 'Copied agent reply' : 'Copy agent reply');
         const needed = missing();
-        put($('copy-note'), ready ? (drawsTrip() && MESSAGES.find(m => m.id === type).about || `RDD ${Calc.toUS(result.rdd)}`)
+        put($('copy-note'), ready ? (worn.theme === 'wasteland' && MESSAGES.find(m => m.id === type).about || `RDD ${Calc.toUS(result.rdd)}`)
             : result ? 'Nothing to copy' : needed.length ? `Needs ${needed.map(word => word.replace(' date', '')).join(', ')}` : 'Check the dates and numbers');
         $('copy-dates').querySelector('use').setAttribute('href', done ? '#i-check' : '#i-copy');
         $('copy-agent').querySelector('use').setAttribute('href', doneReply ? '#i-check' : '#i-copy');
@@ -580,7 +532,7 @@ const App = (() => {
     // On a phone the date or its warnings can be off screen or behind the Copy bar
     function showAnswer(smooth) {
         const top = document.querySelector('.hero').getBoundingClientRect().top;
-        const needed = [$('notes').hidden ? document.querySelector('.hero') : $('notes'), ...(Look.theme().inView ? document.querySelectorAll(Look.theme().inView) : [])];
+        const needed = [$('notes').hidden ? document.querySelector('.hero') : $('notes'), $('trip'), ...(Look.theme().inView ? document.querySelectorAll(Look.theme().inView) : [])];
         const bottom = Math.max(...needed.map(el => el.getBoundingClientRect().bottom));
         const limit = innerWidth < 960 ? document.querySelector('.deck').getBoundingClientRect().top : innerHeight;
         if (top < 0 || bottom > limit) document.querySelector('.crt').scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });

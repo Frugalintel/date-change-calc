@@ -195,7 +195,7 @@
 
     /* ---------- The date ---------- */
 
-    let art, screen, hero, letters, wag, stats, notes, route, days, message, text, more, bootTitle, bootLetters, drawn, last = [], shown;
+    let art, crt, screen, hero, letters, wag, stats, notes, message, text, more, bootTitle, bootLetters, drawn, last = [], shown;
 
     const inView = el => el.offsetWidth > 0;
     // The size of the page's text next to the usual 16 pixels
@@ -210,7 +210,7 @@
 
     function title(landing = false, later = false) {
         const answer = App.answer(), words = answer ? Calc.toLong(answer.rdd).toUpperCase() : '';
-        if (!words || !inView(hero)) { drop(); letters.replaceChildren(); drawn = ''; last = []; art.set(hero, 'data-cut', null); art.set(screen, '--tall', null); return; }
+        if (!words || !inView(hero)) { drop(); letters.replaceChildren(); drawn = ''; last = []; art.set(hero, 'data-cut', null); art.set(crt, '--tall', null); return; }
         const [weekday, month, day, year] = words.split(' '), width = hero.clientWidth, height = hero.clientHeight, px = pixel();
         // On a phone the letters make their own height. On a desktop they fill what the signs, the notes and the dog leave free
         const single = innerWidth < 704, tail = spot(wag), s = (tail.right - tail.left) / 48 || px, head = spot(hero.querySelector('h2'));
@@ -281,7 +281,7 @@
         drop();
         if (later && awake) frame = requestAnimationFrame(() => { timer = setTimeout(go); }); else go();
         art.set(hero, 'data-cut', '');
-        art.set(screen, '--tall', single ? `${Math.ceil(yearBase + big * .1)}px` : null);
+        art.set(crt, '--tall', single ? `${Math.ceil(yearBase + big * .1)}px` : null);
 
         // The real words lie over the letters, unseen, so the date can still be selected and copied. Their place goes
         // through variables that only comic.css reads, because print shows these same words without that stylesheet
@@ -293,83 +293,6 @@
         };
         lay(hero.querySelector('.rdd-weekday'), left, weekdays.end, base - big - gap * s - small, small);
         lay(hero.querySelector('.rdd-date'), left, single ? months.end : years.end, base - big, big);
-    }
-
-
-    /* ---------- The day strip ---------- */
-
-    // Many days go in two rows, or more on a phone, so that every number stays large enough to read. The first row is the short one
-    function rows() {
-        const cells = [...days.children], total = cells.length;
-        if (!total || !inView(days)) return;
-        const px = pixel(), desktop = innerWidth >= 960, wide = days.clientWidth;
-        const lines = desktop ? (wide / px / total < 29 ? 2 : 1) : Math.ceil(total / Math.floor(wide / px / 24)), across = Math.ceil(total / lines), empty = lines * across - total;
-        art.set(route, 'data-rows', lines > 1 ? 'more' : 'one');
-        art.set(route, '--lines', lines);
-        art.set(route, '--across', across);
-        art.set(route, '--start', empty ? String(empty + 1) : null);
-        // The drawing goes on from one row to the next. A low window has no room for it, so there the rows are numbers only
-        const drawn = lines > 1 && (!desktop || innerHeight / px > 800 && innerWidth / px > 1250), row = '(var(--row) + var(--pic) + .125rem)';
-        art.set(route, 'data-drive', drawn ? '' : null);
-        art.set(route, '--drive', !drawn ? null : [`linear-gradient(var(--page) 0 0) 0 0 / ${empty / across * 100}% calc(var(--row) + var(--pic)) no-repeat`, 'var(--a-end) 100% 100% / 7.2rem var(--pic) no-repeat',
-            ...Array.from({ length: lines }, (_, i) => `var(--a-strip) ${-i * wide}px calc(${i} * ${row} + var(--row)) / 68.2rem var(--pic) repeat-x`)].join());
-
-        // The day an RDD was moved off, which the note names, is crossed out like the ones after it
-        const moved = cells.findIndex(cell => cell.matches('.moved'));
-        if (moved > 0) art.set(cells[moved - 1], 'data-off', '');
-        // The first of a month says which one. The marked days have a label with their whole date
-        const answer = App.answer(), due = cells.findIndex(cell => cell.matches('.due'));
-        cells.forEach((cell, i) => {
-            if (!answer || cell.textContent !== '1' || cell.matches('.pack, .load, .due')) return;
-            art.set(cell, 'data-month', Calc.addDays(answer.rdd, i - due).toLocaleDateString('en-US', { month: 'short' }));
-            art.set(cell, 'data-only', wide / across / px < 36 ? '' : null);
-        });
-        labels(cells, { px, desktop, lines, across, empty, wide });
-    }
-
-    /* "Pack" and "Pickup" stand over their days. Close together, the first one ends at its day and the other starts at its own.
-       On a desktop with one row the page puts "Pickup" below the strip, and the drawing of a carton marks the pack day */
-    function labels(cells, { px, desktop, lines, across, empty, wide }) {
-        const pack = document.querySelector('#route-top span:not(.month)'), load = document.getElementById('route-load'), due = document.getElementById('route-rdd'), key = document.getElementById('route-key');
-        const packed = cells.findIndex(cell => cell.matches('.pack')), far = pack && packed < 0, top = !desktop || lines > 1, gap = 10 * px;
-        const at = i => ((i + empty) % across) / across * wide;
-        art.set(route, 'data-far', far ? '' : null);
-        art.set(route, 'data-labels', top ? 'top' : null);
-        art.set(route, 'data-key', null);
-        let from = 0;               // where the line below the strip is free
-        if (top) {
-            let loadAt = Math.min(at(cells.findIndex(cell => cell.matches('.load'))), wide - load.offsetWidth);
-            if (pack && !far) {
-                const long = pack.offsetWidth, cell = wide / across;
-                let packAt = at(packed);
-                if (packAt + long + gap > loadAt) packAt = Math.max(0, Math.min(packAt + cell, loadAt - gap) - long);
-                loadAt = Math.max(loadAt, packAt + long + gap);
-                art.set(route, '--pack-at', `${packAt}px`);
-            }
-            art.set(route, '--load-at', `${loadAt}px`);
-            if (far && !desktop) art.set(route, '--first', `${pack.parentElement.offsetHeight + 3 * px}px`);
-            if (far && desktop) { art.set(route, '--pack-at', '0px'); from = pack.offsetWidth + 20 * px; }
-        } else {
-            from = load.offsetLeft + load.offsetWidth + 20 * px;
-            // A pack date long before pickup is not on the strip. Its words go left or right of the pickup label, or on a line of their own
-            if (far) {
-                const long = pack.offsetWidth + 20 * px, before = long < load.offsetLeft, line = !before && from + long > due.offsetLeft;
-                if (line) art.set(route, 'data-far', 'line');
-                art.set(route, '--pack-at', before || line ? '0px' : `${from}px`);
-                if (!before && !line) from += long;
-            }
-        }
-        // What the kinds of days mean: between the labels, or on a phone on lines of its own
-        [...key.children].forEach(item => { const text = item.textContent; if (text.includes(' (')) art.set(item, 'data-short', text.split(' (')[0]); });
-        art.set(route, 'data-key', '');
-        if (!desktop) return;
-        const free = due.offsetLeft - 20 * px - from;
-        if (key.offsetWidth > free) {
-            // Or left of the pickup label, when the slip isn't there
-            const left = !top && route.style.getPropertyValue('--pack-at') !== '0px' && key.offsetWidth + 20 * px < load.offsetLeft;
-            if (left) art.set(route, '--key-at', '0px');
-            else art.set(route, 'data-key', null);
-        } else art.set(route, '--key-at', `${Math.floor(from + (free - key.offsetWidth) * (top ? 0 : .5))}px`);
     }
 
 
@@ -407,7 +330,6 @@
 
 
     function settle(landing, later) {
-        rows();
         title(landing === true, later === true);
         speak();
         point();
@@ -423,9 +345,10 @@
             awake = false;
             requestAnimationFrame(() => setTimeout(() => { awake = true; }));
             const $ = id => document.getElementById(id);
-            screen = document.querySelector('.screen');
+            crt = document.querySelector('.crt');
+            screen = crt.querySelector('.screen');
             hero = screen.querySelector('.hero');
-            [stats, notes, route, days, text] = ['stats', 'notes', 'route', 'route-days', 'message-text'].map($);
+            [stats, notes, text] = ['stats', 'notes', 'message-text'].map($);
             message = screen.querySelector('.message');
             bootTitle = document.querySelector('[data-for="artbox"] .boot-title');
             drawn = shown = '';

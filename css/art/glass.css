@@ -9,181 +9,197 @@
    COLORS. The pictures and glass colors of each color setting.
    ========================================================================== */
 [data-theme="artbox"][data-art="glass"] {
-    --g-landscape: url("../../images/art/glass/noon/landscape.webp?v=2.5.0");
-    --g-tall: url("../../images/art/glass/noon/tall.webp?v=2.5.0");
-    --g-tall-shimmer: url("../../images/art/glass/noon/tall-shimmer.webp?v=2.5.0");
-    --g-bank: url("../../images/art/glass/noon/bank.webp?v=2.5.0");
-    --g-shimmer: url("../../images/art/glass/noon/shimmer.webp?v=2.5.0");
-    --g-rail-top: url("../../images/art/glass/noon/rail-top.webp?v=2.5.0");
-    --g-rail-mid: url("../../images/art/glass/noon/rail-mid.webp?v=2.5.0");
-    --g-stile-l: url("../../images/art/glass/noon/stile-l.webp?v=2.5.0");
-    --g-stile-r: url("../../images/art/glass/noon/stile-r.webp?v=2.5.0");
-    --g-sill: url("../../images/art/glass/noon/sill.webp?v=2.5.0");
-    --g-field: url("../../images/art/glass/noon/field.webp?v=2.5.0");
-    --g-band: url("../../images/art/glass/noon/band.webp?v=2.5.0");
-    --g-orn: url("../../images/art/glass/noon/orn.webp?v=2.5.0");
-    --g-orn-small: url("../../images/art/glass/noon/orn-small.webp?v=2.5.0");
-    --g-end: url("../../images/art/glass/noon/end.webp?v=2.5.0");
-    --g-post: url("../../images/art/glass/noon/post.webp?v=2.5.0");
-    --g-tag: url("../../images/art/glass/noon/tag.webp?v=2.5.0");
-    --g-pale: url("../../images/art/glass/noon/pale.webp?v=2.5.0");
-    --g-dim: url("../../images/art/glass/noon/dim.webp?v=2.5.0");
-    --g-opal: url("../../images/art/glass/noon/opal.webp?v=2.5.0");
-    --g-accent: url("../../images/art/glass/noon/accent.webp?v=2.5.0");
-    --g-came: url("../../images/art/glass/noon/came.webp?v=2.5.0");
-    --g-thin: url("../../images/art/glass/noon/thin.webp?v=2.5.0");
-    --g-key0: url("../../images/art/glass/noon/key0.webp?v=2.5.0");
-    --g-key1: url("../../images/art/glass/noon/key1.webp?v=2.5.0");
-    --g-key2: url("../../images/art/glass/noon/key2.webp?v=2.5.0");
-    --g-lit: url("../../images/art/glass/noon/lit.webp?v=2.5.0");
-    --g-lit-small: url("../../images/art/glass/noon/lit-small.webp?v=2.5.0");
-    --g-copy: url("../../images/art/glass/noon/copy.webp?v=2.5.0");
-    --g-copy-off: url("../../images/art/glass/noon/copy-off.webp?v=2.5.0");
-    --g-calc: url("../../images/art/glass/noon/calc.webp?v=2.5.0");
-    --g-pick: url("../../images/art/glass/noon/pick.webp?v=2.5.0");
-    --g-clear: url("../../images/art/glass/noon/clear.webp?v=2.5.0");
-    --g-slab: url("../../images/art/glass/noon/slab.webp?v=2.5.0");
-    --g-days: url("../../images/art/glass/noon/days.webp?v=2.5.0");
-    --g-jewel: url("../../images/art/glass/noon/jewel.webp?v=2.5.0");
-    --g-rondel: url("../../images/art/glass/noon/rondel.webp?v=2.5.0");
+    --g-landscape: url("../../images/art/glass/noon/landscape.webp?v=2.6.0");
+    --g-tall: url("../../images/art/glass/noon/tall.webp?v=2.6.0");
+    --g-tall-shimmer: url("../../images/art/glass/noon/tall-shimmer.webp?v=2.6.0");
+    --g-bank: url("../../images/art/glass/noon/bank.webp?v=2.6.0");
+    --g-shimmer: url("../../images/art/glass/noon/shimmer.webp?v=2.6.0");
+    --g-rail-top: url("../../images/art/glass/noon/rail-top.webp?v=2.6.0");
+    --g-rail-mid: url("../../images/art/glass/noon/rail-mid.webp?v=2.6.0");
+    --g-stile-l: url("../../images/art/glass/noon/stile-l.webp?v=2.6.0");
+    --g-stile-r: url("../../images/art/glass/noon/stile-r.webp?v=2.6.0");
+    --g-sill: url("../../images/art/glass/noon/sill.webp?v=2.6.0");
+    --g-field: url("../../images/art/glass/noon/field.webp?v=2.6.0");
+    --g-band: url("../../images/art/glass/noon/band.webp?v=2.6.0");
+    --g-orn: url("../../images/art/glass/noon/orn.webp?v=2.6.0");
+    --g-orn-small: url("../../images/art/glass/noon/orn-small.webp?v=2.6.0");
+    --g-end: url("../../images/art/glass/noon/end.webp?v=2.6.0");
+    --g-post: url("../../images/art/glass/noon/post.webp?v=2.6.0");
+    --g-tag: url("../../images/art/glass/noon/tag.webp?v=2.6.0");
+    --g-pale: url("../../images/art/glass/noon/pale.webp?v=2.6.0");
+    --g-dim: url("../../images/art/glass/noon/dim.webp?v=2.6.0");
+    --g-opal: url("../../images/art/glass/noon/opal.webp?v=2.6.0");
+    --g-accent: url("../../images/art/glass/noon/accent.webp?v=2.6.0");
+    --g-came: url("../../images/art/glass/noon/came.webp?v=2.6.0");
+    --g-thin: url("../../images/art/glass/noon/thin.webp?v=2.6.0");
+    --g-key0: url("../../images/art/glass/noon/key0.webp?v=2.6.0");
+    --g-key1: url("../../images/art/glass/noon/key1.webp?v=2.6.0");
+    --g-key2: url("../../images/art/glass/noon/key2.webp?v=2.6.0");
+    --g-lit: url("../../images/art/glass/noon/lit.webp?v=2.6.0");
+    --g-lit-small: url("../../images/art/glass/noon/lit-small.webp?v=2.6.0");
+    --g-copy: url("../../images/art/glass/noon/copy.webp?v=2.6.0");
+    --g-copy-off: url("../../images/art/glass/noon/copy-off.webp?v=2.6.0");
+    --g-calc: url("../../images/art/glass/noon/calc.webp?v=2.6.0");
+    --g-pick: url("../../images/art/glass/noon/pick.webp?v=2.6.0");
+    --g-clear: url("../../images/art/glass/noon/clear.webp?v=2.6.0");
+    --g-slab: url("../../images/art/glass/noon/slab.webp?v=2.6.0");
+    --g-days: url("../../images/art/glass/noon/days.webp?v=2.6.0");
+    --g-jewel: url("../../images/art/glass/noon/jewel.webp?v=2.6.0");
+    --g-rondel: url("../../images/art/glass/noon/rondel.webp?v=2.6.0");
+    --g-trip: url("../../images/art/glass/noon/trip.webp?v=2.6.0");
+    --g-road: url("../../images/art/glass/noon/road.webp?v=2.6.0");
+    --tree: polygon(35.4% 0%, 35.4% 8.9%, 34.1% 16.9%, 33.1% 20.4%, 32.7% 23.2%, 31.7% 27%, 31.1% 31.3%, 30.6% 37.8%, 30.6% 46.6%, 31.2% 55.4%, 32.7% 68.6%, 32.9% 72.7%, 33.6% 76.8%, 28.9% 80.4%, 25.4% 82.8%, 14.1% 88.7%, 35.2% 89.1%, 35.2% 89.6%, 45.4% 89.6%, 45.4% 89.3%, 82.8% 88.4%, 74.8% 83.9%, 72.5% 82.3%, 68.6% 79.2%, 62.5% 73.2%, 58.9% 68.8%, 57.4% 66.1%, 54.3% 48.4%, 53.3% 39.7%, 53.3% 33.8%, 53.6% 29.8%, 56.3% 12.4%, 56.3% 0%);
+    --tree-tall: polygon(23.6% 0%, 23.6% 10.2%, 32.8% 29.1%, 35.3% 42%, 31.9% 51.6%, 25.3% 60.9%, 21.9% 70.1%, 20.3% 71.7%, 20.3% 85.2%, 22.8% 93.6%, 91.9% 94.3%, 91.9% 94.7%, 100% 94.7%, 100% 16.7%, 96.4% 4.8%, 97.2% 0%);
 
     /* Words: on pale panes, on the oak, on the stone, on glass that is off, and on each kind of slab */
     --ink: #23180f; --ink-soft: #4a3c2c; --gilt: #ffeec6; --gilt-off: #dcc59c; --jewel-glow: #ffb43caa; --stone-ink: #1a120a; --track: #16343c;
-    --dim-ink: #2f3a38; --off-ink: #140b04; --go-ink: #fff6e2; --lead: #17181b; --day-ink: #1f1a14; --rdd-ink: #fff6e6; --rdd-glow: #ff5a2299;
-    --rdd-rim: #ff8a3cd0; --pack-line: #1c5494; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #2a1503; --lit-glow: #ffb63caa; --cta-ink: #fff8ea;
-    --cta-glow: #e0301c; --panel-ink: #3a1008; --letter: #9c0c1a; --warn: #8c1410; --meadow: #5d8a35; --slab-flat: #17604a; --pane: #f3e7c8; --day-plain: #e6ead2; --day-gold: #e6bb66; --day-off: #99b7b0; --day-load: #1f5a9c; --day-port: #b4b8cc;
+    --dim-ink: #2f3a38; --off-ink: #140b04; --go-ink: #fff6e2; --lead: #17181b;
+    --pack-line: #1c5494; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #2a1503; --lit-glow: #ffb63caa; --cta-ink: #fff8ea;
+    --cta-glow: #e0301c; --panel-ink: #3a1008; --letter: #9c0c1a; --warn: #8c1410; --meadow: #5d8a35; --slab-flat: #17604a; --pane: #f3e7c8;
     --back: #4a2a15;
 }
 [data-theme="artbox"][data-art="glass"][data-color="sunrise"] {
-    --g-landscape: url("../../images/art/glass/sunrise/landscape.webp?v=2.5.0");
-    --g-tall: url("../../images/art/glass/sunrise/tall.webp?v=2.5.0");
-    --g-tall-shimmer: url("../../images/art/glass/sunrise/tall-shimmer.webp?v=2.5.0");
-    --g-bank: url("../../images/art/glass/sunrise/bank.webp?v=2.5.0");
-    --g-shimmer: url("../../images/art/glass/sunrise/shimmer.webp?v=2.5.0");
-    --g-rail-top: url("../../images/art/glass/sunrise/rail-top.webp?v=2.5.0");
-    --g-rail-mid: url("../../images/art/glass/sunrise/rail-mid.webp?v=2.5.0");
-    --g-stile-l: url("../../images/art/glass/sunrise/stile-l.webp?v=2.5.0");
-    --g-stile-r: url("../../images/art/glass/sunrise/stile-r.webp?v=2.5.0");
-    --g-sill: url("../../images/art/glass/sunrise/sill.webp?v=2.5.0");
-    --g-field: url("../../images/art/glass/sunrise/field.webp?v=2.5.0");
-    --g-band: url("../../images/art/glass/sunrise/band.webp?v=2.5.0");
-    --g-orn: url("../../images/art/glass/sunrise/orn.webp?v=2.5.0");
-    --g-orn-small: url("../../images/art/glass/sunrise/orn-small.webp?v=2.5.0");
-    --g-end: url("../../images/art/glass/sunrise/end.webp?v=2.5.0");
-    --g-post: url("../../images/art/glass/sunrise/post.webp?v=2.5.0");
-    --g-tag: url("../../images/art/glass/sunrise/tag.webp?v=2.5.0");
-    --g-pale: url("../../images/art/glass/sunrise/pale.webp?v=2.5.0");
-    --g-dim: url("../../images/art/glass/sunrise/dim.webp?v=2.5.0");
-    --g-opal: url("../../images/art/glass/sunrise/opal.webp?v=2.5.0");
-    --g-accent: url("../../images/art/glass/sunrise/accent.webp?v=2.5.0");
-    --g-came: url("../../images/art/glass/sunrise/came.webp?v=2.5.0");
-    --g-thin: url("../../images/art/glass/sunrise/thin.webp?v=2.5.0");
-    --g-key0: url("../../images/art/glass/sunrise/key0.webp?v=2.5.0");
-    --g-key1: url("../../images/art/glass/sunrise/key1.webp?v=2.5.0");
-    --g-key2: url("../../images/art/glass/sunrise/key2.webp?v=2.5.0");
-    --g-lit: url("../../images/art/glass/sunrise/lit.webp?v=2.5.0");
-    --g-lit-small: url("../../images/art/glass/sunrise/lit-small.webp?v=2.5.0");
-    --g-copy: url("../../images/art/glass/sunrise/copy.webp?v=2.5.0");
-    --g-copy-off: url("../../images/art/glass/sunrise/copy-off.webp?v=2.5.0");
-    --g-calc: url("../../images/art/glass/sunrise/calc.webp?v=2.5.0");
-    --g-pick: url("../../images/art/glass/sunrise/pick.webp?v=2.5.0");
-    --g-clear: url("../../images/art/glass/sunrise/clear.webp?v=2.5.0");
-    --g-slab: url("../../images/art/glass/sunrise/slab.webp?v=2.5.0");
-    --g-days: url("../../images/art/glass/sunrise/days.webp?v=2.5.0");
-    --g-jewel: url("../../images/art/glass/sunrise/jewel.webp?v=2.5.0");
-    --g-rondel: url("../../images/art/glass/sunrise/rondel.webp?v=2.5.0");
+    --g-landscape: url("../../images/art/glass/sunrise/landscape.webp?v=2.6.0");
+    --g-tall: url("../../images/art/glass/sunrise/tall.webp?v=2.6.0");
+    --g-tall-shimmer: url("../../images/art/glass/sunrise/tall-shimmer.webp?v=2.6.0");
+    --g-bank: url("../../images/art/glass/sunrise/bank.webp?v=2.6.0");
+    --g-shimmer: url("../../images/art/glass/sunrise/shimmer.webp?v=2.6.0");
+    --g-rail-top: url("../../images/art/glass/sunrise/rail-top.webp?v=2.6.0");
+    --g-rail-mid: url("../../images/art/glass/sunrise/rail-mid.webp?v=2.6.0");
+    --g-stile-l: url("../../images/art/glass/sunrise/stile-l.webp?v=2.6.0");
+    --g-stile-r: url("../../images/art/glass/sunrise/stile-r.webp?v=2.6.0");
+    --g-sill: url("../../images/art/glass/sunrise/sill.webp?v=2.6.0");
+    --g-field: url("../../images/art/glass/sunrise/field.webp?v=2.6.0");
+    --g-band: url("../../images/art/glass/sunrise/band.webp?v=2.6.0");
+    --g-orn: url("../../images/art/glass/sunrise/orn.webp?v=2.6.0");
+    --g-orn-small: url("../../images/art/glass/sunrise/orn-small.webp?v=2.6.0");
+    --g-end: url("../../images/art/glass/sunrise/end.webp?v=2.6.0");
+    --g-post: url("../../images/art/glass/sunrise/post.webp?v=2.6.0");
+    --g-tag: url("../../images/art/glass/sunrise/tag.webp?v=2.6.0");
+    --g-pale: url("../../images/art/glass/sunrise/pale.webp?v=2.6.0");
+    --g-dim: url("../../images/art/glass/sunrise/dim.webp?v=2.6.0");
+    --g-opal: url("../../images/art/glass/sunrise/opal.webp?v=2.6.0");
+    --g-accent: url("../../images/art/glass/sunrise/accent.webp?v=2.6.0");
+    --g-came: url("../../images/art/glass/sunrise/came.webp?v=2.6.0");
+    --g-thin: url("../../images/art/glass/sunrise/thin.webp?v=2.6.0");
+    --g-key0: url("../../images/art/glass/sunrise/key0.webp?v=2.6.0");
+    --g-key1: url("../../images/art/glass/sunrise/key1.webp?v=2.6.0");
+    --g-key2: url("../../images/art/glass/sunrise/key2.webp?v=2.6.0");
+    --g-lit: url("../../images/art/glass/sunrise/lit.webp?v=2.6.0");
+    --g-lit-small: url("../../images/art/glass/sunrise/lit-small.webp?v=2.6.0");
+    --g-copy: url("../../images/art/glass/sunrise/copy.webp?v=2.6.0");
+    --g-copy-off: url("../../images/art/glass/sunrise/copy-off.webp?v=2.6.0");
+    --g-calc: url("../../images/art/glass/sunrise/calc.webp?v=2.6.0");
+    --g-pick: url("../../images/art/glass/sunrise/pick.webp?v=2.6.0");
+    --g-clear: url("../../images/art/glass/sunrise/clear.webp?v=2.6.0");
+    --g-slab: url("../../images/art/glass/sunrise/slab.webp?v=2.6.0");
+    --g-days: url("../../images/art/glass/sunrise/days.webp?v=2.6.0");
+    --g-jewel: url("../../images/art/glass/sunrise/jewel.webp?v=2.6.0");
+    --g-rondel: url("../../images/art/glass/sunrise/rondel.webp?v=2.6.0");
+    --g-trip: url("../../images/art/glass/sunrise/trip.webp?v=2.6.0");
+    --g-road: url("../../images/art/glass/sunrise/road.webp?v=2.6.0");
+    --tree: polygon(38.4% 0%, 37.9% 3.3%, 37.9% 5.6%, 38.7% 13.2%, 43.4% 30.7%, 43.9% 34%, 44.1% 37.7%, 43.4% 41.9%, 42.2% 46.7%, 38.9% 56.9%, 37.7% 62.4%, 37.4% 70.3%, 37.9% 76%, 32.4% 80.4%, 28.9% 82.8%, 24.1% 85.4%, 18.6% 88%, 17.6% 88.7%, 37.6% 89.1%, 39.9% 89.2%, 39.9% 89.6%, 45.4% 89.6%, 45.4% 89.3%, 81.3% 88.4%, 73.3% 83.9%, 71% 82.3%, 67.8% 79.8%, 63.1% 75.4%, 62.5% 74.4%, 61.1% 73.2%, 58.9% 70.1%, 58.4% 67%, 58.4% 62.4%, 58.8% 61.3%, 59.1% 57.4%, 60.3% 53%, 62.1% 41.9%, 61.9% 35.3%, 61.4% 31.4%, 60.8% 29.6%, 60.4% 27.6%, 57.4% 18.7%, 56.3% 16%, 55.3% 12%, 54.6% 10.4%, 53.9% 6.9%, 54.1% 0%);
+    --tree-tall: polygon(32.8% 0%, 32.8% 7.5%, 35.3% 15.1%, 40.3% 22.8%, 44.4% 27.2%, 48.6% 36.9%, 47.8% 46.4%, 38.6% 60.6%, 34.4% 64.8%, 30.3% 73.7%, 29.4% 82%, 32.8% 93.7%, 91.9% 94.3%, 91.9% 94.7%, 100% 94.7%, 100% 12.3%, 100% 11.4%, 97.2% 4.8%, 98.1% 0%);
     --ink: #2a1520; --ink-soft: #54394a; --gilt: #ffe9d2; --gilt-off: #dcbfa8; --jewel-glow: #ff8c5caa; --stone-ink: #1c0e0a; --track: #3c2c4c;
-    --dim-ink: #352a36; --off-ink: #1c0a14; --go-ink: #fff4ea; --lead: #1a171b; --day-ink: #2a1520; --rdd-ink: #fff6f0; --rdd-glow: #ff5a7099;
-    --rdd-rim: #ffa08cd0; --pack-line: #36489a; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #3a0818; --lit-glow: #ff8a9caa; --cta-ink: #fff6f0;
-    --cta-glow: #d83058; --panel-ink: #3c1026; --letter: #3c2c84; --warn: #8c1230; --meadow: #2f6257; --slab-flat: #4c3478; --pane: #f9e6d6; --day-plain: #f8e6da; --day-gold: #ecb08c; --day-off: #c4acbd; --day-load: #3a4c9c; --day-port: #b8b8d0;
+    --dim-ink: #352a36; --off-ink: #1c0a14; --go-ink: #fff4ea; --lead: #1a171b;
+    --pack-line: #36489a; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #3a0818; --lit-glow: #ff8a9caa; --cta-ink: #fff6f0;
+    --cta-glow: #d83058; --panel-ink: #3c1026; --letter: #3c2c84; --warn: #8c1230; --meadow: #2f6257; --slab-flat: #4c3478; --pane: #f9e6d6;
     --back: #4f2b1c;
 }
 [data-theme="artbox"][data-art="glass"][data-color="sunset"] {
-    --g-landscape: url("../../images/art/glass/sunset/landscape.webp?v=2.5.0");
-    --g-tall: url("../../images/art/glass/sunset/tall.webp?v=2.5.0");
-    --g-tall-shimmer: url("../../images/art/glass/sunset/tall-shimmer.webp?v=2.5.0");
-    --g-bank: url("../../images/art/glass/sunset/bank.webp?v=2.5.0");
-    --g-shimmer: url("../../images/art/glass/sunset/shimmer.webp?v=2.5.0");
-    --g-rail-top: url("../../images/art/glass/sunset/rail-top.webp?v=2.5.0");
-    --g-rail-mid: url("../../images/art/glass/sunset/rail-mid.webp?v=2.5.0");
-    --g-stile-l: url("../../images/art/glass/sunset/stile-l.webp?v=2.5.0");
-    --g-stile-r: url("../../images/art/glass/sunset/stile-r.webp?v=2.5.0");
-    --g-sill: url("../../images/art/glass/sunset/sill.webp?v=2.5.0");
-    --g-field: url("../../images/art/glass/sunset/field.webp?v=2.5.0");
-    --g-band: url("../../images/art/glass/sunset/band.webp?v=2.5.0");
-    --g-orn: url("../../images/art/glass/sunset/orn.webp?v=2.5.0");
-    --g-orn-small: url("../../images/art/glass/sunset/orn-small.webp?v=2.5.0");
-    --g-end: url("../../images/art/glass/sunset/end.webp?v=2.5.0");
-    --g-post: url("../../images/art/glass/sunset/post.webp?v=2.5.0");
-    --g-tag: url("../../images/art/glass/sunset/tag.webp?v=2.5.0");
-    --g-pale: url("../../images/art/glass/sunset/pale.webp?v=2.5.0");
-    --g-dim: url("../../images/art/glass/sunset/dim.webp?v=2.5.0");
-    --g-opal: url("../../images/art/glass/sunset/opal.webp?v=2.5.0");
-    --g-accent: url("../../images/art/glass/sunset/accent.webp?v=2.5.0");
-    --g-came: url("../../images/art/glass/sunset/came.webp?v=2.5.0");
-    --g-thin: url("../../images/art/glass/sunset/thin.webp?v=2.5.0");
-    --g-key0: url("../../images/art/glass/sunset/key0.webp?v=2.5.0");
-    --g-key1: url("../../images/art/glass/sunset/key1.webp?v=2.5.0");
-    --g-key2: url("../../images/art/glass/sunset/key2.webp?v=2.5.0");
-    --g-lit: url("../../images/art/glass/sunset/lit.webp?v=2.5.0");
-    --g-lit-small: url("../../images/art/glass/sunset/lit-small.webp?v=2.5.0");
-    --g-copy: url("../../images/art/glass/sunset/copy.webp?v=2.5.0");
-    --g-copy-off: url("../../images/art/glass/sunset/copy-off.webp?v=2.5.0");
-    --g-calc: url("../../images/art/glass/sunset/calc.webp?v=2.5.0");
-    --g-pick: url("../../images/art/glass/sunset/pick.webp?v=2.5.0");
-    --g-clear: url("../../images/art/glass/sunset/clear.webp?v=2.5.0");
-    --g-slab: url("../../images/art/glass/sunset/slab.webp?v=2.5.0");
-    --g-days: url("../../images/art/glass/sunset/days.webp?v=2.5.0");
-    --g-jewel: url("../../images/art/glass/sunset/jewel.webp?v=2.5.0");
-    --g-rondel: url("../../images/art/glass/sunset/rondel.webp?v=2.5.0");
+    --g-landscape: url("../../images/art/glass/sunset/landscape.webp?v=2.6.0");
+    --g-tall: url("../../images/art/glass/sunset/tall.webp?v=2.6.0");
+    --g-tall-shimmer: url("../../images/art/glass/sunset/tall-shimmer.webp?v=2.6.0");
+    --g-bank: url("../../images/art/glass/sunset/bank.webp?v=2.6.0");
+    --g-shimmer: url("../../images/art/glass/sunset/shimmer.webp?v=2.6.0");
+    --g-rail-top: url("../../images/art/glass/sunset/rail-top.webp?v=2.6.0");
+    --g-rail-mid: url("../../images/art/glass/sunset/rail-mid.webp?v=2.6.0");
+    --g-stile-l: url("../../images/art/glass/sunset/stile-l.webp?v=2.6.0");
+    --g-stile-r: url("../../images/art/glass/sunset/stile-r.webp?v=2.6.0");
+    --g-sill: url("../../images/art/glass/sunset/sill.webp?v=2.6.0");
+    --g-field: url("../../images/art/glass/sunset/field.webp?v=2.6.0");
+    --g-band: url("../../images/art/glass/sunset/band.webp?v=2.6.0");
+    --g-orn: url("../../images/art/glass/sunset/orn.webp?v=2.6.0");
+    --g-orn-small: url("../../images/art/glass/sunset/orn-small.webp?v=2.6.0");
+    --g-end: url("../../images/art/glass/sunset/end.webp?v=2.6.0");
+    --g-post: url("../../images/art/glass/sunset/post.webp?v=2.6.0");
+    --g-tag: url("../../images/art/glass/sunset/tag.webp?v=2.6.0");
+    --g-pale: url("../../images/art/glass/sunset/pale.webp?v=2.6.0");
+    --g-dim: url("../../images/art/glass/sunset/dim.webp?v=2.6.0");
+    --g-opal: url("../../images/art/glass/sunset/opal.webp?v=2.6.0");
+    --g-accent: url("../../images/art/glass/sunset/accent.webp?v=2.6.0");
+    --g-came: url("../../images/art/glass/sunset/came.webp?v=2.6.0");
+    --g-thin: url("../../images/art/glass/sunset/thin.webp?v=2.6.0");
+    --g-key0: url("../../images/art/glass/sunset/key0.webp?v=2.6.0");
+    --g-key1: url("../../images/art/glass/sunset/key1.webp?v=2.6.0");
+    --g-key2: url("../../images/art/glass/sunset/key2.webp?v=2.6.0");
+    --g-lit: url("../../images/art/glass/sunset/lit.webp?v=2.6.0");
+    --g-lit-small: url("../../images/art/glass/sunset/lit-small.webp?v=2.6.0");
+    --g-copy: url("../../images/art/glass/sunset/copy.webp?v=2.6.0");
+    --g-copy-off: url("../../images/art/glass/sunset/copy-off.webp?v=2.6.0");
+    --g-calc: url("../../images/art/glass/sunset/calc.webp?v=2.6.0");
+    --g-pick: url("../../images/art/glass/sunset/pick.webp?v=2.6.0");
+    --g-clear: url("../../images/art/glass/sunset/clear.webp?v=2.6.0");
+    --g-slab: url("../../images/art/glass/sunset/slab.webp?v=2.6.0");
+    --g-days: url("../../images/art/glass/sunset/days.webp?v=2.6.0");
+    --g-jewel: url("../../images/art/glass/sunset/jewel.webp?v=2.6.0");
+    --g-rondel: url("../../images/art/glass/sunset/rondel.webp?v=2.6.0");
+    --g-trip: url("../../images/art/glass/sunset/trip.webp?v=2.6.0");
+    --g-road: url("../../images/art/glass/sunset/road.webp?v=2.6.0");
+    --tree: polygon(39.6% 0%, 40.4% 3.2%, 40.4% 8.6%, 39.2% 13.8%, 34.6% 26.2%, 33.7% 29.3%, 33.1% 33.6%, 33.1% 40%, 33.7% 44.2%, 35.1% 49.2%, 38.6% 58.6%, 39.6% 62.6%, 40.1% 66.3%, 39.7% 69%, 36.4% 73%, 32.6% 76.4%, 27.4% 80.4%, 23.9% 82.8%, 20.9% 84.4%, 13.6% 88%, 12.6% 88.7%, 33.9% 89.1%, 33.9% 89.6%, 45.4% 89.6%, 45.4% 89.3%, 55.9% 89%, 86.3% 88.4%, 81.8% 86%, 76% 82.3%, 70.5% 77.7%, 70.3% 68.2%, 69.1% 61.2%, 67.1% 55.8%, 60.3% 41.6%, 59.1% 37.6%, 58.9% 34%, 59.3% 31.8%, 60.4% 27.3%, 63.8% 18.1%, 65.3% 11%, 65.5% 5.3%, 65% 1.9%, 64.3% 0%);
+    --tree-tall: polygon(42.8% 0%, 43.6% 4.7%, 38.6% 12.6%, 20.3% 29%, 15.3% 37.2%, 15.3% 45.1%, 16.9% 50%, 31.1% 65.2%, 32.8% 68.5%, 35.3% 70.2%, 37.8% 76.8%, 36.1% 83.8%, 30.3% 93.7%, 91.9% 94.3%, 91.9% 94.7%, 100% 94.7%, 100% 0%);
     --ink: #2a1008; --ink-soft: #54301c; --gilt: #ffdc9c; --gilt-off: #c0966c; --jewel-glow: #ff9a2caa; --stone-ink: #f4dcbc; --track: #2c1430;
-    --dim-ink: #2c1a10; --off-ink: #160604; --go-ink: #fff2d8; --lead: #151113; --day-ink: #2a1008; --rdd-ink: #fff4dc; --rdd-glow: #ff6a1cb0;
-    --rdd-rim: #ffa83cd0; --pack-line: #5a2c74; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #2c0e02; --lit-glow: #ffa030aa; --cta-ink: #fff4dc;
-    --cta-glow: #c82c10; --panel-ink: #ffe2a4; --letter: #ffc648; --warn: #8a120c; --meadow: #5c4826; --slab-flat: #5c2458; --pane: #f0d09a; --day-plain: #f2d4a0; --day-gold: #efb052; --day-off: #c89e88; --day-load: #582c74; --day-port: #d29a9a;
+    --dim-ink: #2c1a10; --off-ink: #160604; --go-ink: #fff2d8; --lead: #151113;
+    --pack-line: #5a2c74; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #2c0e02; --lit-glow: #ffa030aa; --cta-ink: #fff4dc;
+    --cta-glow: #c82c10; --panel-ink: #ffe2a4; --letter: #ffc648; --warn: #8a120c; --meadow: #5c4826; --slab-flat: #5c2458; --pane: #f0d09a;
     --back: #2e130b;
 }
 [data-theme="artbox"][data-art="glass"][data-color="moonlight"] {
-    --g-landscape: url("../../images/art/glass/moonlight/landscape.webp?v=2.5.0");
-    --g-tall: url("../../images/art/glass/moonlight/tall.webp?v=2.5.0");
-    --g-tall-shimmer: url("../../images/art/glass/moonlight/tall-shimmer.webp?v=2.5.0");
-    --g-bank: url("../../images/art/glass/moonlight/bank.webp?v=2.5.0");
-    --g-shimmer: url("../../images/art/glass/moonlight/shimmer.webp?v=2.5.0");
-    --g-rail-top: url("../../images/art/glass/moonlight/rail-top.webp?v=2.5.0");
-    --g-rail-mid: url("../../images/art/glass/moonlight/rail-mid.webp?v=2.5.0");
-    --g-stile-l: url("../../images/art/glass/moonlight/stile-l.webp?v=2.5.0");
-    --g-stile-r: url("../../images/art/glass/moonlight/stile-r.webp?v=2.5.0");
-    --g-sill: url("../../images/art/glass/moonlight/sill.webp?v=2.5.0");
-    --g-field: url("../../images/art/glass/moonlight/field.webp?v=2.5.0");
-    --g-band: url("../../images/art/glass/moonlight/band.webp?v=2.5.0");
-    --g-orn: url("../../images/art/glass/moonlight/orn.webp?v=2.5.0");
-    --g-orn-small: url("../../images/art/glass/moonlight/orn-small.webp?v=2.5.0");
-    --g-end: url("../../images/art/glass/moonlight/end.webp?v=2.5.0");
-    --g-post: url("../../images/art/glass/moonlight/post.webp?v=2.5.0");
-    --g-tag: url("../../images/art/glass/moonlight/tag.webp?v=2.5.0");
-    --g-pale: url("../../images/art/glass/moonlight/pale.webp?v=2.5.0");
-    --g-dim: url("../../images/art/glass/moonlight/dim.webp?v=2.5.0");
-    --g-opal: url("../../images/art/glass/moonlight/opal.webp?v=2.5.0");
-    --g-accent: url("../../images/art/glass/moonlight/accent.webp?v=2.5.0");
-    --g-came: url("../../images/art/glass/moonlight/came.webp?v=2.5.0");
-    --g-thin: url("../../images/art/glass/moonlight/thin.webp?v=2.5.0");
-    --g-key0: url("../../images/art/glass/moonlight/key0.webp?v=2.5.0");
-    --g-key1: url("../../images/art/glass/moonlight/key1.webp?v=2.5.0");
-    --g-key2: url("../../images/art/glass/moonlight/key2.webp?v=2.5.0");
-    --g-lit: url("../../images/art/glass/moonlight/lit.webp?v=2.5.0");
-    --g-lit-small: url("../../images/art/glass/moonlight/lit-small.webp?v=2.5.0");
-    --g-copy: url("../../images/art/glass/moonlight/copy.webp?v=2.5.0");
-    --g-copy-off: url("../../images/art/glass/moonlight/copy-off.webp?v=2.5.0");
-    --g-calc: url("../../images/art/glass/moonlight/calc.webp?v=2.5.0");
-    --g-pick: url("../../images/art/glass/moonlight/pick.webp?v=2.5.0");
-    --g-clear: url("../../images/art/glass/moonlight/clear.webp?v=2.5.0");
-    --g-slab: url("../../images/art/glass/moonlight/slab.webp?v=2.5.0");
-    --g-days: url("../../images/art/glass/moonlight/days.webp?v=2.5.0");
-    --g-jewel: url("../../images/art/glass/moonlight/jewel.webp?v=2.5.0");
-    --g-rondel: url("../../images/art/glass/moonlight/rondel.webp?v=2.5.0");
+    --g-landscape: url("../../images/art/glass/moonlight/landscape.webp?v=2.6.0");
+    --g-tall: url("../../images/art/glass/moonlight/tall.webp?v=2.6.0");
+    --g-tall-shimmer: url("../../images/art/glass/moonlight/tall-shimmer.webp?v=2.6.0");
+    --g-bank: url("../../images/art/glass/moonlight/bank.webp?v=2.6.0");
+    --g-shimmer: url("../../images/art/glass/moonlight/shimmer.webp?v=2.6.0");
+    --g-rail-top: url("../../images/art/glass/moonlight/rail-top.webp?v=2.6.0");
+    --g-rail-mid: url("../../images/art/glass/moonlight/rail-mid.webp?v=2.6.0");
+    --g-stile-l: url("../../images/art/glass/moonlight/stile-l.webp?v=2.6.0");
+    --g-stile-r: url("../../images/art/glass/moonlight/stile-r.webp?v=2.6.0");
+    --g-sill: url("../../images/art/glass/moonlight/sill.webp?v=2.6.0");
+    --g-field: url("../../images/art/glass/moonlight/field.webp?v=2.6.0");
+    --g-band: url("../../images/art/glass/moonlight/band.webp?v=2.6.0");
+    --g-orn: url("../../images/art/glass/moonlight/orn.webp?v=2.6.0");
+    --g-orn-small: url("../../images/art/glass/moonlight/orn-small.webp?v=2.6.0");
+    --g-end: url("../../images/art/glass/moonlight/end.webp?v=2.6.0");
+    --g-post: url("../../images/art/glass/moonlight/post.webp?v=2.6.0");
+    --g-tag: url("../../images/art/glass/moonlight/tag.webp?v=2.6.0");
+    --g-pale: url("../../images/art/glass/moonlight/pale.webp?v=2.6.0");
+    --g-dim: url("../../images/art/glass/moonlight/dim.webp?v=2.6.0");
+    --g-opal: url("../../images/art/glass/moonlight/opal.webp?v=2.6.0");
+    --g-accent: url("../../images/art/glass/moonlight/accent.webp?v=2.6.0");
+    --g-came: url("../../images/art/glass/moonlight/came.webp?v=2.6.0");
+    --g-thin: url("../../images/art/glass/moonlight/thin.webp?v=2.6.0");
+    --g-key0: url("../../images/art/glass/moonlight/key0.webp?v=2.6.0");
+    --g-key1: url("../../images/art/glass/moonlight/key1.webp?v=2.6.0");
+    --g-key2: url("../../images/art/glass/moonlight/key2.webp?v=2.6.0");
+    --g-lit: url("../../images/art/glass/moonlight/lit.webp?v=2.6.0");
+    --g-lit-small: url("../../images/art/glass/moonlight/lit-small.webp?v=2.6.0");
+    --g-copy: url("../../images/art/glass/moonlight/copy.webp?v=2.6.0");
+    --g-copy-off: url("../../images/art/glass/moonlight/copy-off.webp?v=2.6.0");
+    --g-calc: url("../../images/art/glass/moonlight/calc.webp?v=2.6.0");
+    --g-pick: url("../../images/art/glass/moonlight/pick.webp?v=2.6.0");
+    --g-clear: url("../../images/art/glass/moonlight/clear.webp?v=2.6.0");
+    --g-slab: url("../../images/art/glass/moonlight/slab.webp?v=2.6.0");
+    --g-days: url("../../images/art/glass/moonlight/days.webp?v=2.6.0");
+    --g-jewel: url("../../images/art/glass/moonlight/jewel.webp?v=2.6.0");
+    --g-rondel: url("../../images/art/glass/moonlight/rondel.webp?v=2.6.0");
+    --g-trip: url("../../images/art/glass/moonlight/trip.webp?v=2.6.0");
+    --g-road: url("../../images/art/glass/moonlight/road.webp?v=2.6.0");
+    --tree: polygon(37.9% 0%, 37.2% 3.6%, 36.9% 7.9%, 37.1% 12.4%, 37.6% 16.3%, 38.1% 17.9%, 38.4% 20.8%, 38.9% 22.3%, 40.7% 32.6%, 41.1% 37.8%, 40.4% 45.2%, 37.9% 59.3%, 37.2% 74.3%, 33.4% 77.8%, 26.4% 82.8%, 15.1% 88.7%, 36.2% 89.1%, 37.9% 89.2%, 37.9% 89.6%, 45.4% 89.6%, 45.4% 89.3%, 55.9% 89%, 83.8% 88.4%, 79.3% 86%, 73.5% 82.3%, 68.6% 78.3%, 65.5% 75.3%, 63.8% 73.3%, 63% 68.2%, 62.5% 66.8%, 62.3% 63.6%, 62.5% 55.4%, 63.3% 46.7%, 63.3% 39.9%, 63% 35.2%, 62.5% 31.3%, 61.6% 27.6%, 59.6% 20.8%, 57.3% 10.9%, 56.9% 5.8%, 57.6% 0%);
+    --tree-tall: polygon(25.3% 0%, 23.6% 2.3%, 23.6% 10.2%, 30.3% 21.9%, 36.9% 29.9%, 37.8% 33.7%, 39.4% 35.1%, 40.3% 42%, 36.1% 51.2%, 33.6% 53.1%, 30.3% 59%, 26.9% 62%, 20.3% 73.7%, 19.4% 82.1%, 22.8% 93.6%, 91.9% 94.3%, 91.9% 94.7%, 100% 94.7%, 100% 14.8%, 99.7% 12.8%, 98.1% 8%, 96.4% 6.7%, 97.2% 0%);
     --ink: #1e1410; --ink-soft: #3e2d1c; --gilt: #ffdfa6; --gilt-off: #b89c74; --jewel-glow: #ffac3caa; --stone-ink: #dfe2e4; --track: #0c1830;
-    --dim-ink: #0a141c; --off-ink: #0c0805; --go-ink: #fff2dc; --lead: #121318; --day-ink: #101824; --rdd-ink: #fff6e4; --rdd-glow: #ff8c3ca0;
-    --rdd-rim: #ffac54d0; --pack-line: #1c3478; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #2a1402; --lit-glow: #ffb04077; --cta-ink: #fff4e0;
-    --cta-glow: #a83218; --panel-ink: #eaf4f8; --letter: #dcebf0; --warn: #7c1408; --meadow: #143c3c; --slab-flat: #1c4470; --pane: #ecc88c; --day-plain: #c8dae2; --day-gold: #e0b068; --day-off: #a2a2c4; --day-load: #1c3478; --day-port: #8fc0b2;
+    --dim-ink: #0a141c; --off-ink: #0c0805; --go-ink: #fff2dc; --lead: #121318;
+    --pack-line: #1c3478; --load-ink: #fff; --key-ink: #fff8ea; --lit-ink: #2a1402; --lit-glow: #ffb04077; --cta-ink: #fff4e0;
+    --cta-glow: #a83218; --panel-ink: #eaf4f8; --letter: #dcebf0; --warn: #7c1408; --meadow: #143c3c; --slab-flat: #1c4470; --pane: #ecc88c;
     --back: #281810;
 }
 
@@ -220,8 +236,8 @@
 /* ---------- Panes and slabs ---------- */
 
 /* A pane of pale glass with lead round it. (:where keeps these lists weaker than the single rules further down) */
-[data-theme="artbox"][data-art="glass"] :is(.label-row, .field > :where(label), .well, .alaska-label, .lever, .region-key, .stats, .route-ends, .route-key, .notes, .message, .checklist :where(li), .error, .boot-sequence, .calendar, .hatch, .nested, .theme-card, :where(.pictures, .swatches) .choice-key, .stamp) { position: relative; border: 0; border-radius: 0; box-shadow: none; color: var(--ink); background: var(--g-tag) 30% 20% / 60rem 6.25rem, var(--pane); }
-[data-theme="artbox"][data-art="glass"] :is(.label-row, .field > :where(label), .well, .alaska-label, .lever, .region-key, .stats, .route-ends, .route-key, .notes, .message, .checklist :where(li), .error, .boot-sequence, .calendar, .hatch, .nested, .theme-card, :where(.pictures, .swatches) .choice-key, .stamp)::after { content: ""; position: absolute; inset: -.1875rem; border: 0 solid transparent; border-image: var(--came); pointer-events: none; }
+[data-theme="artbox"][data-art="glass"] :is(.label-row, .field > :where(label), .well, .alaska-label, .lever, .region-key, .stats, .notes, .message, .checklist :where(li), .error, .boot-sequence, .calendar, .hatch, .nested, .theme-card, :where(.pictures, .swatches) .choice-key, .stamp) { position: relative; border: 0; border-radius: 0; box-shadow: none; color: var(--ink); background: var(--g-tag) 30% 20% / 60rem 6.25rem, var(--pane); }
+[data-theme="artbox"][data-art="glass"] :is(.label-row, .field > :where(label), .well, .alaska-label, .lever, .region-key, .stats, .notes, .message, .checklist :where(li), .error, .boot-sequence, .calendar, .hatch, .nested, .theme-card, :where(.pictures, .swatches) .choice-key, .stamp)::after { content: ""; position: absolute; inset: -.1875rem; border: 0 solid transparent; border-image: var(--came); pointer-events: none; }
 [data-theme="artbox"][data-art="glass"] :is(.well, .lever) { background: var(--g-pale) center / 37.5rem 6rem, var(--pane); }
 /* The sheet for longer reading is quieter in the middle, behind the words */
 [data-theme="artbox"][data-art="glass"] :is(.message, .boot-sequence, .calendar, .hatch) { background: var(--g-opal) 0 0 / 100% 100%, var(--pane); }
@@ -328,61 +344,59 @@
 [data-theme="artbox"][data-art="glass"] .stats dd { font-size: 1.09375rem; line-height: 1.12; white-space: nowrap; }
 [data-theme="artbox"][data-art="glass"] .stats small { font-weight: 500; }
 
-/* One pane for each day, cut from its row of the sheet. Ribbed glass for days off, gold for the pickup spread, dimpled for
-   the Alaska port days. The key has a piece of the same glass. --kind shows until the sheet is there.
-   (:where, so a mark such as pickup is stronger than a pair of kinds) */
-[data-theme="artbox"][data-art="glass"] .route { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; font-size: .9375rem; }
-[data-theme="artbox"][data-art="glass"] .route-days { grid-area: 2 / 1; display: flex; gap: 1px; height: 3rem; }
-[data-theme="artbox"][data-art="glass"] .route i { --row: 0; --at: 0; --kind: var(--day-plain); border: 0; box-shadow: none; color: var(--day-ink); line-height: 1; background: var(--g-days) calc(var(--at) * -5.3rem) calc(var(--row) * -3rem) / 30rem 24rem, var(--kind); }
-[data-theme="artbox"][data-art="glass"] .route i.off { --row: 1; --kind: var(--day-off); }
-[data-theme="artbox"][data-art="glass"] .route i.spread { --row: 2; --kind: var(--day-gold); }
-[data-theme="artbox"][data-art="glass"] .route i.spread:where(.off) { --row: 3; }
-[data-theme="artbox"][data-art="glass"] .route i.port { --row: 6; --kind: var(--day-port); }
-[data-theme="artbox"][data-art="glass"] .route i.port:where(.off) { --row: 7; }
-[data-theme="artbox"][data-art="glass"] .route-days i { position: relative; flex: 1 1 0; min-width: 0; display: grid; place-items: center; align-content: center; overflow: visible; font-size: max(12px, .96875rem); font-weight: 700; }
-[data-theme="artbox"][data-art="glass"] .route-days i::after { content: ""; position: absolute; inset: -.15rem; border: 0 solid transparent; border-image: var(--g-thin) 28 / .875rem .5rem stretch; pointer-events: none; }
-[data-theme="artbox"][data-art="glass"] .route-days i:nth-child(5n+2) { --at: 1; }
-[data-theme="artbox"][data-art="glass"] .route-days i:nth-child(5n+3) { --at: 2; }
-[data-theme="artbox"][data-art="glass"] .route-days i:nth-child(5n+4) { --at: 3; }
-[data-theme="artbox"][data-art="glass"] .route-days i:nth-child(5n) { --at: 4; }
-/* The first day of a month says which month it is */
-[data-theme="artbox"][data-art="glass"] .route-days i[data-month]::before { content: attr(data-month); font-size: max(12px, .8125rem); line-height: .85; letter-spacing: -.035em; }
-[data-theme="artbox"][data-art="glass"] .route-days i[data-month]:not(.load, .due) { box-shadow: inset 0 0 0 3rem rgb(255 255 255 / .2); }        /* a lighter pane: the name reaches almost to the lead */
-/* The pack date is a ring painted on whatever day it is, behind its number */
-[data-theme="artbox"][data-art="glass"] .route-days i.pack { isolation: isolate; }
-[data-theme="artbox"][data-art="glass"] .route-days i.pack::before { content: ""; position: absolute; z-index: -1; inset: .1875rem clamp(.06rem, 30% - .345rem, .22rem); border: .15rem solid var(--pack-line); border-radius: .5625rem; background: rgb(255 255 255 / .22); }
-[data-theme="artbox"][data-art="glass"] .route-days i.load { --row: 4; --kind: var(--day-load); color: var(--load-ink); font-weight: 800; }
-[data-theme="artbox"][data-art="glass"] .route-days i.load::before { border-color: var(--load-ink); background: none; }
-[data-theme="artbox"][data-art="glass"] .route-days i.due { --row: 5; --kind: var(--cta-glow); flex: 0 0 3.625rem; z-index: 1; color: var(--rdd-ink); font-size: 1.6875rem; font-weight: 800; background: linear-gradient(rgb(50 0 10 / var(--deep, 0)) 0 0), radial-gradient(66% 74% at 50% 50%, transparent 45%, var(--rdd-rim)), var(--g-days) calc(var(--at) * -5.3rem) calc(var(--row) * -3rem) / 30rem 24rem, var(--kind); box-shadow: 0 0 1.375rem .5rem var(--rdd-glow); }
-[data-theme="artbox"][data-art="glass"] .route-days i.due::after { inset: -.1875rem; border-image: var(--came); }
-/* Long shipments: the same panes in two courses, or three on a small tablet. Tall enough for the name of a month */
-@media (min-width: 37.5rem) {
-    [data-theme="artbox"][data-art="glass"] :is([data-long="true"] .route-days, .route-days[data-rows]) { flex-wrap: wrap; align-content: stretch; height: calc(var(--rows, 2) * 2.125rem); }
-    [data-theme="artbox"][data-art="glass"] :is([data-long="true"] .route-days, .route-days[data-rows]) i { flex: 0 0 calc((100% - var(--half, 40) * 1px) / var(--half, 40)); height: calc((100% + 1px) / var(--rows, 2) - 1px); font-size: max(12px, .84375rem); }
-    [data-theme="artbox"][data-art="glass"] :is([data-long="true"] .route-days, .route-days[data-rows]) i::after { border-image: var(--g-thin) 16 14 / .5rem .4375rem stretch; }
-    [data-theme="artbox"][data-art="glass"] :is([data-long="true"] .route-days, .route-days[data-rows]) i.due { flex-grow: 1; font-size: 1.125rem; }
-    [data-theme="artbox"][data-art="glass"] :is([data-long="true"] .route-days, .route-days[data-rows]) i.pack::before { inset: .1rem .12rem; border-width: .125rem; border-radius: .375rem; }
+/* The trip, in the bank of the picture: a road of slate, with what stands on it leaded in the same way (images .../trip.webp
+   and road.webp). --one is one unit of the drawings, 778 wide and 116 high (two and a half pixels each), and everything stands 108 down. Below it the dates, on one strip */
+[data-theme="artbox"][data-art="glass"] .trip { --left: calc(-26 * var(--u)); --slate: rgb(26 30 40 / .72); font-size: 1.0625rem; }
+[data-theme="artbox"][data-art="glass"] .trip svg { display: none; }
+[data-theme="artbox"][data-art="glass"] .trip-line { --one: .034rem; --tall: calc(108 * var(--one)); --long: calc(240 * var(--one)); --start: calc(142 * var(--one)); --end: calc(124 * var(--one) + var(--yard)); --yard: max(.35rem, calc(var(--room, 0px) - var(--eaves, 0) * var(--one))); --rock: none; --carton: glass-carton; --ride: ride-glass; isolation: isolate; grid-template: var(--tall) calc(32 * var(--one)) auto / auto auto minmax(0, 1fr) auto; }
+[data-theme="artbox"][data-art="glass"] :is(.trip-box, .trip-loading, .trip-carton, .trip-vehicle, .trip-arrival), [data-theme="artbox"][data-art="glass"] .trip-arrival::after { width: calc(var(--wide) * var(--one)); height: calc(116 * var(--one)); margin-top: calc(4 * var(--one)); background: var(--g-trip) calc(var(--at) * -1 * var(--one)) 0 / calc(778 * var(--one)) 100% no-repeat; }
+[data-theme="artbox"][data-art="glass"] .trip-box { --at: 0; --wide: 122; margin-left: .35rem; }
+[data-theme="artbox"][data-art="glass"] .trip-loading { --at: 122; --wide: 134; }
+[data-theme="artbox"][data-art="glass"] .trip-carton { --at: 616; --wide: 42; margin-left: calc(88 * var(--one)); }
+[data-theme="artbox"][data-art="glass"] .trip-vehicle { --at: 256; --wide: 240; top: calc(5 * var(--one)); }
+[data-theme="artbox"][data-art="glass"] .trip-arrival { --at: 496; --wide: 120; position: relative; margin-right: var(--yard); }
+/* The light in its windows */
+[data-theme="artbox"][data-art="glass"] .trip-arrival::after { --at: 658; content: ""; position: absolute; inset: 0; margin: 0; }
+[data-theme="artbox"][data-art="glass"] .trip-line::before { content: ""; z-index: -1; grid-area: 2 / 1 / 3 / -1; margin: 0 calc(-1 * var(--beyond, .75rem)) 0 var(--left); clip-path: inset(6% 0); background: linear-gradient(var(--slate) 0 0), var(--g-road) 0 0 / 64rem 100%; }
+[data-theme="artbox"][data-art="glass"] :is(.trip-wait, .trip-ride) { border: 0; }
+[data-theme="artbox"][data-art="glass"] .trip-road { z-index: 1; overflow: visible; }
+[data-theme="artbox"][data-art="glass"] .trip-road::before { content: none; }
+/* The road goes on to the edge of the picture (--beyond), and the tree stands before it: the same picture once more, cut along the trunk (--tree),
+   and only as high as the road. --road and --foot are the road's upper and lower edge. The script measures all three, and how
+   far the house must stand in from the end of the strip to be clear of the trunk (--room); on phones its eaves may touch it */
+[data-theme="artbox"][data-art="glass"] .glass-tree { position: absolute; left: 0; right: 0; top: calc(var(--road) - var(--rise, 0rem)); height: calc(var(--foot) - var(--road) + var(--rise, 0rem)); overflow: hidden; pointer-events: none; }
+[data-theme="artbox"][data-art="glass"] .glass-tree::before { content: ""; position: absolute; left: calc(900 * var(--u)); top: calc(300 * var(--u) - var(--road) + var(--rise, 0rem)); width: calc(200 * var(--u)); height: calc(300 * var(--u)); background: var(--g-landscape) calc(-900 * var(--u)) calc(-300 * var(--u)) / calc(1524 * var(--u)) calc(700 * var(--u)) no-repeat; clip-path: var(--tree); }
+/* The strip with the dates */
+[data-theme="artbox"][data-art="glass"] .trip-line::after { content: ""; z-index: -1; grid-area: 3 / 1 / 5 / -1; margin-top: .375rem; border: 0 solid transparent; border-image: var(--came); border-image-outset: .1875rem; background: var(--g-tag) 30% 20% / 60rem 6.25rem, var(--pane); }
+[data-theme="artbox"][data-art="glass"] :is(.trip-stop, .trip-days) { grid-row: 3; margin-top: .375rem; padding-block: 0; line-height: 1.5625rem; color: var(--ink); }
+[data-theme="artbox"][data-art="glass"] .trip-stop b { font-weight: 800; color: inherit; }
+[data-theme="artbox"][data-art="glass"] .trip-line .trip-days { grid-area: 3 / 3; font-weight: 700; white-space: nowrap; }
+[data-theme="artbox"][data-art="glass"] :is(.trip-stop.trip-pack, [data-pack="false"] .trip-load) { padding-left: .875rem; }
+[data-theme="artbox"][data-art="glass"] .trip-rdd { padding-right: .875rem; }
+/* The length on a line of its own where it doesn't fit between the dates */
+@container (max-width: 54rem) { [data-theme="artbox"][data-art="glass"] [data-room="most"] .trip-line .trip-days { grid-area: 4 / 1 / auto / -1; margin: 0; } }
+@container (max-width: 48rem) { [data-theme="artbox"][data-art="glass"] [data-room="much"] .trip-line .trip-days { grid-area: 4 / 1 / auto / -1; margin: 0; } }
+@container (max-width: 41rem) { [data-theme="artbox"][data-art="glass"] [data-room="some"] .trip-line .trip-days { grid-area: 4 / 1 / auto / -1; margin: 0; } }
+@container (max-width: 34rem) { [data-theme="artbox"][data-art="glass"] .trip-line .trip-days { grid-area: 4 / 1 / auto / -1; margin: 0; } }
+@container (max-width: 26rem) {
+    [data-theme="artbox"][data-art="glass"] .trip { font-size: .9375rem; }
+    [data-theme="artbox"][data-art="glass"] .trip-line { --one: .39px; --eaves: 16; --left: -1rem; --start: calc(138 * var(--one)); }
+    [data-theme="artbox"][data-art="glass"] .trip-box { margin-left: .75rem; }
+    [data-theme="artbox"][data-art="glass"] [data-pack="false"] .trip-loading { margin-left: .75rem; }
+    [data-theme="artbox"][data-art="glass"] :is(.trip-stop, .trip-line .trip-days) { line-height: 1.25; }
+    [data-theme="artbox"][data-art="glass"] .trip-stop { padding-top: .3rem; }
+    [data-theme="artbox"][data-art="glass"] .trip-stop.trip-pack { padding-right: 1.1rem; }
+    [data-theme="artbox"][data-art="glass"] .trip-line .trip-days { padding: .2rem .75rem .35rem; white-space: normal; }
 }
-/* And one strip below for the words */
-[data-theme="artbox"][data-art="glass"] .route-ends { grid-area: 3 / 1; display: flex; height: 1.5625rem; margin: 0; padding: 0 .875rem; line-height: 1.5rem; background-position: 0 50%; }
-[data-theme="artbox"][data-art="glass"] .route-ends span { font-weight: 700; }
-[data-theme="artbox"][data-art="glass"] #route-rdd { font-weight: 800; }
-[data-theme="artbox"][data-art="glass"] #route-load { position: absolute; left: var(--pickup-at, .875rem); margin-left: 0 !important; }
-[data-theme="artbox"][data-art="glass"] .route:has(.route-top span:not(.month)) #route-load { left: var(--pickup-at, min(17rem, 40%)); }        /* beside the pack date until the script places them */
-/* The pack date is named on the strip too, below its day. The script says where */
-[data-theme="artbox"][data-art="glass"] .route-top { grid-area: 3 / 1; justify-self: start; z-index: 1; height: 1.5625rem; margin-left: var(--pack-at, .875rem); }
-[data-theme="artbox"][data-art="glass"] .route-top .month { display: none; }
-[data-theme="artbox"][data-art="glass"] .route-top span { position: static; color: var(--ink); font-weight: 700; line-height: 1.5rem; }
-/* No room for it there: a small pane of its own, above the days */
-[data-theme="artbox"][data-art="glass"] [data-crowded] .route-top { grid-area: 1 / 1; width: fit-content; margin: 0 0 .4rem; padding: 0 .875rem; background: var(--g-tag) 30% 20% / 60rem 6.25rem, var(--pane); box-shadow: 0 0 0 .15rem var(--lead); }
-/* What the kinds of glass mean */
-[data-theme="artbox"][data-art="glass"] .route-key { z-index: 2; display: flex; flex-wrap: wrap; gap: .1rem 1rem; margin: 0; padding: .1rem .75rem; font-size: .875rem; line-height: 1.375rem; color: var(--ink); }
-[data-theme="artbox"][data-art="glass"] .route-key span { gap: 0; }
-[data-theme="artbox"][data-art="glass"] .route-key i { flex: none; width: 1.05rem; height: 1.05rem; margin-right: .45rem; background-position: 0 calc(var(--row) * -3rem - .9rem); box-shadow: 0 0 0 .1rem var(--lead); }
-[data-theme="artbox"][data-art="glass"] .route-key span:has(.moved) { display: none; }                /* a note says it */
-/* The names of the holidays stay in the page, but there is no room to show them */
-[data-theme="artbox"][data-art="glass"] [data-brief] .route-key span[data-short] { font-size: 0; }
-[data-theme="artbox"][data-art="glass"] [data-brief] .route-key span[data-short]::after { content: attr(data-short); font-size: .875rem; }
+@container (max-width: 22.5rem) {
+    /* A little more road for the truck */
+    [data-theme="artbox"][data-art="glass"] .trip-line { --one: .36px; --start: calc(138 * var(--one) - var(--aside, 0rem)); }
+    [data-theme="artbox"][data-art="glass"] [data-pack="true"] .trip-line { --aside: .35rem; }
+    [data-theme="artbox"][data-art="glass"] [data-pack="true"] .trip-loading { margin-left: calc(-1 * var(--aside, 0rem)); }
+    [data-theme="artbox"][data-art="glass"] [data-pack="true"] .trip-carton { margin-left: calc(88 * var(--one) - var(--aside, 0rem)); }
+}
+@container (max-width: 20rem) { [data-theme="artbox"][data-art="glass"] .trip-line { --one: .32px; } [data-theme="artbox"][data-art="glass"] .trip-stop.trip-pack { padding-right: .8rem; } }
+@container (max-width: 15rem) { [data-theme="artbox"][data-art="glass"] .trip-line { --one: .27px; } }
 [data-theme="artbox"][data-art="glass"] .notes { gap: .1rem 1.4rem; margin: 0; padding: .15rem .875rem; font-size: .9375rem; line-height: 1.3; background-position: 60% 80%; }
 [data-theme="artbox"][data-art="glass"] .notes li { gap: .45rem; }
 [data-theme="artbox"][data-art="glass"] .notes .icon { width: 1rem; height: 1rem; }
@@ -498,6 +512,11 @@
 [data-theme="artbox"][data-art="glass"] .crt::after { background-position: 100% 0; }
 [data-theme="artbox"][data-art="glass"][data-motion="on"] .crt::before { animation: glass-shimmer 5.2s steps(10) infinite alternate; }
 [data-theme="artbox"][data-art="glass"][data-motion="on"] .crt::after { animation: glass-shimmer 6.8s steps(12) -4s infinite alternate-reverse; }
+/* The truck comes up at the pickup, takes a box in and drives. Then the lights go on in the house */
+@media (prefers-reduced-motion: no-preference) { [data-theme="artbox"][data-art="glass"][data-motion="on"] .go .trip-arrival::after { animation: glass-lamps var(--drive) var(--from) linear; } }
+@keyframes ride-glass { 0% { opacity: 1; transform: none; } 5% { opacity: 0; transform: none; } 5.01%, 5.6% { opacity: 0; transform: translateX(calc(var(--long) - 100%)); } 12% { opacity: 1; } 25% { transform: translateX(calc(var(--long) - 100%)); animation-timing-function: cubic-bezier(.4, 0, .35, 1); } 97%, 100% { transform: none; } }
+@keyframes glass-carton { 0%, 10% { visibility: visible; opacity: 0; transform: none; } 13% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .5, 1); } 24% { opacity: 1; transform: translateX(calc(80 * var(--one))); } 24.5%, 100% { visibility: visible; opacity: 0; transform: translateX(calc(80 * var(--one))); } }
+@keyframes glass-lamps { 0% { opacity: 1; } 5%, 78% { opacity: 0; } 94%, 100% { opacity: 1; } }
 @keyframes glass-shimmer { from { opacity: 0; } to { opacity: 1; } }
 
 
@@ -565,16 +584,16 @@
     [data-theme="artbox"][data-art="glass"] .screen { display: grid; grid-template: calc(228 * var(--u)) minmax(.25rem, 1fr) auto auto auto / minmax(0, 58.5rem) minmax(1.25rem, 4.25rem) minmax(21.75rem, 1fr); padding: 0 1.125rem 0 calc(26 * var(--u)); }
     [data-theme="artbox"][data-art="glass"] :is(.hero, .lead, .checklist) { grid-area: 1 / 1; }
     [data-theme="artbox"][data-art="glass"] .stats { grid-area: 3 / 1; margin-bottom: 1rem; }
-    [data-theme="artbox"][data-art="glass"] .route { position: relative; grid-area: 4 / 1; }
-    [data-theme="artbox"][data-art="glass"] :is(.route-ends, .route-top) { margin-top: .25rem; }
-    /* The key lies on the upper right end of the days, or below the strip when the facts reach that far */
-    [data-theme="artbox"][data-art="glass"] .route-key { display: none; }
-    [data-theme="artbox"][data-art="glass"] [data-key] .route-key { display: flex; }
-    [data-theme="artbox"][data-art="glass"] [data-key="beside"] .route-key { grid-area: 1 / 1; place-self: end; flex-wrap: nowrap; white-space: nowrap; height: 1.5rem; margin: -1.5rem 0 .2rem; padding-block: 0; line-height: 1.45rem; }
-    [data-theme="artbox"][data-art="glass"] [data-key="below"] .route-key { grid-area: 4 / 1; justify-self: start; margin-top: .4rem; }
+    [data-theme="artbox"][data-art="glass"] .trip { grid-area: 4 / 1; }
+    @media (min-height: 46.01rem) { [data-theme="artbox"][data-art="glass"] .trip-line { --one: .043rem; } }
+    /* In a short window the water would come down to the road, so the bank is drawn higher there, with lead along its top */
+    @media (max-height: 46rem) {
+        [data-theme="artbox"][data-art="glass"] .trip { position: relative; z-index: 0; }
+        [data-theme="artbox"][data-art="glass"] .trip::before, [data-theme="artbox"][data-art="glass"] .trip::after { --hill: polygon(0 26%, calc((100% - var(--beyond, .6rem) + .6rem) * .07) 14%, calc((100% - var(--beyond, .6rem) + .6rem) * .17) 5%, calc((100% - var(--beyond, .6rem) + .6rem) * .30) 1%, calc((100% - var(--beyond, .6rem) + .6rem) * .44) 2%, calc((100% - var(--beyond, .6rem) + .6rem) * .58) 9%, calc((100% - var(--beyond, .6rem) + .6rem) * .70) 13%, calc((100% - var(--beyond, .6rem) + .6rem) * .82) 11%, calc((100% - var(--beyond, .6rem) + .6rem) * .92) 16%, calc(100% - var(--beyond, .6rem) + .6rem) 27%, 100% 34%, 100% 100%, 0 100%); content: ""; position: absolute; z-index: -1; left: var(--left); right: calc(-1 * var(--beyond, .6rem)); top: -.025rem; height: 3.98rem; clip-path: var(--hill); background: var(--lead); }
+        [data-theme="artbox"][data-art="glass"] .trip::after { margin-top: .19rem; background: linear-gradient(rgb(6 10 16 / .3) 0 0), var(--g-bank) 0 0 / calc(1524 * var(--u)) calc(240 * var(--u)); }
+        [data-theme="artbox"][data-art="glass"] .glass-tree { --rise: 5rem; }
+    }
     [data-theme="artbox"][data-art="glass"] .notes { grid-area: 5 / 1; margin-top: .3125rem; }
-    [data-theme="artbox"][data-art="glass"] .notes[data-beside] { grid-area: 4 / 1; align-self: end; justify-self: start; flex-wrap: nowrap; height: 1.5625rem; margin-top: 0; padding: 0; background: none; transform: translate(var(--note-at), calc(-1 * var(--key-high, 0px))); white-space: nowrap; }
-    [data-theme="artbox"][data-art="glass"] .notes[data-beside]::after { content: none; }
     /* As tall as the picture beside it, or as its words (--words, from the script). A long wording of the visitor's own scrolls inside */
     [data-theme="artbox"][data-art="glass"] .message { grid-area: 1 / 3 / 6 / 4; margin-top: 3.5rem; }
     [data-theme="artbox"][data-art="glass"] .message-text { flex: 1 0 0; min-height: var(--words, 14rem); margin-right: -.625rem; padding-right: .625rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--ink-soft) transparent; }
@@ -589,9 +608,14 @@
 
     [data-theme="artbox"][data-art="glass"] .deck { position: relative; bottom: auto; z-index: 1; display: grid; grid-template-columns: minmax(0, 58.5rem) minmax(1.25rem, 4.25rem) minmax(21.75rem, 1fr); gap: 0; align-items: end; margin: 0; padding: .875rem 1.125rem .625rem calc(26 * var(--u)); }
     [data-theme="artbox"][data-art="glass"] .copy { grid-column: 3; }
-    /* Copy is taller than the keys, so the days come down beside it */
-    [data-theme="artbox"][data-art="glass"] :is(.route, .notes) { margin-bottom: calc(var(--key-tall, 3.75rem) - var(--copy-tall, 5.375rem) + .0625rem); }
-    [data-theme="artbox"][data-art="glass"] .screen:has(.notes:not([hidden], [data-beside])) .route { margin-bottom: 0; }
+    /* Copy is taller than the keys, so the dates come down beside it */
+    [data-theme="artbox"][data-art="glass"] :is(.trip, .notes) { margin-bottom: calc(var(--key-tall, 3.75rem) - var(--copy-tall, 5.375rem) + .0625rem); }
+    [data-theme="artbox"][data-art="glass"] .screen:has(.notes:not([hidden]) li:not(.rdd-moved)) .trip { margin-bottom: 0; }
+    /* Three warnings take a second row */
+    [data-theme="artbox"][data-art="glass"] .screen:has(.notes:not([hidden]) li:nth-child(3 of :not(.rdd-moved))) .stats { margin-bottom: .2rem; }
+    [data-theme="artbox"][data-art="glass"] .screen:has(.notes:not([hidden]) li:nth-child(3 of :not(.rdd-moved))) .trip-line { --one: .0305rem; }
+    @media (min-height: 46.01rem) { [data-theme="artbox"][data-art="glass"] .screen:has(.notes:not([hidden]) li:nth-child(3 of :not(.rdd-moved))) .trip-line { --one: .041rem; } }
+    [data-theme="artbox"][data-art="glass"] .screen:has(.notes:not([hidden]) li:nth-child(3 of :not(.rdd-moved))) .notes { margin-top: .2rem; padding-block: .05rem; }
     /* Their light on the sill */
     [data-theme="artbox"][data-art="glass"] .type-key::after, [data-theme="artbox"][data-art="glass"] .copy::after { --spill: var(--slab-flat); content: ""; position: absolute; z-index: -1; left: -1%; right: -1%; top: calc(100% + .65rem); height: calc(var(--sill) * .5); background: linear-gradient(var(--spill), transparent); -webkit-mask: linear-gradient(90deg, transparent, #000 10% 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10% 90%, transparent); opacity: .55; pointer-events: none; }
     [data-theme="artbox"][data-art="glass"] .type-key:has(input:checked)::after { --spill: var(--lit-glow); opacity: 1; }
@@ -600,7 +624,7 @@
     [data-theme="artbox"][data-art="glass"] .copy[aria-disabled="true"]::after { content: none; }
     /* Taller than the window: the keys stay in view, on a strip of the bank with lead along its top */
     [data-theme="artbox"][data-art="glass"][data-tall="true"] .deck { position: sticky; bottom: 0; background: var(--g-landscape) calc(-60 * var(--u)) 100% / calc(1524 * var(--u)) calc(700 * var(--u)), var(--meadow); box-shadow: 0 -.2rem 0 var(--lead), 0 -.3rem .4rem rgb(0 0 0 / .5); }
-    [data-theme="artbox"][data-art="glass"][data-tall="true"] :is(.route, .notes) { margin-bottom: 1rem; }
+    [data-theme="artbox"][data-art="glass"][data-tall="true"] :is(.trip, .notes) { margin-bottom: 1rem; }
     [data-theme="artbox"][data-art="glass"][data-tall="true"] .message { margin-bottom: 1rem; }
     [data-theme="artbox"][data-art="glass"][data-tall="true"] :is(.type-key, .copy)::after { content: none; }
 
@@ -609,10 +633,10 @@
 
 /* Wider than the picture: another window on each side, so the oak becomes a post between them */
 @media (min-width: 60rem) and (min-width: 1373px) and (min-aspect-ratio: 194 / 100), (min-width: 2588px) {
-    [data-theme="artbox"][data-art="glass"] { --g-side: url("../../images/art/glass/noon/side.webp?v=2.5.0"); }
-    [data-theme="artbox"][data-art="glass"][data-color="sunrise"] { --g-side: url("../../images/art/glass/sunrise/side.webp?v=2.5.0"); }
-    [data-theme="artbox"][data-art="glass"][data-color="sunset"] { --g-side: url("../../images/art/glass/sunset/side.webp?v=2.5.0"); }
-    [data-theme="artbox"][data-art="glass"][data-color="moonlight"] { --g-side: url("../../images/art/glass/moonlight/side.webp?v=2.5.0"); }
+    [data-theme="artbox"][data-art="glass"] { --g-side: url("../../images/art/glass/noon/side.webp?v=2.6.0"); }
+    [data-theme="artbox"][data-art="glass"][data-color="sunrise"] { --g-side: url("../../images/art/glass/sunrise/side.webp?v=2.6.0"); }
+    [data-theme="artbox"][data-art="glass"][data-color="sunset"] { --g-side: url("../../images/art/glass/sunset/side.webp?v=2.6.0"); }
+    [data-theme="artbox"][data-art="glass"][data-color="moonlight"] { --g-side: url("../../images/art/glass/moonlight/side.webp?v=2.6.0"); }
     [data-theme="artbox"][data-art="glass"] .device > .screw { display: block; left: 100%; right: auto; top: 0; bottom: 0; width: max(0px, calc((100vw - var(--mid)) / 2)); height: auto; margin: 0; border-radius: 0; box-shadow: none; --lit-top: calc(var(--rail) + var(--lights));
         background: var(--g-rail-top) -20rem 0 / 90rem var(--rail) no-repeat, var(--g-rail-mid) -20rem var(--lit-top) / 90rem var(--bar) no-repeat, var(--g-sill) 0 100% / 90rem var(--sill) no-repeat, var(--g-band) 0 calc(var(--lit-top) - 1.71875rem) / 30rem 1.5rem repeat-x, linear-gradient(var(--meadow) 0 0) 0 calc(var(--lit-top) + var(--bar) + 700 * var(--u)) / 100% 100% no-repeat, var(--g-side) 0 calc(var(--lit-top) + var(--bar)) / calc(480 * var(--u)) calc(700 * var(--u)) repeat-x, var(--g-field) 0 var(--rail) / 43.75rem 7.75rem; }
     [data-theme="artbox"][data-art="glass"] .device > .screw.s1 { left: auto; right: 100%; transform: scaleX(-1); }
@@ -687,11 +711,8 @@
     [data-theme="artbox"][data-art="glass"] .output::before { content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: -.75rem; height: .75rem; background: var(--g-rail-mid) 50% 0 / 90rem 100%; box-shadow: 0 2px 3px rgb(0 0 0 / .4); }
     [data-theme="artbox"][data-art="glass"] .crt { scroll-margin-top: .75rem; }
     [data-theme="artbox"][data-art="glass"] .screen { gap: .75rem; padding: 0 var(--side) 1.25rem; }
+    [data-theme="artbox"][data-art="glass"] .glass-tree { z-index: 1; }       /* the trip comes later here, by its order */
     [data-theme="artbox"][data-art="glass"] .stats { width: auto; padding: .4rem .875rem .45rem; }
-    [data-theme="artbox"][data-art="glass"] .route-days i.due { --deep: .16; box-shadow: 0 0 .75rem .125rem var(--rdd-glow); }       /* less light, because there are days above it too */
-    [data-theme="artbox"][data-art="glass"] .route-ends { justify-content: space-between; margin-top: .3rem; }
-    [data-theme="artbox"][data-art="glass"] .route-top { margin-top: .3rem; }
-    [data-theme="artbox"][data-art="glass"] .route-key { grid-area: 4 / 1; margin-top: .5rem; }
     [data-theme="artbox"][data-art="glass"] .notes { padding: .4rem .875rem; line-height: 1.25; }
     [data-theme="artbox"][data-art="glass"] .notes .glass-button { min-height: 2.75rem; border-image-width: 1.125rem; border-image-outset: .25rem; }
     [data-theme="artbox"][data-art="glass"] .message { padding: .4rem 1rem .9rem; }
@@ -739,6 +760,7 @@
     [data-theme="artbox"][data-art="glass"] .output { background: var(--g-tall) 0 var(--head) / calc(390 * var(--v)) calc(720 * var(--v)) no-repeat, var(--g-bank) 0 calc(var(--head) + 720 * var(--v)) / calc(1524 * var(--v)) calc(240 * var(--v)) repeat-y, var(--meadow); }
     [data-theme="artbox"][data-art="glass"] .hero { height: calc(var(--head) + 216 * var(--v)); margin: 0 calc(-1 * var(--side)) calc(102 * var(--v) - .75rem); }
     [data-theme="artbox"][data-art="glass"] .screen .hero h2 { height: var(--head); padding: 0 1rem; line-height: 1.85rem; background: var(--g-tag) 10% 60% / 60rem 6.25rem, var(--pane); box-shadow: 0 .1rem 0 .05rem var(--lead); }
+    [data-theme="artbox"][data-art="glass"] .glass-tree::before { left: calc(350 * var(--v)); top: calc(var(--head) + 330 * var(--v) - var(--road)); width: calc(40 * var(--v)); height: calc(270 * var(--v)); background: var(--g-tall) calc(-350 * var(--v)) calc(-330 * var(--v)) / calc(390 * var(--v)) calc(720 * var(--v)) no-repeat; clip-path: var(--tree-tall); }
     [data-theme="artbox"][data-art="glass"] .panel-glass { left: 0; top: var(--head); width: calc(390 * var(--v)); height: calc(218 * var(--v)); }
     [data-theme="artbox"][data-art="glass"] .rdd :is(span, b) { position: absolute; left: calc(16 * var(--v)); white-space: nowrap; }
     [data-theme="artbox"][data-art="glass"] .rdd-weekday { top: calc(var(--head) + 3 * var(--v)); font-size: calc(38 * var(--v)); }
@@ -747,17 +769,7 @@
     [data-theme="artbox"][data-art="glass"] .stats { display: grid; gap: .15rem; }
     [data-theme="artbox"][data-art="glass"] .stats div { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0 .75rem; }
 
-    /* The days in rows. The delivery date fills the last one */
-    [data-theme="artbox"][data-art="glass"] .route { --across: 9; }
-    [data-theme="artbox"][data-art="glass"] .route[data-dense="yes"] { --across: 11; }
-    [data-theme="artbox"][data-art="glass"] .route[data-dense="very"] { --across: 12; }
-    [data-theme="artbox"][data-art="glass"] .route-days { flex-wrap: wrap; gap: 0; height: auto; }
-    [data-theme="artbox"][data-art="glass"] .route-days i { flex: 0 0 calc(100% / var(--across)); height: 2.375rem; }
-    [data-theme="artbox"][data-art="glass"] .route:not([data-dense="no"]) .route-days i { height: 2rem; font-size: max(12px, .875rem); }
-    [data-theme="artbox"][data-art="glass"] .route-days i.due { flex: 1 0 calc(100% / var(--across)); font-size: 1.5rem; }
 
-    [data-theme="artbox"][data-art="glass"] .route-key { gap: .1rem .5rem; padding-inline: .5rem; }
-    [data-theme="artbox"][data-art="glass"] .route-key i { width: .95rem; height: .95rem; margin-right: .3rem; }
 
     /* Before there is a date */
     [data-theme="artbox"][data-art="glass"] .lead { margin: 0; font-size: 1.1875rem; }
@@ -797,7 +809,6 @@
 }
 @media (max-width: 21.5rem) {
     [data-theme="artbox"][data-art="glass"][data-size="1.25"] .settings-button { min-width: 0; }
-    [data-theme="artbox"][data-art="glass"][data-size="1.25"] .route-ends { padding-inline: .5rem; font-size: .8125rem; }
     [data-theme="artbox"][data-art="glass"][data-size="1.25"] #calculate { font-size: 1.125rem; }
 }
 

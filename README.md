@@ -13,6 +13,8 @@ Works out the Required Delivery Date (RDD) for a DP3 domestic (Code D) household
 
 The RDD updates as you type. You can type dates like `7/15/26` or `07152026`, paste them, or use the calendar.
 
+Under the date, the move stands in steps: pack, pickup and RDD, with the time between them, such as `18 days + 1 day (Sunday)`. The last part is only there if the RDD moved, and says how far and past which weekend or holiday. When a date first appears, and each time you press Calculate, a truck drives from the pickup to the RDD. With motion off it is already there.
+
 | Keys | What they do |
 | --- | --- |
 | Enter | Calculate |
@@ -96,9 +98,11 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | Wasteland colors, sizes, spacing | the block at the top of `css/styles.css` |
 | Neon 80s colors and sizes | the block at the top of `css/theme-neon.css` |
 | Intake colors and what each time of day does to them | the blocks at the top of `css/theme-intake.css` |
-| Intake pictures | `images/intake`, one per room and time of day, such as `hall-evening.webp` |
+| Intake pictures | `images/intake`, one per room and time of day, such as `hall-evening.webp`. `trip.webp` has the box, the truck and the house of the steps |
 | Art Box styles and their colors | `ART_STYLES` in `js/themes.js`. How to add a style is at the top of `css/theme-artbox.css` |
 | Art Box pictures | `images/art`, one folder per style and color, such as `paper/day`. `small.webp` in each is the picture on its button in Settings |
+| How the steps (pack, pickup, RDD) are laid out and how the truck drives | the part headed THE TRIP in `css/styles.css` |
+| Drawings of the steps | Wasteland and Neon 80s: the ones whose names start with `t-` and `n-` at the top of `index.html`. Intake and Art Box: with their other pictures |
 | How a file is read and checked | `js/check.js` |
 | The Check RDDs panel | `js/check-panel.js` and `css/check.css`. `js/check-key.js` loads them, so the page itself starts without them |
 | How the panel looks in one theme | the block headed CHECK RDDS at the end of that theme's stylesheet. The names it can set are at the top of `css/check.css` |

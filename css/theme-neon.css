@@ -59,8 +59,6 @@
     --soft: #e9def9;
     --line: hsl(var(--neon-two) 100% 70% / .3);
     --mid: hsl(var(--neon-two) 80% var(--neon-two-mid));
-    --shade: hsl(var(--neon-two) 45% 12%);
-    --hatch: hsl(var(--neon-two) 80% 50% / .28);
     --tint: hsl(var(--neon-two) 100% 60% / .14);
     --glass: #0d0424;
     --glass-lit: #1a0a3c;
@@ -210,11 +208,32 @@
 [data-theme="neon"] .rdd-weekday { color: hsl(var(--neon-two) 100% 94%); text-shadow: 0 0 .03em #fff, 0 0 .1em var(--two), 0 0 calc(var(--neon-glow) * min(.4em, 2rem)) var(--two); }
 [data-theme="neon"] .checklist li { border-radius: var(--round); background: var(--panel); }
 [data-theme="neon"] .checklist i { border-radius: 50%; }
-[data-theme="neon"] .route-days { gap: 2px; }
-[data-theme="neon"] .route i { border-radius: 2px; box-shadow: none; }
-[data-theme="neon"] .route i.off { color: var(--core-two); }
-[data-theme="neon"] .route-days i.pack, [data-theme="neon"] .route i.moved { box-shadow: inset 0 0 0 2px var(--core-two); }
-[data-theme="neon"] .route-days :is(i.load, i.due) { background: var(--core-one); border-color: var(--core-one); box-shadow: 0 0 .7rem var(--one); }
+/* The trip in glass tubes, drawn in index.html. Each drawing is there three times: the light around it, the glow, and the tube.
+   The road is a tube that lights up behind the truck, and the house goes on when it gets there */
+[data-theme="neon"] .trip-line { --u: .105rem; --long: calc(84 * var(--u)); --start: calc(38 * var(--u)); --end: calc(63 * var(--u)); --ride: ride-neon; --rock: none; --carton: carton-neon; --arrive: arrive-neon; }
+[data-theme="neon"][data-buzz] .trip-line { --ride: ride; --arrive: none; }      /* Flickering sign is off */
+[data-theme="neon"] .trip svg:not([data-for]) { display: none; }
+[data-theme="neon"] .trip svg { stroke-linecap: round; stroke-linejoin: round; }
+[id^="n-"] { overflow: visible; stroke-width: var(--w); }
+[id^="n-"] .a { stroke: var(--a); }
+[id^="n-"] .b { stroke: var(--b); }
+[id^="n-"] .dark { fill: var(--dark); }
+[id^="n-"] .thin { stroke-width: calc(var(--w) * .7); }
+[data-for="neon"] use { --w: 8; --a: var(--one-air); --b: var(--two-air); --dark: rgb(var(--night) / .6); opacity: .26; }
+[data-for="neon"] use + use { --w: 4.4; --dark: none; opacity: .85; }
+[data-for="neon"] use + use + use { --w: 1.7; --a: var(--core-one); --b: var(--core-two); opacity: 1; }
+[data-theme="neon"] .trip-stop b, [data-theme="neon"] .trip-days { font-weight: 600; color: hsl(var(--neon-two) 100% 84%); }
+[data-theme="neon"] .trip-stop { color: #d9cdf5; }
+/* Darker behind the length, which is over the sun and its bars */
+[data-theme="neon"] .trip-days { padding-inline: 1.5rem; background: linear-gradient(90deg, transparent, rgb(var(--night) / .72) 1.5rem calc(100% - 1.5rem), transparent); }
+[data-theme="neon"] .trip-arrival { display: flex; gap: calc(1 * var(--u)); }
+[data-theme="neon"] .trip-carton { margin: calc(8.5 * var(--u)) 0 0 calc(18.5 * var(--u)); }
+[data-theme="neon"] .trip-carton svg { height: calc(12 * var(--u)); }
+[data-theme="neon"] .trip-wait { margin-left: calc(47 * var(--u)); border-bottom: calc(2 * var(--u)) dotted hsl(var(--neon-two) 60% 62% / .7); }
+[data-theme="neon"] .trip-road { overflow: visible; overflow-x: clip; }
+[data-theme="neon"] .trip-road::before, [data-theme="neon"] .trip-ride::after { content: ""; position: absolute; inset: auto 0 0; height: calc(2 * var(--u)); border: 0; border-radius: 1rem; background: rgb(255 255 255 / .2); }
+[data-theme="neon"] .trip-ride { border: 0; }
+[data-theme="neon"] .trip-ride::after { background: linear-gradient(90deg, var(--core-one) 20%, var(--core-two) 80%); box-shadow: 0 calc(-1 * var(--u)) calc(4 * var(--u)) var(--one-air), 0 0 calc(2 * var(--u)) var(--one-air); }
 [data-theme="neon"] .message { margin-top: .8rem; padding: .5rem 1rem .8rem; flex: none; min-height: 0; border: 1.5px solid hsl(var(--neon-two) 80% 68% / .5); border-radius: var(--round); background: var(--panel); }
 [data-theme="neon"] .message-text b { background: hsl(var(--neon-two) 100% 55% / .16); color: var(--core-two); }
 [data-theme="neon"] .stamp { font-family: "Mr Dafoe", cursive; font-weight: 400; border: 0; padding: 0; font-size: 1.6rem; letter-spacing: 0; text-transform: none; color: var(--core-one); text-shadow: 0 0 .1em var(--one), 0 0 .5em var(--one-air); }
@@ -260,6 +279,19 @@
     [data-theme="neon"][data-motion="on"] #lamp-power i::after { animation: none; }
     [data-theme="neon"][data-motion="on"] .reveal .rdd { animation: neon-strike .5s steps(1); }
 }
+/* The trip: the lights go out, the truck comes on at the pickup, the box goes in, and it drives the road alight */
+@keyframes ride-neon {
+    0% { opacity: 1; transform: none; }
+    4.5%, 5% { opacity: 0; transform: none; }
+    5.01%, 6% { opacity: 0; transform: translateX(calc(var(--long) - 100%)); }
+    7.5% { opacity: 1; }
+    9% { opacity: .35; }
+    12% { opacity: 1; }
+    25% { transform: translateX(calc(var(--long) - 100%)); animation-timing-function: cubic-bezier(.4, 0, .4, 1); }
+    97%, 100% { transform: none; }
+}
+@keyframes carton-neon { 0%, 11% { visibility: visible; opacity: 0; transform: none; } 14% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(.45, 0, .5, 1); } 22% { opacity: 1; } 25%, 100% { visibility: visible; opacity: 0; transform: translateX(calc(27 * var(--u))); } }
+@keyframes arrive-neon { 0% { opacity: 1; } 5%, 83% { opacity: .22; } 85% { opacity: .9; } 87% { opacity: .45; } 91%, 100% { opacity: 1; } }
 @keyframes neon-drive { from { transform: rotateX(74deg) translateY(0); } to { transform: rotateX(74deg) translateY(var(--cell)); } }
 @keyframes neon-buzz { 0%, 100% { opacity: 1; } 61% { opacity: .35; } 62% { opacity: 1; } 63% { opacity: .5; } 63.6% { opacity: 1; } 88% { opacity: .4; } 88.7% { opacity: 1; } }
 @keyframes neon-strike { 0% { opacity: .15; } 14% { opacity: 1; } 24% { opacity: .2; } 40% { opacity: 1; } 52% { opacity: .5; } 62% { opacity: 1; } }
@@ -272,13 +304,16 @@
     [data-theme="neon"] .deck { margin: 0; padding: .5rem 0 0; }
     [data-theme="neon"] .screen { padding: 1rem 1.75rem 1rem; }
     [data-theme="neon"] .rdd { margin-top: 0; font-size: min(var(--size-date), 10cqw, 12.4vh); }
-    [data-theme="neon"] :is(.route, .message) { margin-top: .5rem; }
+    [data-theme="neon"] .trip { margin-top: .9rem; }
+    [data-theme="neon"] .message { margin-top: .5rem; }
     [data-theme="neon"] .message { padding: .35rem .9rem .5rem; }
     [data-theme="neon"] .message-text { font-size: var(--size-text); line-height: 1.22; }
 }
 @media (min-width: 60rem) and (min-height: 52.01rem) and (max-height: 56rem) {
     [data-theme="neon"] .screen { padding: .7rem 1.75rem; }
-    [data-theme="neon"] :is(.route, .message) { margin-top: .35rem; }
+    [data-theme="neon"] .trip { margin-top: .6rem; }
+    [data-theme="neon"] .trip-line { --u: .095rem; }
+    [data-theme="neon"] .message { margin-top: .35rem; }
     [data-theme="neon"] .message { padding: .25rem .9rem .4rem; }
     [data-theme="neon"] .message-text { line-height: 1.16; }
 }
@@ -288,7 +323,10 @@
     [data-theme="neon"] .fields { row-gap: .45rem; }
     [data-theme="neon"] .source { margin-top: .2rem; }
     [data-theme="neon"] .screen { padding: .6rem 1.75rem .6rem; }
-    [data-theme="neon"] :is(.route, .message, .notes) { margin-top: .3rem; }
+    [data-theme="neon"] .trip { margin-top: .5rem; }
+    [data-theme="neon"] .trip-line { --u: .075rem; }
+    [data-theme="neon"] :is(.message, .notes) { margin-top: .3rem; }
+    [data-theme="neon"] .notes[hidden] + .message { margin-top: .5rem; }
     [data-theme="neon"] .stats { margin-top: .1rem; }
     [data-theme="neon"] .message { padding: .2rem .9rem .4rem; }
     [data-theme="neon"] .message-text { line-height: 1.18; }
@@ -305,6 +343,8 @@
 /* Medium windows: a narrower left side, so the message keys and Copy have room */
 @media (min-width: 60rem) and (max-width: 74rem) {
     [data-theme="neon"] .body { grid-template-columns: 20rem minmax(0, 1fr); }
+    [data-theme="neon"] .trip { margin-top: .3rem; }
+    [data-theme="neon"] .trip-line { --u: .065rem; }
     [data-theme="neon"] .type-keys { gap: .2rem; }
     [data-theme="neon"] .type-key span { padding: .25rem .1rem; }
 }
@@ -313,6 +353,24 @@
     [data-theme="neon"] .optional { display: none; }
     [data-theme="neon"] .well input { font-size: 1.125rem; }
     [data-theme="neon"] .pick { width: 2.25rem; }
+}
+/* Two warnings or more: everything stands a little closer, and no letter gets smaller, so the longest message still fits */
+@media (min-width: 60rem) and (max-height: 70rem) {
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)) { padding-block: .35rem .4rem; }
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)) .trip { margin-top: .35rem; line-height: 1.2; }
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)) .notes { margin-top: .25rem; gap: .1rem 1.5rem; }
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)) .notes .glass-button { min-height: 1.625rem; padding-block: 0; }
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)) .message { margin-top: .3rem; padding-bottom: .25rem; }
+}
+@media (min-width: 60rem) and (max-height: 56rem) { [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)) .message-text { margin-top: .25rem; line-height: 1.14; } }
+@media (min-width: 60rem) and (max-height: 46rem) {
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)) .trip { margin-top: .3rem; }
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved)) :is(.notes, .message) { margin-top: .15rem; }
+    /* and four, when the link has a mistake in it too */
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved) ~ li:not(.rdd-moved) ~ li:not(.rdd-moved)) { padding-block: .2rem .3rem; }
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved) ~ li:not(.rdd-moved) ~ li:not(.rdd-moved)) .trip { margin-top: .15rem; }
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved) ~ li:not(.rdd-moved) ~ li:not(.rdd-moved)) .trip-line { --u: .064rem; }
+    [data-theme="neon"] .screen:has(.notes li:not(.rdd-moved) ~ li:not(.rdd-moved) ~ li:not(.rdd-moved) ~ li:not(.rdd-moved)) .message-text { line-height: 1.12; }
 }
 @media (max-width: 59.99rem) {
     [data-theme="neon"] { --horizon: 46vh; }
@@ -329,9 +387,12 @@
     [data-theme="neon"] .deck { background: #0f0429; box-shadow: 0 -1.5px 0 var(--core-one), 0 -.3rem 1.2rem var(--one-air); }
     [data-theme="neon"] .hatch { border-radius: 1rem 1rem 0 0; }
 }
+/* Phones: without the palm there is more road */
+@container (max-width: 30rem) { [data-theme="neon"] .trip-line { --u: .9px; --end: calc(42 * var(--u)); } [data-theme="neon"] .trip-arrival svg + svg + svg { display: none; } }
+@container (max-width: 19rem) { [data-theme="neon"] .trip-line { --u: .68px; } }
 @media (max-width: 23.5rem) { [data-theme="neon"] .well input { font-size: 1rem; padding-left: .45rem; } [data-theme="neon"] .pick { width: 2.5rem; } }
 @media (max-width: 30rem) { [data-theme="neon"][data-size="1.12"] .fields { grid-template-columns: 1fr; } }
-@media (forced-colors: active) { [data-theme="neon"] .scene { display: none; } [data-theme="neon"] :is(h1, .boot-title) span:first-child { color: CanvasText; background: none; } }
+@media (forced-colors: active) { [data-theme="neon"] .scene, .trip [data-for] { display: none !important; } [data-theme="neon"] .trip svg:not([data-for]) { display: block; } [data-theme="neon"] .trip-line { --end: calc(47 * var(--u)); } [data-theme="neon"] .trip-road::before { height: 0; background: none; border-bottom: calc(2 * var(--u)) dashed; border-radius: 0; } [data-theme="neon"] .trip-ride { border-bottom: calc(2 * var(--u)) solid; } [data-theme="neon"] :is(h1, .boot-title) span:first-child { color: CanvasText; background: none; } }
 
 
 /* ==========================================================================

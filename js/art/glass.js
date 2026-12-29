@@ -72,7 +72,7 @@
 
     const phone = matchMedia('(max-width: 37.49rem)');      // as in css/art/glass.css and js/themes.js
 
-    let art, root, output, hero, notes, text, canvas, pictures, loading, shown, measured, frame;
+    let art, root, output, hero, text, canvas, tree, pictures, loading, shown, measured, frame;
 
 
     /* ---------- Setting the words ---------- */
@@ -390,86 +390,7 @@
     /* ---------- Layout ---------- */
 
     // Only what changed: a new value here makes the browser go through the whole page again, at every key
-    const put = (el, name, value) => { if ((name.startsWith('--') ? el.style.getPropertyValue(name) || null : el.getAttribute(name)) !== value) art.set(el, name, value); };
-
-    // The first day of each month has the month's name over its number. A marked day has its date on the strip instead,
-    // so the name goes to the day after it
-    function months(answer) {
-        const cells = [...document.getElementById('route-days').children], due = cells.findIndex(cell => cell.matches('.due'));
-        let name = null;
-        cells.forEach((cell, i) => {
-            const day = Calc.addDays(answer.rdd, i - due);
-            if (!i || day.getDate() === 1) name = day.toLocaleDateString('en-US', { month: 'short' });
-            if (!name || cell.matches('.pack, .load, .due')) return;
-            art.set(cell, 'data-month', name);
-            name = null;
-        });
-        // The key names the kinds of days. The names of the holidays are left out where they don't fit, and stay in the page for screen readers
-        for (const item of document.getElementById('route-key').children) if (item.textContent.includes(' (')) art.set(item, 'data-short', item.textContent.split(' (')[0]);
-    }
-
-    /* The strip under the days has the pack and pickup dates below their days, and the notes when they fit. Otherwise the
-       notes get a pane of their own, and so does the pack date. On phones the strip has three dates side by side, or two */
-    function tuck() {
-        const strip = document.querySelector('.route-ends'), load = document.getElementById('route-load'), rdd = document.getElementById('route-rdd');
-        const cell = document.querySelector('#route-days .load'), packed = document.querySelector('#route-days .pack'), pack = document.querySelector('#route-top span:not(.month)');
-        const key = document.getElementById('route-key'), desk = innerWidth >= 960;
-        put(notes, 'data-beside', null);
-        put(output, 'data-crowded', null);
-        put(output, 'data-brief', null);
-        put(output, 'data-key', desk ? 'beside' : null);
-        put(output, '--key-high', null);
-        const wide = strip.clientWidth;
-        if (!cell || !wide) return;
-        const left = strip.getBoundingClientRect().left, pad = desk ? 12 : parseFloat(getComputedStyle(strip).paddingLeft);
-        const under = (day, label) => { const box = day.getBoundingClientRect(); return box.left + box.width / 2 - left - label.offsetWidth / 2; };
-        const between = (low, x, high) => Math.max(low, Math.min(x, high));
-        const end = wide - rdd.offsetWidth - pad, gap = desk ? 20 : 12, size = load.offsetWidth, own = pack?.offsetWidth || 0;
-        const list = [...notes.children], width = list.reduce((sum, note) => sum + [...note.children].reduce((all, el) => all + el.getBoundingClientRect().width + 7, 20), -20);
-        // The key fits on the days when nothing else reaches that far. It may cover the gap above them, but not the facts
-        const facts = document.getElementById('stats').getBoundingClientRect().right - left, words = desk ? key.offsetWidth : 0;
-
-        let at = desk ? between(pad, under(cell, load), end - size - 24) : pad, from = at + size, packAt = null, crowded = false;
-        if (packed && own) {
-            packAt = desk ? between(pad, under(packed, pack), at - gap - own) : pad;
-            at = desk ? Math.max(at, packAt + own + gap) : (packAt + own + end - size) / 2;
-            from = at + size;
-            crowded = desk ? from + 24 > end : at < packAt + own + gap;
-        } else if (own) {
-            crowded = !desk || from + 48 + own > end;
-            packAt = from + 24;
-            if (!crowded) from = packAt + own;
-        }
-        if (crowded) {
-            put(output, 'data-crowded', '');
-            packAt = null;
-            if (packed) { at = desk ? between(pad, under(cell, load), end - size - 24) : pad; from = at + size; }
-        }
-        put(load, '--pickup-at', `${at}px`);
-        put(document.getElementById('route-top'), '--pack-at', packAt === null ? null : `${packAt}px`);
-        if (!desk) return;
-        if (list.length && width + 40 <= end - from) {
-            put(notes, 'data-beside', '');
-            put(notes, '--note-at', `${from + (end - from - width) / 2}px`);
-        }
-        const beside = wide - Math.max(facts, crowded ? own + 40 : 0) - 16;
-        const below = () => {
-            put(output, 'data-key', 'below');
-            put(output, '--key-high', `${key.offsetHeight + parseFloat(getComputedStyle(key).marginTop)}px`);
-            return root.scrollHeight <= innerHeight;
-        };
-        if (words <= beside) return;
-        const room = root.scrollHeight <= innerHeight;
-        // With the names of the holidays it goes below the days, if the page has room for that or scrolls anyway. Else without them
-        if (key.querySelector('[data-short]')) {
-            if (below() ? key.offsetHeight < 2 * parseFloat(getComputedStyle(key).lineHeight) : !room) return;
-            put(output, 'data-key', 'beside');
-            put(output, '--key-high', null);
-            put(output, 'data-brief', '');
-            if (key.offsetWidth <= beside) return;
-        }
-        if (!below() && room) { put(output, 'data-key', null); put(output, '--key-high', null); }
-    }
+    const put = (el, name, value) => { if (el.getAttribute(name) !== value) art.set(el, name, value); };
 
     // The message gets the room its words need, but a long wording of the visitor's own must not push the page apart
     function measure() {
@@ -482,23 +403,29 @@
     }
 
     function settle() {
-        const days = document.getElementById('route-days'), count = days.childElementCount;
-        // As many rows as leave room for the name of a month, and at least two for a long shipment. Phones have their own
-        const rows = phone.matches ? 1 : Math.max(count > 38 ? 2 : 1, Math.ceil(count * (innerWidth >= 960 ? 21 : 25) / (days.offsetWidth || innerWidth)));
-        put(days, 'data-rows', rows > 1 ? String(rows) : null);
-        put(days, '--rows', String(rows));
-        put(days, '--half', String(Math.ceil(count / rows)));
-        // On phones the days stand in rows, as many to a row as leaves about three places for the last one, the delivery date
-        const most = count > 33 ? 13 : count > 27 ? 12 : 10, places = n => n - (count - 1) % n, left = n => places(n) < 2 ? 9 : Math.abs(places(n) - 3);
-        put(days, '--across', String([most, most - 1, most - 2].sort((a, b) => left(a) - left(b))[0]));
         put(root, 'data-tall', 'false');
-        tuck();
         measure();
         measured = text.textContent;
         // Taller than the window: the message keys stay in view on their own strip of glass
         put(root, 'data-tall', String(root.scrollHeight > innerHeight + 1));
         // Taller than the picture: more of the bank is added below it
         put(root, 'data-deep', String(output.offsetHeight > canvas.offsetWidth / 970 * 700 + 1));
+        road();
+    }
+
+    // Where the road is in the picture, for the tree that stands before it, and how far it is to the picture's edge
+    function road() {
+        const trip = document.getElementById('trip'), box = trip.getBoundingClientRect();
+        tree.hidden = !box.width;
+        if (!box.width) return;
+        const picture = trip.closest('.screen').getBoundingClientRect(), rows = getComputedStyle(trip.querySelector('.trip-line')).gridTemplateRows.split(' ').map(parseFloat);
+        const top = trip.querySelector('.trip-line').getBoundingClientRect().top - picture.top + rows[0];
+        art.set(tree, '--road', `${top}px`);
+        art.set(tree, '--foot', `${top + rows[1]}px`);
+        art.set(trip, '--beyond', `${Math.max(0, picture.right - box.right)}px`);
+        // The trunk's left side: 355 of 390 across the tall picture, 954 where the panel is 970 wide
+        const trunk = phone.matches ? picture.width * 355 / 390 : canvas.offsetWidth * 954 / 970;
+        art.set(trip, '--room', `${Math.max(0, box.right - picture.left - trunk)}px`);
     }
 
     Art.style('glass', {
@@ -507,9 +434,11 @@
             root = document.documentElement;
             output = document.querySelector('.output');
             hero = document.querySelector('.hero');
-            notes = document.getElementById('notes');
             text = document.getElementById('message-text');
             canvas = art.add(hero, 'canvas', 'panel-glass', hero.firstChild);
+            const { parentNode, nextSibling } = document.getElementById('trip');
+            tree = art.add(parentNode, 'i', 'glass-tree', nextSibling);
+            tree.hidden = true;
             shown = '';
             loading = pictures = null;
             load();
@@ -533,11 +462,7 @@
                 show(fresh && Boolean(answer) && art.moving());
             }
             // Once, after the page has finished writing the rest of the answer
-            queueMicrotask(() => {
-                if (!art) return;
-                if (answer) months(answer);
-                settle();
-            });
+            queueMicrotask(() => { if (art) settle(); });
         },
         look() {
             load();
