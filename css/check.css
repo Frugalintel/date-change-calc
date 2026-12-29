@@ -1,0 +1,279 @@
+/* CHECK RDDS: THE PANEL
+   One layout for every look. The panel also has the class "hatch", so its frame, lettering and keys are the ones each look
+   already made for Settings. A look only has to set the variables below, at the end of its own stylesheet, and may add a
+   picture to .check-frame. The key beside Settings is at the end of styles.css, because it is there from the start.
+   The Wasteland panel is at the end of this file. */
+:where(:root) {     /* :where, so that any look's own values win */
+    --check-page: var(--glass);         /* what the table lies on */
+    --check-head: var(--glass);         /* a plain color behind the column names, which stay while the rows scroll */
+    --check-text: var(--lit);
+    --check-soft: var(--dim);           /* column names and quiet columns */
+    --check-line: var(--line);
+    --check-hover: var(--tint);         /* the row under the pointer, and the one last opened */
+    --check-fix: var(--warning);        /* the four results. The word and the sign always say it too */
+    --check-none: var(--check-text);
+    --check-later: var(--check-text);
+    --check-match: var(--check-soft);
+    --check-asked: var(--warning);      /* around a list that still has to be answered */
+    --check-veil: rgb(0 0 0 / .6);      /* over the page beneath */
+    --check-pad: 1rem;                  /* beside the table */
+    --check-foot: var(--check-head);    /* phones: behind the two keys at the bottom, over which the rows pass */
+}
+
+/* ---------- The panel. data-step says what it shows: start, busy, ask or results ---------- */
+#check { inset: 1.25rem 0; width: calc(100vw - 4rem); max-width: 92rem; height: auto; max-height: none; margin: 0 auto; padding: 1rem 1.5rem; gap: .75rem; border-radius: 1.5rem; overflow: visible; }
+#check:not([open]) { display: none; }
+#check::backdrop { background: var(--check-veil); }
+.check-frame { display: none; }
+#check .check-top { gap: .5rem 1rem; justify-content: flex-start; }
+.check-top .key { flex: none; }
+.check-top h2 { white-space: nowrap; }
+.check-about { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .9rem; min-width: 0; font-size: var(--size-text); }
+.check-about b { max-width: 26rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: inherit; }
+.check-sheets select { max-width: 14rem; min-height: 1.75rem; padding: 0 .25rem; border: 0; border-bottom: 1px solid; border-radius: 0; text-overflow: ellipsis; color: inherit; background: none; cursor: pointer; }
+.check-private { margin-left: auto; font-size: var(--size-small); white-space: nowrap; }
+.check select option, .check select optgroup { color: #111; background: #fff; }
+
+#check[data-step="start"] :is(.check-about, #check-new), #check[data-step="busy"] :is(.check-about, #check-new) { display: none; }
+.check :is(.check-cols, .check-totals, .check-table, .check-busy, .check-ask, .check-start, .check-foot) { display: none; }
+#check:is([data-step="ask"], [data-step="results"]) .check-cols { display: block; }
+#check[data-step="results"] .check-table, #check[data-step="busy"] .check-busy { display: block; }
+#check[data-step="results"] :is(.check-totals, .check-foot) { display: flex; }
+#check[data-step="start"] .check-start, #check[data-step="ask"] .check-ask { display: grid; }
+
+/* ---------- Which column is which ---------- */
+.check-cols summary { display: none; }
+.check-picks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .4rem .75rem; }
+.check-pick { position: relative; display: grid; align-content: end; gap: .2rem; font-size: var(--size-small); line-height: 1.2; }
+.check-pick select { appearance: none; width: 100%; min-height: 1.75rem; padding: 0 1.4rem 0 0; border: 0; border-bottom: 1px solid; border-radius: 0; font-size: var(--size-text); text-overflow: ellipsis; color: inherit; background: none; cursor: pointer; }
+.check-pick::after { content: ""; position: absolute; right: .3rem; bottom: .75rem; width: .45rem; height: .45rem; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+.check-pick.unused select { border-bottom-style: dashed; }
+/* The ring goes round the name and the list, or it would cover the name */
+@supports selector(:has(a)) {
+    .check-picks .check-pick:has(select:focus-visible) { outline: 3px solid; outline-offset: .3rem; }
+    #check .check-picks select:focus-visible { outline: 0 !important; box-shadow: none !important; }
+}
+
+/* ---------- Totals, which also choose what is shown ---------- */
+.check-totals { flex-wrap: wrap; gap: .75rem; }
+.check-totals .choice-key { min-height: 2.75rem; padding: .25rem .9rem; gap: .6rem; font-size: var(--size-key); }
+.check-totals b { font-size: 1.35em; font-weight: inherit; line-height: 1; font-variant-numeric: tabular-nums; }
+.check-totals .choice-key:disabled { cursor: default; }
+.check-sign { width: 1.2em; height: 1.2em; stroke-width: 2; }
+
+/* ---------- The table ---------- */
+.check-sheet { container: check-sheet / inline-size; position: relative; flex: 1; min-height: 0; display: flex; border-radius: .75rem; color: var(--check-text); background: var(--check-page); }
+.check-table { position: relative; flex: 1; min-width: 0; overflow: auto; padding: 0 var(--check-pad); scrollbar-width: thin; scrollbar-color: var(--check-soft) transparent; }
+.check table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--size-text); line-height: 1.25; font-variant-numeric: tabular-nums; text-align: left; }
+.check :is(th, td) { padding: .36rem .6rem; border-bottom: 1px solid var(--check-line); vertical-align: top; font-weight: inherit; }
+.check :is(th, td):first-child { padding-left: .25rem; }
+.check :is(th, td):last-child { padding-right: .25rem; }
+.check thead th { position: sticky; z-index: 1; top: 0; padding-top: .7rem; font-size: var(--size-small); white-space: nowrap; color: var(--check-soft); background: var(--check-head); }
+.check .c-num { text-align: right; }
+.check tbody :is(.c-load, .c-num, .c-file, .c-calc) { max-width: 9rem; overflow-wrap: break-word; }
+.check .c-result { white-space: nowrap; }
+.check .c-who { display: inline-flex; gap: .6rem; max-width: 15rem; }
+.check .c-who > span { min-width: 0; overflow-wrap: anywhere; }
+.check .c-name { min-width: 8.5rem; }
+.check .c-file { padding-left: 1.5rem; }
+.check .c-note { width: 34%; overflow-wrap: break-word; }
+.check .c-word { margin-right: .35em; }
+.check .c-days { display: inline-block; }
+.check tbody :is(.c-load, .c-num), .check :is(.matches, .cant) .c-calc { color: var(--check-soft); }
+.check tbody .first > * { border-top: 1px solid var(--check-soft); }
+.check tbody :is(tr:hover, .opened) > * { background: var(--check-hover); }
+.check .correct .c-calc { font-weight: 700; }
+.check-sign.correct, .correct .c-word { color: var(--check-fix); }
+.check-sign.cant, .cant .c-word { color: var(--check-none); }
+.check-sign.extended, .extended .c-word { color: var(--check-later); }
+.check-sign.matches, .matches .c-word { color: var(--check-match); }
+.check-totals .check-sign { color: inherit; }
+.check-link { position: relative; padding: 0 .25rem; border: 0; color: inherit; background: none; text-decoration: underline; text-underline-offset: .2em; }
+.check-link::after { content: ""; position: absolute; inset: -.5rem; }
+.check-link:hover { text-decoration-thickness: 2px; }
+.check .check-table:focus-visible { outline-offset: -3px; }
+.check-more { padding: .8rem .25rem 1rem; }
+/* What to know about the whole file */
+.check-notes { display: grid; gap: .3rem; }
+.check-table > .check-notes { padding: .7rem .25rem .3rem; }
+.check-notes li { display: flex; gap: .6rem; max-width: 62rem; line-height: 1.3; }
+.check-notes .icon { width: 1.15em; height: 1.15em; margin-top: .08em; }
+.check-notes:empty { display: none; }
+
+/* ---------- Before there is a file, and questions about it ---------- */
+.check-busy { margin: auto; padding: 2rem; font-size: 1.375rem; text-align: center; overflow-wrap: anywhere; }
+.check-ask { flex: 1; align-content: safe center; justify-content: center; justify-items: start; grid-template-columns: minmax(0, 42rem); gap: 1.4rem; padding: 1.5rem; overflow: auto; }
+#check .check-ask h3 { margin: 0; font-size: 1.375rem; color: inherit; outline-offset: .4rem; }
+.check-questions { display: grid; gap: 1.2rem; width: 100%; }
+.check-questions .check-pick { gap: .5rem; font-size: 1.0625rem; line-height: 1.3; }
+.check-questions .check-pick select { min-height: 2.75rem; padding: 0 2.4rem 0 .75rem; border: 1px solid; border-radius: .25rem; }
+.check-questions .check-pick::after { right: 1rem; bottom: 1.25rem; }
+.check-questions .missing select { box-shadow: 0 0 0 2px var(--check-asked); }
+.check-start { flex: 1; align-content: safe center; justify-content: center; grid-template-columns: minmax(0, 62rem); gap: 1.75rem; padding: 1.5rem; overflow: auto; }
+.check-error { display: flex; gap: .7rem; font-size: 1.125rem; line-height: 1.3; color: var(--check-fix); overflow-wrap: anywhere; }
+.check-held { overflow-wrap: anywhere; }
+.check-held .check-link { margin-left: .75rem; }
+.check-ways { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; }
+.check-drop { display: grid; justify-items: center; align-content: center; gap: 1rem; min-height: min(19rem, 42vh); padding: 1.5rem; border: 2px dashed var(--check-soft); border-radius: .5rem; font-size: 1.375rem; text-align: center; }
+.check-drop > .icon { width: 3rem; height: 3rem; stroke-width: 1; }
+[data-over] .check-drop { border-style: solid; background: var(--check-hover); }
+[data-over] .check-sheet { outline: 3px dashed var(--check-text); outline-offset: -.6rem; }
+[data-over][data-step="start"] .check-sheet { outline: 0; }
+.check-or { display: grid; grid-template-rows: auto 1fr; gap: .5rem; }
+.check-or textarea { resize: none; }
+.check-needs { display: grid; gap: .35rem; font-size: 1.0625rem; }
+.check-needs div { display: grid; grid-template-columns: 7.75rem 1fr; }
+.check-needs dt { color: var(--check-soft); }
+.check-needs dd { margin: 0; }
+
+/* ---------- What to do next ---------- */
+#check .check-foot { align-items: center; gap: 1rem; padding: 0; border: 0; box-shadow: none; }
+.check-sum { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; color: var(--case-text); }
+#check-sum { font-size: 1.125rem; }
+.check-keeps { font-size: var(--size-small); }
+.check-foot .key { min-height: 3rem; white-space: nowrap; }
+.check-foot .big { font-size: 1.1875rem; padding-inline: 1.25rem; }
+#check .key:disabled { cursor: default; }
+
+/* ---------- Narrower tables: the note goes under its row ---------- */
+@container check-sheet (min-width: 56rem) and (max-width: 65.99rem) {
+    .check :is(table, thead, tbody) { display: block; }
+    .check thead { position: sticky; z-index: 1; top: 0; }
+    .check tr { display: grid; grid-template-columns: minmax(6rem, 1fr) 6.4rem 4.2rem 3.8rem 6.9rem 7rem minmax(8rem, 14.6rem) 3.5rem; border-bottom: 1px solid var(--check-line); }
+    .check :is(thead, tbody) :is(th, td) { padding: .3rem .35rem; border-bottom: 0; }
+    .check tbody :is(td, th), .check .c-who > span { min-width: 0; max-width: none; overflow-wrap: anywhere; }
+    .check .c-file.c-file { padding-left: 1rem; }
+    .check .c-result { white-space: normal; }
+    .check thead th:nth-child(8) { display: none; }
+    .check .c-note { grid-area: 2 / 5 / 3 / 9; width: auto; padding-top: 0; padding-left: 1rem !important; }
+    .check .c-note:empty { display: none; }
+    .check tbody .c-open { grid-area: 1 / 8; }
+    .check .first > * { border-top: 0 !important; }
+    .check .first { border-top: 1px solid var(--check-soft); }
+}
+/* ---------- Narrow: rows become short cards ---------- */
+@container check-sheet (max-width: 55.99rem) {
+    .check :is(table, tbody) { display: block; }
+    .check thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .check tbody tr { position: relative; display: grid; grid-template-columns: 6.9rem 1.5rem 4.8rem minmax(0, 1fr); gap: .15rem .4rem; padding: .7rem 0 .75rem; border-bottom: 1px solid var(--check-line); }
+    .check tbody tr.first { border-top: 1px solid var(--check-soft); margin-top: -1px; }
+    .check tbody :is(th, td) { min-width: 0; max-width: none; padding: 0 !important; border: 0 !important; text-align: left !important; }
+    .check .c-name { grid-area: 1 / 1 / 2 / 4; }
+    .check .c-who { max-width: none; }
+    .check .c-open { grid-area: 1 / 4; justify-self: end; }
+    .check .c-result { grid-area: 2 / 1 / 3 / 5; white-space: normal; }
+    .check .c-file { grid-area: 3 / 1; margin-top: .2rem; }
+    .check .c-calc { grid-area: 3 / 2 / 4 / 5; margin-top: .2rem; }
+    .check :is(.c-file, .c-calc)::before { content: attr(data-label); display: block; font-size: var(--size-small); font-weight: 400; color: var(--check-soft); }
+    .check .c-note { grid-area: 4 / 1 / 5 / 5; width: auto; }
+    .check .c-note:empty { display: none; }
+    .check tbody :is(.c-load, .c-num) { grid-row: 5; font-size: .875rem; }
+    .check .c-load { grid-column: 1 / 3; }
+    .check tbody .c-miles { white-space: nowrap; }
+    .check .c-load::before { content: "Pickup "; }
+    .check .c-weight::after { content: " lbs"; }
+    .check .c-miles::after { content: " miles"; }
+    .check tbody tr:hover > * { background: none; }
+    .check tbody .opened { background: var(--check-hover); }
+    .check tbody .opened > * { background: none; }
+}
+@container check-sheet (max-width: 19rem) {
+    .check tbody tr { grid-template-columns: minmax(0, 6.9rem) 0 minmax(0, 1fr) auto; }
+    .check .c-load { grid-column: 1 / 5; }
+    .check tbody .c-num { grid-row: 6; }
+    .check .c-weight { grid-column: 1; }
+    .check .c-miles { grid-column: 2 / 5; }
+}
+/* ---------- Not quite wide enough for everything beside the title ---------- */
+@media (min-width: 60rem) and (max-width: 86rem) { #check:is([data-step="ask"], [data-step="results"]) .check-private { display: none; } #check #check-new { margin-left: auto; } }
+@media (min-width: 60rem) and (max-width: 74rem) { .check-picks { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 60rem) and (max-height: 46rem) { #check { inset-block: .75rem; gap: .55rem; } .check-foot .key { min-height: 2.6rem; } .check-start { gap: 1.1rem; padding-block: 1rem; } }
+
+/* ---------- Phones: the panel fills the screen and scrolls as one, with the keys at the thumb ---------- */
+.check-slim { display: none; }
+@media (max-width: 59.99rem) {
+    #check { inset: 0; display: block; width: 100%; max-width: none; height: 100vh; height: 100dvh; padding: 0 .75rem; border-radius: 0; overflow: hidden auto; overscroll-behavior: contain; }
+    #check:not([open]) { display: none; }
+    .check > * + * { margin-top: .6rem; }
+    #check #check-say { margin: 0; }        /* or it makes a gap below the keys */
+    .check-slim { display: inline; } .check-wide { display: none; }
+    #check .check-top { display: grid; grid-template-columns: 1fr auto; gap: .1rem .75rem; margin: 0 -.75rem; padding: .6rem .75rem .4rem; }
+    #check .check-top h2 { grid-area: 1 / 1; }
+    #check-close { grid-area: 1 / 2; }
+    .check-about { display: block; grid-area: 2 / 1; line-height: 1.25; overflow-wrap: anywhere; }
+    .check-about :is(b, .check-sheets, > span) { display: block; max-width: none; white-space: normal; }
+    .check-sheets select { min-height: 2.5rem; max-width: 60%; }
+    #check .check-top #check-new { grid-area: 2 / 2; min-height: 2.75rem; padding: 0; font: inherit; font-size: var(--size-label); color: inherit; text-decoration: underline; text-underline-offset: .25em; border: 0; background: none !important; box-shadow: none; text-shadow: none; }
+    #check .check-top #check-new::before, #check .check-top #check-new::after { content: none; }
+    .check-private { grid-area: 2 / 1 / 3 / 3; margin: 0; font-size: var(--size-label); white-space: normal; }
+    #check:is([data-step="ask"], [data-step="results"]) .check-private { display: none; }
+    .check-cols { margin-top: 0; }
+    .check-cols summary { display: flex; align-items: baseline; gap: .6rem; min-height: 2.75rem; padding: .55rem 0; line-height: 1.25; overflow-wrap: anywhere; cursor: pointer; list-style: none; }
+    .check-cols summary::-webkit-details-marker { display: none; }
+    .check-cols summary::before { content: ""; flex: none; width: .45rem; height: .45rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+    .check-cols[open] summary::before { transform: rotate(45deg); }
+    .check-picks { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: .4rem; }
+    .check-picks select { min-height: 2.5rem; }
+    .check-picks .check-pick::after { bottom: 1.1rem; }
+    /* Pressing the chosen one again shows them all */
+    #check[data-step="results"] .check-totals { display: grid; grid-template-columns: 1.28fr 1fr; gap: .5rem; margin-top: 0; }
+    .check-totals .choice-key { justify-content: flex-start; gap: .5rem; padding: .25rem .6rem; font-size: var(--size-label); text-align: left; }
+    .check-totals b { margin-left: auto; }
+    .check-totals [data-show="all"] { display: none; }
+
+    .check-sheet { min-height: 60vh; }
+    .check-table { overflow: visible; padding: 0 .85rem; }
+    .check-ask, .check-start { align-content: start; gap: 1.25rem; padding: 1.1rem 1rem; overflow: visible; }
+    .check-ways { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+    .check-drop { min-height: 11rem; font-size: 1.125rem; }
+    .check-or { grid-template-rows: auto 7rem; }
+    .check-needs div { grid-template-columns: 1fr; }
+    .check-held .check-link { display: inline-block; min-height: 2rem; margin: 0 1rem 0 0; }
+    #check .check-foot { position: sticky; z-index: 2; bottom: 0; flex-wrap: wrap; gap: .45rem .6rem; margin: .75rem -.75rem 0; padding: .5rem .75rem calc(.8rem + env(safe-area-inset-bottom)); background: var(--check-foot); box-shadow: 0 -1px 0 var(--check-line); }
+    .check-sum { flex: 1 0 100%; justify-content: center; }
+    #check-sum { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #check .check-foot .key { flex: 1 1 0; min-height: 2.75rem; padding-inline: .5rem; font-size: var(--size-text); line-height: 1.1; white-space: normal; }
+    .check-foot .icon { display: none; }
+}
+@media (max-width: 22rem) { #check .check-top { grid-template-columns: minmax(0, 1fr) auto; } .check-top h2 { white-space: normal; } #check[data-step="results"] .check-totals { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); } [data-size="1.25"] #check[data-step="results"] .check-totals { grid-template-columns: minmax(0, 1fr); } }
+/* Very short windows and high zoom: nothing is pinned */
+@media (max-width: 59.99rem) and (max-height: 30rem) { #check .check-foot { position: relative; } }
+
+/* ---------- Print: the page without the panel. High contrast: lines where there were only colors ---------- */
+@media print { #check, #check::backdrop { display: none !important; } }
+@media (forced-colors: active) {
+    .check-sheet { border: 1px solid; }
+    #check, .check-sheet, .check thead th { background: Canvas; }
+    #check tbody svg { color: CanvasText; }
+    .check-frame { display: none !important; }
+    .check tbody .opened { outline: 2px solid Highlight; outline-offset: -2px; }
+    .check-questions .missing select { border: 3px solid; }
+}
+
+
+/* ==========================================================================
+   WASTELAND: the housing, and a glass screen the width of it. The wrong rows are printed in reverse, as a terminal does
+   ========================================================================== */
+[data-theme="wasteland"] { --check-head: hsl(var(--hue) calc(var(--saturation) * .5) 6.4%); --check-pad: 1.5rem; --check-foot: var(--grain), var(--case); }
+[data-theme="wasteland"] .check-frame { position: absolute; inset: .5rem; pointer-events: none; --bolt: radial-gradient(circle closest-side, #a3a598 0 25%, #6b6d60 55%, #3a3c33 74%, #14150f 78% 92%, transparent); background: var(--bolt) 0 0, var(--bolt) 100% 0, var(--bolt) 0 100%, var(--bolt) 100% 100%; background-size: .8rem .8rem; background-repeat: no-repeat; }
+@media (min-width: 60rem) { [data-theme="wasteland"] .check-frame { display: block; } }
+[data-theme="wasteland"] .check-sheet { margin: .4rem .5rem .5rem; border-radius: 1.4rem / 1.1rem; background: linear-gradient(128deg, rgb(255 255 255 / .05), transparent 34%), radial-gradient(75% 90% at 50% 38%, var(--glass-lit), var(--glass)); box-shadow: 0 0 0 6px #0a0b09, 0 0 0 9px var(--case-dark), 0 0 0 10px var(--case-light); }
+[data-theme="wasteland"] .check-sheet::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--scanlines); background: repeating-linear-gradient(180deg, rgb(0 0 0 / .42) 0 1px, transparent 1px 3px); }
+[data-theme="wasteland"] .check-totals { gap: 3px; width: fit-content; max-width: 100%; padding: 4px 4px 7px; border-radius: .6rem; background: #0b0c09; box-shadow: var(--groove); }
+[data-theme="wasteland"] .check-totals .choice-key { border-radius: .3rem; box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -4px 0 rgb(0 0 0 / .45); }
+[data-theme="wasteland"] .check-totals [aria-pressed="true"] { transform: translateY(3px); box-shadow: inset 0 2px 4px rgb(0 0 0 / .35), 0 0 1.1rem var(--halo); }
+[data-theme="wasteland"] .check-totals .choice-key:disabled { color: #b3b1a0; background: var(--key-face); }
+[data-theme="wasteland"] .correct .c-word { padding: .12em .4em 0; color: var(--warning-back); background: var(--warning); }
+[data-theme="wasteland"] .check .correct .c-calc { text-shadow: 0 0 .5em var(--halo); }
+[data-theme="wasteland"] .check-or textarea { box-shadow: inset 0 0 0 1px var(--line); }
+[data-theme="wasteland"] .check-sheet :focus-visible { outline-color: var(--lit); }
+/* The next thing to press */
+[data-theme="wasteland"] #check .key.big:not(:disabled) { color: var(--ink); background: radial-gradient(120% 140% at 50% 30%, var(--lit) 40%, hsl(var(--hue) var(--saturation) calc(var(--text-brightness) * .82))); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -2px 0 rgb(0 0 0 / .3), 0 0 0 2px rgb(0 0 0 / .6), 0 4px 0 1px rgb(0 0 0 / .5), 0 0 1.4rem var(--halo); }
+[data-theme="wasteland"] #check .key.big:hover:not(:disabled) { background: var(--lit); }
+@media (max-width: 59.99rem) {
+    [data-theme="wasteland"] .check-totals { width: auto; }
+    [data-theme="wasteland"] #check .check-foot { box-shadow: 0 -1px 0 var(--case-light), 0 -3px 0 #0a0b08; }
+    [data-theme="wasteland"] #check[data-step] .check-totals { gap: 3px; }
+    [data-theme="wasteland"] .check-sheet { margin: 1.2rem .6rem .8rem; }
+}
+@media (forced-colors: active) { [data-theme="wasteland"] .check-sheet::after { content: none; } }

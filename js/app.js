@@ -29,7 +29,8 @@ const App = (() => {
     const params = new URLSearchParams(location.search);
 
     let result = null;          // the current answer, or null
-    let messageText = '';       // exactly what Copy puts on the clipboard
+    let messageText = '';       // exactly what the message box shows and a copy button puts on the clipboard
+    let replying = false;       // the message box shows the reply to the agent instead of the chosen type
     let lastDate = 'loadDate';  // the date box edited most recently
     let committed = false;      // Calculate was pressed and nothing has been typed since
 
@@ -38,9 +39,10 @@ const App = (() => {
 
     // A visitor's own wording, saved by the Settings panel. Damaged entries are ignored.
     const ownWording = {};
+    const WORDINGS = [...MESSAGES, AGENT_REPLY];
     function loadWording() {
         const saved = Look.store.object('rddMessages');
-        MESSAGES.forEach(({ id }) => {
+        WORDINGS.forEach(({ id }) => {
             const own = saved[id];
             delete ownWording[id];
             if (own && typeof own.text === 'string') ownWording[id] = { text: own.text, textNoPack: typeof own.textNoPack === 'string' ? own.textNoPack : null };
@@ -48,7 +50,7 @@ const App = (() => {
     }
     loadWording();
     addEventListener('storage', event => { if (event.key === 'rddMessages') { loadWording(); renderMessage(); } });
-    const messageFor = id => ({ ...MESSAGES.find(m => m.id === id), ...ownWording[id] });
+    const messageFor = id => ({ ...WORDINGS.find(m => m.id === id), ...ownWording[id] });
 
     let type = MESSAGES[0].id;
     MESSAGES.forEach((m, i) => {
@@ -64,8 +66,15 @@ const App = (() => {
         $('type-keys').children[at].firstChild.checked = true;
         if (remember) Look.store.set('rddFormat', id);
     }
-    function chooseType(id) { setType(id, true); renderMessage(); }
-    $('type-keys').addEventListener('change', event => chooseType(event.target.value));
+    // The reply to the agent can be shown too, without changing the chosen type
+    function chooseType(id) {
+        replying = id === AGENT_REPLY.id;
+        if (!replying) setType(id, true);
+        renderMessage();
+    }
+    const shownType = () => replying ? AGENT_REPLY.id : type;
+    // Pressing the type that is already chosen is no change, but it puts that message back after a reply
+    ['change', 'click'].forEach(name => $('type-keys').addEventListener(name, event => { if (event.target.value) chooseType(event.target.value); }));
 
 
     /* ---------- Reading the form ---------- */
@@ -106,6 +115,8 @@ const App = (() => {
         $(`${id}-day`).classList.toggle('off', Boolean(date && Calc.nonBusinessReason(date)));
     }
 
+    const shipment = r => r && [r.pack, r.load, r.weight, r.distance, r.portDays].join();
+
     /* Works out the answer from what is on the form right now.
        Runs on every change, so an old RDD can never sit next to new details.
        `all`: also point out empty and unfinished boxes (Enter or Calculate). */
@@ -115,6 +126,7 @@ const App = (() => {
         const waiting = !all && DATES.some(halfTypedYear);
         const before = result;
         result = answer.errors || waiting ? null : answer;
+        if (shipment(result) !== shipment(before)) replying = false;
         committed = all;
 
         // Both dates are fine on their own: put the message beside the one just changed
@@ -311,9 +323,15 @@ const App = (() => {
     // Before there is an answer, the message shows blanks where the dates will go
     const BLANKS = { pack: '[pack date]', load: '[pickup date]', rdd: '[RDD]', earliest: '[earliest]', latest: '[latest]', days: '[days]' };
 
+    // Empty without an answer, or when nothing but blank lines would be left
+    function filled(id) {
+        const text = result ? Calc.fillMessage(messageFor(id), result) : '';
+        return text.trim() && text;
+    }
+
     function renderMessage() {
-        const message = messageFor(type);
-        const next = result ? Calc.fillMessage(message, result).trim() && Calc.fillMessage(message, result) : '';
+        const message = messageFor(shownType());
+        const next = filled(shownType());
         if (next !== messageText) endCopied();
         messageText = next;
 
@@ -322,19 +340,22 @@ const App = (() => {
         const parts = words.split(/(\d\d\/\d\d\/\d{4}|\[(?:pack date|pickup date|RDD|earliest|latest|days)\])/);
         // Every second part is a date or a blank
         if ($('message-text').textContent !== words) $('message-text').replaceChildren(...parts.map((part, i) => i % 2 ? make('b', '', part) : document.createTextNode(part)));
-        $('message-title').textContent = `${message.name} message`;
+        $('message-title').textContent = replying ? message.name : `${message.name} message`;
         renderCopy();
     }
 
     function renderCopy() {
-        const button = $('copy-dates');
-        button.setAttribute('aria-disabled', !messageText);
-        body.dataset.copied = copied;
-        $('copy-label').textContent = copied ? `Copied ${messageFor(type).name}` : `Copy ${messageFor(type).name} message`;
+        const ready = result && filled(type), done = copied && !replying, doneReply = copied && replying;
+        $('copy-dates').setAttribute('aria-disabled', !ready);
+        $('copy-agent').setAttribute('aria-disabled', !filled(AGENT_REPLY.id));
+        body.dataset.copied = doneReply ? 'reply' : copied;
+        put($('copy-label'), done ? `Copied ${messageFor(type).name}` : `Copy ${messageFor(type).name} message`);
+        put($('agent-label'), doneReply ? 'Copied agent reply' : 'Copy agent reply');
         const needed = missing();
-        $('copy-note').textContent = result && messageText ? `RDD ${Calc.toUS(result.rdd)}`
-            : result ? 'Nothing to copy' : needed.length ? `Needs ${needed.map(word => word.replace(' date', '')).join(', ')}` : 'Check the dates and numbers';
-        button.querySelector('use').setAttribute('href', copied ? '#i-check' : '#i-copy');
+        put($('copy-note'), ready ? `RDD ${Calc.toUS(result.rdd)}`
+            : result ? 'Nothing to copy' : needed.length ? `Needs ${needed.map(word => word.replace(' date', '')).join(', ')}` : 'Check the dates and numbers');
+        $('copy-dates').querySelector('use').setAttribute('href', done ? '#i-check' : '#i-copy');
+        $('copy-agent').querySelector('use').setAttribute('href', doneReply ? '#i-check' : '#i-copy');
     }
 
     // Screen readers hear the answer once typing pauses, not on every key
@@ -366,7 +387,7 @@ const App = (() => {
         try { await navigator.clipboard.writeText(text); return true; } catch { /* try the older way */ }
         const area = Object.assign(make('textarea', 'vh'), { value: text });
         const focused = document.activeElement;
-        body.append(area);
+        (document.querySelector('dialog[open]') || body).append(area);      // nothing outside an open panel can be selected
         area.select();
         let done = false;
         try { done = document.execCommand('copy'); } catch { /* reported by copy() */ }
@@ -375,19 +396,31 @@ const App = (() => {
         return done;
     }
 
-    async function copy() {
+    // The big button copies the chosen type and the small one the reply. The message box shows what was copied
+    async function copy(reply = false) {
+        if (result) { replying = reply; renderMessage(); }
         const text = messageText;
         if (!text) return commit();     // points out what is missing
         const done = await writeClipboard(text);
         if (text !== messageText) return;   // the form changed while copying
         copied = done;
         renderCopy();
-        if (done) return say(`${messageFor(type).name} message copied. ${spokenDate()}`, 0);
+        if (reply) showReplyButton();
+        if (done) return say(`${$('message-title').textContent} copied. ${spokenDate()}`, 0);
         getSelection().selectAllChildren($('message-text'));
-        $('copy-note').textContent = 'Blocked by the browser. Press Ctrl+C';
+        if (reply) $('agent-label').textContent = 'Blocked. Press Ctrl+C';
+        else $('copy-note').textContent = 'Blocked by the browser. Press Ctrl+C';
         say('Copying was blocked. The message is selected. Press Control C.', 0);
     }
-    $('copy-dates').addEventListener('click', copy);
+    // On a phone the reply is often longer than the message before it, and pushes the button and the stamp that say "Copied" behind the Copy bar
+    function showReplyButton() {
+        if (innerWidth >= 960) return;
+        const bottom = Math.max(...[$('copy-agent'), document.querySelector('.stamp')].map(el => el.getBoundingClientRect().bottom));
+        const hidden = bottom + 8 - Math.min(document.querySelector('.deck').getBoundingClientRect().top, innerHeight);
+        if (hidden > 0) scrollBy({ top: hidden, behavior: Look.moving() ? 'smooth' : 'auto' });
+    }
+    $('copy-dates').addEventListener('click', () => copy());
+    $('copy-agent').addEventListener('click', () => copy(true));
 
 
     /* ---------- Typing ---------- */
@@ -528,13 +561,31 @@ const App = (() => {
     });
 
 
+    /* Fills in a whole shipment and calculates, as a link does. Check RDDs opens its rows with this.
+       `values`: packDate, loadDate, weight, distance, and alaska as in readForm. */
+    function fill(values) {
+        FIELDS.forEach(id => { $(id).value = values[id] || ''; });
+        const region = regions.findIndex(radio => radio.value === values.alaska);
+        regions[Math.max(0, region)].checked = true;
+        lastDate = 'loadDate';
+        $('undo').hidden = true;
+        replying = copied = false;      // the shipment before it can have the same dates
+        setAlaska(region >= 0);
+        if (!commit()) return;      // the box with the problem has the focus
+        const date = $('delivery-date');
+        date.tabIndex = -1;
+        date.focus({ preventScroll: true });
+        date.addEventListener('blur', () => date.removeAttribute('tabindex'), { once: true });
+    }
+
+
     /* ---------- Keyboard ----------
        Enter: calculate.  Ctrl+Enter: calculate and copy.  Alt+1 to Alt+6: message type.
        Ctrl+C copies the message when nothing is selected. */
 
     document.addEventListener('keydown', event => {
         if (event.repeat || event.defaultPrevented || event.isComposing) return;
-        if ($('settings').open || !$('calendar').hidden) return;
+        if (document.querySelector('dialog[open]') || !$('calendar').hidden) return;
         const command = event.ctrlKey || event.metaKey;
 
         if (event.key === 'Enter' && command) {
@@ -611,8 +662,12 @@ const App = (() => {
     }
 
     return {
-        BLANKS, ownWording, loadWording, messageFor, chooseType, renderMessage, readForm, setDate, start,
-        type: () => type,
+        BLANKS, WORDINGS, ownWording, loadWording, messageFor, chooseType, renderMessage, readForm, setDate, fill, writeClipboard, start,
+        type: shownType,            // what the message box shows: one of the six types, or the reply to the agent
+        // Something else is on the clipboard now, such as the list from Check RDDs
+        forgetCopy: () => { endCopied(); renderCopy(); },
+        // Settings shows the reply while its wording is edited. Afterwards it only stays if it was just copied
+        endReply: () => { if (replying && !copied) { replying = false; renderMessage(); } },
         answer: () => result,
         refreshLead: () => { if (!result) renderChecklist(); },      // the line's wording can differ by theme
         isTouch: () => touch.matches

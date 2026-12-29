@@ -1,9 +1,14 @@
 /* TRANSIT TIMES
    Source: DP3 Transit Time Tables, "Appendix L-Domestic" sheet, effective 15 May 2026.
-   To update: change the numbers below, then raise the number after data/transit.js?v= in index.html.
+   To update: change the numbers below and the date in sameSince, then raise the number after data/transit.js?v= in index.html.
    Each row is one mileage band. The five numbers are transit days for the five weight bands. */
 const TRANSIT = {
     source: 'DP3 Transit Time Tables, effective 15 May 2026',
+
+    /* The last day a number below changed: 9 Mar 2022 for the table, 12 Apr 2022 for Alaska, by the guide's
+       own list of changes. Every guide since has the same numbers. "Check RDDs" warns about pickups before this.
+       When you change a number, move this to the new guide's effective date. */
+    sameSince: '2022-04-12',
 
     // Lowest weight (lbs) in each weight band
     weightBands: [1, 1000, 2000, 4000, 8000],

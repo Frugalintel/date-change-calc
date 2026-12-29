@@ -20,6 +20,7 @@
    and it answers questions:
      art.pictures(names, run)                  runs run(true) once these pictures of the chosen color are here and can be
                                                shown, or run(false) if one can't be. At once if that is already known
+     art.foot()                                how high the agent button is, with its margins, where it stands under the message
      art.color()                               the chosen color, such as 'day'
      art.moving()                              false when motion is off, here or on the visitor's computer
 
@@ -176,6 +177,10 @@ const Art = (() => {
                 const { id } = on, all = names.map(name => load(pictureOf(id, `${root.dataset.color}/${name}`)));
                 if (all.every(state => state === true)) return go(true);
                 Promise.all(all).then(states => { if (undo === on?.undo) go(states.every(Boolean)); });
+            },
+            foot() {
+                const button = document.getElementById('copy-agent'), text = document.getElementById('message-text'), { marginTop, marginBottom } = getComputedStyle(button);
+                return button.offsetTop > text.offsetTop ? button.offsetHeight + parseFloat(marginTop) + parseFloat(marginBottom) : 0;
             },
             color: () => root.dataset.color,
             moving: () => Look.moving()

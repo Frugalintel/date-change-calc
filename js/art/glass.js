@@ -474,8 +474,11 @@
     // The message gets the room its words need, but a long wording of the visitor's own must not push the page apart
     function measure() {
         art.set(output, '--words', null);
+        art.set(text, 'data-long', null);
         const rem = parseFloat(getComputedStyle(root).fontSize), needed = text.scrollHeight;
-        if (needed > text.clientHeight && needed < 28 * rem) art.set(output, '--words', `${needed}px`);
+        if (needed <= text.clientHeight) return;
+        if (needed < 28 * rem) art.set(output, '--words', `${needed}px`);
+        else art.set(text, 'data-long', '');        // it scrolls, and ends above the agent button
     }
 
     function settle() {

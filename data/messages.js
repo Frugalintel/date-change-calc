@@ -1,5 +1,5 @@
 /* MESSAGES
-   The text copied by the copy button. Edit the wording between the ` marks,
+   The text copied by the copy buttons. Edit the wording between the ` marks,
    then raise the number after data/messages.js?v= in index.html.
 
    These words are filled in for you:
@@ -74,3 +74,20 @@ RDD: {rdd}`
         textNoPack: `This shipment will now Load {load}, per member request.`
     }
 ];
+
+/* The answer to the agent, copied by the small button in the message box, whichever type is chosen.
+   It stands apart from the list above, so it gets no message key, no Alt number and no &format= link.
+   The same words in braces work here. */
+const AGENT_REPLY = {
+    id: 'agent',
+    name: 'Agent reply',
+    text: `Hello,
+
+The member has agreed to the dates below-
+
+Pack: {pack}
+Pickup: {load}
+RDD: {rdd}
+
+Please note the RDD may have changed.`
+};

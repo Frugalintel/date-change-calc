@@ -425,7 +425,7 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 .notes li { display: flex; align-items: center; gap: .3rem .6rem; line-height: 1.25; }
 .notes .icon { width: 1.15rem; height: 1.15rem; }
 .glass-button { flex: none; min-height: 1.875rem; padding: .15rem .7rem .05rem; border: 1px solid var(--lit); border-radius: 3px; background: var(--tint); }
-.glass-button:hover { background: var(--lit); color: var(--ink); }
+@media (hover: hover) { .glass-button:hover { background: var(--lit); color: var(--ink); } }        /* a finger would leave it lit */
 
 .message { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 9rem; margin-top: .7rem; padding-top: .45rem; border-top: 1px solid var(--line); }
 .message-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
@@ -435,8 +435,20 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 .message-text b { font-weight: 400; color: var(--lit); background: hsl(var(--hue) var(--saturation) var(--brightness) / .18); }
 [data-state="empty"] .message-text, [data-state="empty"] .message-text b { color: var(--dim); background: none; }
 /* Stays until the message changes */
-.stamp { margin-left: auto; padding: .2rem .6rem .05rem; border: 2px solid; border-radius: .25rem; font-size: 1.125rem; line-height: 1; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-4deg); visibility: hidden; }
-[data-copied="true"] .stamp { visibility: visible; }
+.stamp { margin-left: auto; padding: .2rem .6rem .05rem; border: 2px solid; border-radius: .25rem; font-size: 1.125rem; line-height: 1; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-4deg); visibility: hidden; pointer-events: none; }
+[data-copied="true"] .stamp, [data-copied="reply"] .stamp { visibility: visible; }
+/* The second copy button, at the foot of the message. The box shows the reply once it is copied (data-copied="reply") */
+#copy-agent { min-height: max(2rem, 32px); }
+.agent-copy { align-self: flex-end; justify-self: end; display: inline-flex; align-items: center; justify-content: center; gap: .45rem; margin-top: .4rem; font-size: var(--size-label); line-height: 1.1; white-space: nowrap; }
+.agent-copy[aria-disabled="true"], .agent-copy[aria-disabled="true"]:hover { color: var(--dim); border-color: var(--line); background: none; }
+/* Where the message is as wide as the screen, the button stands in the heading row instead, where it takes no height */
+@container (min-width: 40rem) {
+    :root:not([data-theme="intake"], [data-art]) .message { display: grid; grid-template: auto 1fr / auto 1fr auto auto; align-items: center; column-gap: 1rem; }
+    :root:not([data-theme="intake"], [data-art]) .message-head { display: contents; }
+    :root:not([data-theme="intake"], [data-art]) .message-text { grid-area: 2 / 1 / 3 / 5; align-self: stretch; }
+    :root:not([data-theme="intake"], [data-art]) .text-button { grid-area: 1 / 4; }
+    :root:not([data-theme="intake"], [data-art]) .agent-copy { grid-area: 1 / 3; align-self: center; margin-block: -.25rem; }
+}
 
 .scanlines, .beam, .flicker { position: absolute; inset: 0; pointer-events: none; border-radius: 1.5rem / 1.2rem; }
 .scanlines { opacity: var(--scanlines); background: repeating-linear-gradient(180deg, rgb(0 0 0 / .42) 0 1px, transparent 1px 3px); }
@@ -467,6 +479,8 @@ kbd { font: inherit; font-size: var(--size-small); padding: .1rem .4rem 0; borde
 .type-key input:checked + span { transform: translateY(3px); box-shadow: inset 0 2px 4px rgb(0 0 0 / .35), 0 0 1.1rem var(--halo); }
 .copy { min-height: 3.5rem; margin-bottom: 5px; gap: .9rem; }
 .copy-words { display: grid; text-align: left; }
+/* The words can change while the button is held down. A press counts for the button, not for words that are gone by then */
+:is(.copy, .agent-copy) > * { pointer-events: none; }
 .copy-words small { font-size: var(--size-small); }
 
 /* ---------- Calendar ---------- */
@@ -572,7 +586,7 @@ input[type="range"]::-moz-range-thumb { width: 1.5rem; height: 2rem; border: 0; 
 .flip { min-width: 4.5rem; }
 .segments { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; }
 .segments .choice-key { padding: .25rem .6rem; font-size: var(--size-label); }
-#edit-types { gap: .4rem; }
+#edit-types { grid-template-columns: repeat(6, 1fr) 1.25fr; gap: .4rem; }       /* the six types, then the longer "Agent reply" */
 #edit-types .choice-key { padding: .25rem 0; }
 .choice-key.edited::after { content: ""; position: absolute; right: .25rem; top: .3rem; width: .4rem; height: .4rem; border-radius: 50%; background: currentColor; }
 #panel-messages label { display: block; margin: .9rem 0 .35rem; }
@@ -608,7 +622,7 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
 
     [data-motion="on"] .reveal .rdd { animation: strike .3s ease-out; }
     [data-motion="on"] .reveal .route-days { animation: type .4s ease-out; }
-    [data-copied="true"] .stamp { animation: stamp .16s ease-out; }
+    :is([data-copied="true"], [data-copied="reply"]) .stamp { animation: stamp .16s ease-out; }
 }
 @media (prefers-reduced-motion: reduce) { .key, .lever-bat, .type-key span { transition: none !important; } }
 [data-motion="off"] :is(.key, .lever-bat, .type-key span) { transition: none; }
@@ -628,6 +642,13 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
 }
 /* Tall windows have room for larger message text */
 @media (min-width: 60rem) and (min-height: 60rem) { .message-text { font-size: calc(var(--size-text) * 1.0625); line-height: 1.25; } }
+/* About 864 pixels: the lines stand a little closer, so the longest message fits without scrolling */
+@media (min-width: 60rem) and (min-height: 52.01rem) and (max-height: 56rem) {
+    .screen { padding-top: 1.2rem; padding-bottom: .8rem; }
+    .message { margin-top: .5rem; padding-top: .3rem; }
+    .message-text { line-height: 1.22; }
+    .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 /* Laptop height, about 768 pixels: the whole message has to fit */
 @media (min-width: 60rem) and (max-height: 52rem) {
     .screen { padding-top: 1.1rem; padding-bottom: .8rem; }
@@ -644,6 +665,8 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .message-text { margin-top: .1rem; line-height: 1.22; }
     .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+/* Two or more marked boxes need the room at the foot of the controls, or the page would scroll */
+@media (min-width: 60rem) and (max-height: 56rem) { :root:not([data-theme="intake"], [data-art]) .fields:has(.bad ~ .bad) ~ .source { display: none; } }
 /* Short windows, such as a laptop with a lot of browser toolbar */
 @media (min-width: 60rem) and (max-height: 46rem) {
     .fields { grid-template-columns: 1fr 1fr; gap: .8rem .9rem; }
@@ -659,7 +682,7 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .notes { margin-top: .25rem; }
     .message-head { min-height: 0; }
     .text-button { min-height: 1.5rem; }
-    .message-text { font-size: calc(var(--size-text) * .9375); line-height: 1.2; }
+    .message-text { font-size: calc(var(--size-text) * .9375); line-height: 1.2; margin-top: .2rem; }
     .rdd { font-size: min(var(--size-date), 6.1cqw); white-space: nowrap; }
     .route-key { display: none; }
     .slider { min-height: 2.25rem; }
@@ -730,6 +753,7 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .checklist li { padding: .4rem .5rem; column-gap: .45rem; font-size: var(--size-label); }
     .checklist i { width: .9rem; height: .9rem; }
     .glass-button { min-height: 2.75rem; }
+    #copy-agent { min-height: max(2.75rem, 44px); }
     .text-button { min-height: 2.75rem; }
     .message { min-height: 0; padding-top: .2rem; }
     .message-text { flex: none; overflow: visible; }
@@ -763,6 +787,13 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .slider { grid-template-columns: 5.4rem 1fr 2rem; }
 }
 @media (max-width: 21.5rem) { [data-size="1.25"] .type-keys { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); } [data-size="1.25"] .settings-button { padding: .25rem .5rem; gap: .3rem; } }
+/* Seven keys in a row are too narrow for their names on a phone, so "Agent reply" stands below the six types */
+@media (max-width: 30rem) {
+    #edit-types { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); }
+    #edit-types :last-child { grid-column: 1 / -1; }
+    [data-size="1.25"] #edit-types { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 23.5rem) { #edit-types { grid-template-columns: repeat(3, 1fr); } }
 /* Very narrow, or large text on a phone: one box per row */
 @media (max-width: 30rem) { [data-size="1.25"] .fields { grid-template-columns: 1fr; } }
 @media (max-width: 21.5rem) { .fields { grid-template-columns: 1fr; } }
@@ -773,6 +804,7 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
 @media (forced-colors: active) {
     .key, .well, .region-key, .type-key span, .choice-key, .preset, .theme-card, .chip, .flip, .calendar, .hatch, textarea, .lever-body { border: 1px solid; }
     .type-key input:checked + span, [data-alaska="on"] .region input:checked + .region-key, .lever[aria-checked="true"] .lever-on, .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .key[aria-selected="true"], .cal-day[aria-pressed="true"], .flip[aria-checked="true"], .checklist [data-status="ok"] i { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .agent-copy[aria-disabled="true"], .agent-copy[aria-disabled="true"]:hover { color: GrayText; border-color: GrayText; }
     .well:focus-within { outline: 3px solid Highlight; }
     .calendar { background: Canvas; }
     input[type="range"] { appearance: auto; -webkit-appearance: auto; }
@@ -782,3 +814,52 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     .route-days i, .route-key i, .preset i, .finishes i, .pictures i, .swatches i, .theme-card i, .lever-bat, .lever-nut, .lamp i { forced-color-adjust: none; }
     .scanlines, .beam, .flicker, .wear, .tube-shine { display: none !important; }
 }
+
+
+/* ==========================================================================
+   CHECK RDDS: the key beside Settings, in the same dress. Only its sign shows where the bar is narrow.
+   The panel it opens is in check.css, which check-key.js fetches once the page is up.
+   ========================================================================== */
+.check-key { white-space: nowrap; }
+.check-key + .settings-button { margin-left: calc(var(--space-4) * -.35); }
+@media (max-width: 76rem) {
+    html[data-theme] .check-key.check-key { flex: none; width: 2.75rem !important; min-width: 0 !important; padding: 0 !important; }
+    html[data-theme] .check-key.check-key > .icon { display: block !important; width: 1.25rem; height: 1.25rem; }
+    html[data-theme] .check-key > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* The same for larger text, which needs the room sooner */
+@media (max-width: 88rem) {
+    html[data-size="1.12"] .check-key.check-key { flex: none; width: 2.75rem !important; min-width: 0 !important; padding: 0 !important; }
+    html[data-size="1.12"] .check-key.check-key > .icon { display: block !important; width: 1.25rem; height: 1.25rem; }
+    html[data-size="1.12"] .check-key > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 124rem) {
+    html[data-size="1.25"] .check-key.check-key { flex: none; width: 2.75rem !important; min-width: 0 !important; padding: 0 !important; }
+    html[data-size="1.25"] .check-key.check-key > .icon { display: block !important; width: 1.25rem; height: 1.25rem; }
+    html[data-size="1.25"] .check-key > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 59.99rem) {
+    .top:has(.check-key) { gap: .5rem; }
+    .check-key { margin-left: auto; }
+    .check-key + .settings-button { margin-left: 0; }
+}
+/* On the narrowest phones Settings is its sign as well, or the page would scroll sideways */
+@media (max-width: 21.5rem) {
+    html[data-theme] .check-key + .settings-button { flex: none; width: 2.75rem !important; min-width: 0 !important; gap: 0; padding: 0 !important; font-size: 0 !important; }
+    html[data-theme] .check-key + .settings-button > .icon { display: block !important; width: 1.25rem; height: 1.25rem; }
+}
+@media (max-width: 30rem) {
+    html[data-size="1.12"] .check-key + .settings-button { flex: none; width: 2.75rem !important; min-width: 0 !important; gap: 0; padding: 0 !important; font-size: 0 !important; }
+    html[data-size="1.12"] .check-key + .settings-button > .icon { display: block !important; width: 1.25rem; height: 1.25rem; }
+}
+@media (max-width: 33.5rem) {
+    html[data-size="1.25"] .check-key + .settings-button { flex: none; width: 2.75rem !important; min-width: 0 !important; gap: 0; padding: 0 !important; font-size: 0 !important; }
+    html[data-size="1.25"] .check-key + .settings-button > .icon { display: block !important; width: 1.25rem; height: 1.25rem; }
+}
+@media (max-width: 24.5rem) { html:is([data-size="1.12"], [data-size="1.25"]) .top .settings-button.settings-button { width: 44px !important; } }
+/* The lamps repeat what the screen says, so with larger text they make room for the two keys */
+@media (max-width: 82.5rem) {
+    html:is([data-size="1.12"], [data-size="1.25"]) .lamps { display: none; }
+    :is([data-size="1.12"], [data-size="1.25"]) .check-key { margin-left: auto; }
+}
+@media print { .check-key { display: none !important; } }

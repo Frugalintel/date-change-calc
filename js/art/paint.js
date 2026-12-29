@@ -281,12 +281,14 @@
         const line = size * 1.32;
         art.set(message, 'data-room', null);
         art.set(text, '--line', `${line}px`);
-        // Without an answer the lines go on to the foot of the sheet
-        const lines = App.answer() ? Math.round(text.scrollHeight / line) : 1, style = getComputedStyle(message);
-        const room = message.clientHeight - (text.offsetTop + parseFloat(style.paddingBottom)) - 1;       // these are rounded, so 1 less
+        // Without an answer the lines go on to the foot of the sheet, so there only the words are counted
+        const words = document.createRange(), style = getComputedStyle(message);
+        words.selectNodeContents(text);
+        const lines = Math.round((App.answer() ? text.scrollHeight : words.getBoundingClientRect().height) / line);
+        const room = message.clientHeight - (text.offsetTop + parseFloat(style.paddingBottom)) - art.foot() - 1;       // these are rounded, so 1 less
         const roomy = Math.max(line, Math.min(size * 1.75, room / lines));
         art.set(text, '--line', `${roomy.toFixed(2)}px`);
-        if (room - lines * roomy > rem() * 6) art.set(message, 'data-room', '');
+        if (room + art.foot() - lines * roomy > rem() * 6) art.set(message, 'data-room', '');
         if (over() <= 0 || !(App.type() in App.ownWording)) return;
         // The table is only so high (.body), so measure with a height that the sheet could have
         most(Math.min(text.scrollHeight, innerHeight * .7));

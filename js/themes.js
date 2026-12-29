@@ -26,7 +26,7 @@
    `ready(now, again)` holds the new look back until its files are here (see art.js),
    and `inView` names what has to be in sight after Calculate, next to the date and its notes. */
 // Raise it here, in index.html and in css/art/*.css together (see README.md)
-const VERSION = '2.3.0';
+const VERSION = '2.4.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 

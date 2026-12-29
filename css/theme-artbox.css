@@ -17,7 +17,7 @@
         show only its middle half. One color should load no more than about 900 KB, all of it together.
      3. css/art/chalk.css: start every rule with [data-theme="artbox"][data-art="chalk"].
         Rules for one color start with [data-art="chalk"][data-color="dusk"]. Paths go up two folders,
-        and pictures end in ?v= and the VERSION in js/themes.js: url("../../images/art/chalk/dusk/sky.webp?v=2.3.0").
+        and pictures end in ?v= and the VERSION in js/themes.js: url("../../images/art/chalk/dusk/sky.webp?v=2.4.0").
         Names are shared by the whole page, and this stylesheet stays attached after the style comes off:
         start the name of every @keyframes with "chalk-", and give no font a name that another style uses for another file.
         Put a plain color under every picture that has words on it, so they can be read when it is late or missing.
@@ -30,7 +30,8 @@
 
    What the page tells a stylesheet
      html   data-art, data-color, data-size (1, 1.12, 1.25), data-motion (on, off)
-     body   data-state (empty, ready), data-alaska (on, off), data-copied (true, false), .booting
+     body   data-state (empty, ready), data-alaska (on, off), data-copied (true, false, or reply after the agent button), .booting
+     .agent-copy            the small button under the message. It copies the reply to the agent, and its words change to "Copied agent reply"
      day strip cells: before travel port moved, plus off spread pack load due
 
    What to check: 1366x633, 1366x768, 1280x720, 1440x900, 1536x864, 1920x1080 and 2560x1440 with no

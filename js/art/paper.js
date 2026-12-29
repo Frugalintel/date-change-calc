@@ -225,13 +225,14 @@
     }
     const over = () => document.documentElement.scrollHeight - innerHeight;
 
-    /* The visitor's own wording can be longer than the paper. Then it scrolls inside the message, so the road and the
-       tags stay in view. The wording that comes with the page always shows in full. The height goes through a variable that
-       only paper.css reads, so print shows long wording in full too */
+    /* The visitor's own wording can be longer than the paper, and so can the blanks of a long message above marked boxes.
+       Then it scrolls inside the message, so the road and the tags stay in view. An answer in the wording that comes with
+       the page always shows in full. The height goes through a variable that only paper.css reads, so print shows long
+       wording in full too */
     function trim() {
         const text = $id('message-text'), message = text.parentElement, wide = innerWidth >= 960, rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
         art.set(text, '--most', null);
-        if (wide && App.type() in App.ownWording) {
+        if (wide && (App.type() in App.ownWording || !App.answer())) {
             const extra = over(), room = text.offsetHeight - extra;
             if (extra > 0 && room > rem() * 9) art.set(text, '--most', `${room - 1}px`);
         }
@@ -239,9 +240,17 @@
         art.set(message, 'data-short', !wide && message.offsetHeight < rem() * 17.5 ? '' : null);
     }
 
+    // "Copied" is stamped beside the first dates that have a line of their own, such as "Pickup: 07/15/2026". There is always room
+    function stamp() {
+        const text = $id('message-text'), date = [...text.querySelectorAll('b')].find(b => /: $/.test(b.previousSibling?.data)), half = document.querySelector('.stamp').offsetHeight / 2;
+        const top = date && Math.max(text.offsetTop + 10, date.offsetTop + parseFloat(getComputedStyle(text).lineHeight) * 1.25 - half);     // clear of Edit wording
+        art.set(text.parentElement, '--stamp-at', date ? `${Math.round(top)}px` : null);
+    }
+
     function settle() {
         tuck();
         trim();
+        stamp();
         fit();
         // When the page is taller than the window, the message keys stay in view on their own strip of ground
         art.set(document.documentElement, 'data-tall', String(over() > 1));
@@ -258,6 +267,9 @@
             letters = art.add(hero, 'div', 'letters');
             art.watch(screen, () => { settle(); bend(); });
             art.watch(hero, settle);
+            const words = new MutationObserver(stamp);      // another message, or another wording
+            words.observe($id('message-text'), { childList: true });
+            art.undo(() => words.disconnect());
             document.fonts.ready.then(() => { if (shown !== null) settle(); });
             findLetters();
         },

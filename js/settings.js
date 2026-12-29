@@ -166,10 +166,10 @@
 
     /* ---------- Message wording ---------- */
 
-    const { ownWording } = App;
+    const { ownWording, WORDINGS } = App;
     const text = $('edit-text'), noPack = $('edit-nopack');
     let box = text;     // where the date buttons insert
-    MESSAGES.forEach(m => {
+    WORDINGS.forEach(m => {
         const button = makeButton('choice-key', m.name);
         button.addEventListener('click', () => { App.chooseType(m.id); drawEditor(); });
         $('edit-types').append(button);
@@ -203,12 +203,12 @@
             : edited ? (Look.canSave ? 'Your own wording is saved and in use.' : 'In use until this page is closed.') : 'Words in braces are replaced with your dates.';
         $('edit-restore').disabled = !edited;
         [...$('edit-types').children].forEach((b, i) => {
-            b.setAttribute('aria-pressed', MESSAGES[i].id === App.type());
-            b.classList.toggle('edited', MESSAGES[i].id in ownWording);
+            b.setAttribute('aria-pressed', WORDINGS[i].id === App.type());
+            b.classList.toggle('edited', WORDINGS[i].id in ownWording);
         });
     }
     function saveWording() {
-        const original = MESSAGES.find(m => m.id === App.type());
+        const original = WORDINGS.find(m => m.id === App.type());
         const own = { text: text.value, textNoPack: noPack.value.trim() ? noPack.value : null };
         store(original.id, own.text === original.text && own.textNoPack === (original.textNoPack ?? null) ? null : own);
     }
@@ -261,6 +261,7 @@
     $('settings-open').addEventListener('click', () => open());
     $('edit-wording').addEventListener('click', () => open($('tab-messages')));
     $('settings-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => App.endReply());
     // A click outside the panel closes it
     dialog.addEventListener('pointerdown', event => {
         const edge = dialog.getBoundingClientRect();

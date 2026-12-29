@@ -182,8 +182,8 @@
 [data-theme="neon"] :is(.key:hover:not(:disabled, [aria-selected="true"]), .choice-key:hover, .preset:hover, .chip:hover, .flip:hover, .theme-card:hover, .type-key:hover span, .region:hover .region-key) { background: linear-gradient(180deg, rgb(92 44 160 / .85), rgb(44 16 96 / .95)); box-shadow: inset 0 0 0 1.5px var(--core-two), 0 0 .9rem var(--two-air); }
 [data-theme="neon"] :is(.key, .choice-key, .preset, .chip, .flip):active:not(:disabled) { transform: scale(.97); }
 [data-theme="neon"] :is(.key:disabled, .key[aria-disabled="true"]) { color: #b9a9e2; }
-/* Chosen: trim colour. The next thing to press: sign colour */
-[data-theme="neon"] :is(.type-key input:checked + span, .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .key[aria-selected="true"], .flip[aria-checked="true"]),
+/* Chosen: trim colour, also under the pointer (that is what :root is for). The next thing to press: sign colour */
+:root[data-theme="neon"] :is(.type-key input:checked + span, .choice-key[aria-pressed="true"], .preset[aria-pressed="true"], .theme-card[aria-pressed="true"], .key[aria-selected="true"], .flip[aria-checked="true"]),
 [data-theme="neon"] [data-alaska="on"] .region input:checked + .region-key { color: var(--ink); background: linear-gradient(180deg, var(--core-two), var(--two)); box-shadow: 0 0 .3rem var(--two), 0 0 1.2rem var(--two-air); transform: none; }
 [data-theme="neon"] [data-state="empty"] #calculate,
 [data-theme="neon"] [data-state="ready"] #copy-dates { color: var(--ink); background: linear-gradient(180deg, var(--core-one), var(--one)); box-shadow: 0 0 .3rem var(--one), 0 0 1.6rem var(--one-air), inset 0 1px 0 rgb(255 255 255 / .6); }
@@ -276,6 +276,12 @@
     [data-theme="neon"] .message { padding: .35rem .9rem .5rem; }
     [data-theme="neon"] .message-text { font-size: var(--size-text); line-height: 1.22; }
 }
+@media (min-width: 60rem) and (min-height: 52.01rem) and (max-height: 56rem) {
+    [data-theme="neon"] .screen { padding: .7rem 1.75rem; }
+    [data-theme="neon"] :is(.route, .message) { margin-top: .35rem; }
+    [data-theme="neon"] .message { padding: .25rem .9rem .4rem; }
+    [data-theme="neon"] .message-text { line-height: 1.16; }
+}
 @media (min-width: 60rem) and (max-height: 52rem) {
     [data-theme="neon"] .device { padding-bottom: .75rem; }
     [data-theme="neon"] .controls { padding: .7rem 1.1rem .5rem; }
@@ -291,7 +297,7 @@
     [data-theme="neon"] .rdd { font-size: min(var(--size-date), 6.6cqw); }
     [data-theme="neon"] .screen { padding: .45rem 1.5rem .5rem; }
     [data-theme="neon"] .message { padding: .1rem .8rem .3rem; min-height: 0; }
-    [data-theme="neon"] .message-text { font-size: calc(var(--size-text) - .0625rem); line-height: 1.16; margin-top: 0; }
+    [data-theme="neon"] .message-text { font-size: calc(var(--size-text) - .0625rem); line-height: 1.16; margin-top: .3rem; }
     [data-theme="neon"] .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     [data-theme="neon"] .well input { font-size: 1.25rem; padding: 0 .4rem; }
     [data-theme="neon"][data-sky="midnight"] .sun { opacity: .5; }
@@ -326,3 +332,43 @@
 @media (max-width: 23.5rem) { [data-theme="neon"] .well input { font-size: 1rem; padding-left: .45rem; } [data-theme="neon"] .pick { width: 2.5rem; } }
 @media (max-width: 30rem) { [data-theme="neon"][data-size="1.12"] .fields { grid-template-columns: 1fr; } }
 @media (forced-colors: active) { [data-theme="neon"] .scene { display: none; } [data-theme="neon"] :is(h1, .boot-title) span:first-child { color: CanvasText; background: none; } }
+
+
+/* ==========================================================================
+   CHECK RDDS: what the key beside Settings needs, and the dress of the panel. Its layout is in check.css.
+   ========================================================================== */
+@media (min-width: 60rem) and (max-width: 64rem) { [data-theme="neon"] .maker { display: none; } }
+@media (max-width: 27rem) {
+    [data-theme="neon"] .check-key { margin-right: -.1rem; }
+    [data-theme="neon"] .check-key + .settings-button { padding-inline: .55rem; }
+    [data-theme="neon"][data-size="1"] .check-key + .settings-button > .icon { display: none; }
+}
+
+/* The panel: the sign frame of Settings, wide, with the horizon and the grid of the view behind the keys at the bottom.
+   The table is a dark screen in a tube of the trim color. What needs correction is lit yellow, as warnings are. */
+[data-theme="neon"] { --check-page: #0b0320; --check-head: #0b0320; --check-text: #f6edff; --check-soft: var(--dim); --check-line: hsl(var(--neon-two) 80% 70% / .22); --check-hover: hsl(var(--neon-two) 100% 60% / .13); --check-pad: 1.25rem; --check-foot: #12052e; --check-veil: rgb(5 1 18 / .66); --floor-line: var(--one-line, var(--one)); }
+[data-theme="neon"][data-sky="midnight"] { --floor-line: var(--two-line, var(--two)); }
+[data-theme="neon"] #check { background: linear-gradient(180deg, #12052e 40%, #230a4c calc(100% - 5.4rem), #0a0120 calc(100% - 5.4rem)) #12052e; }
+[data-theme="neon"] #check h2 { font: 400 1.75rem/1.2 var(--font-sign); color: hsl(var(--neon-one) 100% 95%); text-shadow: 0 0 .04em #fff, 0 0 .1em var(--one), 0 0 calc(var(--neon-glow) * .7em) var(--one); }
+[data-theme="neon"] :is(.check-about, .check-picks select) { color: var(--core-two); }
+[data-theme="neon"] .check-picks select { border-color: hsl(var(--neon-two) 80% 68% / .75); }
+[data-theme="neon"] .check-frame { position: absolute; z-index: -1; inset: auto 0 0; height: 5.4rem; border-radius: 0 0 .85rem .85rem; overflow: hidden; perspective: 7rem; perspective-origin: 50% 0; box-shadow: inset 0 2px 0 hsl(var(--neon-one) 100% 80% / .6); }
+[data-theme="neon"] .check-frame::before { content: ""; position: absolute; inset: 0 -60% -14rem; transform-origin: 50% 0; transform: rotateX(68deg); opacity: .4; background: linear-gradient(90deg, var(--floor-line) 0 2px, transparent 2px) 50% 0 / 5rem 100%, linear-gradient(180deg, var(--floor-line) 0 3px, transparent 3px) 0 0 / 100% 5rem; }
+[data-theme="neon"] .check-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0a0120 12%, transparent 46%) 0 0 / 100% 100%, linear-gradient(180deg, hsl(var(--neon-one) 80% 24% / .9), transparent 55%); }
+@media (min-width: 60rem) { [data-theme="neon"] .check-frame { display: block; } }
+[data-theme="neon"] .check-sheet { border: 2px solid var(--core-two); border-radius: .8rem; box-shadow: 0 0 .25rem var(--two-air), 0 0 1.4rem var(--two-air), inset 0 0 1.2rem hsl(var(--neon-two) 100% 50% / calc(var(--neon-glow) * .2)); }
+[data-theme="neon"] .check thead th { color: var(--core-two); border-bottom: 1.5px solid hsl(var(--neon-two) 80% 68% / .8); }
+[data-theme="neon"] .check :is(.c-name, .check-link) { color: var(--core-two); }
+[data-theme="neon"] .check tbody .first > * { border-top-color: hsl(var(--neon-two) 80% 68% / .6); }
+[data-theme="neon"] .correct .c-word { padding: 0 .4em; border-radius: .3rem; box-shadow: inset 0 0 0 1.5px var(--warning), 0 0 .6rem hsl(50 100% 55% / calc(var(--neon-glow) * .5)); }
+[data-theme="neon"] .check .correct .c-calc { color: #fff; text-shadow: 0 0 .15em var(--one-air), 0 0 calc(var(--neon-glow) * .75em) var(--one); }
+[data-theme="neon"] .check .c-calc::before { text-shadow: none; }
+/* The next thing to press, in the color of the sign */
+[data-theme="neon"] #check .key.big:not(:disabled) { color: var(--ink); background: linear-gradient(180deg, var(--core-one), var(--one)); box-shadow: 0 0 .3rem var(--one), 0 0 1.6rem var(--one-air), inset 0 1px 0 rgb(255 255 255 / .6); }
+[data-theme="neon"] #check .key.big:hover:not(:disabled) { background: linear-gradient(180deg, #fff, var(--core-one)); }
+@media (max-width: 59.99rem) {
+    [data-theme="neon"] #check { border-width: 0; background: linear-gradient(180deg, #12052e, #1c083f) #12052e; }
+    [data-theme="neon"] #check h2 { font-size: 1.5rem; }
+    [data-theme="neon"] .check-sheet { margin: .9rem .15rem 1rem; }
+    [data-theme="neon"] #check .check-foot { box-shadow: 0 -1.5px 0 var(--core-one), 0 -.3rem 1.2rem var(--one-air); }
+}

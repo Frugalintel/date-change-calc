@@ -9,116 +9,116 @@
    COLORS. The pictures and chalk colors of each color setting: shade, golden hour, after rain, streetlight.
    ========================================================================== */
 [data-theme="artbox"][data-art="chalk"] {
-    --p-ground: url("../../images/art/chalk/shade/ground.webp?v=2.3.0");
-    --p-joint: url("../../images/art/chalk/shade/joint.webp?v=2.3.0");
-    --p-gap: url("../../images/art/chalk/shade/gap.webp?v=2.3.0");
-    --p-grass: url("../../images/art/chalk/shade/grass.webp?v=2.3.0");
-    --p-tufts: url("../../images/art/chalk/shade/tufts.webp?v=2.3.0");
-    --p-things: url("../../images/art/chalk/shade/things.webp?v=2.3.0");
-    --p-drawn: url("../../images/art/chalk/shade/drawn.webp?v=2.3.0");
-    --p-big: url("../../images/art/chalk/shade/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/chalk/shade/letters-small.webp?v=2.3.0");
-    --p-box: url("../../images/art/chalk/shade/box.webp?v=2.3.0");
-    --p-box-on: url("../../images/art/chalk/shade/box-on.webp?v=2.3.0");
-    --p-blank: url("../../images/art/chalk/shade/blank.webp?v=2.3.0");
-    --p-sway: url("../../images/art/chalk/shade/sway.webp?v=2.3.0");
-    --p-message: url("../../images/art/chalk/shade/message.webp?v=2.3.0");
-    --p-light-top: url("../../images/art/chalk/shade/light-top.webp?v=2.3.0");
-    --p-light-mid: url("../../images/art/chalk/shade/light-mid.webp?v=2.3.0");
-    --p-light-keys: url("../../images/art/chalk/shade/light-keys.webp?v=2.3.0");
-    --p-light-copy: url("../../images/art/chalk/shade/light-copy.webp?v=2.3.0");
-    --p-rim-white: url("../../images/art/chalk/shade/rim-white.webp?v=2.3.0"); --p-copy-white: url("../../images/art/chalk/shade/copy-white.webp?v=2.3.0");
-    --p-rim-pink: url("../../images/art/chalk/shade/rim-pink.webp?v=2.3.0"); --p-copy-pink: url("../../images/art/chalk/shade/copy-pink.webp?v=2.3.0");
-    --p-rim-orange: url("../../images/art/chalk/shade/rim-orange.webp?v=2.3.0"); --p-copy-orange: url("../../images/art/chalk/shade/copy-orange.webp?v=2.3.0");
-    --p-rim-green: url("../../images/art/chalk/shade/rim-green.webp?v=2.3.0"); --p-copy-green: url("../../images/art/chalk/shade/copy-green.webp?v=2.3.0");
-    --p-rim-blue: url("../../images/art/chalk/shade/rim-blue.webp?v=2.3.0"); --p-copy-blue: url("../../images/art/chalk/shade/copy-blue.webp?v=2.3.0");
-    --p-rim-violet: url("../../images/art/chalk/shade/rim-violet.webp?v=2.3.0"); --p-copy-violet: url("../../images/art/chalk/shade/copy-violet.webp?v=2.3.0");
-    --p-copy-off: url("../../images/art/chalk/shade/copy-off.webp?v=2.3.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --p-ground: url("../../images/art/chalk/shade/ground.webp?v=2.4.0");
+    --p-joint: url("../../images/art/chalk/shade/joint.webp?v=2.4.0");
+    --p-gap: url("../../images/art/chalk/shade/gap.webp?v=2.4.0");
+    --p-grass: url("../../images/art/chalk/shade/grass.webp?v=2.4.0");
+    --p-tufts: url("../../images/art/chalk/shade/tufts.webp?v=2.4.0");
+    --p-things: url("../../images/art/chalk/shade/things.webp?v=2.4.0");
+    --p-drawn: url("../../images/art/chalk/shade/drawn.webp?v=2.4.0");
+    --p-big: url("../../images/art/chalk/shade/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/chalk/shade/letters-small.webp?v=2.4.0");
+    --p-box: url("../../images/art/chalk/shade/box.webp?v=2.4.0");
+    --p-box-on: url("../../images/art/chalk/shade/box-on.webp?v=2.4.0");
+    --p-blank: url("../../images/art/chalk/shade/blank.webp?v=2.4.0");
+    --p-sway: url("../../images/art/chalk/shade/sway.webp?v=2.4.0");
+    --p-message: url("../../images/art/chalk/shade/message.webp?v=2.4.0");
+    --p-light-top: url("../../images/art/chalk/shade/light-top.webp?v=2.4.0");
+    --p-light-mid: url("../../images/art/chalk/shade/light-mid.webp?v=2.4.0");
+    --p-light-keys: url("../../images/art/chalk/shade/light-keys.webp?v=2.4.0");
+    --p-light-copy: url("../../images/art/chalk/shade/light-copy.webp?v=2.4.0");
+    --p-rim-white: url("../../images/art/chalk/shade/rim-white.webp?v=2.4.0"); --p-copy-white: url("../../images/art/chalk/shade/copy-white.webp?v=2.4.0");
+    --p-rim-pink: url("../../images/art/chalk/shade/rim-pink.webp?v=2.4.0"); --p-copy-pink: url("../../images/art/chalk/shade/copy-pink.webp?v=2.4.0");
+    --p-rim-orange: url("../../images/art/chalk/shade/rim-orange.webp?v=2.4.0"); --p-copy-orange: url("../../images/art/chalk/shade/copy-orange.webp?v=2.4.0");
+    --p-rim-green: url("../../images/art/chalk/shade/rim-green.webp?v=2.4.0"); --p-copy-green: url("../../images/art/chalk/shade/copy-green.webp?v=2.4.0");
+    --p-rim-blue: url("../../images/art/chalk/shade/rim-blue.webp?v=2.4.0"); --p-copy-blue: url("../../images/art/chalk/shade/copy-blue.webp?v=2.4.0");
+    --p-rim-violet: url("../../images/art/chalk/shade/rim-violet.webp?v=2.4.0"); --p-copy-violet: url("../../images/art/chalk/shade/copy-violet.webp?v=2.4.0");
+    --p-copy-off: url("../../images/art/chalk/shade/copy-off.webp?v=2.4.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
     --ground: #595c61; --chalk: #fdfaf0; --date: #ffdc52; --yellow: #ffdc52; --pink: #ff8fb8; --orange: #ffa75c; --green: #9fdc7c; --blue: #7db9f0; --violet: #c8a2f0; --sponge: #e6cf96; --paper: #fdfaf0; --wrong: #ff9a86; --mark: #ffe06a; --off-stick: #aeb1b4; --sheet-color: #fdfaf0; --on-message: #26222b; --on-mark: #26222b; --day-off: #d9dfea;
 }
 [data-theme="artbox"][data-art="chalk"][data-color="golden"] {
-    --p-ground: url("../../images/art/chalk/golden/ground.webp?v=2.3.0");
-    --p-joint: url("../../images/art/chalk/golden/joint.webp?v=2.3.0");
-    --p-gap: url("../../images/art/chalk/golden/gap.webp?v=2.3.0");
-    --p-grass: url("../../images/art/chalk/golden/grass.webp?v=2.3.0");
-    --p-tufts: url("../../images/art/chalk/golden/tufts.webp?v=2.3.0");
-    --p-things: url("../../images/art/chalk/golden/things.webp?v=2.3.0");
-    --p-drawn: url("../../images/art/chalk/golden/drawn.webp?v=2.3.0");
-    --p-big: url("../../images/art/chalk/golden/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/chalk/golden/letters-small.webp?v=2.3.0");
-    --p-box: url("../../images/art/chalk/golden/box.webp?v=2.3.0");
-    --p-box-on: url("../../images/art/chalk/golden/box-on.webp?v=2.3.0");
-    --p-blank: url("../../images/art/chalk/golden/blank.webp?v=2.3.0");
-    --p-sway: url("../../images/art/chalk/golden/sway.webp?v=2.3.0");
-    --p-message: url("../../images/art/chalk/golden/message.webp?v=2.3.0");
-    --p-light-top: url("../../images/art/chalk/golden/light-top.webp?v=2.3.0");
-    --p-light-mid: url("../../images/art/chalk/golden/light-mid.webp?v=2.3.0");
-    --p-light-keys: url("../../images/art/chalk/golden/light-keys.webp?v=2.3.0");
-    --p-light-copy: url("../../images/art/chalk/golden/light-copy.webp?v=2.3.0");
-    --p-rim-white: url("../../images/art/chalk/golden/rim-white.webp?v=2.3.0"); --p-copy-white: url("../../images/art/chalk/golden/copy-white.webp?v=2.3.0");
-    --p-rim-pink: url("../../images/art/chalk/golden/rim-pink.webp?v=2.3.0"); --p-copy-pink: url("../../images/art/chalk/golden/copy-pink.webp?v=2.3.0");
-    --p-rim-orange: url("../../images/art/chalk/golden/rim-orange.webp?v=2.3.0"); --p-copy-orange: url("../../images/art/chalk/golden/copy-orange.webp?v=2.3.0");
-    --p-rim-green: url("../../images/art/chalk/golden/rim-green.webp?v=2.3.0"); --p-copy-green: url("../../images/art/chalk/golden/copy-green.webp?v=2.3.0");
-    --p-rim-blue: url("../../images/art/chalk/golden/rim-blue.webp?v=2.3.0"); --p-copy-blue: url("../../images/art/chalk/golden/copy-blue.webp?v=2.3.0");
-    --p-rim-violet: url("../../images/art/chalk/golden/rim-violet.webp?v=2.3.0"); --p-copy-violet: url("../../images/art/chalk/golden/copy-violet.webp?v=2.3.0");
-    --p-copy-off: url("../../images/art/chalk/golden/copy-off.webp?v=2.3.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --p-ground: url("../../images/art/chalk/golden/ground.webp?v=2.4.0");
+    --p-joint: url("../../images/art/chalk/golden/joint.webp?v=2.4.0");
+    --p-gap: url("../../images/art/chalk/golden/gap.webp?v=2.4.0");
+    --p-grass: url("../../images/art/chalk/golden/grass.webp?v=2.4.0");
+    --p-tufts: url("../../images/art/chalk/golden/tufts.webp?v=2.4.0");
+    --p-things: url("../../images/art/chalk/golden/things.webp?v=2.4.0");
+    --p-drawn: url("../../images/art/chalk/golden/drawn.webp?v=2.4.0");
+    --p-big: url("../../images/art/chalk/golden/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/chalk/golden/letters-small.webp?v=2.4.0");
+    --p-box: url("../../images/art/chalk/golden/box.webp?v=2.4.0");
+    --p-box-on: url("../../images/art/chalk/golden/box-on.webp?v=2.4.0");
+    --p-blank: url("../../images/art/chalk/golden/blank.webp?v=2.4.0");
+    --p-sway: url("../../images/art/chalk/golden/sway.webp?v=2.4.0");
+    --p-message: url("../../images/art/chalk/golden/message.webp?v=2.4.0");
+    --p-light-top: url("../../images/art/chalk/golden/light-top.webp?v=2.4.0");
+    --p-light-mid: url("../../images/art/chalk/golden/light-mid.webp?v=2.4.0");
+    --p-light-keys: url("../../images/art/chalk/golden/light-keys.webp?v=2.4.0");
+    --p-light-copy: url("../../images/art/chalk/golden/light-copy.webp?v=2.4.0");
+    --p-rim-white: url("../../images/art/chalk/golden/rim-white.webp?v=2.4.0"); --p-copy-white: url("../../images/art/chalk/golden/copy-white.webp?v=2.4.0");
+    --p-rim-pink: url("../../images/art/chalk/golden/rim-pink.webp?v=2.4.0"); --p-copy-pink: url("../../images/art/chalk/golden/copy-pink.webp?v=2.4.0");
+    --p-rim-orange: url("../../images/art/chalk/golden/rim-orange.webp?v=2.4.0"); --p-copy-orange: url("../../images/art/chalk/golden/copy-orange.webp?v=2.4.0");
+    --p-rim-green: url("../../images/art/chalk/golden/rim-green.webp?v=2.4.0"); --p-copy-green: url("../../images/art/chalk/golden/copy-green.webp?v=2.4.0");
+    --p-rim-blue: url("../../images/art/chalk/golden/rim-blue.webp?v=2.4.0"); --p-copy-blue: url("../../images/art/chalk/golden/copy-blue.webp?v=2.4.0");
+    --p-rim-violet: url("../../images/art/chalk/golden/rim-violet.webp?v=2.4.0"); --p-copy-violet: url("../../images/art/chalk/golden/copy-violet.webp?v=2.4.0");
+    --p-copy-off: url("../../images/art/chalk/golden/copy-off.webp?v=2.4.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
     --ground: #50474a; --chalk: #fff3df; --date: #ffc597; --yellow: #ffd35a; --pink: #ff96a4; --orange: #ffa464; --green: #b9d777; --blue: #8fc0e8; --violet: #dba9dc; --sponge: #e3bf86; --paper: #fff3df; --wrong: #ffa08a; --mark: #ffd06e; --off-stick: #b8a898; --sheet-color: #fff3df; --on-message: #2b2024; --on-mark: #2b2024; --day-off: #efd9c4;
 }
 [data-theme="artbox"][data-art="chalk"][data-color="rain"] {
-    --p-ground: url("../../images/art/chalk/rain/ground.webp?v=2.3.0");
-    --p-joint: url("../../images/art/chalk/rain/joint.webp?v=2.3.0");
-    --p-gap: url("../../images/art/chalk/rain/gap.webp?v=2.3.0");
-    --p-grass: url("../../images/art/chalk/rain/grass.webp?v=2.3.0");
-    --p-tufts: url("../../images/art/chalk/rain/tufts.webp?v=2.3.0");
-    --p-things: url("../../images/art/chalk/rain/things.webp?v=2.3.0");
-    --p-drawn: url("../../images/art/chalk/rain/drawn.webp?v=2.3.0");
-    --p-big: url("../../images/art/chalk/rain/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/chalk/rain/letters-small.webp?v=2.3.0");
-    --p-box: url("../../images/art/chalk/rain/box.webp?v=2.3.0");
-    --p-box-on: url("../../images/art/chalk/rain/box-on.webp?v=2.3.0");
-    --p-blank: url("../../images/art/chalk/rain/blank.webp?v=2.3.0");
-    --p-sway: url("../../images/art/chalk/rain/sway.webp?v=2.3.0");
-    --p-message: url("../../images/art/chalk/rain/message.webp?v=2.3.0");
-    --p-leaves: url("../../images/art/chalk/rain/leaves.webp?v=2.3.0");
-    --p-light-top: url("../../images/art/chalk/rain/light-top.webp?v=2.3.0");
-    --p-light-mid: url("../../images/art/chalk/rain/light-mid.webp?v=2.3.0");
-    --p-light-keys: url("../../images/art/chalk/rain/light-keys.webp?v=2.3.0");
-    --p-light-copy: url("../../images/art/chalk/rain/light-copy.webp?v=2.3.0");
-    --p-rim-white: url("../../images/art/chalk/rain/rim-white.webp?v=2.3.0"); --p-copy-white: url("../../images/art/chalk/rain/copy-white.webp?v=2.3.0");
-    --p-rim-pink: url("../../images/art/chalk/rain/rim-pink.webp?v=2.3.0"); --p-copy-pink: url("../../images/art/chalk/rain/copy-pink.webp?v=2.3.0");
-    --p-rim-orange: url("../../images/art/chalk/rain/rim-orange.webp?v=2.3.0"); --p-copy-orange: url("../../images/art/chalk/rain/copy-orange.webp?v=2.3.0");
-    --p-rim-green: url("../../images/art/chalk/rain/rim-green.webp?v=2.3.0"); --p-copy-green: url("../../images/art/chalk/rain/copy-green.webp?v=2.3.0");
-    --p-rim-blue: url("../../images/art/chalk/rain/rim-blue.webp?v=2.3.0"); --p-copy-blue: url("../../images/art/chalk/rain/copy-blue.webp?v=2.3.0");
-    --p-rim-violet: url("../../images/art/chalk/rain/rim-violet.webp?v=2.3.0"); --p-copy-violet: url("../../images/art/chalk/rain/copy-violet.webp?v=2.3.0");
-    --p-copy-off: url("../../images/art/chalk/rain/copy-off.webp?v=2.3.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --p-ground: url("../../images/art/chalk/rain/ground.webp?v=2.4.0");
+    --p-joint: url("../../images/art/chalk/rain/joint.webp?v=2.4.0");
+    --p-gap: url("../../images/art/chalk/rain/gap.webp?v=2.4.0");
+    --p-grass: url("../../images/art/chalk/rain/grass.webp?v=2.4.0");
+    --p-tufts: url("../../images/art/chalk/rain/tufts.webp?v=2.4.0");
+    --p-things: url("../../images/art/chalk/rain/things.webp?v=2.4.0");
+    --p-drawn: url("../../images/art/chalk/rain/drawn.webp?v=2.4.0");
+    --p-big: url("../../images/art/chalk/rain/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/chalk/rain/letters-small.webp?v=2.4.0");
+    --p-box: url("../../images/art/chalk/rain/box.webp?v=2.4.0");
+    --p-box-on: url("../../images/art/chalk/rain/box-on.webp?v=2.4.0");
+    --p-blank: url("../../images/art/chalk/rain/blank.webp?v=2.4.0");
+    --p-sway: url("../../images/art/chalk/rain/sway.webp?v=2.4.0");
+    --p-message: url("../../images/art/chalk/rain/message.webp?v=2.4.0");
+    --p-leaves: url("../../images/art/chalk/rain/leaves.webp?v=2.4.0");
+    --p-light-top: url("../../images/art/chalk/rain/light-top.webp?v=2.4.0");
+    --p-light-mid: url("../../images/art/chalk/rain/light-mid.webp?v=2.4.0");
+    --p-light-keys: url("../../images/art/chalk/rain/light-keys.webp?v=2.4.0");
+    --p-light-copy: url("../../images/art/chalk/rain/light-copy.webp?v=2.4.0");
+    --p-rim-white: url("../../images/art/chalk/rain/rim-white.webp?v=2.4.0"); --p-copy-white: url("../../images/art/chalk/rain/copy-white.webp?v=2.4.0");
+    --p-rim-pink: url("../../images/art/chalk/rain/rim-pink.webp?v=2.4.0"); --p-copy-pink: url("../../images/art/chalk/rain/copy-pink.webp?v=2.4.0");
+    --p-rim-orange: url("../../images/art/chalk/rain/rim-orange.webp?v=2.4.0"); --p-copy-orange: url("../../images/art/chalk/rain/copy-orange.webp?v=2.4.0");
+    --p-rim-green: url("../../images/art/chalk/rain/rim-green.webp?v=2.4.0"); --p-copy-green: url("../../images/art/chalk/rain/copy-green.webp?v=2.4.0");
+    --p-rim-blue: url("../../images/art/chalk/rain/rim-blue.webp?v=2.4.0"); --p-copy-blue: url("../../images/art/chalk/rain/copy-blue.webp?v=2.4.0");
+    --p-rim-violet: url("../../images/art/chalk/rain/rim-violet.webp?v=2.4.0"); --p-copy-violet: url("../../images/art/chalk/rain/copy-violet.webp?v=2.4.0");
+    --p-copy-off: url("../../images/art/chalk/rain/copy-off.webp?v=2.4.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
     --ground: #39424c; --chalk: #f3f6f4; --date: #8fd8e8; --yellow: #ffe25e; --pink: #f58db6; --orange: #f9a968; --green: #8fdcae; --blue: #86c5ee; --violet: #bca6ee; --sponge: #d8d3a4; --paper: #f3f6f4; --wrong: #f79a8a; --mark: #ffe678; --off-stick: #a4afb8; --sheet-color: #f3f6f4; --on-message: #1d2630; --on-mark: #1d2630; --day-off: #d3dde4;
 }
 [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] {
-    --p-ground: url("../../images/art/chalk/streetlight/ground.webp?v=2.3.0");
-    --p-joint: url("../../images/art/chalk/streetlight/joint.webp?v=2.3.0");
-    --p-gap: url("../../images/art/chalk/streetlight/gap.webp?v=2.3.0");
-    --p-grass: url("../../images/art/chalk/streetlight/grass.webp?v=2.3.0");
-    --p-tufts: url("../../images/art/chalk/streetlight/tufts.webp?v=2.3.0");
-    --p-things: url("../../images/art/chalk/streetlight/things.webp?v=2.3.0");
-    --p-drawn: url("../../images/art/chalk/streetlight/drawn.webp?v=2.3.0");
-    --p-big: url("../../images/art/chalk/streetlight/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/chalk/streetlight/letters-small.webp?v=2.3.0");
-    --p-box: url("../../images/art/chalk/streetlight/box.webp?v=2.3.0");
-    --p-box-on: url("../../images/art/chalk/streetlight/box-on.webp?v=2.3.0");
-    --p-blank: url("../../images/art/chalk/streetlight/blank.webp?v=2.3.0");
-    --p-sway: url("../../images/art/chalk/streetlight/sway.webp?v=2.3.0");
+    --p-ground: url("../../images/art/chalk/streetlight/ground.webp?v=2.4.0");
+    --p-joint: url("../../images/art/chalk/streetlight/joint.webp?v=2.4.0");
+    --p-gap: url("../../images/art/chalk/streetlight/gap.webp?v=2.4.0");
+    --p-grass: url("../../images/art/chalk/streetlight/grass.webp?v=2.4.0");
+    --p-tufts: url("../../images/art/chalk/streetlight/tufts.webp?v=2.4.0");
+    --p-things: url("../../images/art/chalk/streetlight/things.webp?v=2.4.0");
+    --p-drawn: url("../../images/art/chalk/streetlight/drawn.webp?v=2.4.0");
+    --p-big: url("../../images/art/chalk/streetlight/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/chalk/streetlight/letters-small.webp?v=2.4.0");
+    --p-box: url("../../images/art/chalk/streetlight/box.webp?v=2.4.0");
+    --p-box-on: url("../../images/art/chalk/streetlight/box-on.webp?v=2.4.0");
+    --p-blank: url("../../images/art/chalk/streetlight/blank.webp?v=2.4.0");
+    --p-sway: url("../../images/art/chalk/streetlight/sway.webp?v=2.4.0");
     --p-message: none;
     --p-light-top: none;
     --p-light-mid: none;
     --p-light-keys: none;
     --p-light-copy: none;
-    --p-rim-white: url("../../images/art/chalk/streetlight/rim-white.webp?v=2.3.0"); --p-copy-white: url("../../images/art/chalk/streetlight/copy-white.webp?v=2.3.0");
-    --p-rim-pink: url("../../images/art/chalk/streetlight/rim-pink.webp?v=2.3.0"); --p-copy-pink: url("../../images/art/chalk/streetlight/copy-pink.webp?v=2.3.0");
-    --p-rim-orange: url("../../images/art/chalk/streetlight/rim-orange.webp?v=2.3.0"); --p-copy-orange: url("../../images/art/chalk/streetlight/copy-orange.webp?v=2.3.0");
-    --p-rim-green: url("../../images/art/chalk/streetlight/rim-green.webp?v=2.3.0"); --p-copy-green: url("../../images/art/chalk/streetlight/copy-green.webp?v=2.3.0");
-    --p-rim-blue: url("../../images/art/chalk/streetlight/rim-blue.webp?v=2.3.0"); --p-copy-blue: url("../../images/art/chalk/streetlight/copy-blue.webp?v=2.3.0");
-    --p-rim-violet: url("../../images/art/chalk/streetlight/rim-violet.webp?v=2.3.0"); --p-copy-violet: url("../../images/art/chalk/streetlight/copy-violet.webp?v=2.3.0");
-    --p-copy-off: url("../../images/art/chalk/streetlight/copy-off.webp?v=2.3.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
+    --p-rim-white: url("../../images/art/chalk/streetlight/rim-white.webp?v=2.4.0"); --p-copy-white: url("../../images/art/chalk/streetlight/copy-white.webp?v=2.4.0");
+    --p-rim-pink: url("../../images/art/chalk/streetlight/rim-pink.webp?v=2.4.0"); --p-copy-pink: url("../../images/art/chalk/streetlight/copy-pink.webp?v=2.4.0");
+    --p-rim-orange: url("../../images/art/chalk/streetlight/rim-orange.webp?v=2.4.0"); --p-copy-orange: url("../../images/art/chalk/streetlight/copy-orange.webp?v=2.4.0");
+    --p-rim-green: url("../../images/art/chalk/streetlight/rim-green.webp?v=2.4.0"); --p-copy-green: url("../../images/art/chalk/streetlight/copy-green.webp?v=2.4.0");
+    --p-rim-blue: url("../../images/art/chalk/streetlight/rim-blue.webp?v=2.4.0"); --p-copy-blue: url("../../images/art/chalk/streetlight/copy-blue.webp?v=2.4.0");
+    --p-rim-violet: url("../../images/art/chalk/streetlight/rim-violet.webp?v=2.4.0"); --p-copy-violet: url("../../images/art/chalk/streetlight/copy-violet.webp?v=2.4.0");
+    --p-copy-off: url("../../images/art/chalk/streetlight/copy-off.webp?v=2.4.0"); --p-rim: var(--p-rim-white); --p-copy: var(--p-copy-white);
     --ground: #23273c; --chalk: #f6f1e4; --date: #fff0b4; --yellow: #ffe48a; --pink: #f7a3c4; --orange: #ffbe84; --green: #aee0a0; --blue: #9cc9f2; --violet: #c9b3f2; --sponge: #e0c890; --paper: #f6f1e4; --wrong: #f7a294; --mark: #ffe48a; --off-stick: #9a9db0; --sheet-color: transparent; --on-message: #f6f1e4; --on-mark: #ffe48a; --day-off: #d6d8e4; --strip: rgb(14 18 44 / .84); --slab: linear-gradient(rgb(14 18 44 / .84) 0 0); --dark: radial-gradient(ellipse var(--pool, min(50rem, 56vw) 33rem) at var(--pool-at, 46% 40%), rgb(126 70 0 / .22) 0, rgb(96 50 8 / .32) 34%, rgb(50 30 44 / .46) 58%, rgb(15 15 42 / .72) 78%, rgb(9 12 34 / .9) 100%);
 }
 
@@ -438,6 +438,12 @@
 [data-theme="artbox"][data-art="chalk"] .text-button::before { content: ""; position: absolute; left: 0; right: 0; bottom: -.15rem; height: .5rem; background: var(--p-drawn) var(--at-ul) no-repeat; }
 [data-theme="artbox"][data-art="chalk"] .text-button::after { content: ""; position: absolute; inset: -.6rem -.5rem; }      /* easier to hit */
 [data-theme="artbox"][data-art="chalk"] .message-text { position: relative; margin: .35rem 0 0; padding: 1.1rem 1.35rem .9rem 1.5rem; font-weight: 600; font-size: var(--message-size, 1rem); line-height: 1.45; color: var(--on-message); }
+/* The reply to the agent: a short piece of white chalk that lies on the lower rim, so it takes little room from the message */
+[data-theme="artbox"][data-art="chalk"] #copy-agent { --under: var(--chalk); z-index: 1; margin: -.5rem 1.2rem -.2rem; padding: 0 1rem 0 .85rem; font-size: 1rem; color: var(--ink) !important; background: linear-gradient(var(--under) 0 0) 50% 50% / calc(100% - 1.25rem) calc(100% - .8rem) no-repeat !important; }
+[data-theme="artbox"][data-art="chalk"] #copy-agent::before { inset: auto; left: -9.4%; top: -14.1%; width: 146.9%; height: 235.9%; border-image: none; background: var(--p-copy-white) 0 0 / 100% 100% no-repeat; }
+[data-theme="artbox"][data-art="chalk"] #copy-agent[aria-disabled="true"] { --under: var(--off-stick); }
+[data-theme="artbox"][data-art="chalk"] #copy-agent[aria-disabled="true"]::before { background-image: var(--p-copy-off); }
+[data-theme="artbox"][data-art="chalk"] .agent-copy .icon { width: 1.05rem; height: 1.05rem; stroke-width: 1.8; }
 [data-theme="artbox"][data-art="chalk"] .message::before, [data-theme="artbox"][data-art="chalk"] .message::after { content: ""; position: absolute; z-index: -1; inset: 1.9rem 0 -.2rem; border: 0 solid transparent; border-image: var(--p-message, none) 44 fill / 1.72rem stretch; }
 [data-theme="artbox"][data-art="chalk"] .message::after { border-image-source: var(--p-rim); }
 [data-theme="artbox"][data-art="chalk"] .message-text b { color: var(--on-mark); font-weight: 700; background: linear-gradient(100deg, transparent .1em, var(--mark) .25em calc(100% - .25em), transparent calc(100% - .1em)) 0 60% / 100% 88% no-repeat; padding: 0 .28em; margin: 0 -.28em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
@@ -445,7 +451,8 @@
 [data-theme="artbox"][data-art="chalk"] .message-text[data-most] { max-height: var(--most); margin-bottom: 1.1rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
 [data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .message-text b { background: linear-gradient(var(--mark) 0 0) 0 96% / 100% .11em no-repeat; padding: 0; margin: 0; }
 [data-theme="artbox"][data-art="chalk"] [data-state="empty"] .message-text b { background: none; color: var(--on-message); font-weight: 600; }
-[data-theme="artbox"][data-art="chalk"] .stamp { position: absolute; right: .7rem; bottom: -.3rem; z-index: 2; display: grid; place-items: center; width: 9.4rem; height: 3.4rem; margin: 0; padding: 0; border: 0; font-size: 1.5rem; letter-spacing: .03em; text-transform: none; color: var(--ink); background: var(--p-drawn) var(--at-stamp) no-repeat; transform: rotate(-3deg); }
+/* It lies above the agent button */
+[data-theme="artbox"][data-art="chalk"] .stamp { position: absolute; right: .7rem; bottom: 1.5rem; z-index: 2; display: grid; place-items: center; width: 9.4rem; height: 3.4rem; margin: 0; padding: 0; border: 0; font-size: 1.5rem; letter-spacing: .03em; text-transform: none; color: var(--ink); background: var(--p-drawn) var(--at-stamp) no-repeat; transform: rotate(-3deg); }
 
 
 /* ---------- The sticks: one for each message, and the large one that copies ---------- */
@@ -474,7 +481,7 @@
 [data-theme="artbox"][data-art="chalk"] .output:has(.type-key:nth-child(6n) input:checked) :is(.message, .deck) { --p-rim: var(--p-rim-violet); --p-copy: var(--p-copy-violet); --stick: var(--violet); }
 
 [data-theme="artbox"][data-art="chalk"] .copy { --under: var(--stick, var(--chalk)); min-height: 0; height: 4.875rem; margin: 0; padding: 0 .5rem 0 1rem; justify-content: flex-start; gap: .85rem; transform: none; }
-[data-theme="artbox"][data-art="chalk"] .copy::before { content: ""; position: absolute; z-index: -1; left: -9.4%; top: -14.1%; width: 146.9%; height: 235.9%; background: var(--p-copy) 0 0 / 100% 100% no-repeat; }
+[data-theme="artbox"][data-art="chalk"] .copy::before { content: ""; position: absolute; z-index: -1; left: -9.4%; top: -14.1%; width: 146.9%; height: 235.9%; background: var(--p-copy) 0 0 / 100% 100% no-repeat; pointer-events: none; }      /* its empty edge lies over the agent button */
 [data-theme="artbox"][data-art="chalk"] .copy[aria-disabled="true"] { --under: var(--off-stick); }
 [data-theme="artbox"][data-art="chalk"] .copy[aria-disabled="true"]::before { background-image: var(--p-copy-off); }
 [data-theme="artbox"][data-art="chalk"] .copy .icon { width: 1.6rem; height: 1.6rem; stroke-width: 1.6; }
@@ -741,6 +748,8 @@
     [data-theme="artbox"][data-art="chalk"] .message-head { flex-wrap: nowrap; padding-inline: .3rem; }
     [data-theme="artbox"][data-art="chalk"] .text-button { min-height: 1.9rem; }
     [data-theme="artbox"][data-art="chalk"] .message-text { padding: 1.3rem 1.2rem 1.4rem 1.45rem; font-size: 1.0625rem; }
+    [data-theme="artbox"][data-art="chalk"] #copy-agent { margin-top: .3rem; }
+    [data-theme="artbox"][data-art="chalk"] .stamp { bottom: 1.9rem; width: 8rem; height: 2.9rem; font-size: 1.25rem; }
 
     [data-theme="artbox"][data-art="chalk"] .lead { margin: 0; padding-top: .3rem; font-size: 1.4375rem; }
     [data-theme="artbox"][data-art="chalk"] .checklist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: 1.2rem 0 0; }
@@ -1004,3 +1013,66 @@
     }
 }
 
+
+
+/* ==========================================================================
+   CHECK RDDS: what the key beside Settings needs, and the dress of the panel. Its layout is in css/check.css.
+   ========================================================================== */
+@media (min-width: 76.01rem) { [data-theme="artbox"][data-art="chalk"][data-color] .check-key { width: 9.75rem; margin-right: 1.1rem; } }
+/* Only the sign: a small patch of its own, clear of Settings and of the lamps */
+@media (min-width: 60rem) and (max-width: 76rem) { [data-theme="artbox"][data-art="chalk"][data-color] .check-key { margin: -.55rem .9rem 0 .9rem; } }
+@media (min-width: 60rem) and (max-width: 82.5rem) { [data-theme="artbox"][data-art="chalk"][data-color]:not([data-size="1"]) .check-key { margin-left: auto; } [data-theme="artbox"][data-art="chalk"][data-color]:not([data-size="1"]) .check-key + .settings-button { margin-left: 0; } }      /* without the lamps */
+@media (min-width: 60rem) and (max-width: 61rem) { [data-theme="artbox"][data-art="chalk"][data-color] .lamps { gap: .3rem; margin-left: .8rem; } }
+/* The panel is one more slab, with the lawn along its top. The rows are written on a part that was swept clean and has a line of chalk
+   round it. The next thing to press is the yellow stick, as Calculate is. */
+[data-theme="artbox"][data-art="chalk"] { --check-page: none; --check-head: #3d4044; --check-line: rgb(255 255 255 / .2); --check-hover: rgb(255 255 255 / .1); --check-fix: #ffb3a2; --check-asked: var(--yellow); --check-pad: 1.1rem; --check-foot: var(--ground); }
+[data-theme="artbox"][data-art="chalk"][data-color="golden"] { --check-head: #3b3636; }
+[data-theme="artbox"][data-art="chalk"][data-color="rain"] { --check-head: #2a3038; }
+[data-theme="artbox"][data-art="chalk"][data-color="streetlight"] { --check-head: #191a28; }
+[data-theme="artbox"][data-art="chalk"] #check { padding-top: 1.7rem; border-radius: .3rem; background: var(--slab, linear-gradient(transparent 0 0)), var(--p-ground) 0 0 / 50rem 50rem, var(--ground); }
+/* The street lamp lights this slab too, but not where the rows are */
+[data-theme="artbox"][data-art="chalk"][data-color="streetlight"] #check { background: radial-gradient(62% 80% at 50% 30%, transparent 15%, rgb(24 24 42 / .62)), linear-gradient(rgb(52 36 24 / .62) 0 0), var(--p-ground) 0 0 / 50rem 50rem, var(--ground); }
+[data-theme="artbox"][data-art="chalk"] .check-frame { display: block; position: absolute; z-index: -1; inset: -.7rem -.3rem auto; height: 5.25rem; background: var(--p-grass) 50% 0 / 90rem 5.25rem repeat-x; pointer-events: none; }
+[data-theme="artbox"][data-art="chalk"][data-color="streetlight"] .check-frame { background: linear-gradient(rgb(20 18 40 / .62), transparent), var(--p-grass) 50% 0 / 90rem 5.25rem repeat-x; }
+/* Some light, or a puddle, between the words and the keys at the bottom, where there is room */
+[data-theme="artbox"][data-art="chalk"] #check h2 { rotate: -1deg; }
+[data-theme="artbox"][data-art="chalk"] .check-picks select { border-bottom-color: transparent; }
+[data-theme="artbox"][data-art="chalk"] .check-picks .check-pick::before { content: ""; position: absolute; left: 0; right: 0; bottom: -.3rem; height: .625rem; background: var(--p-drawn) var(--at-ul) no-repeat; pointer-events: none; }
+/* A column that is not in the file has a broken line */
+[data-theme="artbox"][data-art="chalk"] .check-picks .unused::before { -webkit-mask: repeating-linear-gradient(90deg, #000 0 .7rem, transparent .7rem 1.05rem); mask: repeating-linear-gradient(90deg, #000 0 .7rem, transparent .7rem 1.05rem); }
+[data-theme="artbox"][data-art="chalk"] .check-sheet { isolation: isolate; margin: .35rem .3rem .3rem; padding-bottom: .35rem; border-radius: 0; background: linear-gradient(rgb(14 16 20 / .38) 0 0), var(--slab, linear-gradient(transparent 0 0)), var(--p-ground) 0 0 / 50rem 50rem, var(--ground); }
+[data-theme="artbox"][data-art="chalk"] .check-sheet::before { content: ""; position: absolute; z-index: 2; inset: -.65rem; border: 0 solid transparent; border-image: var(--p-rim-white) 44 / 1.72rem stretch; pointer-events: none; }
+[data-theme="artbox"][data-art="chalk"] .check thead th { font: 400 1.0625rem/1.1 var(--font-hand); color: var(--chalk); border-bottom: 2px solid var(--chalk); }
+[data-theme="artbox"][data-art="chalk"] .check tbody .first > * { border-top: 2px solid rgb(255 255 255 / .55); }
+[data-theme="artbox"][data-art="chalk"] .correct :is(.c-word, .c-calc) { font-weight: 700; }
+[data-theme="artbox"][data-art="chalk"] .check .correct .c-calc { color: var(--date); }
+[data-theme="artbox"][data-art="chalk"][data-color="golden"] .check .correct .c-calc { color: var(--yellow); }
+[data-theme="artbox"][data-art="chalk"] #check .choice-key { padding-inline: 1rem 1.2rem; font-size: 1.125rem; }
+/* A file goes into a box drawn like the ones that are typed in */
+[data-theme="artbox"][data-art="chalk"] .check-drop { position: relative; border: 0; border-radius: 0; background: none; }
+[data-theme="artbox"][data-art="chalk"] .check-drop::before { content: ""; position: absolute; inset: -.55rem; border: 0 solid transparent; border-image: var(--p-rim-blue) 44 / 1.72rem stretch; pointer-events: none; }
+[data-theme="artbox"][data-art="chalk"] .check-or textarea { border: 0 solid transparent; border-image: var(--p-rim-blue) 44 / 1.72rem / .55rem stretch; box-shadow: none; }
+[data-theme="artbox"][data-art="chalk"] [data-over] .check-drop { background: var(--check-hover); }
+[data-theme="artbox"][data-art="chalk"] #check .key.big:not(:disabled) { --at: var(--at-calc); padding-inline: 1.6rem; color: var(--ink); background: linear-gradient(var(--yellow) 0 0) 50% 50% / calc(100% - 2.5rem) calc(100% - 1.4rem) no-repeat !important; }
+[data-theme="artbox"][data-art="chalk"] #check .key.big:not(:disabled)::before { inset: auto; left: -15.2%; top: -25.9%; width: 155.1%; height: 258.6%; border-image: none; background: var(--p-things) var(--at) no-repeat; }
+[data-theme="artbox"][data-art="chalk"] #check .key.big:disabled { padding-inline: 1.6rem; color: var(--ink); background: linear-gradient(var(--off-stick) 0 0) 50% 50% / calc(100% - 1.25rem) calc(100% - 1rem) no-repeat !important; }
+[data-theme="artbox"][data-art="chalk"] #check .key.big:disabled::before { inset: auto; left: -9.4%; top: -14.1%; width: 146.9%; height: 235.9%; border-image: none; background: var(--p-copy-off) 0 0 / 100% 100% no-repeat; }
+/* Its letters are wide: closer columns, or every note would break in a laptop's window */
+@container check-sheet (min-width: 66rem) and (max-width: 88rem) { [data-theme="artbox"][data-art="chalk"] .check :is(th, td) { padding-inline: .45rem; } [data-theme="artbox"][data-art="chalk"] .check .c-file { padding-left: 1.1rem; } [data-theme="artbox"][data-art="chalk"] .check td, [data-theme="artbox"][data-art="chalk"] .check tbody th { letter-spacing: 0; } }
+/* Its letters are wide, so the columns share the width differently where the note goes under its row */
+@container check-sheet (min-width: 56rem) and (max-width: 65.99rem) { [data-theme="artbox"][data-art="chalk"] .check tr { grid-template-columns: minmax(7.4rem, 1fr) 7.15rem 4.6rem 3.8rem 7.6rem 8rem minmax(9.4rem, 1.6fr) 4.1rem; } }
+@media (min-width: 60rem) {
+    [data-theme="artbox"][data-art="chalk"] :is(.check-about, .check-private) { translate: 0 .2rem; }
+}
+/* The court still to be drawn, below the empty boxes, where a window is high enough */
+@media (min-width: 60rem) and (min-height: 50rem) { [data-theme="artbox"][data-art="chalk"] #check[data-step="start"] .check-sheet::after { content: ""; position: absolute; right: 2.5rem; bottom: 1.5rem; width: 39rem; height: 7.4rem; background: var(--p-blank) 100% 100% / contain no-repeat; pointer-events: none; } }
+@media (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="chalk"] #check { padding-top: 1.7rem; background-attachment: local; }
+    [data-theme="artbox"][data-art="chalk"] #check h2 { font-size: 1.5rem; }
+    [data-theme="artbox"][data-art="chalk"] #check .choice-key { gap: .4rem; min-height: 3rem; padding-inline: .6rem .85rem; font-size: 1rem; line-height: 1.05; }
+    [data-theme="artbox"][data-art="chalk"] #check .check-sheet { margin: 1.1rem .3rem .8rem; }
+    [data-theme="artbox"][data-art="chalk"] .check-sheet::before { border-image-repeat: stretch round; }
+    [data-theme="artbox"][data-art="chalk"] #check .check-foot { overflow: hidden; background: linear-gradient(rgb(14 16 20 / .25) 0 0), var(--slab, linear-gradient(transparent 0 0)), var(--p-ground) 0 0 / 50rem 50rem, var(--ground); box-shadow: 0 -2px 0 rgb(255 255 255 / .55); }
+    [data-theme="artbox"][data-art="chalk"] #check .check-foot .key { min-height: 3.1rem; font-size: 1.0625rem; }
+}
+@media (max-width: 22rem) { [data-theme="artbox"][data-art="chalk"] #check .choice-key { gap: .3rem; padding-inline: .55rem .75rem; font-size: .9375rem; } [data-theme="artbox"][data-art="chalk"] #check .check-foot .key { min-height: 3.2rem; padding-inline: .5rem; font-size: 1rem; } [data-theme="artbox"][data-art="chalk"] #check .check-foot .big { padding-inline: .8rem; } }

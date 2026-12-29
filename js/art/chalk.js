@@ -361,7 +361,7 @@
         for (const size of [1.0625, 1, .9375, .875, .84375, .8125]) {
             if (size * r < 12.5) break;
             set('--message-size', `${size}rem`);
-            if (over() <= 0 && text.scrollHeight <= text.parentElement.clientHeight - text.offsetTop + 1) return;
+            if (over() <= 0 && text.scrollHeight <= text.parentElement.clientHeight - text.offsetTop - art.foot() + 1) return;
         }
         // Smaller writing that doesn't save the page from scrolling helps nobody
         const least = over();

@@ -112,8 +112,8 @@
             const b = at(region), chosen = alaska && region.querySelector('input').checked;
             d += chosen ? box(b.l, b.t, b.r, b.b, 2 * r, 2 * r) : `<g stroke-dasharray="${n(5 * r)} ${n(3 * r)}"${alaska ? '' : ' opacity=".8"'}>${box(b.l, b.t, b.r, b.b, 1 * r, 1.5 * r)}</g>`;
         });
-        const settings = at('.settings-button');
-        d += box(settings.l - 3 * r, settings.t - 3 * r, settings.r + 3 * r, settings.b + 3 * r, 1 * r, (narrow ? .8 : 2) * r);
+        // A box round Check RDDs and one round Settings
+        for (const key of [...device.querySelectorAll('.settings-button')].map(at)) d += box(key.l - 3 * r, key.t - 3 * r, key.r + 3 * r, key.b + 3 * r, 1 * r, (narrow ? .8 : 2) * r);
         const all = svg(d).replace('<g', `${ink()}<g`);
         if (all !== ruled) rules.innerHTML = ruled = all;
     }
@@ -545,11 +545,16 @@
     function spaceMessage() {
         const text = el('message-text'), words = text.textContent, short = words.length < 130 && words.split('\n').length < 6;
         art.set(text, 'data-short', short && desktop.matches ? '' : null);
-        if (short || !desktop.matches) return art.set(text, '--leading', null);
-        const all = document.createRange(), style = getComputedStyle(text), size = parseFloat(style.fontSize);
+        const all = document.createRange(), box = text.getBoundingClientRect(), style = getComputedStyle(text), size = parseFloat(style.fontSize);
         all.selectNodeContents(text);
+        // The stamp lies beside a short first line, such as "Hello,". A long one leaves no room for it, and the button says the same
+        art.set(text, 'data-full', !short && desktop.matches && [...all.getClientRects()].some(line => line.top < box.top + 28 * rem && line.right > box.right - 100 * rem) ? '' : null);
+        art.set(text, 'data-long', null);
+        if (short || !desktop.matches) return art.set(text, '--leading', null);
         const lines = Math.round(all.getBoundingClientRect().height / parseFloat(style.lineHeight));
         art.set(text, '--leading', String(limit(Math.floor((text.clientHeight - 6 * rem) / lines / size * 100) / 100, 1.15, 1.3)));
+        // A wording of the visitor's own can be longer than the sheet. Then it scrolls, and ends above the agent button
+        if (text.scrollHeight > text.clientHeight + 2) art.set(text, 'data-long', '');
     }
     function load() {
         here = inked = false;

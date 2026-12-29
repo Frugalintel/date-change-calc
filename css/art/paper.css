@@ -8,46 +8,46 @@
    COLORS. The pictures and paper colors of each color setting.
    ========================================================================== */
 [data-theme="artbox"][data-art="paper"] {
-    --p-sky: url("../../images/art/paper/day/sky.webp?v=2.3.0");
-    --p-clouds: url("../../images/art/paper/day/clouds.webp?v=2.3.0");
-    --p-land: url("../../images/art/paper/day/land.webp?v=2.3.0");
-    --p-grass: url("../../images/art/paper/day/grass.webp?v=2.3.0");
-    --p-head: url("../../images/art/paper/day/head.webp?v=2.3.0");
-    --p-name: url("../../images/art/paper/day/name.webp?v=2.3.0");
-    --p-lamps: url("../../images/art/paper/day/lamps.webp?v=2.3.0");
-    --p-entry: url("../../images/art/paper/day/entry.webp?v=2.3.0");
-    --p-well: url("../../images/art/paper/day/well.webp?v=2.3.0");
-    --p-cals: url("../../images/art/paper/day/cals.webp?v=2.3.0");
-    --p-alaska: url("../../images/art/paper/day/alaska.webp?v=2.3.0");
-    --p-flake: url("../../images/art/paper/day/flake.webp?v=2.3.0");
-    --p-slot: url("../../images/art/paper/day/slot.webp?v=2.3.0");
-    --p-knob: url("../../images/art/paper/day/knob.webp?v=2.3.0");
-    --p-tickets: url("../../images/art/paper/day/tickets.webp?v=2.3.0");
-    --p-calculate: url("../../images/art/paper/day/calc.webp?v=2.3.0");
-    --p-clear: url("../../images/art/paper/day/clear.webp?v=2.3.0");
-    --p-settings: url("../../images/art/paper/day/settings.webp?v=2.3.0");
-    --p-edit: url("../../images/art/paper/day/edit.webp?v=2.3.0");
-    --p-big: url("../../images/art/paper/day/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/paper/day/letters-small.webp?v=2.3.0");
-    --p-rays: url("../../images/art/paper/day/rays.webp?v=2.3.0");
-    --p-disc: url("../../images/art/paper/day/disc.webp?v=2.3.0");
-    --p-spread: url("../../images/art/paper/day/spread.webp?v=2.3.0");
-    --p-truck: url("../../images/art/paper/day/truck.webp?v=2.3.0");
-    --p-days: url("../../images/art/paper/day/days.webp?v=2.3.0");
-    --p-lane: url("../../images/art/paper/day/lane.webp?v=2.3.0");
-    --p-marks: url("../../images/art/paper/day/marks.webp?v=2.3.0");
-    --p-tag-pack: url("../../images/art/paper/day/tagk.webp?v=2.3.0");
-    --p-tag-load: url("../../images/art/paper/day/tagp.webp?v=2.3.0");
-    --p-tag-rdd: url("../../images/art/paper/day/tagr.webp?v=2.3.0");
-    --p-note: url("../../images/art/paper/day/note.webp?v=2.3.0");
-    --p-message: url("../../images/art/paper/day/message.webp?v=2.3.0");
-    --p-keys: url("../../images/art/paper/day/keys.webp?v=2.3.0");
-    --p-copy: url("../../images/art/paper/day/copy.webp?v=2.3.0");
-    --p-copy-off: url("../../images/art/paper/day/copy-off.webp?v=2.3.0");
-    --p-sheet: url("../../images/art/paper/day/sheet.webp?v=2.3.0");
-    --p-scrap: url("../../images/art/paper/day/scrap.webp?v=2.3.0");
-    --p-scrap-on: url("../../images/art/paper/day/scrap-on.webp?v=2.3.0");
-    --p-slip: url("../../images/art/paper/day/slip.webp?v=2.3.0");
+    --p-sky: url("../../images/art/paper/day/sky.webp?v=2.4.0");
+    --p-clouds: url("../../images/art/paper/day/clouds.webp?v=2.4.0");
+    --p-land: url("../../images/art/paper/day/land.webp?v=2.4.0");
+    --p-grass: url("../../images/art/paper/day/grass.webp?v=2.4.0");
+    --p-head: url("../../images/art/paper/day/head.webp?v=2.4.0");
+    --p-name: url("../../images/art/paper/day/name.webp?v=2.4.0");
+    --p-lamps: url("../../images/art/paper/day/lamps.webp?v=2.4.0");
+    --p-entry: url("../../images/art/paper/day/entry.webp?v=2.4.0");
+    --p-well: url("../../images/art/paper/day/well.webp?v=2.4.0");
+    --p-cals: url("../../images/art/paper/day/cals.webp?v=2.4.0");
+    --p-alaska: url("../../images/art/paper/day/alaska.webp?v=2.4.0");
+    --p-flake: url("../../images/art/paper/day/flake.webp?v=2.4.0");
+    --p-slot: url("../../images/art/paper/day/slot.webp?v=2.4.0");
+    --p-knob: url("../../images/art/paper/day/knob.webp?v=2.4.0");
+    --p-tickets: url("../../images/art/paper/day/tickets.webp?v=2.4.0");
+    --p-calculate: url("../../images/art/paper/day/calc.webp?v=2.4.0");
+    --p-clear: url("../../images/art/paper/day/clear.webp?v=2.4.0");
+    --p-settings: url("../../images/art/paper/day/settings.webp?v=2.4.0");
+    --p-edit: url("../../images/art/paper/day/edit.webp?v=2.4.0");
+    --p-big: url("../../images/art/paper/day/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/paper/day/letters-small.webp?v=2.4.0");
+    --p-rays: url("../../images/art/paper/day/rays.webp?v=2.4.0");
+    --p-disc: url("../../images/art/paper/day/disc.webp?v=2.4.0");
+    --p-spread: url("../../images/art/paper/day/spread.webp?v=2.4.0");
+    --p-truck: url("../../images/art/paper/day/truck.webp?v=2.4.0");
+    --p-days: url("../../images/art/paper/day/days.webp?v=2.4.0");
+    --p-lane: url("../../images/art/paper/day/lane.webp?v=2.4.0");
+    --p-marks: url("../../images/art/paper/day/marks.webp?v=2.4.0");
+    --p-tag-pack: url("../../images/art/paper/day/tagk.webp?v=2.4.0");
+    --p-tag-load: url("../../images/art/paper/day/tagp.webp?v=2.4.0");
+    --p-tag-rdd: url("../../images/art/paper/day/tagr.webp?v=2.4.0");
+    --p-note: url("../../images/art/paper/day/note.webp?v=2.4.0");
+    --p-message: url("../../images/art/paper/day/message.webp?v=2.4.0");
+    --p-keys: url("../../images/art/paper/day/keys.webp?v=2.4.0");
+    --p-copy: url("../../images/art/paper/day/copy.webp?v=2.4.0");
+    --p-copy-off: url("../../images/art/paper/day/copy-off.webp?v=2.4.0");
+    --p-sheet: url("../../images/art/paper/day/sheet.webp?v=2.4.0");
+    --p-scrap: url("../../images/art/paper/day/scrap.webp?v=2.4.0");
+    --p-scrap-on: url("../../images/art/paper/day/scrap-on.webp?v=2.4.0");
+    --p-slip: url("../../images/art/paper/day/slip.webp?v=2.4.0");
 
     --sky: #b9d9ea;             /* the paper behind each picture, seen where a picture runs out */
     --sky-top: #b7d7e8;         /* and above the sky, on phones */
@@ -74,137 +74,137 @@
     --road: #555459;
 }
 [data-theme="artbox"][data-art="paper"][data-color="sunset"] {
-    --p-sky: url("../../images/art/paper/sunset/sky.webp?v=2.3.0");
-    --p-clouds: url("../../images/art/paper/sunset/clouds.webp?v=2.3.0");
-    --p-land: url("../../images/art/paper/sunset/land.webp?v=2.3.0");
-    --p-grass: url("../../images/art/paper/sunset/grass.webp?v=2.3.0");
-    --p-head: url("../../images/art/paper/sunset/head.webp?v=2.3.0");
-    --p-name: url("../../images/art/paper/sunset/name.webp?v=2.3.0");
-    --p-lamps: url("../../images/art/paper/sunset/lamps.webp?v=2.3.0");
-    --p-entry: url("../../images/art/paper/sunset/entry.webp?v=2.3.0");
-    --p-well: url("../../images/art/paper/sunset/well.webp?v=2.3.0");
-    --p-cals: url("../../images/art/paper/sunset/cals.webp?v=2.3.0");
-    --p-alaska: url("../../images/art/paper/sunset/alaska.webp?v=2.3.0");
-    --p-flake: url("../../images/art/paper/sunset/flake.webp?v=2.3.0");
-    --p-slot: url("../../images/art/paper/sunset/slot.webp?v=2.3.0");
-    --p-knob: url("../../images/art/paper/sunset/knob.webp?v=2.3.0");
-    --p-tickets: url("../../images/art/paper/sunset/tickets.webp?v=2.3.0");
-    --p-calculate: url("../../images/art/paper/sunset/calc.webp?v=2.3.0");
-    --p-clear: url("../../images/art/paper/sunset/clear.webp?v=2.3.0");
-    --p-settings: url("../../images/art/paper/sunset/settings.webp?v=2.3.0");
-    --p-edit: url("../../images/art/paper/sunset/edit.webp?v=2.3.0");
-    --p-big: url("../../images/art/paper/sunset/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/paper/sunset/letters-small.webp?v=2.3.0");
-    --p-rays: url("../../images/art/paper/sunset/rays.webp?v=2.3.0");
-    --p-disc: url("../../images/art/paper/sunset/disc.webp?v=2.3.0");
-    --p-spread: url("../../images/art/paper/sunset/spread.webp?v=2.3.0");
-    --p-truck: url("../../images/art/paper/sunset/truck.webp?v=2.3.0");
-    --p-days: url("../../images/art/paper/sunset/days.webp?v=2.3.0");
-    --p-lane: url("../../images/art/paper/sunset/lane.webp?v=2.3.0");
-    --p-marks: url("../../images/art/paper/sunset/marks.webp?v=2.3.0");
-    --p-tag-pack: url("../../images/art/paper/sunset/tagk.webp?v=2.3.0");
-    --p-tag-load: url("../../images/art/paper/sunset/tagp.webp?v=2.3.0");
-    --p-tag-rdd: url("../../images/art/paper/sunset/tagr.webp?v=2.3.0");
-    --p-note: url("../../images/art/paper/sunset/note.webp?v=2.3.0");
-    --p-message: url("../../images/art/paper/sunset/message.webp?v=2.3.0");
-    --p-keys: url("../../images/art/paper/sunset/keys.webp?v=2.3.0");
-    --p-copy: url("../../images/art/paper/sunset/copy.webp?v=2.3.0");
-    --p-copy-off: url("../../images/art/paper/sunset/copy-off.webp?v=2.3.0");
-    --p-sheet: url("../../images/art/paper/sunset/sheet.webp?v=2.3.0");
-    --p-scrap: url("../../images/art/paper/sunset/scrap.webp?v=2.3.0");
-    --p-scrap-on: url("../../images/art/paper/sunset/scrap-on.webp?v=2.3.0");
-    --p-slip: url("../../images/art/paper/sunset/slip.webp?v=2.3.0");
+    --p-sky: url("../../images/art/paper/sunset/sky.webp?v=2.4.0");
+    --p-clouds: url("../../images/art/paper/sunset/clouds.webp?v=2.4.0");
+    --p-land: url("../../images/art/paper/sunset/land.webp?v=2.4.0");
+    --p-grass: url("../../images/art/paper/sunset/grass.webp?v=2.4.0");
+    --p-head: url("../../images/art/paper/sunset/head.webp?v=2.4.0");
+    --p-name: url("../../images/art/paper/sunset/name.webp?v=2.4.0");
+    --p-lamps: url("../../images/art/paper/sunset/lamps.webp?v=2.4.0");
+    --p-entry: url("../../images/art/paper/sunset/entry.webp?v=2.4.0");
+    --p-well: url("../../images/art/paper/sunset/well.webp?v=2.4.0");
+    --p-cals: url("../../images/art/paper/sunset/cals.webp?v=2.4.0");
+    --p-alaska: url("../../images/art/paper/sunset/alaska.webp?v=2.4.0");
+    --p-flake: url("../../images/art/paper/sunset/flake.webp?v=2.4.0");
+    --p-slot: url("../../images/art/paper/sunset/slot.webp?v=2.4.0");
+    --p-knob: url("../../images/art/paper/sunset/knob.webp?v=2.4.0");
+    --p-tickets: url("../../images/art/paper/sunset/tickets.webp?v=2.4.0");
+    --p-calculate: url("../../images/art/paper/sunset/calc.webp?v=2.4.0");
+    --p-clear: url("../../images/art/paper/sunset/clear.webp?v=2.4.0");
+    --p-settings: url("../../images/art/paper/sunset/settings.webp?v=2.4.0");
+    --p-edit: url("../../images/art/paper/sunset/edit.webp?v=2.4.0");
+    --p-big: url("../../images/art/paper/sunset/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/paper/sunset/letters-small.webp?v=2.4.0");
+    --p-rays: url("../../images/art/paper/sunset/rays.webp?v=2.4.0");
+    --p-disc: url("../../images/art/paper/sunset/disc.webp?v=2.4.0");
+    --p-spread: url("../../images/art/paper/sunset/spread.webp?v=2.4.0");
+    --p-truck: url("../../images/art/paper/sunset/truck.webp?v=2.4.0");
+    --p-days: url("../../images/art/paper/sunset/days.webp?v=2.4.0");
+    --p-lane: url("../../images/art/paper/sunset/lane.webp?v=2.4.0");
+    --p-marks: url("../../images/art/paper/sunset/marks.webp?v=2.4.0");
+    --p-tag-pack: url("../../images/art/paper/sunset/tagk.webp?v=2.4.0");
+    --p-tag-load: url("../../images/art/paper/sunset/tagp.webp?v=2.4.0");
+    --p-tag-rdd: url("../../images/art/paper/sunset/tagr.webp?v=2.4.0");
+    --p-note: url("../../images/art/paper/sunset/note.webp?v=2.4.0");
+    --p-message: url("../../images/art/paper/sunset/message.webp?v=2.4.0");
+    --p-keys: url("../../images/art/paper/sunset/keys.webp?v=2.4.0");
+    --p-copy: url("../../images/art/paper/sunset/copy.webp?v=2.4.0");
+    --p-copy-off: url("../../images/art/paper/sunset/copy-off.webp?v=2.4.0");
+    --p-sheet: url("../../images/art/paper/sunset/sheet.webp?v=2.4.0");
+    --p-scrap: url("../../images/art/paper/sunset/scrap.webp?v=2.4.0");
+    --p-scrap-on: url("../../images/art/paper/sunset/scrap-on.webp?v=2.4.0");
+    --p-slip: url("../../images/art/paper/sunset/slip.webp?v=2.4.0");
     --road: #564451; --sky: #f3a58c; --sky-top: #efaa97; --ground: #5d3352; --lawn: #db9b46; --head: #2f2034; --entry: #6b2a50; --sheet: #fff8ea; --cream: #fdf0d8;
     --text: #2a2028; --text-soft: #54434a; --accent: #8d1710; --title-two: #6b2a50; --strip: #8e2f2a; --marked: #6b2a50;
 }
 [data-theme="artbox"][data-art="paper"][data-color="night"] {
-    --p-sky: url("../../images/art/paper/night/sky.webp?v=2.3.0");
-    --p-clouds: url("../../images/art/paper/night/clouds.webp?v=2.3.0");
-    --p-land: url("../../images/art/paper/night/land.webp?v=2.3.0");
-    --p-grass: url("../../images/art/paper/night/grass.webp?v=2.3.0");
-    --p-head: url("../../images/art/paper/night/head.webp?v=2.3.0");
-    --p-name: url("../../images/art/paper/night/name.webp?v=2.3.0");
-    --p-lamps: url("../../images/art/paper/night/lamps.webp?v=2.3.0");
-    --p-entry: url("../../images/art/paper/night/entry.webp?v=2.3.0");
-    --p-well: url("../../images/art/paper/night/well.webp?v=2.3.0");
-    --p-cals: url("../../images/art/paper/night/cals.webp?v=2.3.0");
-    --p-alaska: url("../../images/art/paper/night/alaska.webp?v=2.3.0");
-    --p-flake: url("../../images/art/paper/night/flake.webp?v=2.3.0");
-    --p-slot: url("../../images/art/paper/night/slot.webp?v=2.3.0");
-    --p-knob: url("../../images/art/paper/night/knob.webp?v=2.3.0");
-    --p-tickets: url("../../images/art/paper/night/tickets.webp?v=2.3.0");
-    --p-calculate: url("../../images/art/paper/night/calc.webp?v=2.3.0");
-    --p-clear: url("../../images/art/paper/night/clear.webp?v=2.3.0");
-    --p-settings: url("../../images/art/paper/night/settings.webp?v=2.3.0");
-    --p-edit: url("../../images/art/paper/night/edit.webp?v=2.3.0");
-    --p-big: url("../../images/art/paper/night/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/paper/night/letters-small.webp?v=2.3.0");
-    --p-rays: url("../../images/art/paper/night/rays.webp?v=2.3.0");
-    --p-disc: url("../../images/art/paper/night/disc.webp?v=2.3.0");
-    --p-spread: url("../../images/art/paper/night/spread.webp?v=2.3.0");
-    --p-truck: url("../../images/art/paper/night/truck.webp?v=2.3.0");
-    --p-days: url("../../images/art/paper/night/days.webp?v=2.3.0");
-    --p-lane: url("../../images/art/paper/night/lane.webp?v=2.3.0");
-    --p-marks: url("../../images/art/paper/night/marks.webp?v=2.3.0");
-    --p-tag-pack: url("../../images/art/paper/night/tagk.webp?v=2.3.0");
-    --p-tag-load: url("../../images/art/paper/night/tagp.webp?v=2.3.0");
-    --p-tag-rdd: url("../../images/art/paper/night/tagr.webp?v=2.3.0");
-    --p-note: url("../../images/art/paper/night/note.webp?v=2.3.0");
-    --p-message: url("../../images/art/paper/night/message.webp?v=2.3.0");
-    --p-keys: url("../../images/art/paper/night/keys.webp?v=2.3.0");
-    --p-copy: url("../../images/art/paper/night/copy.webp?v=2.3.0");
-    --p-copy-off: url("../../images/art/paper/night/copy-off.webp?v=2.3.0");
-    --p-sheet: url("../../images/art/paper/night/sheet.webp?v=2.3.0");
-    --p-scrap: url("../../images/art/paper/night/scrap.webp?v=2.3.0");
-    --p-scrap-on: url("../../images/art/paper/night/scrap-on.webp?v=2.3.0");
-    --p-slip: url("../../images/art/paper/night/slip.webp?v=2.3.0");
+    --p-sky: url("../../images/art/paper/night/sky.webp?v=2.4.0");
+    --p-clouds: url("../../images/art/paper/night/clouds.webp?v=2.4.0");
+    --p-land: url("../../images/art/paper/night/land.webp?v=2.4.0");
+    --p-grass: url("../../images/art/paper/night/grass.webp?v=2.4.0");
+    --p-head: url("../../images/art/paper/night/head.webp?v=2.4.0");
+    --p-name: url("../../images/art/paper/night/name.webp?v=2.4.0");
+    --p-lamps: url("../../images/art/paper/night/lamps.webp?v=2.4.0");
+    --p-entry: url("../../images/art/paper/night/entry.webp?v=2.4.0");
+    --p-well: url("../../images/art/paper/night/well.webp?v=2.4.0");
+    --p-cals: url("../../images/art/paper/night/cals.webp?v=2.4.0");
+    --p-alaska: url("../../images/art/paper/night/alaska.webp?v=2.4.0");
+    --p-flake: url("../../images/art/paper/night/flake.webp?v=2.4.0");
+    --p-slot: url("../../images/art/paper/night/slot.webp?v=2.4.0");
+    --p-knob: url("../../images/art/paper/night/knob.webp?v=2.4.0");
+    --p-tickets: url("../../images/art/paper/night/tickets.webp?v=2.4.0");
+    --p-calculate: url("../../images/art/paper/night/calc.webp?v=2.4.0");
+    --p-clear: url("../../images/art/paper/night/clear.webp?v=2.4.0");
+    --p-settings: url("../../images/art/paper/night/settings.webp?v=2.4.0");
+    --p-edit: url("../../images/art/paper/night/edit.webp?v=2.4.0");
+    --p-big: url("../../images/art/paper/night/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/paper/night/letters-small.webp?v=2.4.0");
+    --p-rays: url("../../images/art/paper/night/rays.webp?v=2.4.0");
+    --p-disc: url("../../images/art/paper/night/disc.webp?v=2.4.0");
+    --p-spread: url("../../images/art/paper/night/spread.webp?v=2.4.0");
+    --p-truck: url("../../images/art/paper/night/truck.webp?v=2.4.0");
+    --p-days: url("../../images/art/paper/night/days.webp?v=2.4.0");
+    --p-lane: url("../../images/art/paper/night/lane.webp?v=2.4.0");
+    --p-marks: url("../../images/art/paper/night/marks.webp?v=2.4.0");
+    --p-tag-pack: url("../../images/art/paper/night/tagk.webp?v=2.4.0");
+    --p-tag-load: url("../../images/art/paper/night/tagp.webp?v=2.4.0");
+    --p-tag-rdd: url("../../images/art/paper/night/tagr.webp?v=2.4.0");
+    --p-note: url("../../images/art/paper/night/note.webp?v=2.4.0");
+    --p-message: url("../../images/art/paper/night/message.webp?v=2.4.0");
+    --p-keys: url("../../images/art/paper/night/keys.webp?v=2.4.0");
+    --p-copy: url("../../images/art/paper/night/copy.webp?v=2.4.0");
+    --p-copy-off: url("../../images/art/paper/night/copy-off.webp?v=2.4.0");
+    --p-sheet: url("../../images/art/paper/night/sheet.webp?v=2.4.0");
+    --p-scrap: url("../../images/art/paper/night/scrap.webp?v=2.4.0");
+    --p-scrap-on: url("../../images/art/paper/night/scrap-on.webp?v=2.4.0");
+    --p-slip: url("../../images/art/paper/night/slip.webp?v=2.4.0");
     --road: #43435c; --letter: #1e2238; --sky: #1f2e5f; --sky-top: #1c274f; --ground: #184038; --lawn: #2d6c50; --head: #171a2c; --entry: #4a3068; --sheet: #efe8d5; --cream: #f6edd3;
     --text: #1b1a24; --text-soft: #47444c; --accent: #93190f; --title-two: #4a3068; --strip: #8e2a1c; --marked: #4a3068;
     /* Light words on the dark sky, the dark message sheet and the dark grass */
     --on-sky: #f6edd3; --on-sky-warn: #ffc27a; --on-message: #f3ead2; --on-message-soft: #c9c6cf; --small-print: #f6edd3;
-    --p-beam: url("../../images/art/paper/night/beam.webp?v=2.3.0");
+    --p-beam: url("../../images/art/paper/night/beam.webp?v=2.4.0");
 }
 [data-theme="artbox"][data-art="paper"][data-color="snow"] {
-    --p-sky: url("../../images/art/paper/snow/sky.webp?v=2.3.0");
-    --p-clouds: url("../../images/art/paper/snow/clouds.webp?v=2.3.0");
-    --p-land: url("../../images/art/paper/snow/land.webp?v=2.3.0");
-    --p-grass: url("../../images/art/paper/snow/grass.webp?v=2.3.0");
-    --p-head: url("../../images/art/paper/snow/head.webp?v=2.3.0");
-    --p-name: url("../../images/art/paper/snow/name.webp?v=2.3.0");
-    --p-lamps: url("../../images/art/paper/snow/lamps.webp?v=2.3.0");
-    --p-entry: url("../../images/art/paper/snow/entry.webp?v=2.3.0");
-    --p-well: url("../../images/art/paper/snow/well.webp?v=2.3.0");
-    --p-cals: url("../../images/art/paper/snow/cals.webp?v=2.3.0");
-    --p-alaska: url("../../images/art/paper/snow/alaska.webp?v=2.3.0");
-    --p-flake: url("../../images/art/paper/snow/flake.webp?v=2.3.0");
-    --p-slot: url("../../images/art/paper/snow/slot.webp?v=2.3.0");
-    --p-knob: url("../../images/art/paper/snow/knob.webp?v=2.3.0");
-    --p-tickets: url("../../images/art/paper/snow/tickets.webp?v=2.3.0");
-    --p-calculate: url("../../images/art/paper/snow/calc.webp?v=2.3.0");
-    --p-clear: url("../../images/art/paper/snow/clear.webp?v=2.3.0");
-    --p-settings: url("../../images/art/paper/snow/settings.webp?v=2.3.0");
-    --p-edit: url("../../images/art/paper/snow/edit.webp?v=2.3.0");
-    --p-big: url("../../images/art/paper/snow/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/paper/snow/letters-small.webp?v=2.3.0");
-    --p-rays: url("../../images/art/paper/snow/rays.webp?v=2.3.0");
-    --p-disc: url("../../images/art/paper/snow/disc.webp?v=2.3.0");
-    --p-spread: url("../../images/art/paper/snow/spread.webp?v=2.3.0");
-    --p-truck: url("../../images/art/paper/snow/truck.webp?v=2.3.0");
-    --p-days: url("../../images/art/paper/snow/days.webp?v=2.3.0");
-    --p-lane: url("../../images/art/paper/snow/lane.webp?v=2.3.0");
-    --p-marks: url("../../images/art/paper/snow/marks.webp?v=2.3.0");
-    --p-tag-pack: url("../../images/art/paper/snow/tagk.webp?v=2.3.0");
-    --p-tag-load: url("../../images/art/paper/snow/tagp.webp?v=2.3.0");
-    --p-tag-rdd: url("../../images/art/paper/snow/tagr.webp?v=2.3.0");
-    --p-note: url("../../images/art/paper/snow/note.webp?v=2.3.0");
-    --p-message: url("../../images/art/paper/snow/message.webp?v=2.3.0");
-    --p-keys: url("../../images/art/paper/snow/keys.webp?v=2.3.0");
-    --p-copy: url("../../images/art/paper/snow/copy.webp?v=2.3.0");
-    --p-copy-off: url("../../images/art/paper/snow/copy-off.webp?v=2.3.0");
-    --p-sheet: url("../../images/art/paper/snow/sheet.webp?v=2.3.0");
-    --p-scrap: url("../../images/art/paper/snow/scrap.webp?v=2.3.0");
-    --p-scrap-on: url("../../images/art/paper/snow/scrap-on.webp?v=2.3.0");
-    --p-slip: url("../../images/art/paper/snow/slip.webp?v=2.3.0");
+    --p-sky: url("../../images/art/paper/snow/sky.webp?v=2.4.0");
+    --p-clouds: url("../../images/art/paper/snow/clouds.webp?v=2.4.0");
+    --p-land: url("../../images/art/paper/snow/land.webp?v=2.4.0");
+    --p-grass: url("../../images/art/paper/snow/grass.webp?v=2.4.0");
+    --p-head: url("../../images/art/paper/snow/head.webp?v=2.4.0");
+    --p-name: url("../../images/art/paper/snow/name.webp?v=2.4.0");
+    --p-lamps: url("../../images/art/paper/snow/lamps.webp?v=2.4.0");
+    --p-entry: url("../../images/art/paper/snow/entry.webp?v=2.4.0");
+    --p-well: url("../../images/art/paper/snow/well.webp?v=2.4.0");
+    --p-cals: url("../../images/art/paper/snow/cals.webp?v=2.4.0");
+    --p-alaska: url("../../images/art/paper/snow/alaska.webp?v=2.4.0");
+    --p-flake: url("../../images/art/paper/snow/flake.webp?v=2.4.0");
+    --p-slot: url("../../images/art/paper/snow/slot.webp?v=2.4.0");
+    --p-knob: url("../../images/art/paper/snow/knob.webp?v=2.4.0");
+    --p-tickets: url("../../images/art/paper/snow/tickets.webp?v=2.4.0");
+    --p-calculate: url("../../images/art/paper/snow/calc.webp?v=2.4.0");
+    --p-clear: url("../../images/art/paper/snow/clear.webp?v=2.4.0");
+    --p-settings: url("../../images/art/paper/snow/settings.webp?v=2.4.0");
+    --p-edit: url("../../images/art/paper/snow/edit.webp?v=2.4.0");
+    --p-big: url("../../images/art/paper/snow/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/paper/snow/letters-small.webp?v=2.4.0");
+    --p-rays: url("../../images/art/paper/snow/rays.webp?v=2.4.0");
+    --p-disc: url("../../images/art/paper/snow/disc.webp?v=2.4.0");
+    --p-spread: url("../../images/art/paper/snow/spread.webp?v=2.4.0");
+    --p-truck: url("../../images/art/paper/snow/truck.webp?v=2.4.0");
+    --p-days: url("../../images/art/paper/snow/days.webp?v=2.4.0");
+    --p-lane: url("../../images/art/paper/snow/lane.webp?v=2.4.0");
+    --p-marks: url("../../images/art/paper/snow/marks.webp?v=2.4.0");
+    --p-tag-pack: url("../../images/art/paper/snow/tagk.webp?v=2.4.0");
+    --p-tag-load: url("../../images/art/paper/snow/tagp.webp?v=2.4.0");
+    --p-tag-rdd: url("../../images/art/paper/snow/tagr.webp?v=2.4.0");
+    --p-note: url("../../images/art/paper/snow/note.webp?v=2.4.0");
+    --p-message: url("../../images/art/paper/snow/message.webp?v=2.4.0");
+    --p-keys: url("../../images/art/paper/snow/keys.webp?v=2.4.0");
+    --p-copy: url("../../images/art/paper/snow/copy.webp?v=2.4.0");
+    --p-copy-off: url("../../images/art/paper/snow/copy-off.webp?v=2.4.0");
+    --p-sheet: url("../../images/art/paper/snow/sheet.webp?v=2.4.0");
+    --p-scrap: url("../../images/art/paper/snow/scrap.webp?v=2.4.0");
+    --p-scrap-on: url("../../images/art/paper/snow/scrap-on.webp?v=2.4.0");
+    --p-slip: url("../../images/art/paper/snow/slip.webp?v=2.4.0");
     --road: #5e697a; --sky: #c6dae6; --sky-top: #d2e0e7; --ground: #a3c4d6; --lawn: #f8f8f8; --head: #22344a; --entry: #1b574d; --sheet: #fcfdfb; --cream: #fffdf4;
     --text: #1c2530; --text-soft: #414b56; --accent: #93190f; --title-two: #17594f; --strip: #a82b1d; --marked: #1b574d; --on-ground: var(--text);
 }
@@ -480,7 +480,7 @@
 [data-theme="artbox"][data-art="paper"] .message-text[style*="--most"] { max-height: var(--most); overflow-y: auto; scrollbar-width: thin; scrollbar-color: currentColor transparent; }
 [data-theme="artbox"][data-art="paper"] .message[data-short]::before { border-image-repeat: stretch repeat; }
 [data-theme="artbox"][data-art="paper"] [data-state="empty"] .message-text, [data-theme="artbox"][data-art="paper"] [data-state="empty"] .message-text b { color: var(--on-message-soft); font-weight: 400; }
-[data-theme="artbox"][data-art="paper"] .stamp { position: absolute; right: 1.6rem; top: 44%; margin: 0; padding: .1rem .7rem; font: 400 1.75rem/1.1 var(--font-cut); letter-spacing: .05em; color: var(--accent); border: .1875rem solid; background: var(--sheet); }
+[data-theme="artbox"][data-art="paper"] .stamp { position: absolute; right: 1.6rem; top: var(--stamp-at, 44%); margin: 0; padding: .1rem .7rem; font: 400 1.75rem/1.1 var(--font-cut); letter-spacing: .05em; color: var(--accent); border: .1875rem solid; background: var(--sheet); }
 
 
 /* ---------- Message keys and Copy, standing in the grass ---------- */
@@ -608,6 +608,9 @@
     [data-theme="artbox"][data-art="paper"] .stats div:nth-child(2) { grid-area: 1 / 1; justify-self: end; margin: -.75rem .2rem -3rem 0; }     /* it may hang lower than its row, so it never makes the page taller */
     [data-theme="artbox"][data-art="paper"] .stats div:nth-child(3) { grid-area: 2 / 1; justify-self: start; align-self: end; margin: 0 0 1rem calc(125 * var(--px)); }
     [data-theme="artbox"][data-art="paper"] .message { grid-area: 1 / 2 / 3 / 3; margin: 1.3rem 0 1.1rem; }
+    /* The strip with the agent button is stuck over the woven border, so the sheet hardly needs to be taller for it */
+    [data-theme="artbox"][data-art="paper"] .agent-copy { margin: -.2rem -.5rem -1rem 0; }
+    [data-theme="artbox"][data-art="paper"]:not([data-size="1"]) .agent-copy { margin-top: .2rem; margin-bottom: -.5rem; }
     [data-theme="artbox"][data-art="paper"] .route { position: relative; grid-area: 3 / 1 / 4 / 4; padding: 0 calc(112 * var(--px)) 0 calc(121 * var(--px)); }
     [data-theme="artbox"][data-art="paper"] .route-ends { margin-top: .6rem; }
     [data-theme="artbox"][data-art="paper"] .notes { grid-area: 4 / 1 / 5 / 4; justify-content: center; gap: .55rem 1.2rem; padding: 0 2.5rem; margin-top: .45rem; }
@@ -719,6 +722,13 @@
     [data-theme="artbox"][data-art="paper"] .message { margin-top: 1.1rem; margin-bottom: .9rem; padding-top: .65rem; padding-bottom: .4rem; }
     [data-theme="artbox"][data-art="paper"] .message-text { margin-top: .2rem; line-height: 1.29; }
     [data-theme="artbox"][data-art="paper"] .stats div { display: block; }
+    [data-theme="artbox"][data-art="paper"] .agent-copy { margin-top: 0; margin-bottom: -1.2rem; }
+}
+@media (min-width: 60rem) and (min-height: 50.51rem) and (min-aspect-ratio: 16 / 9) { [data-theme="artbox"][data-art="paper"] .message-text { line-height: 1.26; } }
+/* Room for the agent button: a little less air around the message where the notes have a line of their own */
+@media (min-width: 60rem) and (max-height: 50.5rem) {
+    [data-theme="artbox"][data-art="paper"] .screen:has(.notes:not([data-beside], [hidden])) .message { margin-top: .85rem; margin-bottom: .75rem; }
+    [data-theme="artbox"][data-art="paper"] .screen:has(.notes:not([data-beside], [hidden])) .message-text { line-height: 1.22; }
 }
 @media (min-width: 60rem) and (max-height: 47rem) {
     [data-theme="artbox"][data-art="paper"] { --key-tall: 5.5rem; --band: 5.4rem; --grass: .85; }
@@ -831,7 +841,7 @@
     [data-theme="artbox"][data-art="paper"] .scene :is(.stars, .haze) { display: none; }
     [data-theme="artbox"][data-art="paper"] .screen::after { content: ""; position: absolute; z-index: -2; left: 0; width: 100vw; margin: 0 -1rem; grid-area: 4 / 1 / 5 / -1; bottom: calc(112 * var(--land)); height: max(28.3rem, 41.66vw); background: var(--p-sky) 46% 0 / auto 100%; }
     [data-theme="artbox"][data-art="paper"] .message { grid-row: 7; margin: 3rem .9rem 1.4rem .6rem; }
-    [data-theme="artbox"][data-art="paper"] .stamp { top: auto; right: 1.4rem; bottom: -2.1rem; }
+    [data-theme="artbox"][data-art="paper"] .stamp { top: auto; right: auto; left: 1.3rem; bottom: -1.5rem; }
 
     [data-theme="artbox"][data-art="paper"] .lead { grid-row: 1; margin-top: 2.6rem; font-size: 1.5rem; }
     [data-theme="artbox"][data-art="paper"] .checklist { grid-row: 2; margin: 1.3rem .6rem 0 .4rem; gap: .9rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -926,3 +936,44 @@
     [data-theme="artbox"][data-art="paper"] .copy-words { font-size: 1.375rem; }
     [data-theme="artbox"][data-art="paper"] .notes .glass-button { padding: 0; }
 }
+
+
+/* ==========================================================================
+   CHECK RDDS: the blue strip and the sheet are the ones Settings has. The table is a sheet laid on the sky, and the keys stand in the grass.
+   The layout of the panel is in css/check.css.
+   ========================================================================== */
+[data-theme="artbox"][data-art="paper"] { --check-page: none; --check-head: #f9f7ed; --check-fix: #a32c1b; --check-asked: #a32c1b; --check-line: rgb(31 29 27 / .22); --check-pad: 1.1rem; }
+[data-theme="artbox"][data-art="paper"][data-color="night"] { --check-head: #efead5; }
+[data-theme="artbox"][data-art="paper"] .correct :is(.c-word, .c-calc) { font-weight: 700; }
+/* A torn piece of sky, with its grass */
+[data-theme="artbox"][data-art="paper"] #check { --case-text: var(--on-sky); --case-text-soft: var(--on-sky); color: var(--on-sky); padding-bottom: 1.5rem; background: var(--p-sky) 50% 0 / cover no-repeat, var(--sky) !important; background-clip: padding-box !important; }
+[data-theme="artbox"][data-art="paper"] #check::before { inset: -.5rem -.7rem -.8rem -.5rem; border-image: var(--p-alaska) 34 40 44 40 / 1.05rem 1.25rem 1.375rem 1.25rem stretch; }
+[data-theme="artbox"][data-art="paper"] .check-frame { display: block; position: absolute; z-index: -1; left: .5rem; right: .5rem; bottom: .4rem; height: 2.2rem; background: var(--p-grass) 0 100% / auto 3.2rem; }
+[data-theme="artbox"][data-art="paper"] #check .hatch-top { z-index: 1; margin: -1.2rem -1.9rem 0; padding: .7rem 1.9rem 1.1rem; }
+[data-theme="artbox"][data-art="paper"] #check .hatch-top .icon { display: none; }
+[data-theme="artbox"][data-art="paper"] #check .hatch-top :is(p, h2) { color: var(--cream); }
+[data-theme="artbox"][data-art="paper"] #check .hatch-top::before { inset: 0 0 -.7rem; background: var(--p-entry) 22% 100% / 100rem auto, linear-gradient(var(--entry) 0 0) 0 0 / 100% calc(100% - 3rem) no-repeat; }
+[data-theme="artbox"][data-art="paper"] .check-sheet { isolation: isolate; border-radius: 0; background: linear-gradient(#fbf9f0 0 0) center / calc(100% - 1rem) calc(100% - 1rem) no-repeat; }
+[data-theme="artbox"][data-art="paper"] .check-sheet::before { content: ""; position: absolute; z-index: -1; inset: -.75rem -1.375rem -1.5rem -.75rem; border: 0 solid transparent; border-image: var(--p-sheet) 48 90 100 48 fill / 1.5rem 2.8rem 3.1rem 1.5rem stretch; }
+[data-theme="artbox"][data-art="paper"] .check thead th { font: 400 1.125rem/1.1 var(--font-cut); color: var(--text); border-bottom: 2px solid var(--text); }
+[data-theme="artbox"][data-art="paper"] #check .choice-key { font-family: var(--font-cut); font-size: 1.1875rem; }
+[data-theme="artbox"][data-art="paper"] #check .check-foot { margin-top: .3rem; }
+[data-theme="artbox"][data-art="paper"] #check .key.big:not(:disabled) { --under: var(--strip); color: var(--cream); }
+[data-theme="artbox"][data-art="paper"] #check .key.big:not(:disabled)::before { inset: -1.05rem -1.5rem -1.4rem -1.1rem; border-image: var(--p-copy) 60 60 72 60 fill / 1.6rem 1.6rem 1.9rem 1.6rem stretch; }
+[data-theme="artbox"][data-art="paper"] .check-sum { translate: 0 -.55rem; }
+@media (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="paper"] #check { padding-bottom: 0; background-attachment: local !important; }
+    [data-theme="artbox"][data-art="paper"] #check::before, [data-theme="artbox"][data-art="paper"] .check-frame { display: none; }
+    [data-theme="artbox"][data-art="paper"] #check .hatch-top { margin: 0 -.75rem; padding: .7rem .75rem .5rem; }
+    [data-theme="artbox"][data-art="paper"] #check .hatch-top::before { inset: 0 0 -1.1rem; background: var(--p-entry) 22% 100% / 74rem auto, linear-gradient(var(--entry) 0 0) 0 0 / 100% calc(100% - 2rem) no-repeat; }
+    [data-theme="artbox"][data-art="paper"] #check .check-cols { padding-top: 1.1rem; }
+    [data-theme="artbox"][data-art="paper"] #check .check-foot { margin-top: 1rem; background: var(--lawn); box-shadow: none; }
+    [data-theme="artbox"][data-art="paper"] #check .check-foot::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -.6rem; height: 1.3rem; background: var(--p-grass) 0 0 / auto 100%; }
+    [data-theme="artbox"][data-art="paper"] .check-sum { translate: none; }
+    [data-theme="artbox"][data-art="paper"] #check:is([data-step="start"], [data-step="busy"]) .hatch-top { padding-bottom: 1rem; }
+    [data-theme="artbox"][data-art="paper"] #check:is([data-step="start"], [data-step="busy"]) .check-sheet { margin-top: 1.9rem; }
+}
+/* The key beside Settings on a phone: a gap between the two scraps */
+@media (max-width: 59.99rem) { [data-theme="artbox"][data-art="paper"][data-color] .check-key { margin-right: .45rem; } }
+@media (max-width: 26.75rem) { [data-theme="artbox"][data-art="paper"][data-color] .check-key + .settings-button { min-width: 5.6rem; padding-inline: .6rem; } }
+@media (max-width: 24rem) { [data-theme="artbox"][data-art="paper"][data-color] .check-key { margin-right: .1rem; } [data-theme="artbox"][data-art="paper"][data-color] .check-key + .settings-button { min-width: 0; padding-inline: .5rem; } }

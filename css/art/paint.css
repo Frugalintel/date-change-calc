@@ -9,50 +9,50 @@
    COLORS. The pictures and plain colors of each color setting.
    ========================================================================== */
 [data-theme="artbox"][data-art="paint"] {
-    --p-table: url("../../images/art/paint/primary/table.webp?v=2.3.0");
-    --p-entry: url("../../images/art/paint/primary/entry.webp?v=2.3.0");
-    --p-foot: url("../../images/art/paint/primary/foot.webp?v=2.3.0");
-    --p-hand: url("../../images/art/paint/primary/hand.webp?v=2.3.0");
-    --p-well: url("../../images/art/paint/primary/well.webp?v=2.3.0");
-    --p-well-half: url("../../images/art/paint/primary/well-half.webp?v=2.3.0");
-    --p-wrong: url("../../images/art/paint/primary/wrong.webp?v=2.3.0");
-    --p-slip: url("../../images/art/paint/primary/slip.webp?v=2.3.0");
-    --p-cals: url("../../images/art/paint/primary/cals.webp?v=2.3.0");
-    --p-switch: url("../../images/art/paint/primary/switch.webp?v=2.3.0");
-    --p-area: url("../../images/art/paint/primary/area.webp?v=2.3.0");
-    --p-area-off: url("../../images/art/paint/primary/area-off.webp?v=2.3.0");
-    --p-pick: url("../../images/art/paint/primary/pick.webp?v=2.3.0");
-    --p-calc: url("../../images/art/paint/primary/calc.webp?v=2.3.0");
-    --p-clear: url("../../images/art/paint/primary/clear.webp?v=2.3.0");
-    --p-name: url("../../images/art/paint/primary/name.webp?v=2.3.0");
-    --p-lamps: url("../../images/art/paint/primary/lamps.webp?v=2.3.0");
-    --p-stick: url("../../images/art/paint/primary/stick.webp?v=2.3.0");
-    --p-easel: url("../../images/art/paint/primary/easel.webp?v=2.3.0");
-    --p-corner: url("../../images/art/paint/primary/corner.webp?v=2.3.0");
-    --p-big: url("../../images/art/paint/primary/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/paint/primary/letters-small.webp?v=2.3.0");
-    --p-dabs: url("../../images/art/paint/primary/dabs.webp?v=2.3.0");
-    --p-days-off: url("../../images/art/paint/primary/days-off.webp?v=2.3.0");
-    --p-spread: url("../../images/art/paint/primary/spread.webp?v=2.3.0");
-    --p-doodle: url("../../images/art/paint/primary/doodle.webp?v=2.3.0");
-    --p-msg: url("../../images/art/paint/primary/msg.webp?v=2.3.0");
-    --p-tin: url("../../images/art/paint/primary/tin.webp?v=2.3.0");
-    --p-pans: url("../../images/art/paint/primary/pans.webp?v=2.3.0");
-    --p-pans-wet: url("../../images/art/paint/primary/pans-wet.webp?v=2.3.0");
-    --p-tags: url("../../images/art/paint/primary/tags.webp?v=2.3.0");
-    --p-tags-on: url("../../images/art/paint/primary/tags-on.webp?v=2.3.0");
-    --p-brush: url("../../images/art/paint/primary/brush.webp?v=2.3.0");
-    --p-tips: url("../../images/art/paint/primary/tips.webp?v=2.3.0");
-    --p-copy0: url("../../images/art/paint/primary/copy0.webp?v=2.3.0");
-    --p-copy1: url("../../images/art/paint/primary/copy1.webp?v=2.3.0");
-    --p-copy2: url("../../images/art/paint/primary/copy2.webp?v=2.3.0");
-    --p-copy3: url("../../images/art/paint/primary/copy3.webp?v=2.3.0");
-    --p-copy4: url("../../images/art/paint/primary/copy4.webp?v=2.3.0");
-    --p-copy5: url("../../images/art/paint/primary/copy5.webp?v=2.3.0");
-    --p-copy6: url("../../images/art/paint/primary/copy6.webp?v=2.3.0");
-    --p-sheet: url("../../images/art/paint/primary/sheet.webp?v=2.3.0");
-    --p-scrap: url("../../images/art/paint/primary/scrap.webp?v=2.3.0");
-    --p-scrap-on: url("../../images/art/paint/primary/scrap-on.webp?v=2.3.0");
+    --p-table: url("../../images/art/paint/primary/table.webp?v=2.4.0");
+    --p-entry: url("../../images/art/paint/primary/entry.webp?v=2.4.0");
+    --p-foot: url("../../images/art/paint/primary/foot.webp?v=2.4.0");
+    --p-hand: url("../../images/art/paint/primary/hand.webp?v=2.4.0");
+    --p-well: url("../../images/art/paint/primary/well.webp?v=2.4.0");
+    --p-well-half: url("../../images/art/paint/primary/well-half.webp?v=2.4.0");
+    --p-wrong: url("../../images/art/paint/primary/wrong.webp?v=2.4.0");
+    --p-slip: url("../../images/art/paint/primary/slip.webp?v=2.4.0");
+    --p-cals: url("../../images/art/paint/primary/cals.webp?v=2.4.0");
+    --p-switch: url("../../images/art/paint/primary/switch.webp?v=2.4.0");
+    --p-area: url("../../images/art/paint/primary/area.webp?v=2.4.0");
+    --p-area-off: url("../../images/art/paint/primary/area-off.webp?v=2.4.0");
+    --p-pick: url("../../images/art/paint/primary/pick.webp?v=2.4.0");
+    --p-calc: url("../../images/art/paint/primary/calc.webp?v=2.4.0");
+    --p-clear: url("../../images/art/paint/primary/clear.webp?v=2.4.0");
+    --p-name: url("../../images/art/paint/primary/name.webp?v=2.4.0");
+    --p-lamps: url("../../images/art/paint/primary/lamps.webp?v=2.4.0");
+    --p-stick: url("../../images/art/paint/primary/stick.webp?v=2.4.0");
+    --p-easel: url("../../images/art/paint/primary/easel.webp?v=2.4.0");
+    --p-corner: url("../../images/art/paint/primary/corner.webp?v=2.4.0");
+    --p-big: url("../../images/art/paint/primary/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/paint/primary/letters-small.webp?v=2.4.0");
+    --p-dabs: url("../../images/art/paint/primary/dabs.webp?v=2.4.0");
+    --p-days-off: url("../../images/art/paint/primary/days-off.webp?v=2.4.0");
+    --p-spread: url("../../images/art/paint/primary/spread.webp?v=2.4.0");
+    --p-doodle: url("../../images/art/paint/primary/doodle.webp?v=2.4.0");
+    --p-msg: url("../../images/art/paint/primary/msg.webp?v=2.4.0");
+    --p-tin: url("../../images/art/paint/primary/tin.webp?v=2.4.0");
+    --p-pans: url("../../images/art/paint/primary/pans.webp?v=2.4.0");
+    --p-pans-wet: url("../../images/art/paint/primary/pans-wet.webp?v=2.4.0");
+    --p-tags: url("../../images/art/paint/primary/tags.webp?v=2.4.0");
+    --p-tags-on: url("../../images/art/paint/primary/tags-on.webp?v=2.4.0");
+    --p-brush: url("../../images/art/paint/primary/brush.webp?v=2.4.0");
+    --p-tips: url("../../images/art/paint/primary/tips.webp?v=2.4.0");
+    --p-copy0: url("../../images/art/paint/primary/copy0.webp?v=2.4.0");
+    --p-copy1: url("../../images/art/paint/primary/copy1.webp?v=2.4.0");
+    --p-copy2: url("../../images/art/paint/primary/copy2.webp?v=2.4.0");
+    --p-copy3: url("../../images/art/paint/primary/copy3.webp?v=2.4.0");
+    --p-copy4: url("../../images/art/paint/primary/copy4.webp?v=2.4.0");
+    --p-copy5: url("../../images/art/paint/primary/copy5.webp?v=2.4.0");
+    --p-copy6: url("../../images/art/paint/primary/copy6.webp?v=2.4.0");
+    --p-sheet: url("../../images/art/paint/primary/sheet.webp?v=2.4.0");
+    --p-scrap: url("../../images/art/paint/primary/scrap.webp?v=2.4.0");
+    --p-scrap-on: url("../../images/art/paint/primary/scrap-on.webp?v=2.4.0");
     --paint-1: #c01c16; --paint-2: #f7bf14; --paint-3: #1f4fb8; --paint-4: #1e7034; --paint-5: #ffab55; --paint-6: #6b3a86;     /* the six paints, under Copy and the chosen label */
     --table: #c39b6b;           /* each picture's own color, seen where the picture is late or missing */
     --entry: #2050b4;
@@ -89,50 +89,50 @@
     --corner: 1; --clear-wide: 10rem; --clear-tall: 7rem; --clear-head: 11.8rem;
 }
 [data-theme="artbox"][data-art="paint"][data-color="garden"] {
-    --p-table: url("../../images/art/paint/garden/table.webp?v=2.3.0");
-    --p-entry: url("../../images/art/paint/garden/entry.webp?v=2.3.0");
-    --p-foot: url("../../images/art/paint/garden/foot.webp?v=2.3.0");
-    --p-hand: url("../../images/art/paint/garden/hand.webp?v=2.3.0");
-    --p-well: url("../../images/art/paint/garden/well.webp?v=2.3.0");
-    --p-well-half: url("../../images/art/paint/garden/well-half.webp?v=2.3.0");
-    --p-wrong: url("../../images/art/paint/garden/wrong.webp?v=2.3.0");
-    --p-slip: url("../../images/art/paint/garden/slip.webp?v=2.3.0");
-    --p-cals: url("../../images/art/paint/garden/cals.webp?v=2.3.0");
-    --p-switch: url("../../images/art/paint/garden/switch.webp?v=2.3.0");
-    --p-area: url("../../images/art/paint/garden/area.webp?v=2.3.0");
-    --p-area-off: url("../../images/art/paint/garden/area-off.webp?v=2.3.0");
-    --p-pick: url("../../images/art/paint/garden/pick.webp?v=2.3.0");
-    --p-calc: url("../../images/art/paint/garden/calc.webp?v=2.3.0");
-    --p-clear: url("../../images/art/paint/garden/clear.webp?v=2.3.0");
-    --p-name: url("../../images/art/paint/garden/name.webp?v=2.3.0");
-    --p-lamps: url("../../images/art/paint/garden/lamps.webp?v=2.3.0");
-    --p-stick: url("../../images/art/paint/garden/stick.webp?v=2.3.0");
-    --p-easel: url("../../images/art/paint/garden/easel.webp?v=2.3.0");
-    --p-corner: url("../../images/art/paint/garden/corner.webp?v=2.3.0");
-    --p-big: url("../../images/art/paint/garden/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/paint/garden/letters-small.webp?v=2.3.0");
-    --p-dabs: url("../../images/art/paint/garden/dabs.webp?v=2.3.0");
-    --p-days-off: url("../../images/art/paint/garden/days-off.webp?v=2.3.0");
-    --p-spread: url("../../images/art/paint/garden/spread.webp?v=2.3.0");
-    --p-doodle: url("../../images/art/paint/garden/doodle.webp?v=2.3.0");
-    --p-msg: url("../../images/art/paint/garden/msg.webp?v=2.3.0");
-    --p-tin: url("../../images/art/paint/garden/tin.webp?v=2.3.0");
-    --p-pans: url("../../images/art/paint/garden/pans.webp?v=2.3.0");
-    --p-pans-wet: url("../../images/art/paint/garden/pans-wet.webp?v=2.3.0");
-    --p-tags: url("../../images/art/paint/garden/tags.webp?v=2.3.0");
-    --p-tags-on: url("../../images/art/paint/garden/tags-on.webp?v=2.3.0");
-    --p-brush: url("../../images/art/paint/garden/brush.webp?v=2.3.0");
-    --p-tips: url("../../images/art/paint/garden/tips.webp?v=2.3.0");
-    --p-copy0: url("../../images/art/paint/garden/copy0.webp?v=2.3.0");
-    --p-copy1: url("../../images/art/paint/garden/copy1.webp?v=2.3.0");
-    --p-copy2: url("../../images/art/paint/garden/copy2.webp?v=2.3.0");
-    --p-copy3: url("../../images/art/paint/garden/copy3.webp?v=2.3.0");
-    --p-copy4: url("../../images/art/paint/garden/copy4.webp?v=2.3.0");
-    --p-copy5: url("../../images/art/paint/garden/copy5.webp?v=2.3.0");
-    --p-copy6: url("../../images/art/paint/garden/copy6.webp?v=2.3.0");
-    --p-sheet: url("../../images/art/paint/garden/sheet.webp?v=2.3.0");
-    --p-scrap: url("../../images/art/paint/garden/scrap.webp?v=2.3.0");
-    --p-scrap-on: url("../../images/art/paint/garden/scrap-on.webp?v=2.3.0");
+    --p-table: url("../../images/art/paint/garden/table.webp?v=2.4.0");
+    --p-entry: url("../../images/art/paint/garden/entry.webp?v=2.4.0");
+    --p-foot: url("../../images/art/paint/garden/foot.webp?v=2.4.0");
+    --p-hand: url("../../images/art/paint/garden/hand.webp?v=2.4.0");
+    --p-well: url("../../images/art/paint/garden/well.webp?v=2.4.0");
+    --p-well-half: url("../../images/art/paint/garden/well-half.webp?v=2.4.0");
+    --p-wrong: url("../../images/art/paint/garden/wrong.webp?v=2.4.0");
+    --p-slip: url("../../images/art/paint/garden/slip.webp?v=2.4.0");
+    --p-cals: url("../../images/art/paint/garden/cals.webp?v=2.4.0");
+    --p-switch: url("../../images/art/paint/garden/switch.webp?v=2.4.0");
+    --p-area: url("../../images/art/paint/garden/area.webp?v=2.4.0");
+    --p-area-off: url("../../images/art/paint/garden/area-off.webp?v=2.4.0");
+    --p-pick: url("../../images/art/paint/garden/pick.webp?v=2.4.0");
+    --p-calc: url("../../images/art/paint/garden/calc.webp?v=2.4.0");
+    --p-clear: url("../../images/art/paint/garden/clear.webp?v=2.4.0");
+    --p-name: url("../../images/art/paint/garden/name.webp?v=2.4.0");
+    --p-lamps: url("../../images/art/paint/garden/lamps.webp?v=2.4.0");
+    --p-stick: url("../../images/art/paint/garden/stick.webp?v=2.4.0");
+    --p-easel: url("../../images/art/paint/garden/easel.webp?v=2.4.0");
+    --p-corner: url("../../images/art/paint/garden/corner.webp?v=2.4.0");
+    --p-big: url("../../images/art/paint/garden/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/paint/garden/letters-small.webp?v=2.4.0");
+    --p-dabs: url("../../images/art/paint/garden/dabs.webp?v=2.4.0");
+    --p-days-off: url("../../images/art/paint/garden/days-off.webp?v=2.4.0");
+    --p-spread: url("../../images/art/paint/garden/spread.webp?v=2.4.0");
+    --p-doodle: url("../../images/art/paint/garden/doodle.webp?v=2.4.0");
+    --p-msg: url("../../images/art/paint/garden/msg.webp?v=2.4.0");
+    --p-tin: url("../../images/art/paint/garden/tin.webp?v=2.4.0");
+    --p-pans: url("../../images/art/paint/garden/pans.webp?v=2.4.0");
+    --p-pans-wet: url("../../images/art/paint/garden/pans-wet.webp?v=2.4.0");
+    --p-tags: url("../../images/art/paint/garden/tags.webp?v=2.4.0");
+    --p-tags-on: url("../../images/art/paint/garden/tags-on.webp?v=2.4.0");
+    --p-brush: url("../../images/art/paint/garden/brush.webp?v=2.4.0");
+    --p-tips: url("../../images/art/paint/garden/tips.webp?v=2.4.0");
+    --p-copy0: url("../../images/art/paint/garden/copy0.webp?v=2.4.0");
+    --p-copy1: url("../../images/art/paint/garden/copy1.webp?v=2.4.0");
+    --p-copy2: url("../../images/art/paint/garden/copy2.webp?v=2.4.0");
+    --p-copy3: url("../../images/art/paint/garden/copy3.webp?v=2.4.0");
+    --p-copy4: url("../../images/art/paint/garden/copy4.webp?v=2.4.0");
+    --p-copy5: url("../../images/art/paint/garden/copy5.webp?v=2.4.0");
+    --p-copy6: url("../../images/art/paint/garden/copy6.webp?v=2.4.0");
+    --p-sheet: url("../../images/art/paint/garden/sheet.webp?v=2.4.0");
+    --p-scrap: url("../../images/art/paint/garden/scrap.webp?v=2.4.0");
+    --p-scrap-on: url("../../images/art/paint/garden/scrap-on.webp?v=2.4.0");
     --paint-1: #b81d6c; --paint-2: #86c6ea; --paint-3: #277232; --paint-4: #f6c21a; --paint-5: #f9a3b8; --paint-6: #6e429c;
     --table: #e3b3ad; --entry: #246430; --box: #fbf6ec; --washed: #c3e2c5; --easel: #fbf8f0; --letter: #dbeede; --tape: #dfcd9f; --sheet: #fbf6ea; --calc: #b81a6b; --copy-off: #d9d1cc;
     --marked: #24692e; --thin: #dcebd9; --title: #8a1058; --on-table: #2a0f16; --on-wash: #17421f; --link: #1b5a28; --rule: rgb(70 140 92 / .38); --stamp: #a3125f; --plain-date: #a3125f;
@@ -141,50 +141,50 @@
     --corner: .92; --clear-wide: 12.4rem; --clear-tall: 13rem; --clear-head: 13.6rem;
 }
 [data-theme="artbox"][data-art="paint"][data-color="ocean"] {
-    --p-table: url("../../images/art/paint/ocean/table.webp?v=2.3.0");
-    --p-entry: url("../../images/art/paint/ocean/entry.webp?v=2.3.0");
-    --p-foot: url("../../images/art/paint/ocean/foot.webp?v=2.3.0");
-    --p-hand: url("../../images/art/paint/ocean/hand.webp?v=2.3.0");
-    --p-well: url("../../images/art/paint/ocean/well.webp?v=2.3.0");
-    --p-well-half: url("../../images/art/paint/ocean/well-half.webp?v=2.3.0");
-    --p-wrong: url("../../images/art/paint/ocean/wrong.webp?v=2.3.0");
-    --p-slip: url("../../images/art/paint/ocean/slip.webp?v=2.3.0");
-    --p-cals: url("../../images/art/paint/ocean/cals.webp?v=2.3.0");
-    --p-switch: url("../../images/art/paint/ocean/switch.webp?v=2.3.0");
-    --p-area: url("../../images/art/paint/ocean/area.webp?v=2.3.0");
-    --p-area-off: url("../../images/art/paint/ocean/area-off.webp?v=2.3.0");
-    --p-pick: url("../../images/art/paint/ocean/pick.webp?v=2.3.0");
-    --p-calc: url("../../images/art/paint/ocean/calc.webp?v=2.3.0");
-    --p-clear: url("../../images/art/paint/ocean/clear.webp?v=2.3.0");
-    --p-name: url("../../images/art/paint/ocean/name.webp?v=2.3.0");
-    --p-lamps: url("../../images/art/paint/ocean/lamps.webp?v=2.3.0");
-    --p-stick: url("../../images/art/paint/ocean/stick.webp?v=2.3.0");
-    --p-easel: url("../../images/art/paint/ocean/easel.webp?v=2.3.0");
-    --p-corner: url("../../images/art/paint/ocean/corner.webp?v=2.3.0");
-    --p-big: url("../../images/art/paint/ocean/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/paint/ocean/letters-small.webp?v=2.3.0");
-    --p-dabs: url("../../images/art/paint/ocean/dabs.webp?v=2.3.0");
-    --p-days-off: url("../../images/art/paint/ocean/days-off.webp?v=2.3.0");
-    --p-spread: url("../../images/art/paint/ocean/spread.webp?v=2.3.0");
-    --p-doodle: url("../../images/art/paint/ocean/doodle.webp?v=2.3.0");
-    --p-msg: url("../../images/art/paint/ocean/msg.webp?v=2.3.0");
-    --p-tin: url("../../images/art/paint/ocean/tin.webp?v=2.3.0");
-    --p-pans: url("../../images/art/paint/ocean/pans.webp?v=2.3.0");
-    --p-pans-wet: url("../../images/art/paint/ocean/pans-wet.webp?v=2.3.0");
-    --p-tags: url("../../images/art/paint/ocean/tags.webp?v=2.3.0");
-    --p-tags-on: url("../../images/art/paint/ocean/tags-on.webp?v=2.3.0");
-    --p-brush: url("../../images/art/paint/ocean/brush.webp?v=2.3.0");
-    --p-tips: url("../../images/art/paint/ocean/tips.webp?v=2.3.0");
-    --p-copy0: url("../../images/art/paint/ocean/copy0.webp?v=2.3.0");
-    --p-copy1: url("../../images/art/paint/ocean/copy1.webp?v=2.3.0");
-    --p-copy2: url("../../images/art/paint/ocean/copy2.webp?v=2.3.0");
-    --p-copy3: url("../../images/art/paint/ocean/copy3.webp?v=2.3.0");
-    --p-copy4: url("../../images/art/paint/ocean/copy4.webp?v=2.3.0");
-    --p-copy5: url("../../images/art/paint/ocean/copy5.webp?v=2.3.0");
-    --p-copy6: url("../../images/art/paint/ocean/copy6.webp?v=2.3.0");
-    --p-sheet: url("../../images/art/paint/ocean/sheet.webp?v=2.3.0");
-    --p-scrap: url("../../images/art/paint/ocean/scrap.webp?v=2.3.0");
-    --p-scrap-on: url("../../images/art/paint/ocean/scrap-on.webp?v=2.3.0");
+    --p-table: url("../../images/art/paint/ocean/table.webp?v=2.4.0");
+    --p-entry: url("../../images/art/paint/ocean/entry.webp?v=2.4.0");
+    --p-foot: url("../../images/art/paint/ocean/foot.webp?v=2.4.0");
+    --p-hand: url("../../images/art/paint/ocean/hand.webp?v=2.4.0");
+    --p-well: url("../../images/art/paint/ocean/well.webp?v=2.4.0");
+    --p-well-half: url("../../images/art/paint/ocean/well-half.webp?v=2.4.0");
+    --p-wrong: url("../../images/art/paint/ocean/wrong.webp?v=2.4.0");
+    --p-slip: url("../../images/art/paint/ocean/slip.webp?v=2.4.0");
+    --p-cals: url("../../images/art/paint/ocean/cals.webp?v=2.4.0");
+    --p-switch: url("../../images/art/paint/ocean/switch.webp?v=2.4.0");
+    --p-area: url("../../images/art/paint/ocean/area.webp?v=2.4.0");
+    --p-area-off: url("../../images/art/paint/ocean/area-off.webp?v=2.4.0");
+    --p-pick: url("../../images/art/paint/ocean/pick.webp?v=2.4.0");
+    --p-calc: url("../../images/art/paint/ocean/calc.webp?v=2.4.0");
+    --p-clear: url("../../images/art/paint/ocean/clear.webp?v=2.4.0");
+    --p-name: url("../../images/art/paint/ocean/name.webp?v=2.4.0");
+    --p-lamps: url("../../images/art/paint/ocean/lamps.webp?v=2.4.0");
+    --p-stick: url("../../images/art/paint/ocean/stick.webp?v=2.4.0");
+    --p-easel: url("../../images/art/paint/ocean/easel.webp?v=2.4.0");
+    --p-corner: url("../../images/art/paint/ocean/corner.webp?v=2.4.0");
+    --p-big: url("../../images/art/paint/ocean/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/paint/ocean/letters-small.webp?v=2.4.0");
+    --p-dabs: url("../../images/art/paint/ocean/dabs.webp?v=2.4.0");
+    --p-days-off: url("../../images/art/paint/ocean/days-off.webp?v=2.4.0");
+    --p-spread: url("../../images/art/paint/ocean/spread.webp?v=2.4.0");
+    --p-doodle: url("../../images/art/paint/ocean/doodle.webp?v=2.4.0");
+    --p-msg: url("../../images/art/paint/ocean/msg.webp?v=2.4.0");
+    --p-tin: url("../../images/art/paint/ocean/tin.webp?v=2.4.0");
+    --p-pans: url("../../images/art/paint/ocean/pans.webp?v=2.4.0");
+    --p-pans-wet: url("../../images/art/paint/ocean/pans-wet.webp?v=2.4.0");
+    --p-tags: url("../../images/art/paint/ocean/tags.webp?v=2.4.0");
+    --p-tags-on: url("../../images/art/paint/ocean/tags-on.webp?v=2.4.0");
+    --p-brush: url("../../images/art/paint/ocean/brush.webp?v=2.4.0");
+    --p-tips: url("../../images/art/paint/ocean/tips.webp?v=2.4.0");
+    --p-copy0: url("../../images/art/paint/ocean/copy0.webp?v=2.4.0");
+    --p-copy1: url("../../images/art/paint/ocean/copy1.webp?v=2.4.0");
+    --p-copy2: url("../../images/art/paint/ocean/copy2.webp?v=2.4.0");
+    --p-copy3: url("../../images/art/paint/ocean/copy3.webp?v=2.4.0");
+    --p-copy4: url("../../images/art/paint/ocean/copy4.webp?v=2.4.0");
+    --p-copy5: url("../../images/art/paint/ocean/copy5.webp?v=2.4.0");
+    --p-copy6: url("../../images/art/paint/ocean/copy6.webp?v=2.4.0");
+    --p-sheet: url("../../images/art/paint/ocean/sheet.webp?v=2.4.0");
+    --p-scrap: url("../../images/art/paint/ocean/scrap.webp?v=2.4.0");
+    --p-scrap-on: url("../../images/art/paint/ocean/scrap-on.webp?v=2.4.0");
     --paint-1: #f08a74; --paint-2: #9adcc8; --paint-3: #1d3b78; --paint-4: #0f6c72; --paint-5: #f3cd62; --paint-6: #1f66a6;
     --table: #e2cda4; --entry: #0d5e6b; --box: #f8f4e8; --washed: #bfe0df; --easel: #f4f8f5; --letter: #f7eedb; --tape: #a4c8d3; --on-tape: #16333f; --sheet: #fbf6ea; --calc: #ad3619; --copy-off: #d6d2c8;
     --marked: #1c3a78; --thin: #dceaea; --title: #16336b; --on-table: #231804; --on-wash: #123f4a; --link: #16508a; --rule: rgb(64 140 156 / .38); --stamp: #ad3313; --plain-date: #ad3313;
@@ -193,50 +193,50 @@
     --corner: .86; --clear-wide: 13.4rem; --clear-tall: 12rem; --clear-head: 14.2rem;
 }
 [data-theme="artbox"][data-art="paint"][data-color="night"] {
-    --p-table: url("../../images/art/paint/night/table.webp?v=2.3.0");
-    --p-entry: url("../../images/art/paint/night/entry.webp?v=2.3.0");
-    --p-foot: url("../../images/art/paint/night/foot.webp?v=2.3.0");
-    --p-hand: url("../../images/art/paint/night/hand.webp?v=2.3.0");
-    --p-well: url("../../images/art/paint/night/well.webp?v=2.3.0");
-    --p-well-half: url("../../images/art/paint/night/well-half.webp?v=2.3.0");
-    --p-wrong: url("../../images/art/paint/night/wrong.webp?v=2.3.0");
-    --p-slip: url("../../images/art/paint/night/slip.webp?v=2.3.0");
-    --p-cals: url("../../images/art/paint/night/cals.webp?v=2.3.0");
-    --p-switch: url("../../images/art/paint/night/switch.webp?v=2.3.0");
-    --p-area: url("../../images/art/paint/night/area.webp?v=2.3.0");
-    --p-area-off: url("../../images/art/paint/night/area-off.webp?v=2.3.0");
-    --p-pick: url("../../images/art/paint/night/pick.webp?v=2.3.0");
-    --p-calc: url("../../images/art/paint/night/calc.webp?v=2.3.0");
-    --p-clear: url("../../images/art/paint/night/clear.webp?v=2.3.0");
-    --p-name: url("../../images/art/paint/night/name.webp?v=2.3.0");
-    --p-lamps: url("../../images/art/paint/night/lamps.webp?v=2.3.0");
-    --p-stick: url("../../images/art/paint/night/stick.webp?v=2.3.0");
-    --p-easel: url("../../images/art/paint/night/easel.webp?v=2.3.0");
-    --p-corner: url("../../images/art/paint/night/corner.webp?v=2.3.0");
-    --p-big: url("../../images/art/paint/night/letters-big.webp?v=2.3.0");
-    --p-small: url("../../images/art/paint/night/letters-small.webp?v=2.3.0");
-    --p-dabs: url("../../images/art/paint/night/dabs.webp?v=2.3.0");
-    --p-days-off: url("../../images/art/paint/night/days-off.webp?v=2.3.0");
-    --p-spread: url("../../images/art/paint/night/spread.webp?v=2.3.0");
-    --p-doodle: url("../../images/art/paint/night/doodle.webp?v=2.3.0");
-    --p-msg: url("../../images/art/paint/night/msg.webp?v=2.3.0");
-    --p-tin: url("../../images/art/paint/night/tin.webp?v=2.3.0");
-    --p-pans: url("../../images/art/paint/night/pans.webp?v=2.3.0");
-    --p-pans-wet: url("../../images/art/paint/night/pans-wet.webp?v=2.3.0");
-    --p-tags: url("../../images/art/paint/night/tags.webp?v=2.3.0");
-    --p-tags-on: url("../../images/art/paint/night/tags-on.webp?v=2.3.0");
-    --p-brush: url("../../images/art/paint/night/brush.webp?v=2.3.0");
-    --p-tips: url("../../images/art/paint/night/tips.webp?v=2.3.0");
-    --p-copy0: url("../../images/art/paint/night/copy0.webp?v=2.3.0");
-    --p-copy1: url("../../images/art/paint/night/copy1.webp?v=2.3.0");
-    --p-copy2: url("../../images/art/paint/night/copy2.webp?v=2.3.0");
-    --p-copy3: url("../../images/art/paint/night/copy3.webp?v=2.3.0");
-    --p-copy4: url("../../images/art/paint/night/copy4.webp?v=2.3.0");
-    --p-copy5: url("../../images/art/paint/night/copy5.webp?v=2.3.0");
-    --p-copy6: url("../../images/art/paint/night/copy6.webp?v=2.3.0");
-    --p-sheet: url("../../images/art/paint/night/sheet.webp?v=2.3.0");
-    --p-scrap: url("../../images/art/paint/night/scrap.webp?v=2.3.0");
-    --p-scrap-on: url("../../images/art/paint/night/scrap-on.webp?v=2.3.0");
+    --p-table: url("../../images/art/paint/night/table.webp?v=2.4.0");
+    --p-entry: url("../../images/art/paint/night/entry.webp?v=2.4.0");
+    --p-foot: url("../../images/art/paint/night/foot.webp?v=2.4.0");
+    --p-hand: url("../../images/art/paint/night/hand.webp?v=2.4.0");
+    --p-well: url("../../images/art/paint/night/well.webp?v=2.4.0");
+    --p-well-half: url("../../images/art/paint/night/well-half.webp?v=2.4.0");
+    --p-wrong: url("../../images/art/paint/night/wrong.webp?v=2.4.0");
+    --p-slip: url("../../images/art/paint/night/slip.webp?v=2.4.0");
+    --p-cals: url("../../images/art/paint/night/cals.webp?v=2.4.0");
+    --p-switch: url("../../images/art/paint/night/switch.webp?v=2.4.0");
+    --p-area: url("../../images/art/paint/night/area.webp?v=2.4.0");
+    --p-area-off: url("../../images/art/paint/night/area-off.webp?v=2.4.0");
+    --p-pick: url("../../images/art/paint/night/pick.webp?v=2.4.0");
+    --p-calc: url("../../images/art/paint/night/calc.webp?v=2.4.0");
+    --p-clear: url("../../images/art/paint/night/clear.webp?v=2.4.0");
+    --p-name: url("../../images/art/paint/night/name.webp?v=2.4.0");
+    --p-lamps: url("../../images/art/paint/night/lamps.webp?v=2.4.0");
+    --p-stick: url("../../images/art/paint/night/stick.webp?v=2.4.0");
+    --p-easel: url("../../images/art/paint/night/easel.webp?v=2.4.0");
+    --p-corner: url("../../images/art/paint/night/corner.webp?v=2.4.0");
+    --p-big: url("../../images/art/paint/night/letters-big.webp?v=2.4.0");
+    --p-small: url("../../images/art/paint/night/letters-small.webp?v=2.4.0");
+    --p-dabs: url("../../images/art/paint/night/dabs.webp?v=2.4.0");
+    --p-days-off: url("../../images/art/paint/night/days-off.webp?v=2.4.0");
+    --p-spread: url("../../images/art/paint/night/spread.webp?v=2.4.0");
+    --p-doodle: url("../../images/art/paint/night/doodle.webp?v=2.4.0");
+    --p-msg: url("../../images/art/paint/night/msg.webp?v=2.4.0");
+    --p-tin: url("../../images/art/paint/night/tin.webp?v=2.4.0");
+    --p-pans: url("../../images/art/paint/night/pans.webp?v=2.4.0");
+    --p-pans-wet: url("../../images/art/paint/night/pans-wet.webp?v=2.4.0");
+    --p-tags: url("../../images/art/paint/night/tags.webp?v=2.4.0");
+    --p-tags-on: url("../../images/art/paint/night/tags-on.webp?v=2.4.0");
+    --p-brush: url("../../images/art/paint/night/brush.webp?v=2.4.0");
+    --p-tips: url("../../images/art/paint/night/tips.webp?v=2.4.0");
+    --p-copy0: url("../../images/art/paint/night/copy0.webp?v=2.4.0");
+    --p-copy1: url("../../images/art/paint/night/copy1.webp?v=2.4.0");
+    --p-copy2: url("../../images/art/paint/night/copy2.webp?v=2.4.0");
+    --p-copy3: url("../../images/art/paint/night/copy3.webp?v=2.4.0");
+    --p-copy4: url("../../images/art/paint/night/copy4.webp?v=2.4.0");
+    --p-copy5: url("../../images/art/paint/night/copy5.webp?v=2.4.0");
+    --p-copy6: url("../../images/art/paint/night/copy6.webp?v=2.4.0");
+    --p-sheet: url("../../images/art/paint/night/sheet.webp?v=2.4.0");
+    --p-scrap: url("../../images/art/paint/night/scrap.webp?v=2.4.0");
+    --p-scrap-on: url("../../images/art/paint/night/scrap-on.webp?v=2.4.0");
     --paint-1: #f28dbb; --paint-2: #3cc8bc; --paint-3: #f7d04a; --paint-4: #f3e6c6; --paint-5: #f7a058; --paint-6: #b79cf0;
     --table: #34323c; --entry: #42297c; --box: #f3ecd9; --washed: #cfc2e8; --easel: #1c1b20; --letter: #25264a; --tape: #c3b387; --sheet: #f6efdf; --calc: #f0c53f; --copy-off: #a49fae;
     --marked: #5a3cae; --thin: #e4dbea; --title: #35206e; --on-tape: #3a2d12; --on-table: #f3ead2; --on-wash: #34215f; --on-calc: #17131f;
@@ -538,7 +538,16 @@
 [data-theme="artbox"][data-art="paint"] [data-state="empty"] .message-text, [data-theme="artbox"][data-art="paint"] [data-state="empty"] .message-text b { color: var(--on-letter-soft); font-weight: 400; }
 [data-theme="artbox"][data-art="paint"] .message .doodle { flex: 1; margin: .8rem 0 .2rem; min-height: 0; }
 [data-theme="artbox"][data-art="paint"] .message:not([data-room]) .doodle { display: none; }
+/* The reply to the agent: a strip of tape over the lower edge of the letter. A dab of paint covers it once it is copied */
+[data-theme="artbox"][data-art="paint"] #copy-agent { --under: var(--tape); order: 1; z-index: 1; margin: .1rem .3rem -1.1rem; padding: 0 .9rem; font-weight: 700; color: var(--on-tape); rotate: -.8deg; }
+[data-theme="artbox"][data-art="paint"] #copy-agent::before { inset: -.1rem -.3rem -.25rem; border-image: var(--p-name) 30 40 fill / .95rem 1.2rem stretch; }
+[data-theme="artbox"][data-art="paint"] #copy-agent[aria-disabled="true"] { --under: var(--copy-off); color: #35303e; }
+[data-theme="artbox"][data-art="paint"] #copy-agent[aria-disabled="true"]::before { filter: grayscale(1); }
+[data-theme="artbox"][data-art="paint"] [data-copied="reply"] #copy-agent { --under: var(--marked); color: #fff; }
+[data-theme="artbox"][data-art="paint"] [data-copied="reply"] #copy-agent::before { inset: -.4375rem -.625rem -.2rem; border-image: var(--p-scrap-on) 42 fill / 1.4rem stretch; }
 [data-theme="artbox"][data-art="paint"] .stamp { position: absolute; right: 1.4rem; top: 42%; margin: 0; padding: .1rem .8rem .15rem; font: 400 2.1rem/1.1 var(--font-brush); letter-spacing: 0; color: var(--stamp); border: .2rem solid; border-radius: .5rem .9rem .6rem 1rem; background: var(--letter); }
+[data-theme="artbox"][data-art="paint"] [data-copied="reply"] .stamp { top: 36%; }       /* higher, because without a pack date the last line comes sooner */
+@media (min-width: 60rem) { [data-theme="artbox"][data-art="paint"][data-narrow] .stamp { right: .9rem; font-size: 1.125rem; } }       /* a narrow letter has less room beside the dates */
 
 
 /* ---------- The tin, the brush and Copy ---------- */
@@ -680,6 +689,7 @@
     [data-theme="artbox"][data-art="paint"] .order > * { rotate: -.5deg; }
     [data-theme="artbox"][data-art="paint"] .order::after { transform: translateY(-.2rem) rotate(-.5deg); }
     [data-theme="artbox"][data-art="paint"] .message { margin: 1.5rem 0 .7rem -.7rem; }
+    [data-theme="artbox"][data-art="paint"] [data-state="ready"] .message:not([data-room])::after { content: ""; flex: 1; }      /* keeps the tape at the lower edge */
     [data-theme="artbox"][data-art="paint"] .hero { flex: 1; min-height: 6rem; margin-bottom: .5rem; }
     [data-theme="artbox"][data-art="paint"] .stats div { display: block; }
     [data-theme="artbox"][data-art="paint"] .route { margin-top: calc(.7rem + .9rem * var(--loose, 0)); }
@@ -747,6 +757,8 @@
     [data-theme="artbox"][data-art="paint"] .notes { font-size: .9375rem; min-height: 1.3rem; padding-top: 0; }
     [data-theme="artbox"][data-art="paint"] .message { margin-top: .8rem; margin-bottom: .5rem; padding: 1rem 1rem .5rem 1.6rem; }
     [data-theme="artbox"][data-art="paint"] .message-text { margin-top: .15rem; }
+    [data-theme="artbox"][data-art="paint"] [data-state="empty"] .message-text { margin-top: 0; }
+    [data-theme="artbox"][data-art="paint"] #copy-agent { margin-top: 0; }
     [data-theme="artbox"][data-art="paint"] .type-key span { bottom: calc(10 * var(--t)); height: 1.8rem; }
     [data-theme="artbox"][data-art="paint"] .copy-words { font-size: 1.625rem; }
     [data-theme="artbox"][data-art="paint"] .copy-words small { font-size: .8125rem; line-height: 1.15; }
@@ -755,6 +767,9 @@
     [data-theme="artbox"][data-art="paint"] .deck { padding-bottom: .4rem; }
     [data-theme="artbox"][data-art="paint"] .checklist li { font-size: 1.5rem; }
 }
+
+/* Three notes above each other, when both dates and a number are wrong: the panel reaches lower, or the page would scroll */
+@media (min-width: 60rem) { [data-theme="artbox"][data-art="paint"] .controls:has([data-field="packDate"].bad ~ [data-field="loadDate"].bad ~ .bad) { --foot: .4rem; } }
 
 /* Large text, or a window that isn't wide (js/art/paint.js) */
 @media (min-width: 60rem) {
@@ -872,6 +887,9 @@
     [data-theme="artbox"][data-art="paint"] .order .doodle { display: none; }
 
     /* The letter, half under the painting, with a smaller painting at its foot */
+    /* The letter lies under the painting's edge, so the screen around both must not catch presses meant for its buttons */
+    [data-theme="artbox"][data-art="paint"] .screen { pointer-events: none; }
+    [data-theme="artbox"][data-art="paint"] .screen > * { pointer-events: auto; }
     [data-theme="artbox"][data-art="paint"] .message { z-index: -1; margin: -.3rem .1rem 0 .25rem; padding: 1.9rem 1rem 1.2rem; }
     [data-theme="artbox"][data-art="paint"] .message::before { border-image-width: 4.2rem 3.4rem 3.4rem; }
     [data-theme="artbox"][data-art="paint"] .message.message .doodle { display: block; flex: none; height: 6.5rem; margin: .9rem 0 0; }
@@ -963,3 +981,56 @@
     [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .copy { height: 5.4rem; padding: 0 .4rem; }
     [data-theme="artbox"][data-art="paint"]:not([data-size="1.25"]) .copy-words small { font-size: .875rem; }
 }
+
+
+/* ==========================================================================
+   CHECK RDDS: what the key beside Settings needs, and the dress of the panel. Its layout is in css/check.css.
+   ========================================================================== */
+@media (min-width: 76.01rem) { [data-theme="artbox"][data-art="paint"][data-color] .check-key { min-width: 10.6rem; padding-right: 2.8rem; } }
+@media (min-width: 76.01rem) and (max-width: 82rem) { [data-theme="artbox"][data-art="paint"][data-color] .lamps { gap: .65rem; margin-right: 0; } }
+@media (min-width: 88.01rem) and (max-width: 94rem) { [data-theme="artbox"][data-art="paint"][data-color][data-size="1.12"] .lamps { gap: .65rem; margin-right: 0; } }
+/* Alone on a short piece of the stick, the sign stays clear of the painted end */
+[data-theme="artbox"][data-art="paint"] .top :is(.check-key, .check-key + .settings-button) > .icon { translate: -.15rem; }
+
+/* The panel is a painted sheet like the one that is typed on, with the rows on white paper taped over it. The chosen total has yellow
+   paint on it, and the next thing to press is the red stroke that Copy is. */
+[data-theme="artbox"][data-art="paint"] { --check-page: none; --check-head: var(--easel); --check-text: var(--on-easel); --check-soft: var(--on-easel-soft); --check-line: rgb(31 29 27 / .2); --check-hover: rgb(247 191 20 / .2); --check-fix: var(--label-due); --check-asked: var(--label-due); --check-pad: 1.35rem; --check-foot: var(--entry); }
+[data-theme="artbox"][data-art="paint"][data-color="night"] { --check-line: rgb(255 255 255 / .2); }
+[data-theme="artbox"][data-art="paint"] #check { --under: var(--entry); --case-text: #fff; --case-text-soft: #fff; color: #fff; }
+[data-theme="artbox"][data-art="paint"] .check-frame { display: block; position: absolute; z-index: -1; inset: -1.1rem -1.5rem -.45rem; border: 0 solid transparent; border-image: var(--p-entry) 0 100 fill / 0 3.4rem stretch; }
+[data-theme="artbox"][data-art="paint"] #check h2 { position: relative; isolation: isolate; padding: 0 .5rem; color: var(--title); }
+[data-theme="artbox"][data-art="paint"] #check h2::before { content: ""; position: absolute; z-index: -1; inset: -.2rem -.4rem -.25rem; background: var(--p-name) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] #check :is(.key, .choice-key):hover:not(:disabled) { transform: translate(-1px, -1px); }        /* turned a little, the nine parts of a wide scrap show their seams */
+[data-theme="artbox"][data-art="paint"] .check-totals { gap: .95rem; }
+[data-theme="artbox"][data-art="paint"] #check .choice-key { font: 400 1.25rem/1 var(--font-brush); }
+[data-theme="artbox"][data-art="paint"] #check .choice-key[aria-pressed="true"] { --under: var(--tape); color: #0f0c1a; }
+[data-theme="artbox"][data-art="paint"] #check .choice-key[aria-pressed="true"]::before { inset: -.4375rem -.7rem -.4375rem -.55rem; border-image: var(--p-spread) 60 62 60 40 fill / 1.6rem 1.5rem 1.6rem 1.1rem stretch; }
+[data-theme="artbox"][data-art="paint"] .check-sheet { isolation: isolate; margin: .35rem .2rem .2rem; padding-bottom: .45rem; border-radius: 0; background: linear-gradient(var(--easel) 0 0) center / calc(100% - .5rem) calc(100% - .5rem) no-repeat; }
+[data-theme="artbox"][data-art="paint"] .check-sheet::before { content: ""; position: absolute; z-index: -1; inset: -1rem -.95rem -1rem -1rem; border: 0 solid transparent; border-image: var(--p-easel) 132 90 90 132 fill / 3.6rem 2.45rem 2.45rem 3.6rem stretch; }
+/* The same picture again, only its taped corner, over the column names. And a spot of paint that would lie under the rows is covered */
+[data-theme="artbox"][data-art="paint"] #check[data-step="results"] .check-sheet::after { content: ""; position: absolute; z-index: 2; inset: -1rem -.95rem -1rem -1rem; border: 0 solid transparent; border-image: var(--p-easel) 132 90 90 132 fill / 3.6rem 2.45rem 2.45rem 3.6rem stretch; clip-path: polygon(0 0, 3.3rem 0, 3.3rem 1.1rem, 1.5rem 2.8rem, 0 2.8rem); pointer-events: none; }
+[data-theme="artbox"][data-art="paint"] .check-table { background: linear-gradient(var(--easel) 0 0) 1rem 100% / 3rem 1.6rem no-repeat; }
+[data-theme="artbox"][data-art="paint"] .check thead th { font: 400 1.25rem/1 var(--font-brush); color: var(--on-easel); border-bottom: 2px solid var(--on-easel); }
+[data-theme="artbox"][data-art="paint"] .correct :is(.c-word, .c-calc) { font-weight: 700; }
+[data-theme="artbox"][data-art="paint"] .check-sheet textarea { color: var(--text); }
+[data-theme="artbox"][data-art="paint"] #check .key.big:not(:disabled) { --under: var(--paint-1); padding-inline: 1.9rem; color: var(--ink-1); font-size: 1.5rem; }
+[data-theme="artbox"][data-art="paint"] #check .key.big:not(:disabled)::before { inset: -.3rem 0 -.35rem; border-image: none; background: var(--p-copy1) 0 0 / 100% 100%; }
+[data-theme="artbox"][data-art="paint"] #check .key.big:disabled { --under: var(--copy-off); padding-inline: 1.9rem; font-size: 1.5rem; }
+[data-theme="artbox"][data-art="paint"] #check .key.big:disabled::before { inset: -.3rem 0 -.35rem; border-image: none; background: var(--p-copy0) 0 0 / 100% 100%; }
+@container check-sheet (min-width: 66rem) and (max-width: 88rem) { [data-theme="artbox"][data-art="paint"] .check :is(th, td) { padding-inline: .45rem; } [data-theme="artbox"][data-art="paint"] .check .c-file { padding-left: 1.1rem; } }
+/* Its letters are wide, so the columns share the width differently where the note goes under its row */
+@container check-sheet (min-width: 56rem) and (max-width: 65.99rem) { [data-theme="artbox"][data-art="paint"] .check tr { grid-template-columns: minmax(8rem, 1fr) 6.8rem 4.5rem 3.7rem 7.45rem 7.5rem minmax(9rem, 1.6fr) 3.95rem; } }
+/* A picture on the empty sheet, where a window is high enough */
+@media (min-width: 60rem) and (min-height: 50rem) { [data-theme="artbox"][data-art="paint"] #check[data-step="start"] .check-sheet::after { content: ""; position: absolute; right: 2rem; bottom: 1.4rem; width: 17rem; height: 7.7rem; background: var(--p-doodle) 100% 100% / contain no-repeat; pointer-events: none; } }
+@media (max-width: 59.99rem) {
+    [data-theme="artbox"][data-art="paint"] #check { background: var(--p-entry) 50% 0 / 118% 60rem repeat-y local, var(--entry) !important; }
+    [data-theme="artbox"][data-art="paint"] #check::before, [data-theme="artbox"][data-art="paint"] .check-frame { display: none; }
+    [data-theme="artbox"][data-art="paint"] #check h2 { justify-self: start; margin-left: .3rem; font-size: 1.75rem; }
+    [data-theme="artbox"][data-art="paint"] #check .choice-key { font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="paint"] #check .check-sheet { margin: 1.1rem .1rem 1.2rem; padding-top: .5rem; }
+    [data-theme="artbox"][data-art="paint"] .check-sheet::before { border-image-slice: 132 90 90 132; }        /* plain in the middle: the picture would be stretched to many times its height */
+    [data-theme="artbox"][data-art="paint"] #check .check-foot { background: var(--p-entry) 50% 100% / 118% 60rem, var(--entry); box-shadow: 0 -.2rem .5rem rgb(0 0 0 / .35); }
+    [data-theme="artbox"][data-art="paint"] #check .check-foot .key { font-size: 1.1875rem; }
+    [data-theme="artbox"][data-art="paint"] #check .check-foot .big { flex-grow: 1.25; padding-inline: 1rem; font-size: 1.3125rem; }
+}
+@media (max-width: 22rem) { [data-theme="artbox"][data-art="paint"] #check .choice-key { gap: .35rem; padding-inline: .45rem; font-size: 1.0625rem; } [data-theme="artbox"][data-art="paint"] #check .check-foot .key { padding-inline: .2rem; font-size: 1.0625rem; } }

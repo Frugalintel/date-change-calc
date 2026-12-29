@@ -375,11 +375,11 @@
 
     /* ---------- The message ---------- */
 
-    // Full size, then two smaller hands, then an arrow that points to the rest
+    // Full size, then the lines closer together, then two smaller hands, then an arrow that points to the rest
     function speak() {
         const long = () => innerWidth >= 960 && text.scrollHeight > text.clientHeight + 2;
         art.set(text, 'data-long', null);
-        for (const size of ['little', 'lot', 'more']) if (long()) art.set(text, 'data-long', size);
+        for (const size of ['close', 'little', 'some', 'lot', 'more']) if (long()) art.set(text, 'data-long', size);
         more.hidden = text.dataset.long !== 'more';
         turnArrow();
     }

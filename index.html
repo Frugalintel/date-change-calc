@@ -8,13 +8,13 @@
     <meta name="theme-color" content="#15170f">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233d4332'/%3E%3Crect x='4' y='5' width='24' height='17' rx='4' fill='%23050a07'/%3E%3Cpath d='M8 13.5h12m-4-4 4 4-4 4M24 9v9' fill='none' stroke='%231ef297' stroke-width='2.5'/%3E%3Cpath d='M6 26.5h9m3 0h8' stroke='%23d9dcc8' stroke-width='2.5'/%3E%3C/svg%3E">
     <link rel="preload" href="Fonts/MonofontoRegular/font.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=2.3.0">
-    <link rel="stylesheet" href="css/theme-neon.css?v=2.3.0">
-    <link rel="stylesheet" href="css/theme-intake.css?v=2.3.0">
-    <link rel="stylesheet" href="css/theme-artbox.css?v=2.3.0">
-    <script src="js/themes.js?v=2.3.0"></script>
-    <script src="js/art.js?v=2.3.0"></script>
-    <script src="js/look.js?v=2.3.0"></script>
+    <link rel="stylesheet" href="css/styles.css?v=2.4.0">
+    <link rel="stylesheet" href="css/theme-neon.css?v=2.4.0">
+    <link rel="stylesheet" href="css/theme-intake.css?v=2.4.0">
+    <link rel="stylesheet" href="css/theme-artbox.css?v=2.4.0">
+    <script src="js/themes.js?v=2.4.0"></script>
+    <script src="js/art.js?v=2.4.0"></script>
+    <script src="js/look.js?v=2.4.0"></script>
 </head>
 <body data-alaska="off" data-state="empty">
 
@@ -31,6 +31,9 @@
     <symbol id="i-edit" viewBox="0 0 20 20"><path d="M3 17l1-4L14 3l3 3L7 16z"/></symbol>
     <symbol id="i-left" viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6"/></symbol>
     <symbol id="i-right" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 20 20"><path d="M11.5 2.5H4v15h12V7zM11.5 2.5V7H16"/><path d="M7 12l2.2 2.2L13 10.2"/></symbol>
+    <symbol id="i-later" viewBox="0 0 20 20"><path d="M2.5 10h10M8.5 5.5L13 10l-4.5 4.5M17 4v12"/></symbol>
+    <symbol id="i-query" viewBox="0 0 20 20"><path d="M6 6.5C6 4 8 3 10 3s4 1.2 4 3.5C14 9.3 10 9.5 10 12.5M10 15.5V17"/></symbol>
 </svg>
 
 <!-- The view behind the Neon and Intake themes. Neon's shapes are drawn here, and Intake's pictures are in images/intake -->
@@ -64,6 +67,9 @@
             <span class="lamp" id="lamp-peak"><i></i>Peak</span>
             <span class="lamp warn" id="lamp-check"><i></i>Check input</span>
         </div>
+        <button type="button" class="key settings-button check-key" id="check-open" aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span id="check-open-label">Check RDDs</span>
+        </button>
         <button type="button" class="key settings-button" id="settings-open" aria-haspopup="dialog">
             <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>Settings
         </button>
@@ -134,7 +140,7 @@
             </div>
 
             <div class="grille" aria-hidden="true"></div>
-            <p class="source"><span id="source"></span><span>Version 2.3.0</span></p>
+            <p class="source"><span id="source"></span><span>Version 2.4.0</span></p>
         </section>
 
         <!-- RIGHT: the answer -->
@@ -191,6 +197,7 @@
                     <div class="message">
                         <div class="message-head"><h2 id="message-title">Message</h2><span class="stamp" aria-hidden="true">Copied</span><button type="button" class="text-button" id="edit-wording"><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit wording</button></div>
                         <div class="message-text" id="message-text" tabindex="0" role="region" aria-labelledby="message-title"></div>
+                        <button type="button" class="glass-button agent-copy" id="copy-agent" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="agent-label">Copy agent reply</span></button>
                     </div>
                 </div>
 
@@ -295,12 +302,85 @@
     </div>
 </dialog>
 
-<script src="data/transit.js?v=2.3.0"></script>
-<script src="data/holidays.js?v=2.3.0"></script>
-<script src="data/messages.js?v=2.3.0"></script>
-<script src="js/calc.js?v=2.3.0"></script>
-<script src="js/app.js?v=2.3.0"></script>
-<script src="js/calendar.js?v=2.3.0"></script>
-<script src="js/settings.js?v=2.3.0"></script>
+<!-- Check RDDs, filled in by check-panel.js. "hatch" gives it the frame, lettering and keys each look has for Settings -->
+<dialog class="hatch check" id="check" aria-labelledby="check-title" data-step="start">
+    <i class="check-frame" aria-hidden="true"></i>
+    <div class="hatch-top check-top">
+        <h2 id="check-title">Check RDDs</h2>
+        <p class="check-about"><b id="check-file"></b> <label class="check-sheets" id="check-sheets" hidden>Sheet <select id="check-sheet"></select></label> <span id="check-count"></span></p>
+        <p class="check-private">The file stays on this <span class="check-wide">computer</span><span class="check-slim">device</span>.</p>
+        <button type="button" class="key" id="check-new">Choose another</button>
+        <button type="button" class="key" id="check-close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>Close</button>
+    </div>
+
+    <details class="check-cols" id="check-cols">
+        <summary><span>Columns used: <span id="check-used"></span></span></summary>
+        <div class="check-picks" id="check-picks" role="group" aria-label="Columns used"></div>
+    </details>
+
+    <div class="check-totals" id="check-totals" role="group" aria-label="Show"></div>
+
+    <div class="check-sheet">
+        <div class="check-table" id="check-table" tabindex="0" role="region" aria-label="Results">
+            <ul class="check-notes" id="check-notes" aria-label="About this file"></ul>
+            <!-- The roles keep it a table for screen readers where the stylesheet lays the rows out as cards -->
+            <table role="table" aria-labelledby="check-title" id="check-list">
+                <thead role="rowgroup"><tr role="row">
+                    <th scope="col" role="columnheader">Shipment</th><th scope="col" role="columnheader">Pickup</th><th scope="col" role="columnheader" class="c-num">Weight</th><th scope="col" role="columnheader" class="c-num">Miles</th><th scope="col" role="columnheader" class="c-file">RDD in file</th><th scope="col" role="columnheader">Calculator RDD</th><th scope="col" role="columnheader">Result</th><th scope="col" role="columnheader">Note</th><th scope="col" role="columnheader"><span class="vh">Open</span></th>
+                </tr></thead>
+                <tbody id="check-rows" role="rowgroup"></tbody>
+            </table>
+            <p class="check-more" id="check-more" hidden><span id="check-shown"></span> <button type="button" class="check-link" id="check-next">Show more</button></p>
+        </div>
+
+        <p class="check-busy" id="check-busy"></p>
+
+        <form class="check-ask" id="check-ask">
+            <h3 id="check-ask-title" tabindex="-1"></h3>
+            <ul class="check-notes" id="check-ask-notes"></ul>
+            <div class="check-questions" id="check-questions"></div>
+            <button type="submit" class="key big" id="check-go"></button>
+        </form>
+
+        <div class="check-start">
+            <p class="check-error" id="check-error" role="alert" hidden></p>
+            <p class="check-held" id="check-held" hidden><span id="check-held-name"></span> <button type="button" class="check-link" id="check-back">Back to results</button> <button type="button" class="check-link" id="check-clear">Clear results</button></p>
+            <div class="check-ways">
+                <div class="check-drop">
+                    <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+                    <p><span class="check-wide">Drop a CSV or Excel file here</span><span class="check-slim">A CSV or Excel file</span></p>
+                    <button type="button" class="key big" id="check-choose">Choose a file</button>
+                    <input type="file" id="check-input" aria-label="CSV or Excel file" hidden>
+                </div>
+                <div class="check-or">
+                    <label for="check-paste">Or paste rows copied from Excel</label>
+                    <textarea id="check-paste" spellcheck="false" autocomplete="off" placeholder="Include the row of column names"></textarea>
+                    <button type="button" class="key" id="check-pasted" hidden>Check these rows</button>
+                </div>
+            </div>
+            <dl class="check-needs">
+                <div><dt>Needed</dt><dd>Pickup (load) date, weight, miles, RDD</dd></div>
+                <div><dt>Used if there</dt><dd>Shipment number or GBL, pack date, Alaska, service code</dd></div>
+                <div><dt>Not used</dt><dd>Every other column</dd></div>
+            </dl>
+        </div>
+    </div>
+
+    <div class="hatch-foot check-foot">
+        <p class="check-sum"><span id="check-sum"></span> <span class="check-keeps">The download has all columns of the file.</span></p>
+        <button type="button" class="key" id="check-save">Download results</button>
+        <button type="button" class="key big" id="check-copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="check-copy-label"></span></button>
+    </div>
+    <p class="vh" id="check-say" role="status"></p>
+</dialog>
+
+<script src="data/transit.js?v=2.4.0"></script>
+<script src="data/holidays.js?v=2.4.0"></script>
+<script src="data/messages.js?v=2.4.0"></script>
+<script src="js/calc.js?v=2.4.0"></script>
+<script src="js/app.js?v=2.4.0"></script>
+<script src="js/calendar.js?v=2.4.0"></script>
+<script src="js/settings.js?v=2.4.0"></script>
+<script src="js/check-key.js?v=2.4.0"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@ Works out the Required Delivery Date (RDD) for a DP3 domestic (Code D) household
 1. Enter the new pickup date, weight and distance. The pack date is optional.
 2. For a shipment to or from Alaska, choose +5 or +16 days.
 3. Pick a message type and press Copy.
+4. Once the member has agreed, press Copy agent reply in the message box. It copies the dates as an answer to the agent, whichever message type is chosen. The message box then shows what was copied.
 
 The RDD updates as you type. You can type dates like `7/15/26` or `07152026`, paste them, or use the calendar.
 
@@ -19,6 +20,32 @@ The RDD updates as you type. You can type dates like `7/15/26` or `07152026`, pa
 | Ctrl+C | Copy the message, when nothing is selected |
 | Alt+1 to Alt+6 | Choose the message type |
 | Up and Down in a date box | Move the date by one day |
+
+## Check a whole file of RDDs
+
+Press Check RDDs at the top, or drop a file anywhere on the page. It takes `.xlsx`, `.xlsm` and `.csv` files, up to 5,000 rows at a time, and rows pasted from Excel with their column names.
+
+| Column | |
+| --- | --- |
+| Pickup (load) date, weight, miles, RDD | Needed |
+| Shipment number or GBL, pack date, Alaska, service code | Used if the file has them |
+| Everything else | Not used, but kept in the download |
+
+The columns are found by their names and what is in them. When that isn't certain, the page asks before it shows any results. The columns it used stay above the results and can be changed there. Without an Alaska column, choose +5 or +16 days for the whole file.
+
+| Result | What it means |
+| --- | --- |
+| Needs correction | The RDD in the file is earlier than the calculator's |
+| Can't check | Something is missing or can't be read, or the shipment isn't Code D. The note says what |
+| Extended | The RDD in the file is later than the calculator's. A note says when it falls on a weekend or holiday |
+| Matches | Both are the same |
+
+- Press a total to see only those rows.
+- Open puts that shipment in the calculator. Back to results returns to the list.
+- Copy the ones to fix gives a plain list with the pickup date, the RDD in the file and the right one.
+- Download results gives a `.csv` with every column of the file, the calculator's RDD, the result, the days off and a note.
+
+The file is read on your computer. Nothing from it is sent, saved or put in a link, and it is gone when you clear the results or close the page. An older `.xls` file has to be saved as `.xlsx` or `.csv` first.
 
 ## Themes
 
@@ -64,7 +91,7 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | To change | Edit |
 | --- | --- |
 | Transit days, weight bands, Alaska days, peak season | `data/transit.js` |
-| Message wording | `data/messages.js` |
+| Message wording, also of the reply to the agent | `data/messages.js` |
 | One-time closures (federal holidays are automatic) | `data/holidays.js` |
 | Wasteland colors, sizes, spacing | the block at the top of `css/styles.css` |
 | Neon 80s colors and sizes | the block at the top of `css/theme-neon.css` |
@@ -72,11 +99,14 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | Intake pictures | `images/intake`, one per room and time of day, such as `hall-evening.webp` |
 | Art Box styles and their colors | `ART_STYLES` in `js/themes.js`. How to add a style is at the top of `css/theme-artbox.css` |
 | Art Box pictures | `images/art`, one folder per style and color, such as `paper/day`. `small.webp` in each is the picture on its button in Settings |
+| How a file is read and checked | `js/check.js` |
+| The Check RDDs panel | `js/check-panel.js` and `css/check.css`. `js/check-key.js` loads them, so the page itself starts without them |
+| How the panel looks in one theme | the block headed CHECK RDDS at the end of that theme's stylesheet. The names it can set are at the top of `css/check.css` |
 | Theme names, their options and one-click colors | `js/themes.js` |
 
 After changing a file, raise its `?v=` number in `index.html` so browsers load the new copy.
 
-For Art Box, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. The three have to match, because a style's script knows where each letter is in its pictures.
+For Art Box, and for `js/check.js`, `js/check-panel.js` and `css/check.css`, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. The three have to match, because a style's script knows where each letter is in its pictures.
 
 The rules are in `js/calc.js`. The other files in `js` run the page, the calendar and Settings.
 

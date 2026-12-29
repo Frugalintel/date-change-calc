@@ -302,7 +302,7 @@
         art.set(text, 'data-own', App.type() in App.ownWording ? '' : null);
         art.set(text, '--say', '1');
         if (innerWidth < 960) return;
-        const range = document.createRange(), room = board.getBoundingClientRect().bottom - parseFloat(getComputedStyle(board).paddingBottom) - text.getBoundingClientRect().top;
+        const range = document.createRange(), room = board.getBoundingClientRect().bottom - parseFloat(getComputedStyle(board).paddingBottom) - art.foot() - text.getBoundingClientRect().top;
         for (const size of ['1.22', '1.16', '1.1', '1.05', '1']) {
             art.set(text, '--say', size);
             range.selectNodeContents(text);
