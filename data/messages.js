@@ -8,11 +8,13 @@
      {days}                     transit days
 
    A line with {pack} in it is left out when there is no pack date.
+   `about` says on the Copy button who has to do what. `spread` and `planned` are the two answers that lead to a message.
    If a message needs different wording without a pack date, add it as textNoPack. */
 const MESSAGES = [
     {
         id: 'simple',
         name: 'Basic',
+        about: 'Dates only',
         text: `Pack: {pack}
 Pickup: {load}
 RDD: {rdd}`
@@ -20,6 +22,8 @@ RDD: {rdd}`
     {
         id: 'osnp',
         name: 'OSNP',
+        spread: 'out', planned: 'no',
+        about: 'JPPSO: adjust the spread',
         text: `Hello,
 
 The agent(s) can accommodate your requested date change. Your new dates are as follows-
@@ -33,6 +37,8 @@ JPPSO, please update DPS to reflect the Earliest Pickup Date of {earliest} and L
     {
         id: 'osp',
         name: 'OSP',
+        spread: 'out', planned: 'yes',
+        about: 'JPPSO: DPS, GBL, spread override',
         text: `Hello,
 
 The agent(s) can accommodate your requested date change. Your new dates are as follows-
@@ -46,6 +52,8 @@ JPPSO, please update the planned dates in DPS and on GBL as well as issue the sp
     {
         id: 'isp',
         name: 'ISP',
+        spread: 'in', planned: 'yes',
+        about: 'JPPSO: update DPS and GBL',
         text: `Hello,
 
 The agent(s) can accommodate your requested date change. Your new dates are as follows-
@@ -59,6 +67,8 @@ JPPSO, please update the planned dates in DPS and on GBL.`
     {
         id: 'isnp',
         name: 'ISNP',
+        spread: 'in', planned: 'no',
+        about: 'Member only',
         text: `Hello,
 
 The agent(s) can accommodate your requested date change. Your new dates are as follows-
@@ -70,6 +80,7 @@ RDD: {rdd}`
     {
         id: 'dpsr',
         name: 'DPSR',
+        about: 'Note for DPS Remarks',
         text: `This shipment will now Pack {pack} and Load {load}, per member request.`,
         textNoPack: `This shipment will now Load {load}, per member request.`
     }

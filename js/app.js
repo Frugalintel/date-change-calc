@@ -55,9 +55,18 @@ const App = (() => {
     let type = MESSAGES[0].id;
     MESSAGES.forEach((m, i) => {
         const key = make('label', 'type-key');
-        key.title = `Alt+${i + 1}`;
-        key.append(Object.assign(make('input'), { type: 'radio', name: 'message-type', value: m.id, autocomplete: 'off' }), make('span', '', m.name));
+        key.title = [m.spread && `${m.spread === 'out' ? 'Out of' : 'In'} spread, ${m.planned === 'yes' ? 'planned dates are in DPS' : 'no planned dates in DPS'}`, m.about, `Alt+${i + 1}`].filter(Boolean).join('. ');
+        Object.assign(key.dataset, m.spread ? { spread: m.spread, planned: m.planned } : { apart: m.id });
+        key.append(Object.assign(make('input'), { type: 'radio', name: 'message-type', value: m.id, autocomplete: 'off', title: key.title }), make('span', '', m.name));
         $('type-keys').append(key);
+    });
+    /* The headings of the small table: the two questions that lead to one of the four codes.
+       They come after the keys, so themes that style the keys by position are not disturbed. */
+    [['col no', 'No planned dates'], ['col yes', 'Planned in DPS'], ['row out', 'Out of spread'], ['row in', 'In spread']].forEach(([place, words]) => {
+        const head = make('span', `type-head ${place}`, words);
+        head.dataset.for = 'wasteland';
+        head.setAttribute('aria-hidden', 'true');       // the title of each key says it
+        $('type-keys').append(head);
     });
     function setType(id, remember) {
         const at = MESSAGES.findIndex(m => m.id === id);
@@ -147,6 +156,7 @@ const App = (() => {
         if (!$('undo').hidden && FIELDS.some(id => $(id).value)) $('undo').hidden = true;
 
         renderAnswer(errors, reveal || (!before && result));
+        if (result && (reveal || !before || result.portDays !== before.portDays)) drive(!before);
         renderMessage();
         announce(all);
         return result;
@@ -158,12 +168,18 @@ const App = (() => {
     const dayCount = (from, to) => Math.round((to - from) / 864e5);
     const shortDate = date => `${date.toLocaleDateString('en-US', { weekday: 'short' })} ${Calc.toUS(date).slice(0, 5)}`;
 
+    // Wasteland draws the trip in place of the day strip, so each is only built where it is shown
+    const drawsTrip = () => Look.theme().id === 'wasteland';
+
     function renderAnswer(errors, reveal) {
-        const r = result;
+        const r = result, trip = drawsTrip();
         body.dataset.state = r ? 'ready' : 'empty';
         $('lamp-ready').dataset.on = Boolean(r);
         $('lamp-peak').dataset.on = Boolean(r && r.peak);
-        ['stats', 'route'].forEach(id => { $(id).hidden = !r; });
+        $('stats').hidden = !r;
+        $('route').hidden = !r || trip;
+        $('trip').hidden = !r || !trip;
+        if (!r || trip) $('route-days').replaceChildren();
         $('checklist').hidden = Boolean(r);
 
         if (!r) {
@@ -171,7 +187,7 @@ const App = (() => {
             $('delivery-date').style.removeProperty('--letters');
             ['transit-days', 'season', 'load-spread'].forEach(id => { $(id).textContent = '--'; });
             $('transit-note').textContent = '';
-            $('route-days').replaceChildren();
+            $('trip').classList.remove('go');
             renderChecklist(errors);
             renderNotes(linkNote());
             Art.date(null, false);
@@ -188,9 +204,9 @@ const App = (() => {
         }
         put($('transit-days'), String(r.days));
         put($('transit-note'), r.portDays ? `(${r.baseDays} + ${r.portDays} Alaska)` : '');
-        put($('season'), r.peak ? 'Peak season' : 'Non-peak season');
+        put($('season'), `${r.peak ? 'Peak' : 'Non-peak'}${trip ? '' : ' season'}`);        // its heading says Season there
         put($('load-spread'), `${Calc.toUS(r.earliest)} to ${Calc.toUS(r.latest)}`);
-        renderRoute(r);
+        if (trip) renderTrip(r); else renderRoute(r);
         renderNotes(notesFor(r));
 
         if (reveal && Look.moving()) {
@@ -212,7 +228,7 @@ const App = (() => {
         const away = dayCount(new Date(), r.load);
         if (away < -180) notes.push({ warn: true, text: `Pickup date is in the past, ${r.load.getFullYear()}. Check the year.` });
         if (away > 550) notes.push({ warn: true, text: `Pickup date is over a year away, ${r.load.getFullYear()}. Check the year.` });
-        if (r.movedFrom) notes.push({ text: `RDD moved off ${on(r.movedFrom)}, ${Calc.toUS(r.rawRdd)}, to the next business day.` });
+        if (r.movedFrom) notes.push({ moved: true, text: `RDD moved off ${on(r.movedFrom)}, ${Calc.toUS(r.rawRdd)}, to the next business day.` });
         if (r.loadNote) {
             const weekend = /^(Satur|Sun)day$/.test(r.loadNote);
             notes.push({ warn: true, text: `New pickup date is ${r.loadNote === 'Closure day' ? on(r.loadNote) : weekend ? `a ${r.loadNote}` : `a holiday, ${r.loadNote}`}.` });
@@ -229,7 +245,7 @@ const App = (() => {
         shownNotes = text;
         $('notes').hidden = !notes.length;
         $('notes').replaceChildren(...notes.map(note => {
-            const item = make('li');
+            const item = make('li', note.moved ? 'rdd-moved' : '');     // Wasteland's trip says this one itself
             item.append(icon(note.warn ? 'warn' : 'info'), make('span', '', note.text));
             if (note.button) {
                 const button = makeButton('glass-button', note.button);
@@ -320,6 +336,54 @@ const App = (() => {
         $('route-key').replaceChildren(...keys);
     }
 
+    /* Wasteland's own drawing: the packed box, the loading, and the road the truck takes to the RDD.
+       The words under the road are the length of it: "18 days + 1 day (Sunday)". */
+    const daysText = n => `${n} ${n === 1 ? 'day' : 'days'}`;
+
+    // Every reason the RDD moved, in the order it met them: "Sunday", "weekend and Labor Day", "Thanksgiving"
+    function movedPast(r) {
+        const short = { 'Martin Luther King Jr. Day': 'MLK Day', 'Independence Day': '4th of July', 'Thanksgiving Day': 'Thanksgiving', 'Christmas Day': 'Christmas', 'Closure day': 'closure day', Saturday: 'weekend' };
+        const reasons = [];
+        for (let day = r.rawRdd; day < r.rdd; day = Calc.addDays(day, 1)) reasons.push(Calc.nonBusinessReason(day));
+        // A Saturday and the Sunday after it are one weekend
+        return listed([...new Set(reasons.filter((reason, i) => reason !== 'Sunday' || reasons[i - 1] !== 'Saturday').map(reason => short[reason] || reason))]);
+    }
+    const lengthOf = r => [daysText(r.baseDays), r.portDays && `${r.portDays} Alaska`,
+        r.movedFrom && `${daysText(dayCount(r.rawRdd, r.rdd))} (${movedPast(r)})`].filter(Boolean).join(' + ');
+
+    function renderTrip(r) {
+        const words = lengthOf(r);
+        $('trip').dataset.pack = Boolean(r.pack);
+        $('trip').dataset.room = words.length > 54 ? 'most' : words.length > 43 ? 'much' : words.length > 29 ? 'some' : 'little';
+        put($('trip-pack'), r.pack ? shortDate(r.pack) : '');
+        put($('trip-load'), shortDate(r.load));
+        put($('trip-rdd'), shortDate(r.rdd));
+        // Where the words take two lines, the last part starts the second one: "+ 1 day (Sunday)"
+        const [, days, more] = words.match(/^(.*?)(\+[^+]*)?$/);
+        if ($('trip-days').textContent !== words) $('trip-days').replaceChildren(days, ...more ? [make('span', '', more)] : []);
+        put($('trip-words'), `${r.pack ? `Pack ${shortDate(r.pack)}, pickup` : 'Pickup'} ${shortDate(r.load)}, RDD ${shortDate(r.rdd)}: ${words}.`);
+    }
+
+    // One drive from the pickup to the RDD. A truck that is already on its way goes on, and the dates are right all the while
+    function drive(first) {
+        const trip = $('trip').classList;
+        if (!drawsTrip() || !Look.moving() || trip.contains('go')) return;
+        trip.toggle('first', first);        // nothing stood at the house before
+        trip.add('go');
+    }
+    $('trip-ride').addEventListener('animationend', e => { if (e.animationName === 'ride') $('trip').classList.remove('go'); });
+
+    // Another theme: the strip and the trip change places. Without motion the truck is at the RDD at once
+    let shownTheme = Look.theme().id;
+    document.addEventListener('look', () => {
+        if (!Look.moving()) $('trip').classList.remove('go');
+        if (shownTheme === Look.theme().id) return;
+        shownTheme = Look.theme().id;
+        $('trip').classList.remove('go');
+        if (result) renderAnswer({}, false);
+        renderCopy();       // the small line on the button differs too
+    });
+
     // Before there is an answer, the message shows blanks where the dates will go
     const BLANKS = { pack: '[pack date]', load: '[pickup date]', rdd: '[RDD]', earliest: '[earliest]', latest: '[latest]', days: '[days]' };
 
@@ -352,7 +416,7 @@ const App = (() => {
         put($('copy-label'), done ? `Copied ${messageFor(type).name}` : `Copy ${messageFor(type).name} message`);
         put($('agent-label'), doneReply ? 'Copied agent reply' : 'Copy agent reply');
         const needed = missing();
-        put($('copy-note'), ready ? `RDD ${Calc.toUS(result.rdd)}`
+        put($('copy-note'), ready ? (drawsTrip() && MESSAGES.find(m => m.id === type).about || `RDD ${Calc.toUS(result.rdd)}`)
             : result ? 'Nothing to copy' : needed.length ? `Needs ${needed.map(word => word.replace(' date', '')).join(', ')}` : 'Check the dates and numbers');
         $('copy-dates').querySelector('use').setAttribute('href', done ? '#i-check' : '#i-copy');
         $('copy-agent').querySelector('use').setAttribute('href', doneReply ? '#i-check' : '#i-copy');
@@ -371,7 +435,7 @@ const App = (() => {
     const spokenDate = () => [`Required delivery date: ${Calc.toLong(result.rdd)}.`, ...texts('#notes li > span')].join(' ');
     let announced = '';
     function announce(now) {
-        const text = result ? `${spokenDate()} ${result.days} transit days. ${$('season').textContent}.` : texts('.field .error:not([hidden])').map(t => `${t}.`).join(' ');
+        const text = result ? `${spokenDate()} ${result.days} transit days. ${result.peak ? 'Peak' : 'Non-peak'} season.` : texts('.field .error:not([hidden])').map(t => `${t}.`).join(' ');
         if (text === announced && !now) return;     // already said, such as when moving between boxes
         announced = text;
         say(text, now ? 50 : 900);
