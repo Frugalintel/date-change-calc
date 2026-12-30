@@ -202,7 +202,7 @@ const App = (() => {
         }
         put($('transit-days'), String(r.days));
         put($('transit-note'), r.portDays ? `(${r.baseDays} + ${r.portDays} Alaska)` : '');
-        put($('season'), `${r.peak ? 'Peak' : 'Non-peak'}${worn.theme === 'wasteland' ? '' : ' season'}`);        // its heading says Season there
+        put($('season'), `${r.peak ? 'Peak' : 'Non-peak'}${['wasteland', 'truck'].includes(worn.theme) ? '' : ' season'}`);        // the heading says Season there
         put($('load-spread'), `${Calc.toUS(r.earliest)} to ${Calc.toUS(r.latest)}`);
         renderTrip(r);
         renderNotes(notesFor(r));
@@ -534,7 +534,7 @@ const App = (() => {
         const top = document.querySelector('.hero').getBoundingClientRect().top;
         const needed = [$('notes').hidden ? document.querySelector('.hero') : $('notes'), $('trip'), ...(Look.theme().inView ? document.querySelectorAll(Look.theme().inView) : [])];
         const bottom = Math.max(...needed.map(el => el.getBoundingClientRect().bottom));
-        const limit = innerWidth < 960 ? document.querySelector('.deck').getBoundingClientRect().top : innerHeight;
+        const keys = document.querySelector('.deck').getBoundingClientRect().top, limit = innerWidth >= 960 ? innerHeight : Look.theme().inLow ? Math.min(keys, innerHeight) : keys;
         if (top < 0 || bottom > limit) document.querySelector('.crt').scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
     }
 

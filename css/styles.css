@@ -1,7 +1,7 @@
 /* ==========================================================================
    CHANGE THE LOOK HERE
    This file holds the layout and the Wasteland theme. Neon 80s is in theme-neon.css, Intake in theme-intake.css,
-   and Art Box in theme-artbox.css.
+   Art Box in theme-artbox.css and Semi truck in theme-truck.css.
    Everything on the page takes its colours, glow, spacing and sizes from this
    block. Change a value, save, and refresh the page.
    What a visitor picks in Settings wins over the values marked (Settings).
@@ -495,7 +495,7 @@ symbol circle.cut { fill: var(--glass); }
 /* Start-up text covers the glass only, so every control already works */
 .boot-sequence { position: absolute; inset: 0; padding: 1.75rem 2rem; font-size: 1.125rem; line-height: 1.7; color: var(--lit); text-shadow: var(--text-glow); overflow: hidden; }
 /* A theme without its own start-up text uses the Wasteland one */
-:root:is([data-theme="neon"], [data-theme="intake"], [data-theme="artbox"]) [data-for="wasteland"], :root:not([data-theme="neon"]) [data-for="neon"], :root:not([data-theme="intake"]) [data-for="intake"], :root:not([data-theme="artbox"]) [data-for="artbox"] { display: none; }
+:root:is([data-theme="neon"], [data-theme="intake"], [data-theme="artbox"]) [data-for="wasteland"], :root:not([data-theme="neon"]) [data-for="neon"], :root:not([data-theme="intake"]) [data-for="intake"], :root:not([data-theme="artbox"]) [data-for="artbox"], :root:not([data-theme="truck"]) [data-for="truck"], :root[data-theme="truck"] .boot-sequence [data-for="wasteland"], :root[data-theme="truck"] .stats .not-wasteland:not(small) { display: none; }
 .boot-title { font-size: min(4rem, 9cqw); line-height: 1.2; }
 .booting .screen { visibility: hidden; }
 .cursor { display: inline-block; width: .6em; height: 1em; margin-left: .4em; background: var(--lit); vertical-align: -.12em; }
@@ -623,6 +623,7 @@ symbol circle.cut { fill: var(--glass); }
 [data-card="wasteland"] i { background: linear-gradient(#1ef297, #1ef297) 62% 38% / 34% 18% no-repeat, linear-gradient(#17905d, #17905d) 55% 62% / 26% 6% no-repeat, radial-gradient(ellipse at 62% 45%, #0f3a28, #04120c 60%) 85% 50% / 58% 74% no-repeat, linear-gradient(#0b1510, #0b1510) 10% 32% / 22% 14% no-repeat, linear-gradient(#0b1510, #0b1510) 10% 66% / 22% 14% no-repeat, linear-gradient(#5a614b, #33392a); }
 [data-card="intake"] i { background: url("../images/intake/card.webp") center / cover; }
 [data-card="artbox"] i { background: url("../images/art/card.webp") center / cover; }
+[data-card="truck"] i { background: url("../images/truck/card.webp") center / cover; }
 [data-card="neon"] i { background: repeating-linear-gradient(90deg, transparent 0 9px, #ff2fb0 9px 10px) 0 100% / 100% 34% no-repeat, linear-gradient(#ff2fb0, #ff2fb0) 0 66% / 100% 1px no-repeat, linear-gradient(#170433, #170433) 0 100% / 100% 34% no-repeat, radial-gradient(circle at 50% 66%, #ffd24a 0, #ff4f9a 1.35rem, transparent 1.4rem), linear-gradient(#0d0221, #5b1470); }
 .nested { margin-top: .8rem; padding: .6rem .8rem .4rem; border-radius: var(--round); background: rgb(0 0 0 / .16); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .35); }
 .nested > h3 { margin-bottom: .45rem; }
@@ -972,3 +973,31 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
     :is([data-size="1.12"], [data-size="1.25"]) .check-key { margin-left: auto; }
 }
 @media print { .check-key { display: none !important; } }
+
+/* The Semi truck theme on paper: black on white, like Art Box. Its own stylesheets are for the screen only */
+@media print {
+    :root[data-theme="truck"] {
+        --font: Verdana, "Segoe UI", system-ui, sans-serif; --size-field: 1.125rem; --size-date: 5rem;
+        --case: #fff; --case-light: #fff; --case-dark: #999; --metal: #999; --case-text: #1a1a1a; --case-text-soft: #444;
+        --key: #fff; --key-light: #fff; --key-text: #1a1a1a; --warning: #8c1f10; --warning-back: #fff;
+        --lit: #1a1a1a; --dim: #444; --soft: #1a1a1a; --ink: #fff; --line: #999; --mid: #fff; --tint: none; --glass: #fff; --glass-lit: #fff;
+        --halo: transparent; --glow: 0; --text-glow: none; --groove: none; --grain: none; background: none;
+    }
+    /* Nothing to press on paper */
+    [data-theme="truck"] :is(.wear, .screw, .tube, .grille, .scanlines, .beam, .flicker, .lamps, .settings-button, .pick, .actions, .text-button, .glass-button, .deck, .stamp) { display: none !important; }
+    [data-theme="truck"] :is(body, .device, .maker) { background: none; box-shadow: none; }
+    [data-theme="truck"] .device { min-height: 0; }
+    [data-theme="truck"] .crt { border: 1px solid #999; background: none; }
+    [data-theme="truck"] .well { background: none; box-shadow: inset 0 0 0 1px #1a1a1a; }
+    [data-theme="truck"] .field.bad .well { box-shadow: inset 0 0 0 3px var(--warning); }
+    [data-theme="truck"] .error { box-shadow: none; }
+    [data-theme="truck"] :is(.rdd, .message-text b) { font-weight: 700; background: none; }
+    [data-theme="truck"] .rdd { animation: none !important; }
+    [data-theme="truck"] .region-key { color: #444 !important; background: none !important; box-shadow: inset 0 0 0 1px #999 !important; }
+    [data-theme="truck"] [data-alaska="on"] .region input:checked + .region-key { color: #1a1a1a !important; font-weight: 700; box-shadow: inset 0 0 0 3px #1a1a1a !important; }
+    [data-theme="truck"] :is(.lever-off, .lever-on) { color: #444 !important; background: none !important; box-shadow: none !important; }
+    [data-theme="truck"] :is(.lever[aria-checked="false"] .lever-off, .lever[aria-checked="true"] .lever-on) { color: #1a1a1a !important; font-weight: 700; }
+    [data-theme="truck"] .lever-body { background: none; box-shadow: inset 0 0 0 1px #1a1a1a; }
+    [data-theme="truck"] .lever-nut { display: none; }
+    [data-theme="truck"] .lever-bat { background: #1a1a1a; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

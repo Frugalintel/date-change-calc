@@ -1,6 +1,7 @@
 /* ART BOX STYLES
    Loads the files of the chosen style and runs its script. Loaded before look.js, which asks it what is ready.
    The list of styles is in themes.js. How to add one is at the top of css/theme-artbox.css.
+   The Semi truck theme loads its files here too. It is written down as TRUCK in themes.js and works like one more style.
 
    A style's script calls Art.style('its id', { enter, date, look, leave }). All four are optional.
      enter(art)            the style was just put on. `art` is the kit described below
@@ -36,17 +37,20 @@ const Art = (() => {
     const loaded = {};          // address of a picture: true, false if it can't be had, or a promise of either
     const hooks = {};           // style id: what its script gave to Art.style
     let started = false;        // the page is built and its scripts have run
+    let build, built = new Promise(done => { build = done; });      // the same, to wait for
     let on = null;              // { id, undo } for the style that is on now
 
     /* ---------- Files ---------- */
 
     // How long a new look is held back, in milliseconds. After that it is put on without its last pictures, or given up
     const PATIENCE = { pictures: 4000, files: 8000 };
-    const cssOf = id => `css/art/${id}.css?v=${VERSION}`;
-    const jsOf = id => `js/art/${id}.js?v=${VERSION}`;
+    const cssOf = id => `${artStyle(id).css || `css/art/${id}.css`}?v=${VERSION}`;
+    const jsOf = id => `${artStyle(id).js || `js/art/${id}.js`}?v=${VERSION}`;
+    const scripted = id => artStyle(id).script || artStyle(id).js;
     // The same ?v= as in the style's css, or the browser would fetch each picture twice
-    const pictureOf = (id, name) => `images/art/${id}/${name}.webp?v=${VERSION}`;
+    const pictureOf = (id, name) => `${artStyle(id).folder || `images/art/${id}`}/${name}.webp?v=${VERSION}`;
     const picturesOf = (id, color) => (artStyle(id).pictures?.(color) || []).map(name => pictureOf(id, name));
+    const othersOf = (id, color) => (artStyle(id).others?.(color) || []).map(name => pictureOf(id, name));
     // On screen only: print and high contrast use the plain look in theme-artbox.css
     const LINK = { rel: 'stylesheet', media: 'screen' };
     const wait = time => new Promise(done => setTimeout(done, time));
@@ -63,9 +67,13 @@ const Art = (() => {
         return loaded[url] ??= decode().catch(() => wait(400).then(decode)).then(() => true, () => false).then(ok => loaded[url] = ok);
     }
     /* All the pictures of one color. If one can't be had, the color is given up and the page is plain, because
-       words made for a picture may be hard to read without it. Late ones count too, after the page has changed */
+       words made for a picture may be hard to read without it. Late ones count too, after the page has changed.
+       `others` are waited for as well, but the page can do without them */
     async function loadColor(id, color) {
-        const all = await Promise.all(picturesOf(id, color).map(load));
+        const needed = picturesOf(id, color).map(load);
+        await Promise.all(othersOf(id, color).map(load));
+        const all = await Promise.all(needed);
+        for (const name of artStyle(id).later?.(color) || []) load(pictureOf(id, name));       // nothing waits for these
         if (all.every(Boolean)) return;
         pictures[`${id}/${color}`] = 'failed';
         if (root.dataset.art === id && root.dataset.color === color) Look.apply();
@@ -76,10 +84,19 @@ const Art = (() => {
         const mark = `data-art-file="${id}"`;
         document.write(picturesOf(id, color).map(url => `<link rel="preload" as="image" href="${url}">`).join('')
             + `<link rel="${LINK.rel}" media="${LINK.media}" href="${cssOf(id)}" ${mark} onerror="Art.failed('${id}')">`
-            + (artStyle(id).script ? `<script src="${jsOf(id)}" ${mark}><\/script>` : ''));
+            + (scripted(id) ? `<script src="${jsOf(id)}" ${mark}${artStyle(id).js ? ` onerror="Art.failed('${id}')"` : ''}><\/script>` : ''));
         files[id] = 'ready';
         pictures[`${id}/${color}`] = 'ready';
-        loadColor(id, color);
+        const loading = loadColor(id, color);
+        if (artStyle(id).covered) cover(id, loading);
+    }
+    // The words can be typed over and pressed under the cover, so nobody has to wait for it
+    async function cover(id, loading) {
+        root.dataset.cover = '';
+        const fonts = built.then(() => Promise.allSettled(artStyle(id).fonts.map(font => document.fonts.load(font))));
+        await Promise.race([Promise.all([loading, fonts]), wait(PATIENCE.pictures)]);
+        if (on?.id === id) run(id, 'look');
+        delete root.dataset.cover;
     }
 
     const tag = (id, name, values) => Promise.race([
@@ -94,8 +111,9 @@ const Art = (() => {
         files[id] = 'loading';
         try {
             await tag(id, 'link', { ...LINK, href: cssOf(id) });
+            if (artStyle(id).js) await tag(id, 'script', { src: jsOf(id) });
         } catch { return failed(id); }
-        // The look is complete without the script, so a missing one is not a failure
+        // An Art Box style is complete without its script, so a missing one is not a failure
         if (artStyle(id).script) await tag(id, 'script', { src: jsOf(id) }).catch(() => {});
         files[id] = 'ready';
     }
@@ -119,8 +137,8 @@ const Art = (() => {
     }
     // For Settings: is the chosen style still 'loading', has it 'failed', or neither
     function status() {
-        const { theme, artbox } = Look.now, states = [files[artbox.style], pictures[`${artbox.style}/${artbox[artbox.style]}`]];
-        return theme !== 'artbox' || highContrast.matches ? '' : states.includes('failed') ? 'failed' : states.includes('loading') ? 'loading' : '';
+        const [id, color] = Look.theme().wears?.(Look.options(), Look.now.size) || [], states = [files[id], pictures[`${id}/${color}`]];
+        return !id || highContrast.matches ? '' : states.includes('failed') ? 'failed' : states.includes('loading') ? 'loading' : '';
     }
     // Forgets what failed, so that choosing the style again tries again
     function retry() {
@@ -134,7 +152,7 @@ const Art = (() => {
 
     // A mistake in one style's script must never stop the calculator
     function run(id, name, ...values) {
-        try { hooks[id]?.[name]?.(...values); } catch (error) { console.error(`js/art/${id}.js, ${name}:`, error); }
+        try { hooks[id]?.[name]?.(...values); } catch (error) { console.error(`${jsOf(id)}, ${name}:`, error); }
     }
 
     const attempt = go => { try { go(); } catch (error) { console.error('js/art, undo:', error); } };
@@ -216,7 +234,7 @@ const Art = (() => {
             if (late) putOn(id);
         },
         date: (answer, fresh) => { if (on) run(on.id, 'date', answer, fresh); },
-        start: () => { started = true; show(root.dataset.art); },
+        start: () => { started = true; show(root.dataset.art); build(); },
         usable: (id, color) => files[id] === 'ready' && pictures[`${id}/${color}`] === 'ready' && !highContrast.matches
     };
 })();

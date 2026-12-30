@@ -59,6 +59,7 @@ Open Settings and pick a theme. Its own options appear underneath, and each them
 | Neon 80s | Two neon colors, sky, grid speed, glow, flickering sign |
 | Intake | Four rooms (hall, records, dock, corridor), time of day, haze, the figure at the window, failing lights |
 | Art Box | Eight styles, each with four colors. Kids' art: cut paper, sidewalk chalk, paint project, art table. Studio art: watercolor, newspaper comic, blueprint, leaded glass |
+| Semi truck | Six sceneries (Pacific Coast, Rocky Mountains, Great Plains, New England, Florida Keys, desert at night), what hangs from the roof (dice, dog tags, pine cone), what stands on the dash (hula girl, dog, cactus), cabin lights |
 
 In Intake, the Auto time of day follows your computer's clock: morning from 5, midday from 10, evening from 4 PM, night from 8 PM.
 
@@ -101,8 +102,10 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | Intake pictures | `images/intake`, one per room and time of day, such as `hall-evening.webp`. `trip.webp` has the box, the truck and the house of the steps |
 | Art Box styles and their colors | `ART_STYLES` in `js/themes.js`. How to add a style is at the top of `css/theme-artbox.css` |
 | Art Box pictures | `images/art`, one folder per style and color, such as `paper/day`. `small.webp` in each is the picture on its button in Settings |
+| Semi truck pictures | `images/truck`: `scene` has the view for each scenery, `cab` the inside of the truck in each light, `phone` the same in pieces for phones, `steps` the drawings of the steps, `panel` the frames of Settings, the calendar and Check RDDs by day and by night, `small` the pictures on the buttons in Settings. Files ending in `-1` are for ordinary screens, the others for large and dense ones. `TRUCK` in `js/themes.js` says which light goes with which scenery |
+| Semi truck colors and layout | `css/theme-truck.css`. Its parts are listed at the top. `js/truck.js` puts the painted pieces behind the page and lays the words on the sign |
 | How the steps (pack, pickup, RDD) are laid out and how the truck drives | the part headed THE TRIP in `css/styles.css` |
-| Drawings of the steps | Wasteland and Neon 80s: the ones whose names start with `t-` and `n-` at the top of `index.html`. Intake and Art Box: with their other pictures |
+| Drawings of the steps | Wasteland and Neon 80s: the ones whose names start with `t-` and `n-` at the top of `index.html`. Intake, Art Box and Semi truck: with their other pictures |
 | How a file is read and checked | `js/check.js` |
 | The Check RDDs panel | `js/check-panel.js` and `css/check.css`. `js/check-key.js` loads them, so the page itself starts without them |
 | How the panel looks in one theme | the block headed CHECK RDDS at the end of that theme's stylesheet. The names it can set are at the top of `css/check.css` |
@@ -110,7 +113,7 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 
 After changing a file, raise its `?v=` number in `index.html` so browsers load the new copy.
 
-For Art Box, and for `js/check.js`, `js/check-panel.js` and `css/check.css`, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. The three have to match, because a style's script knows where each letter is in its pictures.
+For Art Box and Semi truck, and for `js/check.js`, `js/check-panel.js` and `css/check.css`, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. The three have to match, because a style's script knows where each letter is in its pictures.
 
 The rules are in `js/calc.js`. The other files in `js` run the page, the calendar and Settings.
 
@@ -118,4 +121,4 @@ To try changes on your own computer, download the project and double-click `inde
 
 ## License
 
-MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake and Art Box fonts use the same license, in `Fonts/Intake` and `Fonts/ArtBox`.
+MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake, Art Box and Semi truck fonts use the same license, in `Fonts/Intake`, `Fonts/ArtBox` and `Fonts/Truck`. Semi truck also uses two of the Art Box fonts.

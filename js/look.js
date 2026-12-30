@@ -127,7 +127,7 @@ const Look = (() => {
         };
         const done = () => { Art.show(root.dataset.art); document.dispatchEvent(new Event('look')); };
         // Still loading: the page keeps the theme it has, and this runs again when the files are here
-        if (active.ready && !active.ready(values, apply)) { shared(); return done(); }
+        if (active.ready && !active.ready(values, apply, now.size)) { shared(); return done(); }
         // Take off everything the last theme put on
         root.removeAttribute('style');
         THEMES.forEach(t => optionsOf(t).forEach(o => { if (o.data) delete root.dataset[o.data]; }));
@@ -139,7 +139,7 @@ const Look = (() => {
             if (o.css) set(o.css, `${values[o.key] / (o.scale || 1)}${o.unit || ''}`);
             else if (o.data && values[o.key] !== start[o.key]) root.dataset[o.data] = o.type === 'switch' ? 'off' : values[o.key];
         });
-        active.finish?.(values, set, { readable, calm, root });
+        active.finish?.(values, set, { readable, calm, root, size: now.size });
         const bar = document.querySelector('meta[name="theme-color"]');
         if (bar) bar.content = typeof active.browserColor === 'function' ? active.browserColor(values) : active.browserColor;
         done();

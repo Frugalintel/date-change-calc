@@ -23,11 +23,12 @@
    Optional: finish(now, set, tools) works out extra CSS variables from the chosen values,
    `still` is the note Settings shows when motion is off and some options have nothing to move,
    `clock: true` runs finish again every few minutes, for a theme that follows the time of day,
-   `ready(now, again)` holds the new look back until its files are here (see art.js),
-   and `inView` names what has to be in sight after Calculate, next to the date, its notes and the trip.
+   `ready(now, again, size)` holds the new look back until its files are here, and `wears(now, size)` names them (see art.js),
+   `inView` names what has to be in sight after Calculate, next to the date, its notes and the trip,
+   and with `inLow: true` that counts in very low windows too, where the keys are not pinned.
    "The trip" in styles.css says how to give the steps (pack, pickup, RDD) drawings and a drive of their own. */
 // Raise it here, in index.html and in css/art/*.css together (see README.md)
-const VERSION = '2.6.0';
+const VERSION = '2.7.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 
@@ -161,7 +162,97 @@ const ART_STYLES = [
         pictures: color => [globalThis.matchMedia?.('(max-width: 37.49rem)').matches ? 'tall' : 'landscape', 'letters-big', 'letters-small', 'rail-top', 'field', 'opal', 'pale', 'tag', 'sill', 'ground', 'strip', 'accent', 'bar', 'post', 'trip', 'road'].map(name => `${color}/${name}`)
     }
 ];
-const artStyle = id => ART_STYLES.find(style => style.id === id);
+// For the Semi truck theme: phones, upright and on their side, and small windows. They have a layout and pictures of their own (the same sizes as in css/theme-truck.css)
+const TRUCK_SMALL = { phone: '(max-width: 37.49rem)', low: '(max-width: 59.99rem) and (max-height: 30rem)' };
+/* The Semi truck theme. Its files load only when it is chosen, by the same code as the Art Box styles (art.js).
+   One of the keys below, such as 'coast.dice.hula.amber.2x.wide', says which pictures the page wears. */
+const TRUCK = {
+    id: 'truck',
+    css: 'css/theme-truck.css',
+    js: 'js/truck.js',
+    folder: 'images/truck',
+    covered: true,              // the page stays covered until its pictures are here, then all of it shows at once
+    fonts: ['700 1em "Cab Sans"', '800 1em "Cab Sans"', '900 1em "Cab Sans"'],
+    // The light in the cab goes with the scenery. `bar` is the color of the sky at the top
+    scenery: {
+        coast: { light: 'sunset', bar: '#2f3f74' },
+        rockies: { light: 'morning', bar: '#4a7db4' },
+        plains: { light: 'golden', bar: '#3f8296' },
+        newengland: { light: 'mist', bar: '#8a86ae' },
+        keys: { light: 'noon', bar: '#2674bf' },
+        desert: { light: 'night', bar: '#10143a' }
+    },
+    sharp: false,
+    // Pictures come in two sizes. The large ones are for large windows and dense screens, and once here they stay
+    color(now, size = 1) {
+        const scale = Math.max(Math.min(innerWidth / 1440, innerHeight / 810), .775) * size, room = Object.keys(TRUCK_SMALL).find(name => matchMedia(TRUCK_SMALL[name]).matches);
+        if (room) return [now.scenery, now.hang, now.dash, now.lamps, '2x', room].join('.');
+        this.sharp ||= scale * devicePixelRatio > 1.05;
+        return [now.scenery, now.hang, now.dash, now.lamps, this.sharp ? '2x' : '1x', innerWidth < 979 * scale ? 'stack' : 'wide'].join('.');
+    },
+    /* Every picture the page wears, as name: file. A stylesheet has them as var(--t-name).
+       `needed` are the ones with words on them: without one of these the page is plain. The page waits for the others too, but does without */
+    wears(color) {
+        const [scenery, hang, dash, lamps, size, room] = color.split('.');
+        const cab = `cab/${this.scenery[scenery].light}`, view = `scene/${scenery}`, end = size === '2x' ? '' : '-1', lit = lamps !== 'off';
+        const all = (folder, names) => Object.fromEntries(names.map(name => [name, `${folder}/${name}${end}`]));
+        const foot = { hula: 'hulafoot', dog: 'dogbody', cactus: 'pot' }[dash], figure = { hula: 'hula', dog: 'doghead', cactus: 'cactus' }[dash];
+        if (room in TRUCK_SMALL) {
+            const own = `phone/${this.scenery[scenery].light}`, small = names => Object.fromEntries(names.map(name => [name, `${own}/${name}`]));
+            return {
+                needed: {
+                    scene: room === 'phone' ? `phone/scene/${scenery}` : `${view}/outside-1`,
+                    ...small(['roof', 'wall', 'board', 'plate', 'sign', 'tab', 'wood', 'radio', 'note', 'deck', 'key', 'amber', 'dark', 'top', 'slot', 'slot-on', 'well']),
+                    'key-lit': 'phone/key-lit'
+                },
+                others: {
+                    ...small(['lip', 'ledge', 'gantry', 'boardclip', 'noteclip', 'keywell', 'pick', 'rule', 'lever-off', 'lever-on', 'amber-off', 'need', 'need-done', 'dot', 'dot-on', 'arrow', 'slip']),
+                    ...all('steps', ['box', 'load', 'truck', 'house']),
+                    bulbs: `${own}/bulbs-${lamps}`,
+                    ...hang !== 'none' && { hang: `${own}/hang-${hang}` },
+                    ...hang !== 'none' && lit && { 'rim-hang': `${own}/rim-${hang}-${lamps}` },
+                    ...foot && { foot: `${cab}/${foot}${end}`, figure: `${cab}/${figure}${end}` }
+                },
+                soon: { 'well-bad': 'phone/well-bad', warnbead: `${cab}/warnbead` }
+            };
+        }
+        return {
+            needed: {
+                ...all(view, ['outside']),
+                ...all(cab, ['header', 'sign', 'clipboard', 'plate', 'dash', 'lampplate', 'radio', 'keys-off', 'note', 'copykey', 'topkeys']),
+                ...all('steps', ['keys-on'])
+            },
+            others: {
+                ...all(cab, ['post', 'hood', 'door', 'mirror', 'cb', 'gauges', 'brake', 'wheel', 'noteclip', 'lamps-on', 'lamps-off', 'lamps-warn', 'lever-off', 'lever-on']),
+                ...all(cab, ['arrow', 'need', 'need-done', 'dot', 'dot-on', 'copykey-off']),        // before there is a date
+                ...all('steps', ['box', 'load', 'truck', 'house', 'lit-5', 'lit-16', 'cream']),
+                ...room === 'stack' && { wall: `phone/${this.scenery[scenery].light}/wall`, wood: `phone/${this.scenery[scenery].light}/wood` },       // over and under the picture
+                glass: `${view}/mirror${end}`,
+                bulbs: `${cab}/bulbs-${lamps}${end}`,
+                ...lit && { glow: `${cab}/glow-${lamps}-1`, 'rim-clipboard': `${cab}/rim-clipboard-${lamps}${end}` },
+                ...hang !== 'none' && { hang: `${cab}/${hang}${end}` },
+                ...hang !== 'none' && lit && { 'rim-hang': `${cab}/rim-${hang}-${lamps}${end}` },
+                ...foot && { foot: `${cab}/${foot}${end}`, figure: `${cab}/${figure}${end}` }
+            },
+            // Wrong boxes, Undo and notes. Nobody waits for these: there is a plain color under each
+            soon: { ...all(cab, ['warnbead', 'sign-key', 'slip']), ...all('steps', ['bad-date', 'bad-weight', 'bad-distance', 'bad-numbers', 'slip-key']) }
+        };
+    },
+    pictures(color) { return Object.values(this.wears(color).needed); },
+    others(color) { return Object.values(this.wears(color).others); },
+    /* What Settings, the calendar and Check RDDs are made of. Fetched when the page is there, so that they open complete */
+    panels(color) {
+        const [scenery, , , , size] = color.split('.'), { light } = this.scenery[scenery], end = size === '2x' ? '' : '-1';
+        const all = (folder, end, names) => Object.fromEntries(names.map(name => [name, `${folder}/${name}${end}`]));
+        return {
+            ...all(`panel/${light === 'night' ? 'night' : 'day'}`, end, ['calendar', 'settings', 'check', 'latch', 'day-on', 'day-today', 'day-pair', 'day-off']),
+            ...all(`phone/${light}`, '', ['dark', 'key', 'amber', 'well']), 'key-lit': 'phone/key-lit'
+        };
+    },
+    later(color) { return Object.values({ ...this.wears(color).soon, ...this.panels(color) }); }
+};
+
+const artStyle = id => id === TRUCK.id ? TRUCK : ART_STYLES.find(style => style.id === id);
 const artColor = (style, id) => artStyle(style).colors.find(color => color.id === id);
 
 const THEMES = [
@@ -295,6 +386,34 @@ const THEMES = [
         finish(now, set, { root }) {
             // Without its stylesheet, a style is left off and the page is plain but complete
             if (Art.usable(now.style, now[now.style])) { root.dataset.art = now.style; root.dataset.color = now[now.style]; }
-        }
+        },
+        wears: now => [now.style, now[now.style]]
+    },
+    {
+        id: 'truck',                // theme-truck.css. The pictures are listed in TRUCK above
+        name: 'Semi truck',
+        browserColor: now => TRUCK.scenery[now.scenery].bar,
+        still: 'Motion is off, so the truck and the things in the cab stay still.',
+        ask: 'Enter the pickup date, weight and distance.',
+        typing: 'Finish typing to get the date.',
+        inView: '#stats > div',
+        inLow: true,
+        options: [
+            { type: 'choice', key: 'scenery', name: 'Scenery', data: 'scenery', picture: id => `images/truck/small/${id}.webp?v=${VERSION}`, list: [['coast', 'Pacific Coast'], ['rockies', 'Rocky Mountains'], ['plains', 'Great Plains'], ['newengland', 'New England'], ['keys', 'Florida Keys'], ['desert', 'Desert at night']] },
+            { type: 'choice', key: 'hang', name: 'Hanging from the roof', data: 'hang', picture: id => `images/truck/small/${id === 'none' ? 'none-hang' : id}.webp?v=${VERSION}`, list: [['dice', 'Dice'], ['tags', 'Dog tags'], ['cone', 'Pine cone'], ['none', 'None']] },
+            { type: 'choice', key: 'dash', name: 'On the dash', data: 'dash', picture: id => `images/truck/small/${id === 'none' ? 'none-dash' : id}.webp?v=${VERSION}`, list: [['hula', 'Hula girl'], ['dog', 'Dog'], ['cactus', 'Cactus'], ['none', 'None']] },
+            { type: 'choice', key: 'lamps', name: 'Cabin lights', data: 'lamps', picture: id => `images/truck/small/lamp-${id}.webp?v=${VERSION}`, list: [['amber', 'Amber'], ['red', 'Red'], ['blue', 'Blue'], ['green', 'Green'], ['off', 'Off']] }
+        ],
+        ready: (now, again, size) => Art.ready(TRUCK.id, TRUCK.color(now, size), again),
+        finish(now, set, { root, size }) {
+            const color = TRUCK.color(now, size);
+            // Without its files the page is plain but complete
+            if (!Art.usable(TRUCK.id, color)) return;
+            Object.assign(root.dataset, { art: TRUCK.id, color, scenery: now.scenery, hang: now.hang, dash: now.dash, lamps: now.lamps });
+            const { needed, others, soon } = TRUCK.wears(color);
+            for (const [name, file] of Object.entries({ ...TRUCK.panels(color), ...soon, ...needed, ...others })) set(`--t-${name}`, `url("${new URL(`${TRUCK.folder}/${file}.webp?v=${VERSION}`, document.baseURI)}")`);
+            set('--t-sky', TRUCK.scenery[now.scenery].bar);
+        },
+        wears: (now, size) => [TRUCK.id, TRUCK.color(now, size)]
     }
 ];

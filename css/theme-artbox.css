@@ -17,7 +17,7 @@
         show only its middle half. One color should load no more than about 900 KB, all of it together.
      3. css/art/chalk.css: start every rule with [data-theme="artbox"][data-art="chalk"].
         Rules for one color start with [data-art="chalk"][data-color="dusk"]. Paths go up two folders,
-        and pictures end in ?v= and the VERSION in js/themes.js: url("../../images/art/chalk/dusk/sky.webp?v=2.6.0").
+        and pictures end in ?v= and the VERSION in js/themes.js: url("../../images/art/chalk/dusk/sky.webp?v=2.7.0").
         Names are shared by the whole page, and this stylesheet stays attached after the style comes off:
         start the name of every @keyframes with "chalk-" (the one that moves the truck: "ride-chalk", see "The trip" in css/styles.css), and give no font a name that another style uses for another file.
         Put a plain color under every picture that has words on it, so they can be read when it is late or missing.
