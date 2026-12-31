@@ -938,16 +938,22 @@
 [data-theme="boring"][data-art="machine"] .option[hidden] { display: none; }
 [data-theme="boring"][data-art="machine"] .option h3 { margin: .35rem 0 0; }
 [data-theme="boring"][data-art="machine"] .option + .option { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid var(--rule); }
-/* The three styles, each with its name in two lines beside its picture, so that this row takes little height */
-[data-theme="boring"][data-art="machine"] #theme-options > :first-child .pictures { grid-template-columns: repeat(3, auto); }
-[data-theme="boring"][data-art="machine"] .hatch #theme-options > :first-child .pictures .choice-key { flex-direction: row; justify-content: flex-start; gap: .4rem; padding: .15rem .25rem; line-height: 1.05; text-align: left; }
-[data-theme="boring"][data-art="machine"] .hatch #theme-options > :first-child .pictures .choice-key i { width: 2.6rem; height: 1.7rem; }
-[data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .hatch #theme-options > :first-child .pictures .choice-key i { width: 1.5rem; }
+/* The four styles, each with its name in two lines beside its picture, so that this row takes little height */
+[data-theme="boring"][data-art="machine"] #theme-options > :first-child .pictures { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 0; }
+[data-theme="boring"][data-art="machine"] .hatch #theme-options > :first-child .pictures .choice-key { flex-direction: row; justify-content: flex-start; gap: .3rem; padding: .15rem .2rem; line-height: 1.05; text-align: left; }
+[data-theme="boring"][data-art="machine"] .hatch #theme-options > :first-child .pictures .choice-key.choice-key i { width: 1.45rem; height: 1.7rem; }
+/* Larger letters: two and two, the name in one line */
+[data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures { grid-template-columns: repeat(2, auto); justify-content: start; gap: 0 1rem; }
+[data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .hatch #theme-options > :first-child .pictures .choice-key.choice-key { padding-block: .1rem; }
+[data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .hatch #theme-options > :first-child .pictures .choice-key.choice-key i { width: 2rem; height: 1.15rem; }
 [data-theme="boring"][data-art="machine"] #theme-options > :first-child h3 { margin-top: .6rem; }
 @media (max-width: 30rem) {      /* on phones the name goes under its picture, as with the other options */
-    [data-theme="boring"][data-art="machine"] #theme-options > :first-child .pictures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="machine"] #theme-options > :first-child .pictures.pictures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     [data-theme="boring"][data-art="machine"] .hatch #theme-options > :first-child .pictures .choice-key { flex-direction: column; justify-content: flex-start; gap: .2rem; padding-block: .3rem .2rem; text-align: center; }
-    [data-theme="boring"][data-art="machine"] .hatch #theme-options > :first-child .pictures .choice-key.choice-key i { width: 3rem; }
+    [data-theme="boring"][data-art="machine"] .hatch #theme-options > :first-child .pictures .choice-key.choice-key.choice-key i { width: min(3rem, 100% - .4rem); height: 2.6rem; }
+    [data-theme="boring"][data-art="machine"][data-size="1.25"] #theme-options > :first-child .pictures.pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="machine"][data-size="1.25"] .hatch #theme-options > :first-child .pictures .choice-key.choice-key { flex-direction: row; gap: .5rem; text-align: left; }
+    [data-theme="boring"][data-art="machine"][data-size="1.25"] .hatch #theme-options > :first-child .pictures .choice-key.choice-key.choice-key i { width: 2.4rem; }
 }
 
 /* The wording is typed on a white sheet, in the letters of the pad */

@@ -28,7 +28,7 @@
    and with `inLow: true` that counts in very low windows too, where the keys are not pinned.
    "The trip" in styles.css says how to give the steps (pack, pickup, RDD) drawings and a drive of their own. */
 // Raise it here, in index.html and in css/art/*.css together (see README.md)
-const VERSION = '2.10.0';
+const VERSION = '2.11.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 
@@ -434,6 +434,64 @@ const BORING_STYLES = [
                     ...room === 'wide' && { left: `scene/left-${hour}`, right: `scene/right-${hour}` },
                     ...room === 'tall' && { up: `scene/up-${door}-${hour}` }, ...['tall', 'stack'].includes(room) && { down: `scene/down-${door}-${hour}` } }) },
                 soon: { ...panels, ...signs }
+            };
+        }
+    },
+    {
+        ...BORING,
+        id: 'coffee',
+        name: 'Coffee maker',
+        css: 'css/boring/coffee.css',
+        js: 'js/boring/coffee.js',
+        folder: 'images/boring/coffee',
+        fonts: ['650 1em "Coffee Sans"', '650 1em "Coffee Semi"', '900 1em "Coffee Date"', '500 1em "Coffee Card"', '700 1em "Coffee Readout"', '700 1em "Coffee Stroke"', '700 1em "Coffee Line"'],
+        letters: ['Fonts/Boring/SofiaSans.woff2', 'Fonts/Boring/SofiaSansSemiCondensed.woff2', 'Fonts/Boring/SofiaSansDate.woff2', 'Fonts/Boring/ReadoutSeven.woff2', 'Fonts/Boring/PublicSans-500.woff2'],
+        whole: true,
+        options: [
+            ['metal', 'Machine', [['silver', 'Silver'], ['black', 'Black'], ['cream', 'Cream'], ['brown', 'Brown']]],
+            ['glow', 'Screen', [['green', 'Green'], ['amber', 'Amber'], ['red', 'Red'], ['blue', 'Blue']]],
+            ['pods', 'Pods', [['brown', 'Brown'], ['foil', 'Foil'], ['mixed', 'Mixed']]],
+            ['cup', 'Cup', [['glass', 'Glass mug'], ['white', 'White mug'], ['paper', 'Paper cup'], ['travel', 'Travel mug']]],
+            ['counter', 'Counter', [['laminate', 'Laminate'], ['stone', 'Stone'], ['wood', 'Wood']]],
+            ['shift', 'Light', [['morning', 'Morning'], ['office', 'Office'], ['night', 'Night']]]
+        ],
+        // The color of the wall at the top of the window
+        bar: ({ shift }) => ({ morning: '#ab9b75', office: '#beb79b', night: '#514330' })[shift],
+        sharp: false,
+        /* Two sizes of each picture, and 'large' as above. The last word says the layout, and which pictures go on around the scene:
+           'wide' at the sides, 'high' the wall above, 'tall' more of the counter below too. Windows under 960 wide have the layout of the phones,
+           with pictures of its own: 'upright' or 'side' (a phone on its side, a small window), always the large ones (part 7 of css/boring/coffee.css) */
+        color(now, size = 1) {
+            const own = ['metal', 'glow', 'pods', 'cup', 'counter', 'shift'].map(key => now[key]);
+            if (matchMedia('(max-width: 59.99rem)').matches) return [...own, matchMedia('(max-width: 37.49rem) and (min-height: 30.01rem), (max-width: 29.99rem)').matches ? 'upright' : 'side', 'phone'].join('.');
+            const unit = Math.min(innerWidth / 1440, Math.max(innerHeight / 810, .74)), high = innerHeight / unit;
+            this.sharp ||= unit * devicePixelRatio > 1.05;
+            return [...own, !this.sharp ? '1x' : devicePixelRatio > 1.1 ? '2x' : 'large', innerWidth / unit > 1442 ? 'wide' : high > 940 ? 'tall' : high > 812 ? 'high' : 'desk'].join('.');
+        },
+        wears(color) {
+            const [metal, glow, pods, cup, counter, shift, size, room] = color.split('.'), end = size === '1x' ? '-1' : '';
+            const all = (files, last = end) => Object.fromEntries(Object.entries(files).map(([name, file]) => [name, `${file}${last}`]));
+            /* What Settings, the calendar, Check RDDs and the wording are made of, and the labels for notes and warnings.
+               Nobody waits for it, only while Settings is open, so that it changes together with the page */
+            const panels = all({ ...Object.fromEntries(['settings', 'calendar', 'day', 'check', 'clip', 'key1', 'key1down', 'key2', 'key2down', 'note', 'warn', 'caution'].map(name => [name, `panel/${name}-${shift}`])), wording: `panel/card-${shift}` }, size === '2x' || room === 'phone' ? '' : '-1');
+            const waited = document.getElementById('settings')?.open ? panels : {};
+            const piece = names => Object.fromEntries(names.split(' ').map(name => [name, `phone/${name}-${metal}-${shift}`]));
+            if (room === 'phone') return {
+                needed: { ...piece('page panel'), lit: `scene/lit-${shift}`, slip: `panel/card-${shift}`, pods: `scene/pods-${pods}-${shift}` },
+                others: { ...waited, ...piece('top name plate key keydown keyoff cal caldown calc calcdown copy copydown copyoff switch'), rim: `phone/screen-${metal}-${shift}`,
+                    ...size === 'upright' ? { ...piece('foot'), shelf: `phone/shelf-${counter}-${shift}` } : { ...piece('bay'), counter: `scene/counter-${counter}-${shift}` },
+                    screen: `scene/screen-${glow}-${shift}`, cup: `scene/cup-${cup}-${shift}`, lamps: 'scene/lamps', rack: `scene/rack-${shift}`, wires: `scene/wires-${shift}`, glass: 'scene/glass', grain: 'scene/grain' },
+                soon: { ...panels }
+            };
+            return {
+                needed: all({ base: `scene/base-${metal}-${shift}`, lit: `scene/lit-${shift}`, card: `scene/card-${shift}`, pods: `scene/pods-${pods}-${shift}` }),
+                others: { ...waited, ...piece('key copydown'), grain: 'scene/grain', glass: 'scene/glass', ...all({
+                    screen: `scene/screen-${glow}-${shift}`, counter: `scene/counter-${counter}-${shift}`, keys: `scene/keys-${metal}-${shift}`, cup: `scene/cup-${cup}-${shift}`, lamps: 'scene/lamps',
+                    rack: `scene/rack-${shift}`, wires: `scene/wires-${shift}`,
+                    ...room === 'wide' && { left: `scene/left-${counter}-${shift}`, right: `scene/right-${counter}-${shift}` },
+                    ...['high', 'tall'].includes(room) && { up: `scene/up-${shift}` }, ...room === 'tall' && { down: `scene/down-${counter}-${shift}` }
+                }) },
+                soon: { ...panels, ...all({ red: `scene/red-${shift}` }) }
             };
         }
     }

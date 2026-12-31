@@ -1314,12 +1314,18 @@
 [data-theme="boring"][data-art="fridge"] .option[hidden] { display: none; }
 [data-theme="boring"][data-art="fridge"] .option h3 { margin: .3rem 0 0; }
 [data-theme="boring"][data-art="fridge"] .option + .option { margin-top: .22rem; padding-top: .22rem; border-top: 1px solid var(--rule); }
-/* The three styles, each with its name in two lines beside its picture */
-[data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures { grid-template-columns: repeat(3, auto); }
-[data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures .choice-key { flex-direction: row; justify-content: flex-start; gap: .45rem; padding: .1rem .15rem .15rem; font-size: .875rem; line-height: 1.05; text-align: left; white-space: normal; }
-[data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures i { width: 2.2rem; height: 2.1rem; }
-[data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures [aria-pressed="true"] { font-weight: 750; background-position: right 0 bottom -.1rem; background-size: calc(100% - 2.8rem) .5rem; }
+/* The four styles, each with its name in two lines beside its picture */
+[data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 0; }
+[data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures .choice-key { flex-direction: row; justify-content: flex-start; gap: .3rem; padding: .1rem .15rem .15rem; font-size: .8125rem; letter-spacing: -.01em; line-height: 1.05; text-align: left; white-space: normal; }
+[data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures i { width: 1.2rem; height: 2.1rem; }
+[data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures [aria-pressed="true"] { font-weight: 750; background-position: right 0 bottom -.1rem; background-size: calc(100% - 1.7rem) .5rem; }
 [data-theme="boring"][data-art="fridge"] #theme-options > :first-child h3 { margin-top: .7rem; }
+@media (min-width: 30.01rem) {      /* larger letters: two and two, the name in one line */
+    [data-theme="boring"][data-art="fridge"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures { grid-template-columns: repeat(2, auto); justify-content: start; gap: 0 1rem; }
+    [data-theme="boring"][data-art="fridge"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures.pictures .choice-key { padding-block: .1rem .15rem; }
+    [data-theme="boring"][data-art="fridge"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures.pictures i { width: 1.9rem; height: 1.1rem; }
+}
+@media (min-width: 30.01rem) and (max-height: 47rem) { [data-theme="boring"][data-art="fridge"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures.pictures .choice-key { padding-block: 0; } [data-theme="boring"][data-art="fridge"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures.pictures i { height: 1rem; } }
 
 /* Places to type are drawn with the black marker, as on the board. The browser draws the plain border while there is no picture */
 [data-theme="boring"][data-art="fridge"] .hatch textarea { border: 2px solid rgb(40 42 46 / .6); border-radius: 0; border-image: var(--b-field1, none) 24.14% 8.67% fill / 14px 26px / 8px; color: var(--words); font-family: var(--font); font-size: var(--size-text); font-weight: 550; line-height: 1.32; background: linear-gradient(var(--slip-in) 0 0) 0 0 / 100% 100% padding-box no-repeat; box-shadow: none; caret-color: var(--blue); }
@@ -1459,6 +1465,7 @@
     [data-theme="boring"][data-art="fridge"] #settings-close { padding-inline: .45rem .55rem; }
     [data-theme="boring"][data-art="fridge"] .nested > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     [data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures i { height: 1.75rem; }
+    [data-theme="boring"][data-art="fridge"][data-size="1"] #theme-options > :first-child .pictures { min-height: 2.085rem; }
     [data-theme="boring"][data-art="fridge"] #settings .hatch-foot { padding-top: .4rem; }
     [data-theme="boring"][data-art="fridge"] #look-restore { min-height: 2.2rem; }
     [data-theme="boring"][data-art="fridge"] #check { padding-block: 1.75rem 1.8rem; inset-block: .7rem .95rem; }
@@ -1518,10 +1525,14 @@
 @media (max-width: 30rem) {
     [data-theme="boring"][data-art="fridge"] .hatch .pictures .choice-key { font-size: .875rem; }
     /* The name of a style stands under its picture here, as with the others */
-    [data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+    [data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+    [data-theme="boring"][data-art="fridge"][data-size="1.25"] #theme-options > :first-child .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     [data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures .choice-key { flex-direction: column; justify-content: flex-start; gap: .25rem; padding: .2rem .1rem .3rem; text-align: center; }
     [data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures i { width: min(4rem, 100% - .5rem); height: var(--pic); }
     [data-theme="boring"][data-art="fridge"] #theme-options > :first-child .pictures [aria-pressed="true"] { background-position: 50% 100%; background-size: 4.4rem .5rem; }
+    [data-theme="boring"][data-art="fridge"][data-size="1.25"] #theme-options > :first-child .pictures .choice-key.choice-key { flex-direction: row; gap: .5rem; text-align: left; }
+    [data-theme="boring"][data-art="fridge"][data-size="1.25"] #theme-options > :first-child .pictures.pictures i { width: 2.2rem; }
+    [data-theme="boring"][data-art="fridge"][data-size="1.25"] #theme-options > :first-child .pictures .choice-key[aria-pressed="true"] { background-position: right 0 bottom -.1rem; background-size: calc(100% - 2.7rem) .5rem; }
     [data-theme="boring"][data-art="fridge"] #theme-options > :first-child h3 { margin-top: .3rem; }
 }
 @media (max-width: 24rem) {

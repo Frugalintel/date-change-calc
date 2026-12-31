@@ -1086,12 +1086,18 @@
 [data-theme="boring"][data-art="box"] .option[hidden] { display: none; }
 [data-theme="boring"][data-art="box"] .option h3 { margin: .3rem 0 0; }
 [data-theme="boring"][data-art="box"] .option + .option { margin-top: .22rem; padding-top: .22rem; border-top: 1px solid var(--rule); }
-/* The three styles, each with its name in two lines beside its picture */
-[data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures { grid-template-columns: repeat(3, auto); }
-[data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures .choice-key { flex-direction: row; justify-content: flex-start; gap: .55rem; padding: .25rem .3rem; line-height: 1.05; text-align: left; white-space: normal; }
-[data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures i { width: 2.4rem; height: 2.1rem; }
-[data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures [aria-pressed="true"] { background-position: right -.3rem top 50%, right .2rem top 50%; background-size: calc(100% - 2.4rem) 2.2rem, calc(100% - 3.4rem) 1.4rem; }
+/* The four styles, each with its name in two lines beside its picture */
+[data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 0; }
+[data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures .choice-key { flex-direction: row; justify-content: flex-start; gap: .35rem; padding: .25rem .2rem; font-size: .8125rem; line-height: 1.05; text-align: left; white-space: normal; }
+[data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures i { width: 1.35rem; height: 2.1rem; }
+[data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures [aria-pressed="true"] { background-position: right -.3rem top 50%, right .2rem top 50%; background-size: calc(100% - 1.25rem) 2.2rem, calc(100% - 2.2rem) 1.4rem; }
 [data-theme="boring"][data-art="box"] #theme-options > :first-child h3 { margin-top: .7rem; }
+@media (min-width: 30.01rem) {      /* larger letters: two and two, the name in one line */
+    [data-theme="boring"][data-art="box"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures { grid-template-columns: repeat(2, auto); justify-content: start; gap: 0 1rem; }
+    [data-theme="boring"][data-art="box"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures.pictures .choice-key { padding-block: .1rem .15rem; }
+    [data-theme="boring"][data-art="box"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures.pictures i { width: 1.9rem; height: 1.1rem; }
+}
+@media (min-width: 30.01rem) and (max-height: 47rem) { [data-theme="boring"][data-art="box"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures.pictures .choice-key { padding-block: 0; } [data-theme="boring"][data-art="box"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options > :first-child .pictures.pictures i { height: 1rem; } }
 
 /* The wording is typed on a white slip, in the letters of the message */
 [data-theme="boring"][data-art="box"] .hatch textarea { border-radius: 0; color: var(--typed); font-family: "Box Type", "Courier New", monospace; font-size: var(--size-text); font-weight: 500; line-height: 1.32; word-spacing: 0; background: var(--slip); box-shadow: 0 0 0 1px rgb(56 38 18 / .5), 2px 3px 0 0 color-mix(in srgb, var(--slip) 82%, #7a5a34), 2px 3px 0 1px rgb(56 38 18 / .5), 4px 6px 7px rgb(56 38 18 / .32); caret-color: var(--typed); }
@@ -1254,6 +1260,7 @@
     [data-theme="boring"][data-art="box"] #settings-close { padding-inline: .5rem .6rem; }
     [data-theme="boring"][data-art="box"] .nested > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     [data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures i { height: 1.75rem; }
+    [data-theme="boring"][data-art="box"][data-size="1"] #theme-options > :first-child .pictures { min-height: 2.2488rem; }
     [data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures .choice-key { padding-block: .14rem; }
     [data-theme="boring"][data-art="box"] #settings .hatch-foot { padding-top: .4rem; }
     [data-theme="boring"][data-art="box"] #look-restore { min-height: 2.2rem; }
@@ -1307,10 +1314,14 @@
 }
 @media (max-width: 30rem) {
     /* The name of a style stands under its picture here, as with the others */
-    [data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+    [data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+    [data-theme="boring"][data-art="box"][data-size="1.25"] #theme-options > :first-child .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     [data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures .choice-key { flex-direction: column; justify-content: flex-start; gap: .25rem; padding: .2rem .1rem .3rem; text-align: center; }
     [data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures i { width: min(4.6rem, 100% - .5rem); height: var(--pic); }
     [data-theme="boring"][data-art="box"] #theme-options > :first-child .pictures [aria-pressed="true"] { background-position: 50% 100%, 50% calc(100% - .33rem); background-size: 112% 1.6rem, 86% .95rem; }
+    [data-theme="boring"][data-art="box"][data-size="1.25"] #theme-options > :first-child .pictures .choice-key.choice-key { flex-direction: row; gap: .5rem; text-align: left; }
+    [data-theme="boring"][data-art="box"][data-size="1.25"] #theme-options > :first-child .pictures.pictures i { width: 2.2rem; }
+    [data-theme="boring"][data-art="box"][data-size="1.25"] #theme-options > :first-child .pictures .choice-key[aria-pressed="true"] { background-position: right -.3rem top 50%, right .2rem top 50%; background-size: calc(100% - 2.3rem) 2.4rem, calc(100% - 3.2rem) 1.5rem; }
     [data-theme="boring"][data-art="box"] #theme-options > :first-child h3 { margin-top: .3rem; }
 }
 @media (max-width: 24rem) {
