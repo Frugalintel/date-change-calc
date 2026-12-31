@@ -28,7 +28,7 @@
    and with `inLow: true` that counts in very low windows too, where the keys are not pinned.
    "The trip" in styles.css says how to give the steps (pack, pickup, RDD) drawings and a drive of their own. */
 // Raise it here, in index.html and in css/art/*.css together (see README.md)
-const VERSION = '2.8.0';
+const VERSION = '2.9.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 
@@ -253,15 +253,16 @@ const TRUCK = {
 };
 
 /* The styles of the Boring theme. Their files load only when one is chosen, by the same code as the Art Box styles (art.js).
-   TO ADD ONE, such as a cardboard box:
+   TO ADD ONE:
      1. An entry here with the same names: id, name, css, js, folder, fonts, options, bar, color and wears. The rest is in BORING.
         Its options stand here too, each with a key and a data name that no other style uses, and small pictures: key, name, choices and, if it is not the first, the one it starts with.
-        With a second entry, Settings shows a choice of style by itself, with small/style-<id>.webp from each style's folder.
+        Settings shows it as one more choice of style by itself, with small/style-<id>.webp from its folder.
      2. css/boring/<id>.css. Start every rule with [data-theme="boring"][data-art="<id>"]. It has its own layout, nothing is shared.
      3. js/boring/<id>.js, which calls Art.style('<id>', ...). js/art.js explains what it can do.
      4. images/boring/<id>/. wears(color) names the pictures the page wears, as name: file. A stylesheet has them as var(--b-name).
         `needed` are the ones the words lie on: without one of these the page is plain. The page waits for `others` too,
-        but does without. Nobody waits for `soon`. */
+        but does without. Nobody waits for `soon`.
+        May have: letters, font files to fetch before the pictures, and whole: true, a picture that is late shows only once all of it is here. */
 const BORING = {
     covered: true,              // the page stays covered until its pictures are here, then all of it shows at once
     pictures(color) { return Object.values(this.wears(color).needed); },
@@ -320,6 +321,60 @@ const BORING_STYLES = [
                     ...sticker !== 'none' && { sticker: `sticker-${sticker}-${light}` }
                 }) },
                 soon: { ...panels, ...reds }
+            };
+        }
+    },
+    {
+        ...BORING,
+        id: 'box',
+        name: 'Cardboard box',
+        css: 'css/boring/box.css',
+        js: 'js/boring/box.js',
+        folder: 'images/boring/box',
+        fonts: ['650 1em "Box Sans"', '500 1em "Box Type"'],
+        letters: ['Fonts/Boring/Archivo.woff2', 'Fonts/Boring/IBMPlexMono-500.woff2'],      // fetched before the pictures, so that the words are there first on a slow line
+        whole: true,                // a late picture shows once all of it is here, not half drawn
+        options: [
+            ['floor', 'Floor', [['wood', 'Wood'], ['carpet', 'Carpet'], ['tile', 'Tile'], ['lino', 'Linoleum']]],
+            ['wear', 'Box', [['used', 'Used'], ['new', 'New'], ['beat', 'Beat up']]],
+            ['tape', 'Tape', [['brown', 'Brown'], ['clear', 'Clear'], ['fragile', 'Fragile']]],
+            ['marker', 'Marker', [['none', 'None'], ['kitchen', 'Kitchen'], ['garage', 'Garage'], ['misc', 'Misc.']]],
+            ['sun', 'Light', [['afternoon', 'Afternoon'], ['overcast', 'Overcast'], ['evening', 'Evening']]],
+            ['tag', 'Sticker', [['orange', 'Orange'], ['yellow', 'Yellow'], ['green', 'Green'], ['pink', 'Pink']]]
+        ],
+        // The color of the wall at the top of the window
+        bar: ({ sun }) => ({ afternoon: '#caba9c', overcast: '#c3c1b8', evening: '#6d5438' })[sun],
+        sharp: false,
+        // Two sizes of each picture and a layout of its own for phones and other small windows, as with the beige machine above
+        color(now, size = 1) {
+            const own = ['floor', 'wear', 'tape', 'marker', 'sun', 'tag'].map(key => now[key]);
+            if (Object.values(TRUCK_SMALL).some(small => matchMedia(small).matches)) return [...own, '2x', 'phone'].join('.');
+            this.sharp ||= (innerWidth < 960 ? innerWidth / 860 : Math.min(innerWidth / 1440, innerHeight / 810)) * devicePixelRatio > 1.05;
+            return [...own, this.sharp ? '2x' : '1x', 'desk'].join('.');
+        },
+        wears(color) {
+            const [floor, wear, tape, marker, sun, tag, size, room] = color.split('.'), end = size === '2x' ? '' : '-1';
+            const all = files => Object.fromEntries(Object.entries(files).map(([name, file]) => [name, `scene/${file}${end}`]));
+            // Phones: frames that grow with their words, from images/boring/box/phone. They come in the large size only
+            const piece = names => Object.fromEntries(names.split(' ').map(name => [name, `phone/${name}-${sun}`]));
+            /* What Settings, the calendar, Check RDDs and the wording are made of: packing paper, a clipboard with its clip (`slim` is the one
+               for narrow windows, without a clip), masking tape and torn pieces that lie on them (`cut`).
+               Nobody waits for it, only while Settings is open, so that it changes together with the page */
+            const panels = { ...Object.fromEntries(['settings', 'calendar', 'note', ...room === 'phone' ? [] : ['check', 'clip'], ...innerWidth < 960 ? ['slim'] : [],
+                'cut1', 'cut1down', 'cut2', 'cut2down', 'cut3', 'cut3down', 'cutnavy', 'cutnavydown'].map(name => [name, `panel/${name}-${sun}${end}`])) };
+            const waited = document.getElementById('settings')?.open ? panels : {};
+            const wrong = { wrong: `panel/wrong${end}` };       // the ring around a wrong entry
+            if (room === 'phone') return {
+                needed: { box: `phone/box-${wear}-${sun}`,
+                    ...piece('kraft field1 field2 calc calcdown clear cleardown copy copydown key1 key1down key2 key2down key3 key3down wide1 wide1down wide2 wide2down cal1 cal1down cal2 cal2down label slip') },
+                others: { ...waited, room: `phone/room-${floor}-${sun}`, tape: `phone/tape-${tape}-${sun}`, tag: `scene/tag-${tag}-${sun}`, ...marker !== 'none' && { name: `scene/name-${marker}` },
+                    ...piece('pouch switch-off switch-on'), strip: `phone/bar-${sun}`, marks: 'phone/marks', ring: 'phone/ring', frame: 'phone/frame', line: 'phone/line', grain: 'scene/grain' },
+                soon: { ...panels, ...wrong, pen: `phone/pen-${sun}` }
+            };
+            return {
+                needed: all({ box: `box-${wear}-${sun}`, up: `up-${sun}`, label: `label-${sun}`, slip: `slip-${sun}` }),
+                others: { ...waited, grain: 'scene/grain', ...all({ wall: `wall-${sun}`, floor: `floor-${floor}-${sun}`, tape: `tape-${tape}-${sun}`, tag: `tag-${tag}-${sun}`, ...marker !== 'none' && { name: `name-${marker}` } }) },
+                soon: { ...panels, ...wrong, ...piece('key2 key2down') }
             };
         }
     }
@@ -494,7 +549,7 @@ const THEMES = [
         id: 'boring',               // css/boring, js/boring and images/boring, a set of files for each style. The styles are listed in BORING_STYLES above
         name: 'Boring',
         browserColor: now => boringStyle(now).bar(now),
-        still: 'Motion is off, so the slip and the truck stay still.',
+        still: 'Motion is off, so the date and the truck stay still.',
         ask: 'Enter the pickup date, weight and distance.',
         typing: 'Finish typing to get the date.',
         inView: '#stats > div',

@@ -643,7 +643,7 @@ symbol circle.cut { fill: var(--glass); }
 [data-card="intake"] i { background: url("../images/intake/card.webp") center / cover; }
 [data-card="artbox"] i { background: url("../images/art/card.webp") center / cover; }
 [data-card="truck"] i { background: url("../images/truck/card.webp") center / cover; }
-[data-card="boring"] i { background: url("../images/boring/card.webp") right / cover; }
+[data-card="boring"] i { background: url("../images/boring/card.webp") center / cover; }
 [data-card="neon"] i { background: repeating-linear-gradient(90deg, transparent 0 9px, #ff2fb0 9px 10px) 0 100% / 100% 34% no-repeat, linear-gradient(#ff2fb0, #ff2fb0) 0 66% / 100% 1px no-repeat, linear-gradient(#170433, #170433) 0 100% / 100% 34% no-repeat, radial-gradient(circle at 50% 66%, #ffd24a 0, #ff4f9a 1.35rem, transparent 1.4rem), linear-gradient(#0d0221, #5b1470); }
 .nested { margin-top: .8rem; padding: .6rem .8rem .4rem; border-radius: var(--round); background: rgb(0 0 0 / .16); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .35); }
 .nested > h3 { margin-bottom: .45rem; }

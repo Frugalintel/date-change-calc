@@ -60,7 +60,8 @@ Open Settings and pick a theme. Its own options appear underneath, and each them
 | Intake | Four rooms (hall, records, dock, corridor), time of day, haze, the figure at the window, failing lights |
 | Art Box | Eight styles, each with four colors. Kids' art: cut paper, sidewalk chalk, paint project, art table. Studio art: watercolor, newspaper comic, blueprint, leaded glass |
 | Semi truck | Six sceneries (Pacific Coast, Rocky Mountains, Great Plains, New England, Florida Keys, desert at night), what hangs from the roof (dice, dog tags, pine cone), what stands on the dash (hula girl, dog, cactus), cabin lights |
-| Boring | An old printing calculator on a desk. Plastic (putty, avocado, brown, gray), age (new, used, old), desk (wood, linoleum, steel), light (afternoon, office, evening), sticker (asset tag, inspection tag, name tape, none) |
+| Boring, beige machine | An old printing calculator on a desk. Plastic (putty, avocado, brown, gray), age (new, used, old), desk (wood, linoleum, steel), light (afternoon, office, evening), sticker (asset tag, inspection tag, name tape, none) |
+| Boring, cardboard box | A moving box on the floor of an emptied room. Floor (wood, carpet, tile, linoleum), box (used, new, beat up), tape (brown, clear, fragile), marker (none, Kitchen, Garage, Misc.), light (afternoon, overcast, evening), sticker (orange, yellow, green, pink) |
 
 In Intake, the Auto time of day follows your computer's clock: morning from 5, midday from 10, evening from 4 PM, night from 8 PM.
 
@@ -105,12 +106,14 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | Art Box pictures | `images/art`, one folder per style and color, such as `paper/day`. `small.webp` in each is the picture on its button in Settings |
 | Semi truck pictures | `images/truck`: `scene` has the view for each scenery, `cab` the inside of the truck in each light, `phone` the same in pieces for phones, `steps` the drawings of the steps, `panel` the frames of Settings, the calendar and Check RDDs by day and by night, `small` the pictures on the buttons in Settings. Files ending in `-1` are for ordinary screens, the others for large and dense ones. `TRUCK` in `js/themes.js` says which light goes with which scenery |
 | Semi truck colors and layout | `css/theme-truck.css`. Its parts are listed at the top. `js/truck.js` puts the painted pieces behind the page and lays the words on the sign |
-| Boring pictures | `images/boring/machine`: `scene` has the desk, the machine, the pad and the slip in each light, `down` and `copydown` the pressed keys, `phone` the pieces for phones, `panel` the frames of Settings, the calendar and Check RDDs, `small` the pictures on the buttons in Settings. Files ending in `-1` are for ordinary screens, the others for large and dense ones |
-| Boring colors and layout | `css/boring/machine.css`. Its parts are listed at the top. `js/boring/machine.js` puts the pictures behind the page, draws the ruler and feeds the slip out |
+| Beige machine pictures | `images/boring/machine`: `scene` has the desk, the machine, the pad and the slip in each light, `down` and `copydown` the pressed keys, `phone` the pieces for phones, `panel` the frames of Settings, the calendar and Check RDDs, `small` the pictures on the buttons in Settings. Files ending in `-1` are for ordinary screens, the others for large and dense ones |
+| Beige machine colors and layout | `css/boring/machine.css`. Its parts are listed at the top. `js/boring/machine.js` puts the pictures behind the page, draws the ruler and feeds the slip out |
+| Cardboard box pictures | `images/boring/box`: `scene` has the wall, the floors and the box in each light, the torn pieces that stand out of the box (`up`), the tapes, the stickers, the room names, the label and the slip. `phone`, `panel`, `small` and the `-1` files are as in the beige machine |
+| Cardboard box colors and layout | `css/boring/box.css`. Its parts are listed at the top. `js/boring/box.js` puts the pictures behind the page, draws the line of the trip and puts the label and the slip on |
 | Boring options and what is written on the stickers | `BORING_STYLES` in `js/themes.js`, and `STICKERS` at the top of `js/boring/machine.js` |
-| Another style for Boring | Its files are one stylesheet, one script and one folder of pictures. TO ADD ONE above `BORING_STYLES` in `js/themes.js` has the steps. With two styles, Settings shows a choice between them by itself |
+| Another style for Boring | Its files are one stylesheet, one script and one folder of pictures. TO ADD ONE above `BORING_STYLES` in `js/themes.js` has the steps. Settings shows it as one more choice by itself, with the picture `small/style-<id>.webp` from its folder |
 | How the steps (pack, pickup, RDD) are laid out and how the truck drives | the part headed THE TRIP in `css/styles.css` |
-| Drawings of the steps | Wasteland and Neon 80s: the ones whose names start with `t-` and `n-` at the top of `index.html`. Intake, Art Box and Semi truck: with their other pictures. Boring: the truck is in `css/boring/machine.css` |
+| Drawings of the steps | Wasteland and Neon 80s: the ones whose names start with `t-` and `n-` at the top of `index.html`. Intake, Art Box and Semi truck: with their other pictures. Boring: the truck is in `css/boring/machine.css` and `css/boring/box.css` |
 | How a file is read and checked | `js/check.js` |
 | The Check RDDs panel | `js/check-panel.js` and `css/check.css`. `js/check-key.js` loads them, so the page itself starts without them |
 | How the panel looks in one theme | the block headed CHECK RDDS at the end of that theme's stylesheet. The names it can set are at the top of `css/check.css` |
@@ -126,4 +129,4 @@ To try changes on your own computer, download the project and double-click `inde
 
 ## License
 
-MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake, Art Box, Semi truck and Boring fonts use the same license, in `Fonts/Intake`, `Fonts/ArtBox`, `Fonts/Truck` and `Fonts/Boring`. Semi truck also uses two of the Art Box fonts, and Boring one of the Intake fonts.
+MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake, Art Box, Semi truck and Boring fonts use the same license, in `Fonts/Intake`, `Fonts/ArtBox`, `Fonts/Truck` and `Fonts/Boring`. The cardboard box uses Archivo, cut down to the letters, weights and widths it needs, and IBM Plex Mono. Semi truck also uses two of the Art Box fonts, and the beige machine one of the Intake fonts.

@@ -35,6 +35,7 @@ const Art = (() => {
     const files = {};           // style id: 'loading', 'ready' or 'failed'
     const pictures = {};        // style id/color: 'loading', 'ready' or 'failed'
     const loaded = {};          // address of a picture: true, false if it can't be had, or a promise of either
+    const kept = {};            // address of a picture: the picture. The browser may drop one that nobody holds, and a look put on again would start without it
     const hooks = {};           // style id: what its script gave to Art.style
     let started = false;        // the page is built and its scripts have run
     let build, built = new Promise(done => { build = done; });      // the same, to wait for
@@ -63,8 +64,8 @@ const Art = (() => {
 
     // Fetches a picture and gets it ready to paint. A second try covers a connection that dropped for a moment
     function load(url) {
-        const decode = () => Object.assign(new Image(), { src: url }).decode();
-        return loaded[url] ??= decode().catch(() => wait(400).then(decode)).then(() => true, () => false).then(ok => loaded[url] = ok);
+        const decode = () => (kept[url] = Object.assign(new Image(), { src: url })).decode();
+        return loaded[url] ??= decode().catch(() => wait(400).then(decode)).then(() => true, () => { delete kept[url]; return false; }).then(ok => loaded[url] = ok);
     }
     /* All the pictures of one color. If one can't be had, the color is given up and the page is plain, because
        words made for a picture may be hard to read without it. Late ones count too, after the page has changed.
@@ -82,7 +83,9 @@ const Art = (() => {
     // While the head is being read, the browser waits for tags written this way before it paints anything
     function writeFiles(id, color) {
         const mark = `data-art-file="${id}"`;
-        document.write(picturesOf(id, color).map(url => `<link rel="preload" as="image" href="${url}">`).join('')
+        // Never from a disk: the browser does not take a font it fetched early there
+        const letters = location.protocol === 'file:' ? [] : artStyle(id).letters || [];
+        document.write(letters.map(url => `<link rel="preload" as="font" type="font/woff2" href="${url}" crossorigin>`).join('') + picturesOf(id, color).map(url => `<link rel="preload" as="image" href="${url}">`).join('')
             + `<link rel="${LINK.rel}" media="${LINK.media}" href="${cssOf(id)}" ${mark} onerror="Art.failed('${id}')">`
             + (scripted(id) ? `<script src="${jsOf(id)}" ${mark}${artStyle(id).js ? ` onerror="Art.failed('${id}')"` : ''}><\/script>` : ''));
         files[id] = 'ready';
@@ -96,7 +99,21 @@ const Art = (() => {
         const fonts = built.then(() => Promise.allSettled(artStyle(id).fonts.map(font => document.fonts.load(font))));
         await Promise.race([Promise.all([loading, fonts]), wait(PATIENCE.pictures)]);
         if (on?.id === id) run(id, 'look');
+        hold(id);
         delete root.dataset.cover;
+    }
+    /* On a slow line the page is shown before its last pictures are here, and the browser would draw them from top to bottom as they come.
+       A style with `whole` goes without a late one, which leaves the plain color under it, until all of it is here */
+    function hold(id) {
+        const color = root.dataset.color;
+        if (!artStyle(id).whole || !color || root.dataset.art !== id) return;      // the page went plain, without its files
+        const { needed, others } = artStyle(id).wears(color);
+        for (const [name, file] of Object.entries({ ...others, ...needed })) {
+            const url = pictureOf(id, file), value = `--b-${name}`, picture = root.style.getPropertyValue(value);
+            if (loaded[url] === true || !picture || picture === 'none') continue;
+            root.style.setProperty(value, 'none');
+            Promise.resolve(load(url)).then(ok => { if (ok && root.dataset.color === color && root.style.getPropertyValue(value) === 'none') root.style.setProperty(value, picture); });
+        }
     }
 
     const tag = (id, name, values) => Promise.race([
@@ -223,6 +240,7 @@ const Art = (() => {
         if (!started) return;
         if (on && on.id !== id) takeOff();
         if (!id) return;
+        if (!('cover' in root.dataset)) hold(id);
         if (on) run(id, 'look'); else putOn(id);
     }
 
