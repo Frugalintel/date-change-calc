@@ -62,6 +62,7 @@ Open Settings and pick a theme. Its own options appear underneath, and each them
 | Semi truck | Six sceneries (Pacific Coast, Rocky Mountains, Great Plains, New England, Florida Keys, desert at night), what hangs from the roof (dice, dog tags, pine cone), what stands on the dash (hula girl, dog, cactus), cabin lights |
 | Boring, beige machine | An old printing calculator on a desk. Plastic (putty, avocado, brown, gray), age (new, used, old), desk (wood, linoleum, steel), light (afternoon, office, evening), sticker (asset tag, inspection tag, name tape, none) |
 | Boring, cardboard box | A moving box on the floor of an emptied room. Floor (wood, carpet, tile, linoleum), box (used, new, beat up), tape (brown, clear, fragile), marker (none, Kitchen, Garage, Misc.), light (afternoon, overcast, evening), sticker (orange, yellow, green, pink) |
+| Boring, break room fridge | An old fridge with a white board, papers and magnets on its door. Fridge (white, almond, avocado, black), magnets for the message types (bottle caps, office, fruit), marker (red, green, purple), paper (party, potluck, cleaning, none), note (yellow, pink, blue, none), light (morning, office, evening). What is pressed on the white board rubs off a little each time. Loading the page again makes it new |
 
 In Intake, the Auto time of day follows your computer's clock: morning from 5, midday from 10, evening from 4 PM, night from 8 PM.
 
@@ -110,10 +111,12 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | Beige machine colors and layout | `css/boring/machine.css`. Its parts are listed at the top. `js/boring/machine.js` puts the pictures behind the page, draws the ruler and feeds the slip out |
 | Cardboard box pictures | `images/boring/box`: `scene` has the wall, the floors and the box in each light, the torn pieces that stand out of the box (`up`), the tapes, the stickers, the room names, the label and the slip. `phone`, `panel`, `small` and the `-1` files are as in the beige machine |
 | Cardboard box colors and layout | `css/boring/box.css`. Its parts are listed at the top. `js/boring/box.js` puts the pictures behind the page, draws the line of the trip and puts the label and the slip on |
+| Break room fridge pictures | `images/boring/fridge`: `scene` has the fridge and the kitchen in each light, the two sheets, the magnets, the pens, the papers and the notes. `board` has what is written on the white board, and what it leaves behind when it is rubbed off. `phone`, `panel`, `small` and the `-1` files are as in the beige machine |
+| Break room fridge colors and layout | `css/boring/fridge.css`. Its parts are listed at the top. `js/boring/fridge.js` puts the pictures behind the page, draws the line of the trip, brings the two sheets and rubs the marker off. `MOST` in it is the number of presses until the board is as worn as it gets |
 | Boring options and what is written on the stickers | `BORING_STYLES` in `js/themes.js`, and `STICKERS` at the top of `js/boring/machine.js` |
 | Another style for Boring | Its files are one stylesheet, one script and one folder of pictures. TO ADD ONE above `BORING_STYLES` in `js/themes.js` has the steps. Settings shows it as one more choice by itself, with the picture `small/style-<id>.webp` from its folder |
 | How the steps (pack, pickup, RDD) are laid out and how the truck drives | the part headed THE TRIP in `css/styles.css` |
-| Drawings of the steps | Wasteland and Neon 80s: the ones whose names start with `t-` and `n-` at the top of `index.html`. Intake, Art Box and Semi truck: with their other pictures. Boring: the truck is in `css/boring/machine.css` and `css/boring/box.css` |
+| Drawings of the steps | Wasteland and Neon 80s: the ones whose names start with `t-` and `n-` at the top of `index.html`. Intake, Art Box and Semi truck: with their other pictures. Boring: the truck is in `machine.css`, `box.css` and `fridge.css` in `css/boring` |
 | How a file is read and checked | `js/check.js` |
 | The Check RDDs panel | `js/check-panel.js` and `css/check.css`. `js/check-key.js` loads them, so the page itself starts without them |
 | How the panel looks in one theme | the block headed CHECK RDDS at the end of that theme's stylesheet. The names it can set are at the top of `css/check.css` |
@@ -129,4 +132,4 @@ To try changes on your own computer, download the project and double-click `inde
 
 ## License
 
-MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake, Art Box, Semi truck and Boring fonts use the same license, in `Fonts/Intake`, `Fonts/ArtBox`, `Fonts/Truck` and `Fonts/Boring`. The cardboard box uses Archivo, cut down to the letters, weights and widths it needs, and IBM Plex Mono. Semi truck also uses two of the Art Box fonts, and the beige machine one of the Intake fonts.
+MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake, Art Box, Semi truck and Boring fonts use the same license, in `Fonts/Intake`, `Fonts/ArtBox`, `Fonts/Truck` and `Fonts/Boring`. The cardboard box uses Archivo, cut down to the letters, weights and widths it needs, and IBM Plex Mono. The break room fridge uses Sofia Sans, Sofia Sans Extra Condensed and, for the writing on the board, Board Hand, a font by Kimberly Geswein with the letters it needs. Semi truck also uses two of the Art Box fonts, and the beige machine one of the Intake fonts.

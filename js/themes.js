@@ -28,7 +28,7 @@
    and with `inLow: true` that counts in very low windows too, where the keys are not pinned.
    "The trip" in styles.css says how to give the steps (pack, pickup, RDD) drawings and a drive of their own. */
 // Raise it here, in index.html and in css/art/*.css together (see README.md)
-const VERSION = '2.9.0';
+const VERSION = '2.10.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 
@@ -375,6 +375,65 @@ const BORING_STYLES = [
                 needed: all({ box: `box-${wear}-${sun}`, up: `up-${sun}`, label: `label-${sun}`, slip: `slip-${sun}` }),
                 others: { ...waited, grain: 'scene/grain', ...all({ wall: `wall-${sun}`, floor: `floor-${floor}-${sun}`, tape: `tape-${tape}-${sun}`, tag: `tag-${tag}-${sun}`, ...marker !== 'none' && { name: `name-${marker}` } }) },
                 soon: { ...panels, ...wrong, ...piece('key2 key2down') }
+            };
+        }
+    },
+    {
+        ...BORING,
+        id: 'fridge',
+        name: 'Break\u00a0room fridge',
+        css: 'css/boring/fridge.css',
+        js: 'js/boring/fridge.js',
+        folder: 'images/boring/fridge',
+        fonts: ['400 1em "Board Hand"', '650 1em "Fridge Sans"', '800 1em "Fridge Narrow"'],
+        letters: ['Fonts/Boring/BoardHand.woff2', 'Fonts/Boring/SofiaSans.woff2', 'Fonts/Boring/SofiaSansExtraCondensed.woff2'],
+        whole: true,
+        options: [
+            ['door', 'Fridge', [['white', 'White'], ['almond', 'Almond'], ['avocado', 'Avocado'], ['black', 'Black']]],
+            ['magnets', 'Magnets', [['caps', 'Bottle caps'], ['office', 'Office'], ['fruit', 'Fruit']]],
+            ['ink', 'Marker', [['red', 'Red'], ['green', 'Green'], ['purple', 'Purple']]],
+            ['paper', 'Paper', [['party', 'Party'], ['potluck', 'Potluck'], ['cleaning', 'Cleaning'], ['none', 'None']]],
+            ['memo', 'Note', [['yellow', 'Yellow'], ['pink', 'Pink'], ['blue', 'Blue'], ['none', 'None']]],
+            ['hour', 'Light', [['morning', 'Morning'], ['office', 'Office'], ['evening', 'Evening']]]
+        ],
+        // The color of the freezer door at the top of the window
+        bar: ({ door, hour }) => ({ white: { morning: '#e7e3d2', office: '#d7dacf', evening: '#ccc1ab' }, almond: { morning: '#eed6a6', office: '#decda4', evening: '#d3b484' }, avocado: { morning: '#7e7b41', office: '#737540', evening: '#67602e' }, black: { morning: '#42413f', office: '#3d3f40', evening: '#2e2c2a' } })[door][hour],
+        sharp: false,
+        // Two sizes of each picture, as above. 'large' is a large window on an ordinary screen: the panels don't grow with it, so they keep the small ones. The last word says the layout, and which pictures go on around the scene: 'wide' at the sides, 'tall' above and below
+        color(now, size = 1) {
+            const own = ['door', 'magnets', 'ink', 'paper', 'memo', 'hour'].map(key => now[key]);
+            if (Object.values(TRUCK_SMALL).some(small => matchMedia(small).matches)) return [...own, '2x', 'phone'].join('.');
+            const unit = innerWidth < 960 ? innerWidth / 920 : Math.min(innerWidth / 1440, Math.max(innerHeight / 810, .74));
+            this.sharp ||= unit * devicePixelRatio > 1.05;
+            return [...own, !this.sharp ? '1x' : devicePixelRatio > 1.1 ? '2x' : 'large', innerWidth < 960 ? 'stack' : innerWidth / unit > 1442 ? 'wide' : innerHeight / unit > 930 ? 'tall' : 'desk'].join('.');
+        },
+        wears(color) {
+            const [door, magnets, ink, paper, memo, hour, size, room] = color.split('.'), end = size === '1x' ? '-1' : '';
+            const all = (files, last = end) => Object.fromEntries(Object.entries(files).map(([name, file]) => [name, `${file}${last}`]));
+            // What is written on the board, and what fingers do to it (js/boring/fridge.js)
+            const board = all({ labels: 'board/labels', fields: 'board/fields', focus: 'board/focus', rings: 'board/rings', calc: `board/calc-${ink}`, marks: 'board/marks' });
+            /* What Settings, the calendar and Check RDDs are made of, and the strips for notes and warnings.
+               Nobody waits for it, only while Settings is open, so that it changes together with the page */
+            const panels = all({ ...Object.fromEntries(['settings', 'calendar', 'check', 'note', 'warn', 'key1', 'key1down', 'key2', 'key2down', 'key3', 'key3down'].map(name => [name, `panel/${name}-${hour}`])), field1: 'phone/field1' }, size === '2x' ? '' : '-1');
+            const waited = document.getElementById('settings')?.open ? panels : {};
+            const signs = all({ wrong: 'panel/wrong', wrongshort: 'panel/wrong-short', day: 'panel/day' });     // drawn around a wrong entry and around the chosen day
+            // Phones: frames that grow with their words. `door` is the edge of the fridge with its handles, `strip` the door below in the bar at the foot of the window
+            const plate = door === 'almond' ? 'almond-' : '', piece = names => Object.fromEntries(names.split(' ').map(name => [name, `phone/${name}-${hour}`]));
+            if (room === 'phone') return {
+                needed: { mag: `scene/mag-${magnets}-${hour}`, ...piece('board sheet msg two copy copydown reply replydown edit editdown') },
+                others: { ...waited, door: `phone/door-${door}-${hour}`, enamel: `phone/enamel-${door}-${hour}`, strip: `phone/bar-${door}-${hour}`, tray: `phone/tray-${ink}-${hour}`, ...piece('pin pin2'),
+                    plate: `phone/plate-${plate}${hour}`, spec: `phone/spec-${plate}${hour}`, fields: 'phone/field1', field2: 'phone/field2', field3: 'phone/field3',
+                    focus: board.focus, rings: board.rings, calc: board.calc, marks: board.marks, veil: `board/veil-${hour}`, grain: 'scene/grain',
+                    ...paper !== 'none' && { paper: `scene/paper-${paper}-${hour}` }, ...memo !== 'none' && { memo: `scene/memo-${memo}-${hour}` } },
+                soon: { ...panels, ...signs }
+            };
+            return {
+                needed: all({ base: `scene/base-${door}-${hour}`, sheet: `scene/sheet-${hour}`, msg: `scene/msg-${hour}`, keys: `scene/keys-${hour}`, mag: `scene/mag-${magnets}-${hour}` }),
+                others: { ...waited, ...board, veil: `board/veil-${hour}`, grain: 'scene/grain', ...all({ pin: `scene/pin-${hour}`, pen: `scene/pen-${ink}-${hour}`,
+                    ...paper !== 'none' && { paper: `scene/paper-${paper}-${hour}` }, ...memo !== 'none' && { memo: `scene/memo-${memo}-${hour}` },
+                    ...room === 'wide' && { left: `scene/left-${hour}`, right: `scene/right-${hour}` },
+                    ...room === 'tall' && { up: `scene/up-${door}-${hour}` }, ...['tall', 'stack'].includes(room) && { down: `scene/down-${door}-${hour}` } }) },
+                soon: { ...panels, ...signs }
             };
         }
     }
