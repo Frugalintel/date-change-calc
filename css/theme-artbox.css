@@ -17,7 +17,7 @@
         show only its middle half. One color should load no more than about 900 KB, all of it together.
      3. css/art/chalk.css: start every rule with [data-theme="artbox"][data-art="chalk"].
         Rules for one color start with [data-art="chalk"][data-color="dusk"]. Paths go up two folders,
-        and pictures end in ?v= and the VERSION in js/themes.js: url("../../images/art/chalk/dusk/sky.webp?v=2.7.0").
+        and pictures end in ?v= and the VERSION in js/themes.js: url("../../images/art/chalk/dusk/sky.webp?v=2.8.0").
         Names are shared by the whole page, and this stylesheet stays attached after the style comes off:
         start the name of every @keyframes with "chalk-" (the one that moves the truck: "ride-chalk", see "The trip" in css/styles.css), and give no font a name that another style uses for another file.
         Put a plain color under every picture that has words on it, so they can be read when it is late or missing.
@@ -127,7 +127,7 @@
     html[data-theme="artbox"][data-theme] .sorted .choice-key { min-height: 2.25rem; padding-block: .1rem; line-height: 1; }
     html[data-theme="artbox"][data-theme] :is(.sorted, .sorted > div) { row-gap: .35rem; }
     html[data-theme="artbox"][data-theme] .sorted { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .6rem; }
-    html[data-theme="artbox"][data-theme] .themes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+    html[data-theme="artbox"][data-theme] .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
     html[data-theme="artbox"][data-theme] .theme-card { padding-inline: .2rem; font-size: .8125rem; white-space: nowrap; }
 }
 @media (max-width: 26rem) and (max-height: 48rem) { html[data-theme="artbox"][data-theme] .hatch { height: 88vh; height: 88dvh; } }

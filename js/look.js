@@ -28,7 +28,7 @@ const Look = (() => {
     const fromCss = name => parseFloat(css.getPropertyValue(name)) || 0;
     // Every option of a theme that holds a value, including the ones inside groups
     const optionsOf = theme => theme.options.flatMap(o => o.type === 'group' ? o.options : o).filter(o => o.key);
-    const startOf = o => o.type === 'slider' ? Math.round(fromCss(o.css) * (o.scale || 1)) : o.type === 'choice' ? o.list[0][0] : true;
+    const startOf = o => o.type === 'slider' ? Math.round(fromCss(o.css) * (o.scale || 1)) : o.type === 'choice' ? o.start || o.list[0][0] : true;
 
     const DEFAULTS = { theme: THEMES[0].id, size: String(fromCss('--text-size') || 1), motion: true, boot: true };
     THEMES.forEach(theme => { DEFAULTS[theme.id] = Object.fromEntries(optionsOf(theme).map(o => [o.key, startOf(o)])); });

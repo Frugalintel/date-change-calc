@@ -1,7 +1,7 @@
 /* ==========================================================================
    CHANGE THE LOOK HERE
    This file holds the layout and the Wasteland theme. Neon 80s is in theme-neon.css, Intake in theme-intake.css,
-   Art Box in theme-artbox.css and Semi truck in theme-truck.css.
+   Art Box in theme-artbox.css, Semi truck in theme-truck.css and Boring in css/boring.
    Everything on the page takes its colours, glow, spacing and sizes from this
    block. Change a value, save, and refresh the page.
    What a visitor picks in Settings wins over the values marked (Settings).
@@ -49,6 +49,25 @@
     --space-2: .625rem;
     --space-4: 1.25rem;
     --round: .4375rem;          /* corners of boxes and keys */
+}
+
+/* Boring without its files, such as a stylesheet or a picture that can't be had: this layout, in the colors of a beige machine and its paper */
+@media screen and (forced-colors: none) {
+    :root[data-theme="boring"]:not([data-art]) {
+        --case: #cdbd98; --case-light: #e3d6b6; --case-dark: #8d7c58; --case-text: #1d140d; --case-text-soft: #3d3023; --metal: #8f8a80;
+        --key: #dccfae; --key-light: #ece1c5; --key-text: #1d140d; --warning: #8f1d12; --warning-back: #f9efd9;
+        --hue: 20; --saturation: 34%; --text-brightness: 20%; --dim-brightness: 26%; --lit: #2c1a12; --dim: #4a3a2b; --soft: #1d1930; --ink: #f7eeda;
+        --line: rgb(61 46 32 / .45); --mid: #c9b88f; --tint: rgb(61 46 32 / .1); --glass: #f3e8cf; --glass-lit: #f8f0dc;
+        --halo: transparent; --glow: 0; --text-glow: none; --grain: none; --scanlines: 0;
+        --font: "Franklin Gothic Medium", Arial, sans-serif;
+        background: #7a5139;
+    }
+    :root[data-theme="boring"]:not([data-art]) :is([data-alaska="off"] .region input + .region-key, .copy[aria-disabled="true"]) { color: #4a3a2b; }
+    :root[data-theme="boring"]:not([data-art]) .well input { letter-spacing: -.01em; }
+    :root[data-theme="boring"]:not([data-art]) .source { color: #1d140d; }
+    :root[data-theme="boring"]:not([data-art]) :is(.rdd-weekday, .rdd-date) { font-weight: 700; }
+    @media (max-width: 37.49rem) { :root[data-theme="boring"]:not([data-art]) .well input { font-size: 1.0625rem; } }
+    :root[data-theme="boring"]:not([data-art]) :is(.key:not(.primary, :disabled, [aria-selected="true"]), .choice-key:not([aria-pressed="true"]), .preset:not([aria-pressed="true"]), .chip, .flip:not([aria-checked="true"])):hover, :root[data-theme="boring"]:not([data-art]) .type-key:hover input:not(:checked) + span { background: var(--key-light); }
 }
 
 /* Other housing paints (Settings). Same names as above */
@@ -495,7 +514,7 @@ symbol circle.cut { fill: var(--glass); }
 /* Start-up text covers the glass only, so every control already works */
 .boot-sequence { position: absolute; inset: 0; padding: 1.75rem 2rem; font-size: 1.125rem; line-height: 1.7; color: var(--lit); text-shadow: var(--text-glow); overflow: hidden; }
 /* A theme without its own start-up text uses the Wasteland one */
-:root:is([data-theme="neon"], [data-theme="intake"], [data-theme="artbox"]) [data-for="wasteland"], :root:not([data-theme="neon"]) [data-for="neon"], :root:not([data-theme="intake"]) [data-for="intake"], :root:not([data-theme="artbox"]) [data-for="artbox"], :root:not([data-theme="truck"]) [data-for="truck"], :root[data-theme="truck"] .boot-sequence [data-for="wasteland"], :root[data-theme="truck"] .stats .not-wasteland:not(small) { display: none; }
+:root:is([data-theme="neon"], [data-theme="intake"], [data-theme="artbox"]) [data-for="wasteland"], :root:not([data-theme="neon"]) [data-for="neon"], :root:not([data-theme="intake"]) [data-for="intake"], :root:not([data-theme="artbox"]) [data-for="artbox"], :root:not([data-theme="truck"]) [data-for="truck"], :root:not([data-theme="boring"]) [data-for="boring"], :root:is([data-theme="truck"], [data-theme="boring"]) .boot-sequence [data-for="wasteland"], :root:is([data-theme="truck"], [data-theme="boring"]) .stats .not-wasteland:not(small) { display: none; }
 .boot-title { font-size: min(4rem, 9cqw); line-height: 1.2; }
 .booting .screen { visibility: hidden; }
 .cursor { display: inline-block; width: .6em; height: 1em; margin-left: .4em; background: var(--lit); vertical-align: -.12em; }
@@ -616,7 +635,7 @@ symbol circle.cut { fill: var(--glass); }
 .swatches .choice-key { flex-direction: column; gap: .3rem; padding: .35rem .3rem .3rem; }
 .swatches i { width: 100%; height: 1.1rem; border-radius: .2rem; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .6); }
 /* Theme cards, with the chosen theme's own options boxed underneath */
-.themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .theme-card { position: relative; display: grid; gap: .35rem; padding: .4rem .4rem .3rem; border: 0; border-radius: var(--round); color: var(--key-text); font-size: var(--size-label); text-align: center; background: var(--key-face); box-shadow: var(--key-rim); }
 .theme-card[aria-pressed="true"] { color: var(--ink); background: var(--lit); }
 .theme-card i { height: 2.6rem; border-radius: .25rem; box-shadow: inset 0 0 0 1px #000; }
@@ -624,6 +643,7 @@ symbol circle.cut { fill: var(--glass); }
 [data-card="intake"] i { background: url("../images/intake/card.webp") center / cover; }
 [data-card="artbox"] i { background: url("../images/art/card.webp") center / cover; }
 [data-card="truck"] i { background: url("../images/truck/card.webp") center / cover; }
+[data-card="boring"] i { background: url("../images/boring/card.webp") right / cover; }
 [data-card="neon"] i { background: repeating-linear-gradient(90deg, transparent 0 9px, #ff2fb0 9px 10px) 0 100% / 100% 34% no-repeat, linear-gradient(#ff2fb0, #ff2fb0) 0 66% / 100% 1px no-repeat, linear-gradient(#170433, #170433) 0 100% / 100% 34% no-repeat, radial-gradient(circle at 50% 66%, #ffd24a 0, #ff4f9a 1.35rem, transparent 1.4rem), linear-gradient(#0d0221, #5b1470); }
 .nested { margin-top: .8rem; padding: .6rem .8rem .4rem; border-radius: var(--round); background: rgb(0 0 0 / .16); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .35); }
 .nested > h3 { margin-bottom: .45rem; }
@@ -974,9 +994,9 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
 }
 @media print { .check-key { display: none !important; } }
 
-/* The Semi truck theme on paper: black on white, like Art Box. Its own stylesheets are for the screen only */
+/* The Semi truck and Boring themes on paper: black on white, like Art Box. Their own stylesheets are for the screen only */
 @media print {
-    :root[data-theme="truck"] {
+    :root:is([data-theme="truck"], [data-theme="boring"]) {
         --font: Verdana, "Segoe UI", system-ui, sans-serif; --size-field: 1.125rem; --size-date: 5rem;
         --case: #fff; --case-light: #fff; --case-dark: #999; --metal: #999; --case-text: #1a1a1a; --case-text-soft: #444;
         --key: #fff; --key-light: #fff; --key-text: #1a1a1a; --warning: #8c1f10; --warning-back: #fff;
@@ -984,20 +1004,20 @@ textarea::placeholder { color: var(--dim); opacity: 1; }
         --halo: transparent; --glow: 0; --text-glow: none; --groove: none; --grain: none; background: none;
     }
     /* Nothing to press on paper */
-    [data-theme="truck"] :is(.wear, .screw, .tube, .grille, .scanlines, .beam, .flicker, .lamps, .settings-button, .pick, .actions, .text-button, .glass-button, .deck, .stamp) { display: none !important; }
-    [data-theme="truck"] :is(body, .device, .maker) { background: none; box-shadow: none; }
-    [data-theme="truck"] .device { min-height: 0; }
-    [data-theme="truck"] .crt { border: 1px solid #999; background: none; }
-    [data-theme="truck"] .well { background: none; box-shadow: inset 0 0 0 1px #1a1a1a; }
-    [data-theme="truck"] .field.bad .well { box-shadow: inset 0 0 0 3px var(--warning); }
-    [data-theme="truck"] .error { box-shadow: none; }
-    [data-theme="truck"] :is(.rdd, .message-text b) { font-weight: 700; background: none; }
-    [data-theme="truck"] .rdd { animation: none !important; }
-    [data-theme="truck"] .region-key { color: #444 !important; background: none !important; box-shadow: inset 0 0 0 1px #999 !important; }
-    [data-theme="truck"] [data-alaska="on"] .region input:checked + .region-key { color: #1a1a1a !important; font-weight: 700; box-shadow: inset 0 0 0 3px #1a1a1a !important; }
-    [data-theme="truck"] :is(.lever-off, .lever-on) { color: #444 !important; background: none !important; box-shadow: none !important; }
-    [data-theme="truck"] :is(.lever[aria-checked="false"] .lever-off, .lever[aria-checked="true"] .lever-on) { color: #1a1a1a !important; font-weight: 700; }
-    [data-theme="truck"] .lever-body { background: none; box-shadow: inset 0 0 0 1px #1a1a1a; }
-    [data-theme="truck"] .lever-nut { display: none; }
-    [data-theme="truck"] .lever-bat { background: #1a1a1a; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    :is([data-theme="truck"], [data-theme="boring"]) :is(.wear, .screw, .tube, .grille, .scanlines, .beam, .flicker, .lamps, .settings-button, .pick, .actions, .text-button, .glass-button, .deck, .stamp) { display: none !important; }
+    :is([data-theme="truck"], [data-theme="boring"]) :is(body, .device, .maker) { background: none; box-shadow: none; }
+    :is([data-theme="truck"], [data-theme="boring"]) .device { min-height: 0; }
+    :is([data-theme="truck"], [data-theme="boring"]) .crt { border: 1px solid #999; background: none; }
+    :is([data-theme="truck"], [data-theme="boring"]) .well { background: none; box-shadow: inset 0 0 0 1px #1a1a1a; }
+    :is([data-theme="truck"], [data-theme="boring"]) .field.bad .well { box-shadow: inset 0 0 0 3px var(--warning); }
+    :is([data-theme="truck"], [data-theme="boring"]) .error { box-shadow: none; }
+    :is([data-theme="truck"], [data-theme="boring"]) :is(.rdd, .message-text b) { font-weight: 700; background: none; }
+    :is([data-theme="truck"], [data-theme="boring"]) .rdd { animation: none !important; }
+    :is([data-theme="truck"], [data-theme="boring"]) .region-key { color: #444 !important; background: none !important; box-shadow: inset 0 0 0 1px #999 !important; }
+    :is([data-theme="truck"], [data-theme="boring"]) [data-alaska="on"] .region input:checked + .region-key { color: #1a1a1a !important; font-weight: 700; box-shadow: inset 0 0 0 3px #1a1a1a !important; }
+    :is([data-theme="truck"], [data-theme="boring"]) :is(.lever-off, .lever-on) { color: #444 !important; background: none !important; box-shadow: none !important; }
+    :is([data-theme="truck"], [data-theme="boring"]) :is(.lever[aria-checked="false"] .lever-off, .lever[aria-checked="true"] .lever-on) { color: #1a1a1a !important; font-weight: 700; }
+    :is([data-theme="truck"], [data-theme="boring"]) .lever-body { background: none; box-shadow: inset 0 0 0 1px #1a1a1a; }
+    :is([data-theme="truck"], [data-theme="boring"]) .lever-nut { display: none; }
+    :is([data-theme="truck"], [data-theme="boring"]) .lever-bat { background: #1a1a1a; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

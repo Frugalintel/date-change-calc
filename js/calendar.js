@@ -36,7 +36,9 @@
 
     // Phones: the stylesheet pins it to the bottom. Desktop: beside the box, kept inside the window.
     function place() {
-        const box = document.querySelector(`[data-field="${field}"] .well`).getBoundingClientRect();
+        const well = document.querySelector(`[data-field="${field}"] .well`);
+        // Where the page is a picture, the box has no size of its own and its input lies on the painted one
+        const box = (well.offsetHeight ? well : $(field)).getBoundingClientRect();
         const fitsBelow = box.bottom + 6 + calendar.offsetHeight < innerHeight;
         const x = fitsBelow ? box.left : box.right + 12;
         calendar.style.setProperty('--x', `${Math.max(8, Math.min(x, innerWidth - calendar.offsetWidth - 8))}px`);

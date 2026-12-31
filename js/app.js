@@ -202,7 +202,7 @@ const App = (() => {
         }
         put($('transit-days'), String(r.days));
         put($('transit-note'), r.portDays ? `(${r.baseDays} + ${r.portDays} Alaska)` : '');
-        put($('season'), `${r.peak ? 'Peak' : 'Non-peak'}${['wasteland', 'truck'].includes(worn.theme) ? '' : ' season'}`);        // the heading says Season there
+        put($('season'), `${r.peak ? 'Peak' : 'Non-peak'}${['wasteland', 'truck', 'boring'].includes(worn.theme) ? '' : ' season'}`);        // the heading says Season there
         put($('load-spread'), `${Calc.toUS(r.earliest)} to ${Calc.toUS(r.latest)}`);
         renderTrip(r);
         renderNotes(notesFor(r));

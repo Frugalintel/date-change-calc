@@ -11,7 +11,7 @@
      presets   one-click combinations that set several options at once
      slider    a number. Its starting value comes from the `css` variable,
                which has to be under :root in the stylesheet
-     choice    pick one. The first is the default; the others put data-<data>="value" on the page.
+     choice    pick one. The first, or the one named in `start`, is the default; the others put data-<data>="value" on the page.
                With `picture`, a function that names an image for each value, it shows small pictures.
                With `heading`, a function that names a heading for each value, the buttons stand in a
                column under each heading, small picture first. With `swatch`, each button shows a strip of colors.
@@ -28,7 +28,7 @@
    and with `inLow: true` that counts in very low windows too, where the keys are not pinned.
    "The trip" in styles.css says how to give the steps (pack, pickup, RDD) drawings and a drive of their own. */
 // Raise it here, in index.html and in css/art/*.css together (see README.md)
-const VERSION = '2.7.0';
+const VERSION = '2.8.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 
@@ -162,7 +162,7 @@ const ART_STYLES = [
         pictures: color => [globalThis.matchMedia?.('(max-width: 37.49rem)').matches ? 'tall' : 'landscape', 'letters-big', 'letters-small', 'rail-top', 'field', 'opal', 'pale', 'tag', 'sill', 'ground', 'strip', 'accent', 'bar', 'post', 'trip', 'road'].map(name => `${color}/${name}`)
     }
 ];
-// For the Semi truck theme: phones, upright and on their side, and small windows. They have a layout and pictures of their own (the same sizes as in css/theme-truck.css)
+// For the Semi truck and Boring themes: phones, upright and on their side, and small windows. They have a layout and pictures of their own (the same sizes as in css/theme-truck.css and css/boring)
 const TRUCK_SMALL = { phone: '(max-width: 37.49rem)', low: '(max-width: 59.99rem) and (max-height: 30rem)' };
 /* The Semi truck theme. Its files load only when it is chosen, by the same code as the Art Box styles (art.js).
    One of the keys below, such as 'coast.dice.hula.amber.2x.wide', says which pictures the page wears. */
@@ -252,7 +252,81 @@ const TRUCK = {
     later(color) { return Object.values({ ...this.wears(color).soon, ...this.panels(color) }); }
 };
 
-const artStyle = id => id === TRUCK.id ? TRUCK : ART_STYLES.find(style => style.id === id);
+/* The styles of the Boring theme. Their files load only when one is chosen, by the same code as the Art Box styles (art.js).
+   TO ADD ONE, such as a cardboard box:
+     1. An entry here with the same names: id, name, css, js, folder, fonts, options, bar, color and wears. The rest is in BORING.
+        Its options stand here too, each with a key and a data name that no other style uses, and small pictures: key, name, choices and, if it is not the first, the one it starts with.
+        With a second entry, Settings shows a choice of style by itself, with small/style-<id>.webp from each style's folder.
+     2. css/boring/<id>.css. Start every rule with [data-theme="boring"][data-art="<id>"]. It has its own layout, nothing is shared.
+     3. js/boring/<id>.js, which calls Art.style('<id>', ...). js/art.js explains what it can do.
+     4. images/boring/<id>/. wears(color) names the pictures the page wears, as name: file. A stylesheet has them as var(--b-name).
+        `needed` are the ones the words lie on: without one of these the page is plain. The page waits for `others` too,
+        but does without. Nobody waits for `soon`. */
+const BORING = {
+    covered: true,              // the page stays covered until its pictures are here, then all of it shows at once
+    pictures(color) { return Object.values(this.wears(color).needed); },
+    others(color) { return Object.values(this.wears(color).others); },
+    later(color) { return Object.values(this.wears(color).soon); }
+};
+const BORING_STYLES = [
+    {
+        ...BORING,
+        id: 'machine',
+        name: 'Beige machine',
+        css: 'css/boring/machine.css',
+        js: 'js/boring/machine.js',
+        folder: 'images/boring/machine',
+        fonts: ['500 1em "Desk Sans"', '600 1em "Desk Sans"', '700 1em "Desk Sans"', '500 1em "Desk Slip"', '600 1em "Desk Slip"', '700 1em "Desk Slip"', '700 1em "Desk Date"', '400 1em "Desk Type"'],
+        options: [
+            ['plastic', 'Plastic', [['putty', 'Putty'], ['avocado', 'Avocado'], ['brown', 'Brown'], ['gray', 'Gray']]],
+            ['age', 'Age', [['new', 'New'], ['used', 'Used'], ['old', 'Old']], 'used'],
+            ['desk', 'Desk', [['wood', 'Wood'], ['lino', 'Linoleum'], ['steel', 'Steel']]],
+            ['light', 'Light', [['afternoon', 'Afternoon'], ['office', 'Office'], ['evening', 'Evening']]],
+            ['sticker', 'Sticker', [['asset', 'Asset tag'], ['inspect', 'Inspection tag'], ['name', 'Name tape'], ['none', 'None']]]
+        ],
+        // The color of the desk at the top of the window
+        bar: ({ desk, light }) => ({ wood: { afternoon: '#7d553c', office: '#8b6549', evening: '#3e2618' }, lino: { afternoon: '#6f7c66', office: '#8a957f', evening: '#363c30' }, steel: { afternoon: '#787a75', office: '#93968f', evening: '#3a3a37' } })[desk][light],
+        sharp: false,
+        /* Pictures come in two sizes. The large ones are for large windows and dense screens, and once here they stay.
+           The last word says the layout: 'phone' has pictures of its own (the same windows as in part 9 of css/boring/machine.css) */
+        color(now, size = 1) {
+            const own = ['plastic', 'age', 'desk', 'light', 'sticker'].map(key => now[key]);
+            if (Object.values(TRUCK_SMALL).some(small => matchMedia(small).matches)) return [...own, '2x', 'phone'].join('.');
+            this.sharp ||= (innerWidth < 960 ? innerWidth / 860 : Math.min(innerWidth / 1440, innerHeight / 810)) * devicePixelRatio > 1.05;
+            return [...own, this.sharp ? '2x' : '1x', 'desk'].join('.');
+        },
+        wears(color) {
+            const [plastic, age, desk, light, sticker, size, room] = color.split('.'), end = size === '2x' ? '' : '-1', plastics = age === 'used' ? plastic : `${plastic}-${age}`;
+            const all = files => Object.fromEntries(Object.entries(files).map(([name, file]) => [name, `scene/${file}${end}`]));
+            // What Settings, the calendar and Check RDDs are made of. Nobody waits for it, only while Settings is open, so that its folder and keys change together with the page
+            const panels = Object.fromEntries([...['folder', 'calendar', 'printout', 'memo'].map(name => [name, `panel/${name}-${light}${end}`]),
+                ...['key-cream', 'keydown-cream', 'key-tan', 'keydown-tan', 'key-tobacco', 'keydown-tobacco', 'keydown-brown'].map(name => [name, `phone/${name}-${light}${end}`])]);
+            // The yellow slip for notes is in `panels` too. The red tab and the red pencil are for a wrong box
+            const reds = { redtab: `panel/redtab-${light}${end}`, redpencil: `panel/redpencil${end}` };
+            const waited = document.getElementById('settings')?.open ? panels : {};
+            // Phones: frames that grow with their words, from images/boring/machine/phone
+            const piece = names => Object.fromEntries(names.split(' ').map(name => [name, `phone/${name}-${light}`]));
+            if (room === 'phone') return {
+                needed: { case: `phone/case-${plastic}-${age}-${light}`, tray: `phone/tray-${plastic}-${age}-${light}`, roll: `phone/roll-${plastic}-${age}-${light}`,
+                    ...piece('slip well win plate sheet key-cream keydown-cream key-tan keydown-tan key-tobacco keydown-tobacco key-brown keydown-brown') },
+                others: { ...waited, desk: `phone/desk-${desk}-${light}`, ...piece('label screw switch-off switch-on'), ...light !== 'office' && piece('shade'),
+                    ...sticker !== 'none' && { sticker: `scene/sticker-${sticker}-${light}` }, ...Object.fromEntries({ new: [], used: [1, 3], old: [1, 2, 3, 4] }[age].map(i => [`scuff-${i}`, `phone/scuff-${i}`])) },
+                soon: { ...panels, ...reds }
+            };
+            return {
+                needed: all({ machine: `machine-${plastics}-${light}`, tray: `tray-${plastics}-${light}`, sheet: `sheet-${light}`, slip: `slip-${light}`, down: `down-${light}` }),
+                others: { ...waited, grain: 'scene/grain', ...all({
+                    desk: `desk-${desk}-${light}`, copydown: `copydown-${light}`,
+                    ...sticker !== 'none' && { sticker: `sticker-${sticker}-${light}` }
+                }) },
+                soon: { ...panels, ...reds }
+            };
+        }
+    }
+];
+const boringStyle = now => BORING_STYLES.find(style => style.id === now.style) || BORING_STYLES[0];
+
+const artStyle = id => [TRUCK, ...BORING_STYLES, ...ART_STYLES].find(style => style.id === id);
 const artColor = (style, id) => artStyle(style).colors.find(color => color.id === id);
 
 const THEMES = [
@@ -415,5 +489,33 @@ const THEMES = [
             set('--t-sky', TRUCK.scenery[now.scenery].bar);
         },
         wears: (now, size) => [TRUCK.id, TRUCK.color(now, size)]
+    },
+    {
+        id: 'boring',               // css/boring, js/boring and images/boring, a set of files for each style. The styles are listed in BORING_STYLES above
+        name: 'Boring',
+        browserColor: now => boringStyle(now).bar(now),
+        still: 'Motion is off, so the slip and the truck stay still.',
+        ask: 'Enter the pickup date, weight and distance.',
+        typing: 'Finish typing to get the date.',
+        inView: '#stats > div',
+        inLow: true,
+        options: [
+            // Only once there are two
+            ...(BORING_STYLES.length > 1 ? [{ type: 'choice', key: 'style', name: 'Style', picture: id => `${artStyle(id).folder}/small/style-${id}.webp?v=${VERSION}`, list: BORING_STYLES.map(({ id, name }) => [id, name]) }] : []),
+            ...BORING_STYLES.flatMap(style => style.options.map(([key, name, list, start]) => ({
+                type: 'choice', key, name, data: key, list, start, when: now => boringStyle(now) === style, picture: id => `${style.folder}/small/${key}-${id}.webp?v=${VERSION}`
+            })))
+        ],
+        ready: (now, again, size) => Art.ready(boringStyle(now).id, boringStyle(now).color(now, size), again),
+        finish(now, set, { root, size }) {
+            const style = boringStyle(now), color = style.color(now, size);
+            // Without its files the page is plain but complete
+            if (!Art.usable(style.id, color)) return;
+            Object.assign(root.dataset, { art: style.id, color }, Object.fromEntries(style.options.map(([key]) => [key, now[key]])));
+            const { needed, others, soon } = style.wears(color);
+            for (const [name, file] of Object.entries({ ...soon, ...others, ...needed })) set(`--b-${name}`, `url("${new URL(`${style.folder}/${file}.webp?v=${VERSION}`, document.baseURI)}")`);
+            set('--b-bar', style.bar(now));
+        },
+        wears: (now, size) => [boringStyle(now).id, boringStyle(now).color(now, size)]
     }
 ];

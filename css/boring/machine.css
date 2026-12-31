@@ -1,0 +1,1150 @@
+/* BORING, STYLE 1: THE BEIGE MACHINE
+   An old printing desk calculator, a paper slip and a message pad on a desk. The page is laid out like the picture: --k is one unit
+   of it, and the picture is 1440 x 810 units. A window with more room shows more of the desk around it.
+   js/boring/machine.js puts the pictures behind the page's own boxes and keys. Their list is in BORING_STYLES in js/themes.js:
+   a picture called "tray" there is var(--b-tray) here.
+   A box of the page has its place in --x --y --w --h, in units, and --a --c --d lean it like the part it is printed on.
+   Phones and other small windows have a layout of their own, in pixels (TRUCK_SMALL in js/themes.js).
+
+   In this file: 1 names and colors   2 every layout   3 the desk: pictures, boxes, keys   4 hover, pressed, focus   5 before an answer
+                 6 wrong boxes, notes, Undo, copied, start-up   7 less room and larger text   8 what moves   9 phones
+                 10 Settings, the calendar and Check RDDs
+   Every rule starts with [data-theme="boring"][data-art="machine"]. data-art is only there while the pictures are: without them,
+   in print and in high contrast the page is plain. */
+
+/* ---------- 1. Names and colors ---------- */
+
+@font-face { font-family: "Desk Sans"; font-weight: 500; src: url("../../Fonts/Boring/LibreFranklin-500.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Desk Sans"; font-weight: 600; src: url("../../Fonts/Boring/LibreFranklin-600.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Desk Sans"; font-weight: 700; src: url("../../Fonts/Boring/LibreFranklin-700.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Desk Slip"; font-weight: 500; src: url("../../Fonts/Boring/BarlowSemiCondensed-500.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Desk Slip"; font-weight: 600; src: url("../../Fonts/Boring/BarlowSemiCondensed-600.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Desk Slip"; font-weight: 700; src: url("../../Fonts/Boring/BarlowSemiCondensed-700.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Desk Date"; font-weight: 700; src: url("../../Fonts/Intake/BarlowCondensed-700.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Desk Type"; font-weight: 400; src: url("../../Fonts/Boring/CourierPrime-400.woff2") format("woff2"); font-display: block; }
+/* Worked out once for the page and not again for every box */
+@property --k { syntax: "<length>"; inherits: true; initial-value: 1px; }
+
+[data-theme="boring"][data-art="machine"] {
+    --print: #1d140d;           /* on keys, labels and stickers */
+    --on-brown: #f7eeda;
+    --legend: var(--print);     /* printed on the plastic itself: cream on the dark ones */
+    --blue: #291f39;            /* the ribbon ink on the slip */
+    --typed: #1d1930;           /* on the pad */
+    --red: #8f1d12;
+    --plain-case: #c9b88f; --plain-desk: #7a5139;       /* under a picture that is late */
+    --t: var(--text-size);
+
+    --font: "Desk Sans", "Franklin Gothic Medium", Arial, sans-serif;
+    --slip: "Desk Slip", "Arial Narrow", Arial, sans-serif;
+    --small-print: var(--font);
+
+    /* The names the shared layout uses, for Settings, the calendar and the other panels */
+    --case: #cdbd98; --case-light: #e3d6b6; --case-dark: #8d7c58; --metal: #8f8a80;
+    --case-text: #1d140d; --case-text-soft: #3d3023;
+    --key: #dccfae; --key-light: #ece1c5; --key-text: #1d140d;
+    --warning: var(--red); --warning-back: #f9efd9;
+    --hue: 20; --saturation: 34%; --text-brightness: 26%;
+    --lit: #4d3326; --dim: #55483a; --soft: #1d1930; --ink: #f7eeda;
+    --line: rgb(61 46 32 / .45); --mid: #c9b88f; --tint: rgb(61 46 32 / .1);
+    --glass: #f8f0dc; --glass-lit: #f8f0dc;
+    --halo: transparent; --glow: 0; --text-glow: none; --groove: none; --grain: none;
+    background: var(--b-bar);
+}
+[data-theme="boring"][data-art="machine"]:is([data-plastic="avocado"], [data-plastic="brown"]) { --legend: #fbf5e3; }
+[data-theme="boring"][data-art="machine"][data-plastic="avocado"] { --plain-case: #5f6636; }
+[data-theme="boring"][data-art="machine"][data-plastic="brown"] { --plain-case: #5d4433; }
+[data-theme="boring"][data-art="machine"][data-plastic="gray"] { --plain-case: #b1afa3; }
+[data-theme="boring"][data-art="machine"][data-desk="lino"] { --plain-desk: #76846c; }
+[data-theme="boring"][data-art="machine"][data-desk="steel"] { --plain-desk: #83857f; }
+/* Printing ink with small holes in it, and the legends that fingers have rubbed. Here as data, so that no letter waits for a file */
+[data-theme="boring"][data-art="machine"] {
+    --ink-print: url("data:image/webp;base64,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");
+    --ink-dark: url("data:image/webp;base64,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");
+    --ink-light: url("data:image/webp;base64,UklGRuwKAABXRUJQVlA4WAoAAAAQAAAAPwEAPwEAQUxQSKwJAAARZ6CmbQOGP950faUREXG7iZ3MMNS2bcNY/5+dnsljREyAnA2wAwPeaE2ziGzsSdsmT26b7YvkCuKKamiMiGxinplNzVFVoMZUo6Ux/3Ms//cGvAHvOKsBDypxeCRE9H8CLP3//7Zt0/EI/qBst0d8fn9AypE/cMi+6U/Cq1PgkuJTAI7soa3uapCUfJyicpsaOXs/hD4sguwp94j+T4C8+v/V/6/+f/X/n4HV/9twVV6auoVG5wYvlIR3eH5xbOPB9mzpRaFbSr1WjIHp/4AnsOlHx9KoNClX9AommjYcWsCHu9lgVGKBCALIVW9JRETDz0YO43wDkEYFbmymLaVZSqK+XFbziMDNxqXdcYu0AcuEKX75CtHh07AUxcmUI84T5wkHjl8m7wwCfBqTuZUJ/MjTTwQQ52NcyYCNJ2kS8LoaQDlcm1h9zsvpy9cnbKbRKJDAWzEH/FpdLfj18OWXZcnXrHMbDJoUo/9s9NPG+S3g9umXuGps10wai+EAblwMu59obsD9Dfj9+7rkK7Hl9dSsgzEAnWeIE/DpaF7e0+eoy4+IiPYUz8VqnTolDSHYFmPUNwYFdOBN1ftSjiih93OqNfDpflrMtmSIRmwUjDGQRABugDE+3d3QkjzALeX88f3bBGU5PZzyQBSqAb51AFlZBTSsARyPFi1ZKCo588M7g8/HLw/NkohIGoEaudwAQmYB3FYIxBUgip4uwmZQAiR6A07MJ5IMU8PwfDIEIIuppZZpbbV7pBbUMi8Ue1wOMA4pUzm0dsCfOgyisgrQxI0nE2Hu1oXB+TLVSKNIWpnzA+DXgUQogeA1ScaT6xs0yiDzAb5azcNAG3x4j+HvAJ6QiGyHEbjR2sViWrbMmSMiR6xxmTzrKBQ3Ph8AmnUhXaMLbvlHCyV7fN63bg1ioIK7CyDaBa1FpEEI9UQQAGpJtxd2BLojC+jx1RLffO5nIbi/g0xF2ufXria8ERHdPU2KG2A4+RLVYGM/VIGmC9DLtSLgHgM00e1413rG4CcV6NKeSQJwM4j53ShQKeMAvn9cAtjNi47icYjxCz7oBKLsmwKlGc9iw0KZTQJIn923bWpvbwzoCqibhHgrCysnaPSSduwWLO6nMuFnmZIcFa0AmxedxxaiKOwWtvqDQXa1iNp0HALe6lvwjSQ7rkEcsU9vc2xqkBcQ1Ki9er8/DhQoGS54EZ/9DTQ4eLAN4E9c3zMJzo+X3zyuUMqZPuwMNk6tp+TvIe5RCSD9Ww0FbM2d75s25tZOx/hAE/BaOSp6efYIRC1zn8oULXAW5u93VKPtmipE964FWFkGsrFoZNVVePN+GXDz6WNwAbPn3ybOVqY9UzdYsps61awAG/+7uXFbnux3119NPrb832VoCE5ABSIqgbNn4lHt3Cw5AVp9oLcbuk95+dnKu0HUIj+Cel4k5GeJKC17wW3ftK3rO+mqkFQ3llWSk0LZXYvbWfrpBmQCNCg5YhAkndgcwYGrfrhjmej369bW9fFgYoi2TodLKo2jB2UdBvz3j4fScJ8IiBMc0/rw4FNmoNC+PxBrA7fd0nJc2mpFoZSO9wNnERXYXMJ9K+hHv1fL3D+tt/OAzDNlA8pqDZO0U1IMx4Gt4Xg/zjr9dXzYlLbXpIyGyHwHf8hmSa+wEtLPvhq7pUCm0OJwPLqvjcnJ5Exgl1Yt0naZ/NfBDK6WazOCRmG1WjqfM/sF+Lostk4yGH+M7g7Pr5aEq0BeVxFmvr01w70LmQ4g7nlGHwgg3BD2qyyPE+A6o0/Q+Ph8cv5Jcb/EyxuAVg8CDYiZdQlosPUQtvsFkrvbBvjliOg+KeDLivFJdkdVOLrqvHj3j9U7GQq4jc+/WxZR5kxwt7V9dUpEI+432nzEYT4l0bRLGFAMY8xq/67A5ou9vb2Pi1Vl+vXbO2qRJ8EcoB+QrPc+Glnjx6vHagRe2huVXVLPgNOvtBd8hKcnHT0trjGdfntqweu5wlzeABay7OReZIpuchyW7KHIPsW1mt9cSELSs8nak8fuOlCBg88q4Ko1UosTsq4AXAa4rQfDgfNSa+DhzUD2K7acV/OabUnbz8/PPqMbNSyki4eW7z8RTQWVaGdTLDAMyQq98Vq60CwAeFTDE2mPBCfovVqL9WuoXvHF6d98pfWshJJaDqrk19GjRz7sCDHupHfXGIMHRDTckuxyUnrHw7wuX0uxq2y3qhvXkoxeiLsNIDPA+/G0RXb7h+bftRy7ijHGYzEBA3+zTyKduMntG2W+RM9GJ8HTJXf5obPK5n3YYu6D60+C7O7Vm/d792s7oTGmTCVEJQmk3ZIeNIn6l8B1NndLw0LxbwAlHw6DeVx8trZcnDw4uP67rFbE5IqIygARVfhcweO5XOzb9akI0Ah6kpNofbwsrqzFcFCMhBwZpYqCf431Hns6vrAyBQqucjEJAFcw/vbuPiTvdj5Y7fdr1ptKz2G3RDTF+dtWuJfdU5tVmCEkP1+3mqEKeH53d8+yce/Np8d3Xlqmbp+ju0ZdP7fWj89K2tqtEOXYTUl/XkYFTHHB+NtrQP3tyfWtRKbMZZz4cvrDxm4sbHUSu4cHKooO1yH8cfJmdWs30OH520UngLfiBQO5jflQIRruBfriYrFOGgAuoNiztM+XGyKW1tFi6+zGy3JDusBqwLM07Ze61XdBOh6OLc8H1iv/8DsgrezVpCvLw+UE1HjjfmT1sNGmBqyUn7fjSsY8GI5KHR8VlYoK088nnbtexhtQuv0Tgqds3GDaM6DjCLjPWk5vthBQKVHK2Rw3O2Y1AqR2+xNkyMwpGYcbHoA06wMBtdQjQUh2XT9uOQyk1Lf2oT1LDGkUQM1A0Rhf5LkFLDaxtJVKsVmm5FDTkFqV4w/BtQH9JRHF15Zb0XjGl2xKxe3cQHoLxvi/xSMkaS0GTZpVQMAz5peF+cgJ4P4U/Snm7w/G/ADLsTpGEnc3GkJu25JxQpkIDPzzTQREUD8cIPCHFQSSaNSMLKA///HvyQcjbNfMI71jOEDU9eiRSCKikS9Td//9zwSQRqJbnjltUN6y6W09lDBEALPSbgjY5eOGDHULo265bZVc8YAkYHy/F6MSf78QkIaiSFeM59baDLckIqpGTd3z0+qv338nkgxWNyopbYiodU6HdBitlXwvDeafMgxHNkAkgCQi2kEBTZ3wax+D58zHowGDSiI4SA/VcJ6gSU2h2GyIkoajnYikp5SpC+QKIIJPiEiS8QJJREQhdcqmR9q6TpJB6xUBRCSJSIc8J6kMW5Endy9j5aUj6cXz6v9X/7/6/9X/f1IdVlA4IBoBAAAQGgCdASpAAUABPxGIwVosKKckICgBgCIJaW7hd1AAE9gUoVKN32YeJNhC4Sma/n+14uTkf88oIYcIMYIgeTkPgP0u2Kgj8y/T25l+nwBARA8xlrC+l3G83IlFo3YszygZeOBAf9bCC7TKkGMD6F9LteLzL9YX1qUQLJdxvNyJRaNza8XMZagfposzych9C+mizUCAe+2buTkf8+Zfp7ZOQ9+AID/nk5D32yc4iOBAPfbJyHwH6aLM8nIe+2UDL0tubXi5OQ+hfWpRAsl2vFzGWsL6Xa8XJwoAAP7/sdT3q56u8Nek4+cpWWZqgzODLG46Tj5ylZZmqDM4MsbjlCNJiB0OAAJwbrshrYQAAAAAAAAAAAAAAAAAAAA=");
+}
+
+
+/* ---------- 2. Every layout ---------- */
+
+[data-theme="boring"][data-art="machine"] body { background: var(--b-bar); font-weight: 500; font-variant-numeric: lining-nums; }
+[data-theme="boring"][data-art="machine"][data-cover] .device { opacity: 0; }
+[data-theme="boring"][data-art="machine"] :is(.wear, .screw, .tube, .grille, .scanlines, .beam, .flicker, .lamps, .day-rest, .dated .optional, .actions kbd) { display: none; }
+[data-theme="boring"][data-art="machine"] body > .vh { top: 0; }
+[data-theme="boring"][data-art="machine"][data-motion] .reveal .rdd { animation: none; }
+[data-theme="boring"][data-art="machine"] .well input::selection, [data-theme="boring"][data-art="machine"] .message-text::selection, [data-theme="boring"][data-art="machine"] .message-text ::selection { background: #4d3326; color: #f7eeda; }
+[data-theme="boring"][data-art="machine"] .message-text b { font-weight: inherit; color: inherit; background: none; }
+[data-theme="boring"][data-art="machine"] :is(.pic, .down, .pic-grain) { position: absolute; user-select: none; }
+/* Phones show only what part 9 gives a place */
+@media (max-width: 37.49rem), (max-width: 59.99rem) and (max-height: 30rem) { [data-theme="boring"][data-art="machine"] :is(.pic, .down, .pic-grain, .ruler, .sticker) { display: none; } }
+
+
+/* ==========================================================================
+   3. THE DESK
+   ========================================================================== */
+@media (min-width: 60rem), (min-width: 37.5rem) and (min-height: 30.01rem) {
+[data-theme="boring"][data-art="machine"] {
+    --k: min(100vw / 1440, max(100vh / 810, .74px));    /* a very low window scrolls, or its words would be too small */
+    --ox: calc((100vw - 1440 * var(--k)) / 2);          /* where the picture starts */
+    --oy: max(0px, (100vh - 810 * var(--k)) * .42);
+    --gx: 0; --gy: 0;                                   /* a group that is moved, in units */
+}
+[data-theme="boring"][data-art="machine"] .device { display: block; position: relative; z-index: 0; width: auto; max-width: none; min-height: max(100vh, 810 * var(--k)); margin: 0; padding: 0; border-radius: 0; overflow: clip; box-shadow: none; background: var(--plain-desk); color: var(--legend); font-size: calc(15 * var(--k)); line-height: 1.2; text-rendering: geometricPrecision; }
+
+/* ---------- The pictures. They have no lean of their own ---------- */
+
+[data-theme="boring"][data-art="machine"] :is(.pic, .down) { left: calc(var(--ox) + (var(--x) + var(--gx)) * var(--k)); top: calc(var(--oy) + (var(--y) + var(--gy)) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); background: var(--p, none) 0 0 / 100% 100% no-repeat; }
+/* In a very wide or tall window the desk is painted a little larger */
+[data-theme="boring"][data-art="machine"] .pic-desk { --m: max(var(--k), 100vw / 2400, 100vh / 1190); z-index: 1; left: calc(50% - 1200 * var(--m)); top: calc(var(--oy) - 190 * var(--m)); width: calc(2400 * var(--m)); height: calc(1190 * var(--m)); background-image: var(--b-desk); }
+[data-theme="boring"][data-art="machine"] .pic-tray { z-index: 5; --x: 620; --y: 500; --w: 840; --h: 350; }
+[data-theme="boring"][data-art="machine"] .pic-tray { --p: var(--b-tray); background: var(--p) 0 0 / 100% 100% no-repeat, var(--under), linear-gradient(var(--plain-case) 0 0) 56% 32% / 86% 64% no-repeat; }
+[data-theme="boring"][data-art="machine"] .pic-sheet { z-index: 7; --x: 678; --y: 520; --w: 548; --h: 242; --p: var(--b-sheet); }
+[data-theme="boring"][data-art="machine"] .pic-sheet { background: var(--p) 0 0 / 100% 100% no-repeat, var(--under); }
+[data-theme="boring"][data-art="machine"] .pic-machine { z-index: 2; --x: -160; --y: 20; --w: 1040; --h: 860; }
+[data-theme="boring"][data-art="machine"] .pic-machine { --p: var(--b-machine); background: var(--p) 0 0 / 100% 100% no-repeat, var(--under), linear-gradient(var(--plain-case) 0 0) calc(200 * var(--k)) calc(40 * var(--k)) / calc(580 * var(--k)) calc(720 * var(--k)) no-repeat; }
+[data-theme="boring"][data-art="machine"] .pic-sticker { z-index: 4; --x: 500; --y: 590; --w: 140; --h: 140; --p: var(--b-sticker, none); }
+[data-theme="boring"][data-art="machine"] .pic-grain { z-index: 9; inset: 0; background: var(--b-grain) 0 0 / 256px 256px; }
+
+/* When the pictures are very late the page is shown without them. These plain windows and keys lie under them, so that the words can be read */
+[data-theme="boring"][data-art="machine"] .pic-machine { --under: linear-gradient(#4a3a31 0 0) calc(220 * var(--k)) calc(46 * var(--k)) / calc(220 * var(--k)) calc(42 * var(--k)) no-repeat, linear-gradient(#efe2c6 0 0) calc(216 * var(--k)) calc(143 * var(--k)) / calc(157 * var(--k)) calc(41 * var(--k)) no-repeat, linear-gradient(#efe2c6 0 0) calc(453 * var(--k)) calc(143 * var(--k)) / calc(157 * var(--k)) calc(41 * var(--k)) no-repeat, linear-gradient(#efe2c6 0 0) calc(215 * var(--k)) calc(229 * var(--k)) / calc(213 * var(--k)) calc(41 * var(--k)) no-repeat, linear-gradient(#efe2c6 0 0) calc(451 * var(--k)) calc(229 * var(--k)) / calc(213 * var(--k)) calc(41 * var(--k)) no-repeat, linear-gradient(#6f492f 0 0) calc(222 * var(--k)) calc(370 * var(--k)) / calc(306 * var(--k)) calc(54 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(558 * var(--k)) calc(370 * var(--k)) / calc(100 * var(--k)) calc(54 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(218 * var(--k)) calc(472 * var(--k)) / calc(134 * var(--k)) calc(52 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(371 * var(--k)) calc(472 * var(--k)) / calc(134 * var(--k)) calc(52 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(524 * var(--k)) calc(472 * var(--k)) / calc(133 * var(--k)) calc(52 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(218 * var(--k)) calc(550 * var(--k)) / calc(134 * var(--k)) calc(52 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(371 * var(--k)) calc(550 * var(--k)) / calc(134 * var(--k)) calc(52 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(524 * var(--k)) calc(550 * var(--k)) / calc(133 * var(--k)) calc(52 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(474 * var(--k)) calc(50 * var(--k)) / calc(94 * var(--k)) calc(28 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(588 * var(--k)) calc(50 * var(--k)) / calc(75 * var(--k)) calc(28 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(400 * var(--k)) calc(138 * var(--k)) / calc(24 * var(--k)) calc(34 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(637 * var(--k)) calc(138 * var(--k)) / calc(24 * var(--k)) calc(34 * var(--k)) no-repeat; }
+[data-theme="boring"][data-art="machine"] .pic-tray { --under: linear-gradient(#4d3529 0 0) calc(626 * var(--k)) calc(28 * var(--k)) / calc(146 * var(--k)) calc(56 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(628 * var(--k)) calc(108 * var(--k)) / calc(146 * var(--k)) calc(54 * var(--k)) no-repeat, linear-gradient(#dfcba6 0 0) calc(630 * var(--k)) calc(186 * var(--k)) / calc(146 * var(--k)) calc(56 * var(--k)) no-repeat; }
+[data-theme="boring"][data-art="machine"] .pic-sheet { --under: linear-gradient(#5f4133 0 0) calc(12 * var(--k)) calc(8 * var(--k)) / calc(520 * var(--k)) calc(17 * var(--k)) no-repeat, linear-gradient(#f1e4ca 0 0) calc(12 * var(--k)) calc(25 * var(--k)) / calc(520 * var(--k)) calc(203 * var(--k)) no-repeat; }
+
+/* A pressed key lies over the picture of the machine, at the same place in a picture of the same size */
+[data-theme="boring"][data-art="machine"] .down { z-index: 8; visibility: hidden; background: var(--b-down) calc((-160 - var(--x)) * var(--k)) calc((20 - var(--y)) * var(--k)) / calc(1040 * var(--k)) calc(860 * var(--k)) no-repeat; }
+[data-theme="boring"][data-art="machine"] :is(.down-simple, .down-osnp, .down-osp, .down-isp, .down-isnp, .down-dpsr) { background: var(--b-down) calc((-160 - var(--x)) * var(--k)) calc((20 - var(--y)) * var(--k)) / calc(1040 * var(--k)) calc(860 * var(--k)) no-repeat, linear-gradient(#4d3123 0 0) 50% 34% / 80% 52% no-repeat; }
+[data-theme="boring"][data-art="machine"] :is(.down-copy, .down-reply, .down-edit) { background: var(--b-copydown) calc((620 - var(--x)) * var(--k)) calc((500 - var(--y)) * var(--k)) / calc(840 * var(--k)) calc(350 * var(--k)) no-repeat; }
+[data-theme="boring"][data-art="machine"] .down-check { --x: 302; --y: 61; --w: 116; --h: 54; }
+[data-theme="boring"][data-art="machine"] .down-settings { --x: 418; --y: 61; --w: 96; --h: 54; }
+[data-theme="boring"][data-art="machine"] .down-pack { --x: 232; --y: 152; --w: 42; --h: 55; }
+[data-theme="boring"][data-art="machine"] .down-pickup { --x: 469; --y: 152; --w: 41; --h: 55; }
+[data-theme="boring"][data-art="machine"] .down-switch { --x: 249; --y: 305; --w: 64; --h: 28; }
+[data-theme="boring"][data-art="machine"] .down-calc { --x: 47; --y: 381; --w: 335; --h: 85; }
+[data-theme="boring"][data-art="machine"] .down-clear { --x: 383; --y: 381; --w: 126; --h: 85; }
+[data-theme="boring"][data-art="machine"] .down-simple { --x: 48; --y: 482; --w: 154; --h: 82; }
+[data-theme="boring"][data-art="machine"] .down-osnp { --x: 201; --y: 482; --w: 154; --h: 82; }
+[data-theme="boring"][data-art="machine"] .down-osp { --x: 354; --y: 482; --w: 153; --h: 82; }
+[data-theme="boring"][data-art="machine"] .down-isp { --x: 46; --y: 564; --w: 155; --h: 79; }
+[data-theme="boring"][data-art="machine"] .down-isnp { --x: 199; --y: 564; --w: 155; --h: 79; }
+[data-theme="boring"][data-art="machine"] .down-dpsr { --x: 353; --y: 564; --w: 154; --h: 79; }
+[data-theme="boring"][data-art="machine"] .down-copy { --x: 1230; --y: 522; --w: 174; --h: 78; }
+[data-theme="boring"][data-art="machine"] .down-reply { --x: 1232; --y: 600; --w: 175; --h: 79; }
+[data-theme="boring"][data-art="machine"] .down-edit { --x: 1234; --y: 679; --w: 175; --h: 82; }
+[data-theme="boring"][data-art="machine"] .device:has(#check-open:active) .down-check,
+[data-theme="boring"][data-art="machine"] .device:has(#settings-open:active) .down-settings,
+[data-theme="boring"][data-art="machine"] .device:has([data-calendar="packDate"]:active) .down-pack,
+[data-theme="boring"][data-art="machine"] .device:has([data-calendar="loadDate"]:active) .down-pickup,
+[data-theme="boring"][data-art="machine"] .device:has(.lever[aria-checked="true"]) .down-switch,
+[data-theme="boring"][data-art="machine"] .device:has(#calculate:active) .down-calc,
+[data-theme="boring"][data-art="machine"] .device:has(#reset:active) .down-clear,
+[data-theme="boring"][data-art="machine"] .device:has([value="simple"]:checked, .type-key:active [value="simple"]) .down-simple,
+[data-theme="boring"][data-art="machine"] .device:has([value="osnp"]:checked, .type-key:active [value="osnp"]) .down-osnp,
+[data-theme="boring"][data-art="machine"] .device:has([value="osp"]:checked, .type-key:active [value="osp"]) .down-osp,
+[data-theme="boring"][data-art="machine"] .device:has([value="isp"]:checked, .type-key:active [value="isp"]) .down-isp,
+[data-theme="boring"][data-art="machine"] .device:has([value="isnp"]:checked, .type-key:active [value="isnp"]) .down-isnp,
+[data-theme="boring"][data-art="machine"] .device:has([value="dpsr"]:checked, .type-key:active [value="dpsr"]) .down-dpsr,
+[data-theme="boring"][data-art="machine"] .device:has(#copy-dates:active) .down-copy,
+[data-theme="boring"][data-art="machine"] .device:has(#copy-agent:active) .down-reply,
+[data-theme="boring"][data-art="machine"] .device:has(#edit-wording:active) .down-edit { visibility: visible; }
+
+/* ---------- The page's own boxes and keys, on the parts painted for them ---------- */
+
+/* Only .device is a frame to place things in, and the slip when there is one. These would each be one too */
+[data-theme="boring"][data-art="machine"] :is(.top, .body, .controls, .output, .crt, .screen, .order, .hero, .deck, .types, .fields, .field, .well, .label-row, .alaska, .alaska-row, .regions, .actions, .message, .message-head, .type-keys, .nameplate, .rdd) { display: block; position: static; margin: 0; padding: 0; border: 0; border-radius: 0; min-height: 0; height: auto; background: none; box-shadow: none; isolation: auto; container-type: normal; transform: none; }
+[data-theme="boring"][data-art="machine"] :where(.maker, h1, .check-key, #settings-open, .field label, .day, .well input, .unit, .pick, .alaska-label, .lever, .region, #calculate, #reset, .source, .hero h2, .rdd-weekday, .rdd-date, .stats, .trip, .type-key, .message h2, .message-text, .stamp, .lead, .notes, .error, #copy-dates, #copy-agent, #edit-wording, .sticker, .boot-sequence) {
+    position: absolute; z-index: 20; margin: 0; padding: 0; min-width: 0; min-height: 0; max-width: none; border: 0; border-radius: 0; background: none; box-shadow: none; text-shadow: none;
+    left: calc(var(--ox) + (var(--x) + var(--gx)) * var(--k)); top: calc(var(--oy) + (var(--y) + var(--gy)) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k));
+    transform: matrix(var(--a, 1), 0, var(--c, 0), var(--d, 1), 0, 0); transform-origin: 0 0;
+}
+
+[data-theme="boring"][data-art="machine"] [data-state] :is(#calculate, #copy-dates), [data-theme="boring"][data-art="machine"] [data-state] .type-key input:checked + span { background: none; box-shadow: none; }
+
+/* The name plate and the two keys beside it */
+[data-theme="boring"][data-art="machine"] h1 { --x: 69; --y: 68.3; --w: 212; --h: 25; --a: 1.0036; --c: -.0188; --d: .9927; font-size: calc(24 * var(--k)); line-height: calc(25 * var(--k)); font-weight: 700; letter-spacing: calc(.1 * var(--k)); white-space: nowrap; color: #f1e7cf; }
+[data-theme="boring"][data-art="machine"] .maker { font-family: var(--small-print); --x: 69; --y: 92.6; --w: 212; --h: 15; --a: 1.0036; --c: -.0188; --d: .9927; font-size: max(12px, min(max(12px, 12 * var(--k)) * var(--t), 16 * var(--k))); line-height: calc(15 * var(--k)); font-weight: 500; letter-spacing: .129em; white-space: nowrap; color: #f1e7cf; }
+[data-theme="boring"][data-art="machine"] .check-key { --x: 310.3; --y: 66.1; --w: 100; --h: 32.9; --a: 1.0047; --c: -.0123; --d: .9937; }
+[data-theme="boring"][data-art="machine"] #settings-open { --x: 424.2; --y: 66.1; --w: 80; --h: 32.9; --a: 1.0047; --c: -.0088; --d: .9937; }
+[data-theme="boring"][data-art="machine"][data-art] .top .settings-button.settings-button.settings-button { width: calc(var(--w) * var(--k)) !important; padding: 0 !important; font-family: var(--small-print); font-size: max(12px, min(max(12px, 13.6 * var(--k)) * var(--t), var(--most, 15.4) * var(--k))) !important; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"][data-art] .top .check-key.check-key.check-key > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+
+/* All keys: the print on the key only. The key itself is part of the picture */
+[data-theme="boring"][data-art="machine"] .device :is(.key, .glass-button, .text-button, .pick, .type-key span) { display: grid; place-items: center; place-content: center; gap: 0; border: 0; color: var(--print); font-weight: 600; line-height: 1.1; text-align: center; text-decoration: none; background: none; box-shadow: none; transition: none; }
+[data-theme="boring"][data-art="machine"][data-art] .device :is(.key, .glass-button, .text-button, .pick) > .icon { display: none !important; }
+/* A key can be pressed wherever it is drawn, also on its front */
+[data-theme="boring"][data-art="machine"] .device :is(.key, .glass-button, .text-button, .pick, .type-key)::after { content: ""; position: absolute; inset: calc(-3 * var(--k)) calc(-4 * var(--k)) calc(-8 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .device :is(.undo, .notes .glass-button)::after { content: none; }
+
+/* The four windows */
+[data-theme="boring"][data-art="machine"] .field label { --w: 200; --h: 20; --a: 1.0053; --c: -.0195; --d: .9962; font-size: max(12px, min(max(12px, 15 * var(--k)) * var(--t), 18.4 * var(--k))); line-height: calc(20 * var(--k)); font-weight: 600; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] .optional { margin-left: .2em; font-family: var(--small-print); font-size: max(12px, .87em); font-weight: 500; color: inherit; }
+[data-theme="boring"][data-art="machine"] [data-field="packDate"] { --x: 51.7; --y: 130.5; }
+[data-theme="boring"][data-art="machine"] [data-field="loadDate"] { --x: 287.8; --y: 130.5; }
+[data-theme="boring"][data-art="machine"] [data-field="weight"] { --x: 49.7; --y: 215.2; }
+[data-theme="boring"][data-art="machine"] [data-field="distance"] { --x: 286.6; --y: 215.2; }
+[data-theme="boring"][data-art="machine"] .well { --y: 161.1; --w: 161; --h: 44.2; --a: 1.0057; --d: .9981; color: #221a14; }
+[data-theme="boring"][data-art="machine"] [data-field="packDate"] .well, [data-theme="boring"][data-art="machine"] #packDate-day { --x: 54.7; --c: -.0201; }
+[data-theme="boring"][data-art="machine"] [data-field="loadDate"] .well, [data-theme="boring"][data-art="machine"] #loadDate-day { --x: 290.8; --c: -.012; }
+[data-theme="boring"][data-art="machine"] :is([data-field="weight"], [data-field="distance"]) .well { --y: 246.5; --w: 217; --a: 1.0087; --d: 1.004; }
+[data-theme="boring"][data-art="machine"] [data-field="weight"] .well { --x: 52.5; --c: -.0192; }
+[data-theme="boring"][data-art="machine"] [data-field="distance"] .well { --x: 289.3; --c: -.0111; }
+[data-theme="boring"][data-art="machine"] .well input { padding: calc(1 * var(--k)) calc(8 * var(--k)) 0; font-size: min(19.2 * var(--k) * var(--t), 24 * var(--k)); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.018em; color: inherit; caret-color: currentColor; }
+[data-theme="boring"][data-art="machine"] .well input::placeholder { color: #4a3c2e; font-weight: 500; }
+[data-theme="boring"][data-art="machine"] :is(.day, .unit) { z-index: 21; padding: calc(1 * var(--k)) calc(8 * var(--k)) 0 0; font-size: max(12px, min(max(12px, 14.5 * var(--k)) * var(--t), 18 * var(--k))); line-height: calc(43.2 * var(--k)); font-weight: 500; text-align: right; color: #33281e; pointer-events: none; }
+[data-theme="boring"][data-art="machine"] .unit { --y: 247.7; }
+/* The shadow in the windows is wider under the desk lamp */
+[data-theme="boring"][data-art="machine"][data-light="evening"] :is(.day, .unit) { padding-right: calc(12 * var(--k)); }
+/* Narrow letters, so that the weekday keeps a gap to a wide date such as 08/28/2028 */
+[data-theme="boring"][data-art="machine"] .day { font-family: var(--slip); --y: 162.1; --w: 161; --h: 44.2; --a: 1.0057; --d: .9981; }
+[data-theme="boring"][data-art="machine"] .day.off { text-decoration-thickness: max(1px, 1.2 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .pick { --x: 236.5; --y: 155; --w: 32; --h: 40.4; --a: 1.0079; --c: -.0161; --d: 1; }
+[data-theme="boring"][data-art="machine"] [data-field="loadDate"] .pick { --x: 473.2; --c: -.0079; }
+[data-theme="boring"][data-art="machine"] .pick:focus-visible { background: none; color: inherit; }
+[data-theme="boring"][data-art="machine"] .device .pick.pick.pick { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 4.5h14V17H3zM3 8.2h14M6.6 2.6v3.4M13.4 2.6v3.4' fill='none' stroke='%231d140d' stroke-width='1.7'/%3E%3Cpath d='M6 10.6h2v2H6zM9.2 10.6h2v2h-2zM12.3 10.6h2v2h-2zM6 13.6h2v2H6zM9.2 13.6h2v2h-2z' fill='%231d140d'/%3E%3C/svg%3E") calc(50% - 1 * var(--k)) 50% / calc(21 * var(--k)) no-repeat; }
+
+/* Alaska: the switch, and the two choices. While it is off they are only a note printed on the case */
+[data-theme="boring"][data-art="machine"] .alaska-label { --x: 48.6; --y: 310; --w: 150; --h: 20; --a: 1.0115; --c: -.0207; --d: 1.0085; font-family: var(--small-print); font-size: max(12px, min(max(12px, 15 * var(--k)) * var(--t), 17 * var(--k))); line-height: calc(20 * var(--k)); font-weight: 600; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] .lever { --x: 205.5; --y: 305; --w: 150; --h: 30; --a: 1.0115; --c: -.0152; --d: 1.0085; display: block; color: inherit; font-family: var(--small-print); font-size: max(12px, min(max(12px, 15 * var(--k)) * var(--t), 17 * var(--k))); }
+[data-theme="boring"][data-art="machine"] .lever :is(.lever-off, .lever-on) { position: absolute; top: calc(5 * var(--k)); padding: 0; line-height: calc(20 * var(--k)); font-weight: 600; color: inherit !important; background: none !important; box-shadow: none !important; }
+[data-theme="boring"][data-art="machine"] .lever-off { right: calc(118 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .lever-on { left: calc(118.2 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .lever-body { position: absolute; left: calc(43 * var(--k)); top: 0; width: calc(64 * var(--k)); height: calc(30 * var(--k)); border-radius: calc(5 * var(--k)); background: none; box-shadow: none; }
+[data-theme="boring"][data-art="machine"] :is(.lever-nut, .lever-bat) { display: none; }
+[data-theme="boring"][data-art="machine"] .region { --x: 41; --y: 338.1; --w: 458; --h: 20; --a: 1.0125; --c: -.0154; --d: 1.0105; --row: 21.6; display: block; }
+[data-theme="boring"][data-art="machine"] .region + .region { --y: 358.4; --h: 19.6; --a: 1.0131; --d: 1.0118; --row: 18.6; }
+[data-theme="boring"][data-art="machine"] .device .region .region-key.region-key { display: block; width: max-content; min-height: 0; height: 100%; padding: 0 calc(5.4 * var(--k)); border-radius: calc(2 * var(--k)); font-family: var(--small-print); font-size: max(12px, min(max(12px, 13 * var(--k)) * var(--t), 18 * var(--k))); line-height: calc(var(--row) * var(--k)); font-weight: 500; white-space: nowrap; color: inherit; background: none; box-shadow: none; }
+[data-theme="boring"][data-art="machine"] .region-key b { display: inline; font-size: inherit; font-weight: 600; }
+[data-theme="boring"][data-art="machine"] .region-key b::after { content: ": "; white-space: pre; }
+/* While it is on: a ring to tick before each, and the chosen one stands on a brown strip */
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .region { --y: 336; --h: 20.6; --row: 20.6; }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .region + .region { --y: 356.8; }
+[data-theme="boring"][data-art="machine"] .region-key b::before { content: none; }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .region-key b::before { content: ""; display: inline-block; box-sizing: border-box; width: calc(10 * var(--k)); height: calc(10 * var(--k)); margin-right: calc(6 * var(--k)); vertical-align: calc(-.8 * var(--k)); border: max(1px, 1.3 * var(--k)) solid currentColor; border-radius: 50%; }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .region input:checked + .region-key b::before { background: radial-gradient(circle, currentColor 42%, transparent 50%); }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .device .region input:checked + .region-key.region-key { color: var(--on-brown); background: linear-gradient(#5a3b2b, #492e21) 0 50% / 100% calc(18 * var(--k)) no-repeat; }
+[data-theme="boring"][data-art="machine"][data-plastic="brown"] [data-alaska="on"] .device .region input:checked + .region-key.region-key { background-image: linear-gradient(#3c2519, #321d13); }
+
+/* Calculate, Clear and the six message keys. The most used legends are rubbed where the finger lands */
+[data-theme="boring"][data-art="machine"] #calculate { --x: 56.2; --y: 384.1; --w: 312; --h: 61.7; --a: 1.0174; --c: -.0176; --d: 1.0177; font-size: min(26 * var(--k) * var(--t), 31 * var(--k)); font-weight: 700; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] #reset { --x: 391.3; --y: 386; --w: 108; --h: 61.7; --a: 1.0174; --c: -.0095; --d: 1.0177; font-size: min(19 * var(--k) * var(--t), 23 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="boring"][data-art="machine"] .type-key { --w: 138; --h: 57.9; --a: 1.0209; --d: 1.0248; }
+[data-theme="boring"][data-art="machine"] .type-key:nth-child(n + 4) { --a: 1.0236; --d: 1.0302; }
+[data-theme="boring"][data-art="machine"] .type-key:nth-child(1) { --x: 54; --y: 488; --c: -.0208; }
+[data-theme="boring"][data-art="machine"] .type-key:nth-child(2) { --x: 206.9; --y: 488; --c: -.0154; }
+[data-theme="boring"][data-art="machine"] .type-key:nth-child(3) { --x: 359.9; --y: 488; --c: -.0101; }
+[data-theme="boring"][data-art="machine"] .type-key:nth-child(4) { --x: 52.2; --y: 565.2; --c: -.0209; }
+[data-theme="boring"][data-art="machine"] .type-key:nth-child(5) { --x: 205.6; --y: 565.2; --c: -.0155; }
+[data-theme="boring"][data-art="machine"] .type-key:nth-child(6) { --x: 359; --y: 565.2; --c: -.0102; }
+[data-theme="boring"][data-art="machine"] .type-key input { z-index: 2; }
+[data-theme="boring"][data-art="machine"] .device .type-key input + span { position: absolute; inset: 0; min-height: 0; padding: 0; font-size: min(19 * var(--k) * var(--t), 23.5 * var(--k)); transform: none; }
+[data-theme="boring"][data-art="machine"] .device .type-key:is(:active, :has(:checked)) span { color: var(--on-brown); translate: calc(1 * var(--k)) calc(4.4 * var(--k)); }
+/* Letters cut out of the ink, holes and all */
+[data-theme="boring"][data-art="machine"] [data-state] :is(#calculate, #reset, #copy-dates .copy-words, .type-key:nth-child(1) input + span, .type-key:nth-child(2) input + span) { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: var(--ink-dark); background-size: calc(256 * var(--k)) calc(256 * var(--k)); background-position: 50% 50%; }
+[data-theme="boring"][data-art="machine"] [data-state] :is(#calculate, #copy-dates .copy-words, .type-key:nth-child(-n + 2):is(:active, :has(:checked)) input + span) { background-image: var(--ink-light); }
+[data-theme="boring"][data-art="machine"] [data-state] #calculate { background-position: 35% 47%; }
+[data-theme="boring"][data-art="machine"] [data-state] #reset { background-position: 60% 55%; background-size: calc(190 * var(--k)) calc(190 * var(--k)); }
+[data-theme="boring"][data-art="machine"] [data-state] .type-key:nth-child(1) input + span { background-position: 32% 53%; background-size: calc(190 * var(--k)) calc(190 * var(--k)); }
+[data-theme="boring"][data-art="machine"] [data-state] .type-key:nth-child(2) input + span { background-position: 66% 47%; background-size: calc(190 * var(--k)) calc(190 * var(--k)); }
+
+[data-theme="boring"][data-art="machine"] .source { display: block; --x: 54.5; --y: 677; --w: 288; --h: 34; --a: 1.0244; --c: -.0182; --d: 1.0345; font-family: var(--small-print); font-size: max(12px, min(max(12px, 12.3 * var(--k)) * var(--t), 15.6 * var(--k))); line-height: calc(16.5 * var(--k)); font-weight: 500; color: #271d15; }
+[data-theme="boring"][data-art="machine"] .source span { display: block; white-space: nowrap; }
+/* The thin frame printed on the label */
+[data-theme="boring"][data-art="machine"] .source::before { content: ""; position: absolute; inset: calc(-4.5 * var(--k)) calc(-7 * var(--k)) calc(-.9 * var(--k)) calc(-8.9 * var(--k)); border: max(1px, var(--k)) solid #5d4e3a; border-radius: calc(1 * var(--k)); opacity: .6; }
+[data-theme="boring"][data-art="machine"] .sticker { --x: 525.6; --y: 659.8; --w: 92; --h: 55.8; --a: 1.0242; --c: -.0051; --d: 1.0341; display: grid; place-content: center; text-align: center; rotate: -1.6deg; font-family: var(--small-print); font-size: max(12px, 12 * var(--k)); line-height: calc(16 * var(--k)); font-weight: 600; white-space: nowrap; color: #2f261e; }
+[data-theme="boring"][data-art="machine"] .sticker::before { content: ""; position: absolute; inset: calc(4 * var(--k)); border: max(1px, var(--k)) solid #5d4e3a; opacity: .6; }
+[data-theme="boring"][data-art="machine"][data-sticker="name"] .sticker { --x: 525.5; --y: 671.5; --w: 98; --h: 25; rotate: 1.3deg; font-family: var(--font); font-size: max(12px, 14 * var(--k)); font-weight: 700; letter-spacing: .08em; color: #fffaf0; }
+[data-theme="boring"][data-art="machine"][data-sticker="inspect"] .sticker { --x: 532; --y: 674; --w: 88; --h: 36; rotate: 4deg; line-height: calc(15 * var(--k)); }
+[data-theme="boring"][data-art="machine"]:is([data-sticker="name"], [data-sticker="inspect"]) .sticker::before { content: none; }
+[data-theme="boring"][data-art="machine"] .sticker:empty { display: none; }
+[data-theme="boring"][data-art="machine"] .sticker b { font-weight: 700; font-size: max(12px, 14 * var(--k)); letter-spacing: .07em; }
+
+/* ---------- The slip. It is a picture with print on it, and moves as one piece ---------- */
+
+[data-theme="boring"][data-art="machine"] [data-state="ready"] .order { position: absolute; z-index: 10; left: calc(var(--ox) + (640 + var(--gx)) * var(--k)); top: calc(var(--oy) + (90 + var(--gy)) * var(--k)); width: calc(810 * var(--k)); height: calc(440 * var(--k)); background: var(--b-grain) 0 0 / 256px 256px, var(--b-slip) 0 0 / 100% 100% no-repeat, linear-gradient(#f1e5cb 0 0) calc(24 * var(--k)) calc(32 * var(--k)) / calc(735 * var(--k)) calc(366 * var(--k)) no-repeat; color: var(--blue); font-family: var(--slip); }
+[data-theme="boring"][data-art="machine"] [data-state="ready"] .order > * { --ox: 0px; --oy: 0px; --gx: 0; --gy: 0; }
+[data-theme="boring"][data-art="machine"] .hero h2 { --x: 49.2; --y: 42.1; --w: 682; --h: 24; --a: .9876; --c: .0145; --d: .9752; font-size: min(20.5 * var(--k) * var(--t), 24 * var(--k)); line-height: calc(24 * var(--k)); font-weight: 600; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] .rdd { font-size: calc(147 * var(--k) * var(--fit, 1)); }
+[data-theme="boring"][data-art="machine"] .rdd-date :is(b) { font-weight: 700; }
+/* So that a copied date keeps the space after the weekday */
+[data-theme="boring"][data-art="machine"] #delivery-date { white-space: pre; }
+/* A smaller date still stands on the same line. The ink has holes like that of an old ribbon */
+[data-theme="boring"][data-art="machine"] :is(.rdd-weekday, .rdd-date) { white-space: nowrap; font-weight: 700; color: transparent; background: var(--ink-print) 0 0 / 256px 256px; -webkit-background-clip: text; background-clip: text; }
+[data-theme="boring"][data-art="machine"] .rdd-weekday { --x: 39; --y: 63; --w: 400; --h: 62; --a: .9895; --c: .0145; --d: .979; width: max-content; height: calc(80 * var(--k)); padding: 0 calc(8 * var(--k)); font-size: calc(60 * var(--k)); line-height: calc(62 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .rdd-date { --x: 38.3; --y: 99.3; --a: .9934; --c: .0148; --d: .9866; width: max-content; height: calc(174 * var(--k)); padding: 0 calc(12 * var(--k)) 0 calc(8 * var(--k)); font-family: "Desk Date", "Arial Narrow", Impact, sans-serif; line-height: calc(150 * var(--k)); margin-top: calc((1 - var(--fit, 1)) * 62 * var(--k)); letter-spacing: -.0102em; word-spacing: -.0612em; transform: matrix(var(--a), 0, var(--c), var(--d), 0, 0) scaleX(var(--narrow, .935)); }
+[data-theme="boring"][data-art="machine"] .stats { --x: 48.7; --y: 268.6; --w: 685; --h: 22; --a: .9985; --c: .0149; --d: .9967; display: flex; flex-flow: row nowrap; justify-content: space-between; gap: 0; font-size: max(12px, min(max(12px, 18.5 * var(--k)) * var(--t), 20.8 * var(--k))); line-height: calc(22 * var(--k)); font-weight: 500; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] .stats div { display: flex; gap: .27em; }
+[data-theme="boring"][data-art="machine"] .stats :is(dt, dd) { font-size: inherit; line-height: inherit; color: inherit; }
+[data-theme="boring"][data-art="machine"] .stats dd { padding-left: .16em; font-weight: 700; }
+[data-theme="boring"][data-art="machine"] #transit-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }        /* the ruler says it */
+
+/* The ruler under the date: a mark for each day, drawn by js/boring/machine.js, which also sets --first, the length up to the pickup */
+[data-theme="boring"][data-art="machine"] .trip { --x: 48.3; --y: 274.9; --w: 682; --h: 116; --a: 1.0006; --c: .0149; --d: 1.001; font-size: max(12px, min(max(12px, 15.5 * var(--k)) * var(--t), 19 * var(--k))); line-height: 1.1; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] .trip-line { --long: calc(86 * var(--k)); --drive: 2.4s; --ride: ride-machine; --rock: none; --carton: none; --arrive: none; display: block; position: relative; height: 100%; }
+[data-theme="boring"][data-art="machine"] .trip-line > * { position: absolute; margin: 0; padding: 0; }
+[data-theme="boring"][data-art="machine"] .trip svg, [data-theme="boring"][data-art="machine"] .trip :is(.trip-box, .trip-wait, .trip-loading, .trip-carton, .trip-arrival), [data-theme="boring"][data-art="machine"] .trip-road::before { display: none; }
+[data-theme="boring"][data-art="machine"] .ruler { left: 0; top: calc(46 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .trip .ruler svg { display: block; width: calc(682 * var(--k)); height: calc(30 * var(--k)); stroke-width: 2.2; }
+[data-theme="boring"][data-art="machine"] .trip-stop, [data-theme="boring"][data-art="machine"] .trip-days { top: calc(75.5 * var(--k)); font-weight: 500; color: inherit; }
+[data-theme="boring"][data-art="machine"] .trip-stop b { display: block; font-weight: 700; color: inherit; }
+[data-theme="boring"][data-art="machine"] .trip-stop.trip-pack { left: 0; padding: 0; }
+[data-theme="boring"][data-art="machine"] .trip-load { left: calc((var(--first, 0) + 10) * var(--k)); }
+[data-theme="boring"][data-art="machine"] [data-pack="false"] .trip-load { left: 0; }
+[data-theme="boring"][data-art="machine"] .trip-rdd { right: calc(-1 * var(--k)); text-align: right; }
+[data-theme="boring"][data-art="machine"] .trip-line .trip-days { left: calc((var(--first, 0) + 10) * var(--k) + 5em); right: calc(5em + 9 * var(--k)); justify-self: auto; font-weight: 700; text-align: center; white-space: normal; text-wrap: balance; }
+/* In two lines the last part starts the second one: "+ 1 day (Sunday)" */
+[data-theme="boring"][data-art="machine"] .trip-days span { display: inline-block; }
+[data-theme="boring"][data-art="machine"] .trip-road { left: calc(var(--first, 0) * var(--k)); right: 0; top: calc(33 * var(--k)); height: calc(40 * var(--k)); overflow: visible; }
+[data-theme="boring"][data-art="machine"] .trip-ride { border: 0; }
+[data-theme="boring"][data-art="machine"] .trip-vehicle { right: 0; top: 0; width: var(--long); height: 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 40' fill='%23291f39'%3E%3Cpath d='M0 3h56v27H0zM59 9h14l10 11v10H59zM64 12.5v7.5h12.4l-6.4-7.500z' fill-rule='evenodd'/%3E%3Cpath d='M4 30h75v3H4z'/%3E%3Ccircle cx='12' cy='32.5' r='6.5'/%3E%3Ccircle cx='26.5' cy='32.5' r='6.5'/%3E%3Ccircle cx='71' cy='32.5' r='6.5'/%3E%3Cg fill='%23e9dfca'%3E%3Ccircle cx='12' cy='32.5' r='2.3'/%3E%3Ccircle cx='26.5' cy='32.5' r='2.3'/%3E%3Ccircle cx='71' cy='32.5' r='2.3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+
+/* ---------- The pad with the message, and the keys beside it ---------- */
+
+[data-theme="boring"][data-art="machine"] .message h2 { --x: 708.7; --y: 527.2; --w: 494; --h: 19.5; --a: 1.0105; --c: .0111; --d: 1.0169; font-size: max(12px, min(max(12px, 15 * var(--k)) * var(--t), 17 * var(--k))); line-height: calc(19.5 * var(--k)); font-weight: 700; letter-spacing: .04em; white-space: nowrap; color: var(--on-brown); }
+[data-theme="boring"][data-art="machine"] :is(.message-text, .lead, .boot-sequence) { --x: 684.8; --y: 547.5; --w: 522; --h: 198; --a: 1.0159; --c: .0113; --d: 1.0278; padding: calc(9 * var(--k)) calc(14 * var(--k)) 0 calc(24 * var(--k)); font-family: "Desk Type", "Courier New", monospace; font-size: calc(max(12px, 16 * var(--k)) * var(--t)); line-height: 1.1125; font-weight: 400; color: var(--typed); -webkit-text-stroke: calc(.25 * var(--k)) currentColor; }
+[data-theme="boring"][data-art="machine"] .message-text { overflow: auto; scrollbar-width: thin; scrollbar-color: #7a6650 transparent; overflow-wrap: break-word; }
+/* js/boring/machine.js puts the words in .typed, so that an empty line between them can be a small gap */
+[data-theme="boring"][data-art="machine"] .message-text:has(> .typed) { line-height: calc(7 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .message-text :is(.typed, b) { font-size: 1em; line-height: calc(max(13.35px, 17.8 * var(--k)) * var(--t)); }
+/* More words than the pad shows: the last line fades. data-more is on while there is something below */
+[data-theme="boring"][data-art="machine"] .message-text[data-more] { -webkit-mask: linear-gradient(#000 calc(100% - 36 * var(--k)), transparent calc(100% - 4 * var(--k))); mask: linear-gradient(#000 calc(100% - 36 * var(--k)), transparent calc(100% - 4 * var(--k))); }
+[data-theme="boring"][data-art="machine"][data-art] .device :is(#copy-dates, #copy-agent, #edit-wording) { --w: 152; --h: 60.5; font-size: max(12px, min(max(12px, 16 * var(--k)) * var(--t), 20 * var(--k))) !important; }
+[data-theme="boring"][data-art="machine"] .device :is(#copy-dates, #copy-agent, #edit-wording) { min-height: 0; padding: 0 calc(17 * var(--k)); line-height: 1.19; white-space: normal; text-wrap: balance; }
+[data-theme="boring"][data-art="machine"] #copy-dates { --x: 1240.2; --y: 521.5; --h: 61.4; --a: 1.0139; --c: .0292; --d: 1.0211; }
+[data-theme="boring"][data-art="machine"] .device .copy-words.copy-words { display: block; margin: 0; padding: 0; font-size: 1em; line-height: inherit; text-align: center; }
+[data-theme="boring"][data-art="machine"] [data-note="quiet"] .copy-words small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* Something went wrong: this takes the place of the name */
+[data-theme="boring"][data-art="machine"] [data-note="shown"] #copy-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="boring"][data-art="machine"] .copy-words small { display: block; font-size: max(12px, min(14 * var(--k) * var(--t), 16 * var(--k))); line-height: 1.15; }
+[data-theme="boring"][data-art="machine"] #copy-agent { --x: 1242.2; --y: 600.5; --a: 1.0177; --c: .0294; --d: 1.0288; }
+[data-theme="boring"][data-art="machine"] #edit-wording { --x: 1244.2; --y: 678.3; --a: 1.0215; --c: .0296; --d: 1.0365; }
+
+
+/* ---------- 4. Under the hand and under the keyboard ---------- */
+
+/* Lighter under the pointer. Pressed, the picture of the sunken key comes over it and the print goes down with it */
+[data-theme="boring"][data-art="machine"] .device :is(.key, .glass-button, .text-button, .pick, .type-key span)::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: calc(5 * var(--k)); }
+@media (hover: hover) {
+    [data-theme="boring"][data-art="machine"] .device :is(.key, .glass-button, .text-button, .pick):hover:not(:active)::before, [data-theme="boring"][data-art="machine"] .device .type-key:hover:not(:active, :has(:checked)) span::before { background: rgb(255 249 228 / .3); }
+    [data-theme="boring"][data-art="machine"] .device #copy-dates:hover:not(:active)::before { background: rgb(255 226 178 / .05); }
+    /* The rubbed legends are a background themselves, so the light goes under them as a second one */
+    [data-theme="boring"][data-art="machine"] .device :is(#calculate, #reset):hover:not(:active)::before, [data-theme="boring"][data-art="machine"] .device .type-key:nth-child(-n + 2):hover:not(:active, :has(:checked)) input + span::before { background: none; }
+    [data-theme="boring"][data-art="machine"][data-art] [data-state] :is(#calculate, #reset):hover:not(:active, :disabled), [data-theme="boring"][data-art="machine"][data-art] [data-state] .type-key:nth-child(-n + 2):hover:not(:active, :has(:checked)) input + span { background-image: var(--ink-dark), linear-gradient(var(--under, rgb(255 249 228 / .3)) 0 0); background-size: calc(190 * var(--k)) calc(190 * var(--k)), auto; background-clip: text, border-box; -webkit-background-clip: text, border-box; border-radius: calc(5 * var(--k)); }
+    [data-theme="boring"][data-art="machine"][data-art] [data-state] #calculate:hover:not(:active, :disabled) { --under: rgb(255 226 178 / .13); background-image: var(--ink-light), linear-gradient(var(--under) 0 0); background-size: calc(256 * var(--k)) calc(256 * var(--k)), auto; }    [data-theme="boring"][data-art="machine"] .lever:hover .lever-body { background: rgb(255 249 228 / .16); }
+    [data-theme="boring"][data-art="machine"] .device .region:hover .region-key.region-key { text-decoration: underline; text-decoration-thickness: max(1px, var(--k)); text-underline-offset: .18em; }
+    [data-theme="boring"][data-art="machine"] [data-alaska="on"] .device .region:hover input:checked + .region-key.region-key { text-decoration: none; }
+}
+[data-theme="boring"][data-art="machine"] .device :is(#calculate, #reset, #copy-dates, #copy-agent, #edit-wording):active { translate: calc(var(--sx, .9) * var(--k)) calc(var(--sy, 4.3) * var(--k)); transform: matrix(var(--a, 1), 0, var(--c, 0), var(--d, 1), 0, 0); }
+[data-theme="boring"][data-art="machine"] :is(#copy-dates, #copy-agent, #edit-wording) { --sx: -.4; --sy: 2.8; }
+[data-theme="boring"][data-art="machine"] .device :is(#check-open, #settings-open, .pick):active { translate: calc(.3 * var(--k)) calc(1.9 * var(--k)); transform: matrix(var(--a, 1), 0, var(--c, 0), var(--d, 1), 0, 0); }
+
+/* A dark ring with a light one around it shows on plastic, keys and paper */
+[data-theme="boring"][data-art="machine"] .device :focus-visible, [data-theme="boring"][data-art="machine"] .region input:focus-visible + .region-key.region-key, [data-theme="boring"][data-art="machine"] .type-key input:focus-visible + span { outline: max(2px, 2.4 * var(--k)) solid #1d140d !important; outline-offset: 0; box-shadow: 0 0 0 max(4px, 4.8 * var(--k)) #fff3d0 !important; border-radius: calc(5 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .device .well input:focus-visible { border-radius: calc(3 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .device .well:focus-within { outline: none; }
+[data-theme="boring"][data-art="machine"] .device :is(.region, .type-key) input:focus-visible { outline: none !important; box-shadow: none !important; }
+[data-theme="boring"][data-art="machine"] .device .message-text:focus-visible { outline-offset: calc(-4 * var(--k)); box-shadow: none !important; border-radius: 0; }
+[data-theme="boring"][data-art="machine"] .device #delivery-date:focus-visible { outline: none !important; box-shadow: none !important; }        /* it is given the focus by Check RDDs, to be read out */
+
+
+/* ---------- 5. Before an answer ---------- */
+
+/* There is no slip yet, and the pad says what to enter */
+[data-theme="boring"][data-art="machine"] [data-state="empty"] :is(.hero, .checklist) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="boring"][data-art="machine"] [data-state="empty"] .message-text { visibility: hidden; }
+[data-theme="boring"][data-art="machine"] .lead { display: block; }
+[data-theme="boring"][data-art="machine"] [data-state="ready"] .lead { display: none; }
+[data-theme="boring"][data-art="machine"] [data-state="empty"] :is(#copy-dates, #copy-agent) { opacity: .93; }
+
+
+/* ==========================================================================
+   6. WRONG BOXES, NOTES, UNDO, COPIED, START-UP. The papers are frames: their corners keep their size
+   ========================================================================== */
+
+/* ---------- A wrong box: a red pencil line on it, and a red tab with the reason over its lower edge ---------- */
+
+[data-theme="boring"][data-art="machine"] .field.bad .well { box-shadow: none; }
+[data-theme="boring"][data-art="machine"] .field.bad .well::before { content: ""; position: absolute; z-index: 21; pointer-events: none; left: calc(var(--ox) + (var(--x) + var(--gx)) * var(--k)); top: calc(var(--oy) + (var(--y) + var(--gy)) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); transform: matrix(var(--a), 0, var(--c), var(--d), 0, 0); transform-origin: 0 0; border: calc(2 * var(--k)) solid #b0281e; border-image: var(--b-redpencil) 31.58% 8% / calc(24 * var(--k)) / calc(6 * var(--k)) stretch; }
+[data-theme="boring"][data-art="machine"] .field.bad .well input { padding-bottom: calc(4 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .field.bad .unit { margin-top: calc(-2 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .error { z-index: 22; display: block; width: max-content; height: calc(18 * var(--k)); margin: calc(64.2 * var(--k)) 0 0 calc(-3 * var(--k)); padding: 0 calc(12 * var(--k)) 0 calc(9 * var(--k)); pointer-events: none; --a: 1.0053; --c: -.0195; --d: .9962; font-family: "Desk Date", var(--slip); font-size: max(12px, min(14.6 * var(--k) * var(--t), 15.6 * var(--k))); line-height: calc(18 * var(--k)); font-weight: 700; letter-spacing: .012em; white-space: nowrap; color: #fff3e4; background: linear-gradient(#9d3d35 0 0) 50% 50% / calc(100% - 4 * var(--k)) calc(100% - 4 * var(--k)) no-repeat; }
+[data-theme="boring"][data-art="machine"] .error::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 0 solid transparent; border-image: var(--b-redtab) 32% 18.9% 32% 6.3% fill / calc(8.5 * var(--k)) calc(25 * var(--k)) calc(8.5 * var(--k)) calc(8.5 * var(--k)) / calc(3.7 * var(--k)) calc(5 * var(--k)) calc(5 * var(--k)) calc(3.7 * var(--k)) stretch; }
+[data-theme="boring"][data-art="machine"] .error[hidden] { display: none; }
+[data-theme="boring"][data-art="machine"] .error .icon { display: none; }
+
+/* The longest reason ("Enter a valid pack date, or clear it") ends before the next one begins */
+[data-theme="boring"][data-art="machine"] #packDate-error { font-size: max(12px, min(14.6 * var(--k) * var(--t), 15 * var(--k))); }
+
+/* ---------- Notes: a yellow slip beside the weekday. It grows upward, so it is never on the date ---------- */
+
+[data-theme="boring"][data-art="machine"] .notes { --a: .9895; --c: .0145; --d: .979; left: auto; right: calc(54 * var(--k)); top: auto; bottom: calc(324 * var(--k)); width: max-content; height: auto; max-width: calc(404 * var(--k)); padding: calc(8 * var(--k)) calc(14 * var(--k)) calc(11 * var(--k)) calc(12 * var(--k)); transform-origin: 100% 100%; display: block; font-family: var(--slip); font-size: max(12px, min(max(12px, 15 * var(--k)) * var(--t), 18 * var(--k))); line-height: 1.16; font-weight: 600; color: #2b2013; background: linear-gradient(#efd076 0 0) 50% 50% / calc(100% - 2px) calc(100% - 2px) no-repeat; }
+[data-theme="boring"][data-art="machine"] .notes[hidden] { display: none; }
+[data-theme="boring"][data-art="machine"] .notes::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 0 solid transparent; border-image: var(--b-memo) 15.385% 8.589% 33.846% 8.589% fill / calc(20 * var(--k)) calc(28 * var(--k)) calc(44 * var(--k)) calc(28 * var(--k)) / calc(6 * var(--k)) calc(8 * var(--k)) calc(14 * var(--k)) calc(8 * var(--k)) stretch; }
+[data-theme="boring"][data-art="machine"] .notes li { display: flex; flex-flow: row wrap; align-items: center; gap: calc(3 * var(--k)) calc(8 * var(--k)); position: relative; margin: 0; padding: 0 0 0 1.35em; line-height: inherit; }
+[data-theme="boring"][data-art="machine"] .notes li > span { text-wrap: balance; }
+[data-theme="boring"][data-art="machine"] .notes li ~ li { margin-top: calc(4 * var(--k)); }
+[data-theme="boring"][data-art="machine"] .notes .icon { position: absolute; left: 0; top: .06em; width: 1em; height: 1em; stroke-width: 2.1; }
+/* The key on it is only a frame drawn round the words */
+[data-theme="boring"][data-art="machine"] .device .notes .glass-button { position: relative; display: inline-block; min-height: 0; height: auto; margin: calc(-2 * var(--k)) 0; padding: 0 calc(7 * var(--k)); border-radius: calc(3 * var(--k)); font: inherit; font-weight: 700; line-height: 1.32; color: inherit; box-shadow: inset 0 0 0 max(1px, 1.3 * var(--k)) currentColor; }
+[data-theme="boring"][data-art="machine"] .device :is(.notes .glass-button, #undo)::after { content: ""; position: absolute; inset: calc(-5 * var(--k)); }        /* larger under the finger */
+[data-theme="boring"][data-art="machine"] .device .notes .glass-button:active { color: #fbf0cd; background: #2b2013; translate: none; }
+/* Without an answer (a link with an unknown Alaska) it lies on the desk over the pad */
+[data-theme="boring"][data-art="machine"] [data-state="empty"] .notes { left: calc(var(--ox) + (684 + var(--gx)) * var(--k)); right: auto; top: auto; bottom: calc(100% - var(--oy) - (500 + var(--gy)) * var(--k)); transform-origin: 0 100%; }
+
+/* ---------- The pad: Undo, copied, start-up ---------- */
+
+[data-theme="boring"][data-art="machine"] .device #undo { position: relative; display: inline; min-height: 0; margin-left: 1ch; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 1.2 * var(--k)); text-underline-offset: .2em; }
+[data-theme="boring"][data-art="machine"] .device #undo[hidden] { display: none; }
+[data-theme="boring"][data-art="machine"] .stamp { --x: 1110; --y: 527.2; --w: 90; --h: 19.5; --a: 1.0105; --c: .0111; --d: 1.0169; font-size: max(12px, 13 * var(--k)); line-height: calc(19.5 * var(--k)); font-weight: 700; letter-spacing: .04em; text-align: right; text-transform: none; color: var(--on-brown); animation: none; }
+[data-theme="boring"][data-art="machine"] .boot-sequence { font-size: max(12px, 16 * var(--k)); line-height: 1.5; }
+[data-theme="boring"][data-art="machine"] .boot-title { font-size: 1em; line-height: inherit; }
+[data-theme="boring"][data-art="machine"] .boot-sequence p { animation: none !important; }
+/* The start-up lines stand on the pad only, and every key keeps its name */
+[data-theme="boring"][data-art="machine"] .booting .screen { visibility: visible; }
+[data-theme="boring"][data-art="machine"] .booting :is(.lead, .message-text, .notes) { visibility: hidden; }
+[data-theme="boring"][data-art="machine"] .skip-hint { font-size: 1em; color: inherit; }
+/* Larger text: more room on the small key, for "Blocked. Press Ctrl+C" */
+[data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .device #copy-agent { padding: 0 calc(8 * var(--k)); }
+[data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .message h2 { --y: 526.4; }
+/* Under a slip that lies over the machine */
+[data-theme="boring"][data-art="machine"] :is(.source, .sticker) { z-index: 9; }
+@media (min-width: 60rem) and (max-width: 70rem), (min-width: 60rem) and (max-height: 41rem) { [data-theme="boring"][data-art="machine"] :is(#packDate, #loadDate) { padding-left: calc(6 * var(--k)); letter-spacing: -.03em; } }
+@media (min-width: 60rem) and (max-height: 41rem) { [data-theme="boring"][data-art="machine"] .check-key { letter-spacing: -.025em; } }
+
+
+/* ---------- 7. Less room and larger text ---------- */
+
+/* The parts keep their size and the print grows on them. Small print is narrower where it would not fit */
+}
+@media (min-width: 37.5rem) and (max-width: 70rem), (min-width: 37.5rem) and (max-height: 39.5rem) { [data-theme="boring"][data-art="machine"] { --small-print: var(--slip); } [data-theme="boring"][data-art="machine"] .settings-button { --most: 19; } }
+/* Here the line on the label is longer than the label */
+@media (min-width: 60rem) and (max-width: 70rem), (min-width: 60rem) and (max-height: 39.5rem), (min-width: 37.5rem) and (max-width: 42rem) and (min-height: 30.01rem) { [data-theme="boring"][data-art="machine"] .source span { display: inline; white-space: normal; } [data-theme="boring"][data-art="machine"] .source span + span { margin-left: .8em; } }
+@media (min-width: 37.5rem) and (max-width: 84rem), (min-width: 37.5rem) and (max-height: 47.5rem) { [data-theme="boring"][data-art="machine"] .source { font-family: var(--slip); } }
+@media (min-width: 60rem), (min-width: 37.5rem) and (min-height: 30.01rem) {
+[data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) { --small-print: var(--slip); }
+[data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .settings-button { --most: 19; }
+/* A larger date needs the whole window, so the weekday stands over the calendar key */
+[data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .day { --y: 130.5; --w: 209; --h: 20; padding: 0; line-height: calc(20 * var(--k)); color: inherit; }
+}
+/* Upright tablets and half a screen: the machine, the slip under it, then the pad */
+@media (min-width: 37.5rem) and (max-width: 59.99rem) and (min-height: 30.01rem) {
+[data-theme="boring"][data-art="machine"] { --k: calc(100vw / 860); --ox: 0px; --oy: 0px; }
+[data-theme="boring"][data-art="machine"] .device { min-height: max(100vh, 1466 * var(--k)); --gx: 98; }
+[data-theme="boring"][data-art="machine"] :is(.pic-tray, .pic-sheet, .down-copy, .down-reply, .down-edit, .crt, .deck) { --gx: -616; --gy: 664; }
+[data-theme="boring"][data-art="machine"] .type-keys { --gx: 98; --gy: 0; }
+[data-theme="boring"][data-art="machine"] .pic-desk { --m: max(var(--k), 1466 * var(--k) / 1190, 100vh / 1190); left: calc(50% - 1130 * var(--m)); top: 0; }
+[data-theme="boring"][data-art="machine"] [data-state="ready"] .order { clip-path: inset(calc(-90 * var(--k)) 0 0 calc(23 * var(--k))); --gy: 672; }
+/* A place in the page to scroll to */
+[data-theme="boring"][data-art="machine"] .device { display: flow-root; }
+[data-theme="boring"][data-art="machine"] .crt { height: calc(680 * var(--k)); margin-top: calc(778 * var(--k)); }
+}
+@media (min-width: 60rem) and (max-height: 41rem), (min-width: 37.5rem) and (min-height: 30.01rem) and (max-height: 41rem) { [data-theme="boring"][data-art="machine"] .sticker { font-family: var(--slip); } }
+@media (min-width: 60rem) and (max-width: 70rem), (min-width: 37.5rem) and (max-width: 59.99rem) and (min-height: 30.01rem) { [data-theme="boring"][data-art="machine"][data-light="evening"] .day { padding-right: calc(9 * var(--k)); } }
+@media (min-width: 60rem) and (max-width: 70rem) { [data-theme="boring"][data-art="machine"] #packDate-error { padding-left: calc(6 * var(--k)); letter-spacing: -.015em; } }
+
+
+/* ==========================================================================
+   8. WHAT MOVES: the slip once for each answer, then the printed truck once
+   ========================================================================== */
+
+/* The slip slides out from under the steel bar. What is still inside is cut off at the bar, which stays where it is in the picture.
+   The 90 above it are for a yellow slip with notes, which can stand higher than the paper */
+@keyframes feed-machine {
+    from { transform: translateX(calc(-770 * var(--k))); clip-path: inset(calc(-90 * var(--k)) 0 0 calc(793 * var(--k))); }
+    to { transform: none; clip-path: inset(calc(-90 * var(--k)) 0 0 calc(23 * var(--k))); }
+}
+/* From the pickup to the RDD. Without a new slip the truck of the last answer fades first */
+@keyframes ride-machine {
+    from { transform: translateX(calc(var(--long) - 100%)); animation-timing-function: cubic-bezier(.45, .05, .25, 1); }
+    to { transform: none; }
+}
+@keyframes ride-machine-again {
+    0% { opacity: 1; transform: none; }
+    8%, 8.01% { opacity: 0; transform: none; }
+    8.02% { opacity: 0; transform: translateX(calc(var(--long) - 100%)); }
+    16% { opacity: 1; transform: translateX(calc(var(--long) - 100%)); animation-timing-function: cubic-bezier(.45, .05, .25, 1); }
+    100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    [data-theme="boring"][data-art="machine"][data-motion="on"] .order[data-feed] { animation: feed-machine .85s cubic-bezier(.3, .1, .3, 1); }
+    [data-theme="boring"][data-art="machine"][data-motion="on"] .go .trip-ride { animation-fill-mode: backwards; }
+    [data-theme="boring"][data-art="machine"] .trip-line { --ride: ride-machine-again; }
+    [data-theme="boring"][data-art="machine"] .order[data-feed] .trip-line { --ride: ride-machine; --drive: 2.2s; --from: .95s; }
+}
+[data-theme="boring"][data-art="machine"][data-motion="off"] *, [data-theme="boring"][data-art="machine"][data-motion="off"] ::before, [data-theme="boring"][data-art="machine"][data-motion="off"] ::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { [data-theme="boring"][data-art="machine"] *, [data-theme="boring"][data-art="machine"] ::before, [data-theme="boring"][data-art="machine"] ::after { animation: none !important; transition: none !important; } }
+
+
+/* ==========================================================================
+   9. PHONES, upright, on their side, and small windows with high zoom
+   ========================================================================== */
+/* One column: the machine with its boxes and keys, the slip that comes down out of it, and the pad with the message. The six message keys
+   and Copy stand in a case at the foot of the window, except where the window is too low for that.
+   The pieces are frames that grow with their words. For each: --p the picture, --w how wide its four edges are, --s the same in pixels of the
+   picture (twice as many), --out how far its rim and shadow reach over the box, --plain the color under it, which also hides hairlines.
+   js/boring/machine.js sizes the date and draws the ruler here too.
+   Every rule starts with [data-theme="boring"][data-art="machine"]. The pictures are named in wears() in js/themes.js, for the room 'phone' */
+
+@media (max-width: 37.49rem), (max-width: 59.99rem) and (max-height: 30rem) {
+[data-theme="boring"][data-art="machine"] { --k: 1px; --side: clamp(4px, 8vw - 23px, 8px); --in: clamp(11px, 13vw - 36px, 15px); --roll: 128px; --deck: 138px; --small-print: var(--font);
+    --plate: calc(1.75rem + 16px); --topkeys: calc(1.1rem + 32px); --head: calc(var(--plate) + var(--topkeys) + 51px); --win: calc(1.4rem + 24px);
+    --paper: #f0e2cc; --recess: #4a3d35;
+    scroll-padding-bottom: calc(var(--deck) + 12px); }
+[data-theme="boring"][data-art="machine"][data-size="1.25"] { --deck: 150px; }
+[data-theme="boring"][data-art="machine"][data-plastic="avocado"] { --legend: #fffef9; }
+[data-theme="boring"][data-art="machine"][data-light="office"] { --paper: #ece8d8; }
+[data-theme="boring"][data-art="machine"][data-light="evening"] { --paper: #eed6b1; }
+[data-theme="boring"][data-art="machine"] .device { display: block; position: relative; z-index: 0; width: auto; max-width: none; min-height: 100vh; min-height: 100svh; margin: 0; padding: 9px var(--side) 0; border-radius: 0; overflow: clip; box-shadow: none; background: var(--plain-desk); color: var(--legend); line-height: 1.25; }
+[data-theme="boring"][data-art="machine"] .body, [data-theme="boring"][data-art="machine"] .output { display: block; }
+
+/* ---------- Frames ---------- */
+
+[data-theme="boring"][data-art="machine"] :is(.controls, .order, .message, .deck, .well, .actions, .nameplate, .source, .message-text)::before, [data-theme="boring"][data-art="machine"] :is(.controls, .top, .message, .deck, .well, .actions)::after,
+[data-theme="boring"][data-art="machine"] .device :is(.key:not(.actions *), .message .glass-button, .text-button, .pick, .type-key)::before { content: ""; position: absolute; z-index: -1; display: block; width: auto; height: auto; margin: 0; inset: var(--out); border: 0 solid transparent; border-width: var(--w); border-image: var(--p) var(--s) fill / 1; border-radius: 0; background: linear-gradient(var(--plain) 0 0) var(--at, 50% 50%) / var(--under, calc(100% - 40px) calc(100% - 40px)) no-repeat; background-origin: border-box; background-clip: border-box; box-shadow: none; opacity: 1; pointer-events: none; }
+[data-theme="boring"][data-art="machine"] :is(.controls, .message, .deck)::before { --p: var(--b-case); --w: 44px 44px 92px 90px; --s: 88 88 184 180; --out: -10px -14px -50px -46px; --plain: var(--plain-case); --at: 71.4% 26.2%; --under: calc(100% - 84px) calc(100% - 84px); }
+[data-theme="boring"][data-art="machine"] :is(.message, .deck)::before { --p: var(--b-tray); }
+/* The recess that keys stand in */
+[data-theme="boring"][data-art="machine"] .actions, [data-theme="boring"][data-art="machine"] :is(.top, .message, .deck, .well)::after { --p: var(--b-well); --w: 22px; --s: 44; --out: -8px; --plain: var(--recess); --under: calc(100% - 20px) calc(100% - 20px); }
+
+/* Keys. Pressed or held, the picture of the lower key takes its place and the words go down with it */
+[data-theme="boring"][data-art="machine"] .device :is(.key, .message .glass-button, .text-button, .pick, .type-key span) { position: relative; z-index: 0; isolation: isolate; display: grid; place-items: center; place-content: center; gap: 0; min-width: 0; min-height: 44px; margin: 0; padding: 1px 4px 12px; border: 0; border-radius: 6px; color: var(--print); background: none; box-shadow: none; font-family: var(--small-print); font-weight: 600; font-size: 1rem; line-height: 1.1; text-align: center; text-decoration: none; text-shadow: none; opacity: 1; transform: none; transition: none; }
+[data-theme="boring"][data-art="machine"] .device :is(.key, .message .glass-button, .text-button, .pick, .type-key, .actions)::before, [data-theme="boring"][data-art="machine"] .actions::after { --p: var(--b-key-tan); --w: 20px 20px 26px 20px; --s: 40 40 52 40; --out: -10px -4px -8px -4px; --plain: #cab08a; --under: calc(100% - 18px) calc(100% - 24px); }
+[data-theme="boring"][data-art="machine"] .device :is(.type-key, .message .glass-button, .text-button)::before { --p: var(--b-key-cream); --plain: #e2cdab; }
+[data-theme="boring"][data-art="machine"] .device .actions.actions::before { --p: var(--b-key-tobacco); --plain: #785135; }
+[data-theme="boring"][data-art="machine"] .device #copy-dates::before { --p: var(--b-key-brown); --plain: #604633; }
+[data-theme="boring"][data-art="machine"] .device :is(.key, .pick):active::before, [data-theme="boring"][data-art="machine"] .device .actions.actions:has(#reset:active)::after { --p: var(--b-keydown-tan); }
+[data-theme="boring"][data-art="machine"] .device :is(.message .glass-button, .text-button):active::before { --p: var(--b-keydown-cream); }
+[data-theme="boring"][data-art="machine"] .device .actions.actions:has(#calculate:active)::before { --p: var(--b-keydown-tobacco); }
+[data-theme="boring"][data-art="machine"] .device #copy-dates:active::before, [data-theme="boring"][data-art="machine"] .device .type-key:is(:active, :has(:checked))::before { --p: var(--b-keydown-brown); --plain: #604633; }
+[data-theme="boring"][data-art="machine"] .device :is(.key, .message .glass-button, .text-button, .pick):active, [data-theme="boring"][data-art="machine"] .device .type-key:active span, [data-theme="boring"][data-art="machine"] .device .type-key input:checked + span { padding-top: 7px; padding-bottom: 6px; }
+[data-theme="boring"][data-art="machine"] .device :is(#calculate, #copy-dates), [data-theme="boring"][data-art="machine"] .device .type-key:active span, [data-theme="boring"][data-art="machine"] .device .type-key input:checked + span { color: var(--on-brown); }
+/* A lower key: the color under it starts lower too */
+[data-theme="boring"][data-art="machine"] .device :is(.key, .message .glass-button, .text-button, .pick, .type-key):active::before, [data-theme="boring"][data-art="machine"] .device .type-key:has(:checked)::before, [data-theme="boring"][data-art="machine"] .device .actions.actions:has(#calculate:active)::before, [data-theme="boring"][data-art="machine"] .device .actions.actions:has(#reset:active)::after { --at: 50% 69%; --under: calc(100% - 24px) calc(100% - 32px); }
+[data-theme="boring"][data-art="machine"][data-art] .device :is(.key, .glass-button, .text-button, .pick) > .icon { display: none !important; }
+
+/* ---------- The machine: name, two keys, four windows ---------- */
+
+[data-theme="boring"][data-art="machine"] .top { position: relative; z-index: 3; display: grid; grid-template: var(--plate) var(--topkeys) / 1fr 1fr; gap: 20px 6px; height: var(--head); min-height: 0; margin: 0; padding: 14px calc(var(--in) + 7px) 0; align-content: start; }
+[data-theme="boring"][data-art="machine"] .top::after { z-index: -1; inset: auto calc(var(--in) - 9px) 1px; height: calc(var(--topkeys) + 32px); }
+[data-theme="boring"][data-art="machine"] .nameplate { position: relative; z-index: 0; grid-area: 1 / 1 / 2 / 3; align-self: stretch; display: flex; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 0 10px; margin: 0 -7px; padding: 0 14px; border: 0; background: none; box-shadow: none; line-height: var(--plate); color: #f1e7cf; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] .nameplate::before { --p: var(--b-plate); --w: 12px; --s: 24; --out: -4px; --plain: #523f35; --under: calc(100% - 12px) calc(100% - 12px); }
+[data-theme="boring"][data-art="machine"] .nameplate h1 { order: -1; margin: 0; font-size: min(1.35rem, 5.4vw); line-height: inherit; font-weight: 700; color: inherit; text-shadow: none; }
+[data-theme="boring"][data-art="machine"] .maker { margin: 0; padding: 0; font-family: var(--small-print); font-size: max(12px, .75rem); line-height: inherit; font-weight: 500; letter-spacing: clamp(.02em, 3vw - 10.5px, .1em); color: inherit; background: none; box-shadow: none; transform: none; }
+[data-theme="boring"][data-art="machine"][data-art] .top .settings-button.settings-button.settings-button { grid-row: 2; width: 100% !important; min-width: 0 !important; margin: 0; padding: 1px 4px 12px !important; font-size: 1rem !important; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"][data-art] .top .settings-button.settings-button.settings-button:active { padding: 7px 4px 6px !important; }
+[data-theme="boring"][data-art="machine"][data-art] .top .check-key.check-key.check-key > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+
+[data-theme="boring"][data-art="machine"] .controls { position: relative; z-index: 2; display: block; margin: 0; padding: 4px var(--in) calc(var(--roll) + 10px); }
+[data-theme="boring"][data-art="machine"] .controls::before { top: calc(-1 * var(--head) - 10px); bottom: var(--roll); --w: 44px 44px 0 90px; --s: 88 88 184 180; --under: calc(100% - 84px) calc(100% - 22px); --at: 71.4% 100%; }
+/* The end of the machine: the paper roll, its cover and the steel bar the slip is torn off at */
+[data-theme="boring"][data-art="machine"] .controls::after { --p: var(--b-roll); --w: 0 60px 0 92px; --s: 0 120 0 184; inset: auto -14px -76px -46px; height: 204px; padding: 0 56px 56px 88px; background: var(--p) 50% 0 / 300% 100% no-repeat; background-clip: content-box; }
+/* Green plastic is a little too pale for white print where the sun is on it */
+[data-theme="boring"][data-art="machine"][data-plastic="avocado"] .fields::before { content: ""; position: absolute; z-index: -1; inset: 0 12px 150px; background: rgb(20 28 6 / .06); box-shadow: 0 0 12px 6px rgb(20 28 6 / .06); }
+/* The joint between the two */
+[data-theme="boring"][data-art="machine"] .fields::after { content: ""; position: absolute; left: -6px; right: -6px; border-radius: 1px; bottom: calc(var(--roll) - 2px); height: 3px; background: linear-gradient(rgb(45 28 14 / .62) 0 1.5px, rgb(255 246 222 / .5) 1.5px 3px); }
+[data-theme="boring"][data-art="machine"] .screw { display: block; position: absolute; z-index: 4; top: 13px; width: 20px; height: 20px; margin: 0; border-radius: 0; box-shadow: none; transform: none; background: var(--b-screw) 0 0 / 100% 100% no-repeat; }
+[data-theme="boring"][data-art="machine"] .screw.s1 { left: calc(var(--side) + 5px); right: auto; } [data-theme="boring"][data-art="machine"] .screw.s2 { right: calc(var(--side) + 5px); left: auto; }
+
+[data-theme="boring"][data-art="machine"] .fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px clamp(9px, 13vw - 37px, 14px); align-items: start; }
+[data-theme="boring"][data-art="machine"] .field { position: relative; min-width: 0; }
+[data-theme="boring"][data-art="machine"] .label-row { display: flex; justify-content: space-between; gap: 4px; align-items: baseline; }
+[data-theme="boring"][data-art="machine"] .field label { margin: 0 0 7px; font-size: .97rem; line-height: 1.2; font-weight: 600; white-space: nowrap; color: inherit; }
+[data-theme="boring"][data-art="machine"] .optional { margin-left: .2em; font-family: var(--slip); font-size: max(12px, .85rem); font-weight: 500; color: inherit; }
+[data-theme="boring"][data-art="machine"] .day { font-size: .92rem; line-height: 1.2; font-weight: 500; color: inherit; }
+[data-theme="boring"][data-art="machine"] .device .well { position: relative; z-index: 0; display: flex; align-items: stretch; height: var(--win); margin: 0; padding: 0; border: 0; border-radius: 4px; color: #221a14; background: none; box-shadow: none; outline: none; }
+[data-theme="boring"][data-art="machine"] .device .well::before { --p: var(--b-win); --w: 20px 22px; --s: 40 44; --out: -8px; --plain: var(--paper); --at: 50% 60%; --under: calc(100% - 30px) calc(100% - 30px); }
+[data-theme="boring"][data-art="machine"] .device .well::after { content: none; }
+[data-theme="boring"][data-art="machine"] .device .well:has(.pick)::before { right: 43px; }
+[data-theme="boring"][data-art="machine"] .device .well:has(.pick)::after { content: ""; inset: -9px -9px -9px auto; width: 66px; }
+[data-theme="boring"][data-art="machine"] .well input { flex: 1; width: 100%; height: 100%; padding: 6px 0 0 7px; border: 0; border-radius: 4px; background: none; font-size: var(--typing, clamp(16px, 4.3vw, 1.18rem)); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; letter-spacing: -.018em; color: inherit; text-shadow: none; caret-color: currentColor; }
+[data-theme="boring"][data-art="machine"] .well:has(.pick) input { margin-right: 6px; }
+[data-theme="boring"][data-art="machine"] .well input::placeholder { color: #4a3c2e; font-weight: 500; }
+[data-theme="boring"][data-art="machine"] .well:has(.pick) input::placeholder { font-size: .85em; }
+[data-theme="boring"][data-art="machine"] .unit { position: absolute; right: 0; top: 0; padding: 6px 13px 0 0; font-size: .92rem; line-height: calc(var(--win) - 6px); font-weight: 500; color: #33281e; }
+[data-theme="boring"][data-art="machine"] .device .pick.pick::before { --out: -6px -3px -5px; }
+[data-theme="boring"][data-art="machine"] .device .pick { flex: none; width: 44px; height: auto; margin: -1px 1px -1px 0; padding: 0 0 8px; }
+[data-theme="boring"][data-art="machine"] .device .pick::after { content: ""; display: block; width: 21px; height: 21px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 4.5h14V17H3zM3 8.2h14M6.6 2.6v3.4M13.4 2.6v3.4' fill='none' stroke='%231d140d' stroke-width='1.7'/%3E%3Cpath d='M6 10.6h2v2H6zM9.2 10.6h2v2h-2zM12.3 10.6h2v2h-2zM6 13.6h2v2H6zM9.2 13.6h2v2h-2z' fill='%231d140d'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+
+/* A wrong box: a red pencil line round the window, and a red tab with the reason stuck on under it */
+[data-theme="boring"][data-art="machine"] .field.bad .well { outline: none; }
+[data-theme="boring"][data-art="machine"] .field.bad .well input { border: 2px solid var(--red); border-image: var(--b-redpencil) 31.58% 8% / 20px / 5px stretch; padding: 4px 0 0 5px; }
+[data-theme="boring"][data-art="machine"] .error { position: relative; z-index: 1; display: block; width: fit-content; margin: 5px 0 3px -3px; padding: 6px 20px 7px 10px; border-radius: 0; box-shadow: none; font-family: var(--slip); font-size: max(12px, .97rem); line-height: 1.12; font-weight: 700; color: #fff3e4; background: linear-gradient(#9c3a32 0 0) 50% 50% / calc(100% - 4px) calc(100% - 4px) no-repeat; rotate: -.5deg; }
+[data-theme="boring"][data-art="machine"] .error::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 0 solid transparent; border-image: var(--b-redtab) 32% 18.9% 32% 6.3% fill / 12px 36px 12px 12px / 4px 5px 5px 4px stretch; }
+[data-theme="boring"][data-art="machine"] .error[hidden] { display: none; }
+[data-theme="boring"][data-art="machine"] .error .icon { display: none; }
+
+/* Alaska. While it is off the two choices are only a note printed on the case */
+[data-theme="boring"][data-art="machine"] .alaska { position: relative; margin: 6px 0 0; padding: 0; border: 0; box-shadow: none; }
+[data-theme="boring"][data-art="machine"] .alaska-row { min-height: 44px; }
+[data-theme="boring"][data-art="machine"] .alaska-label { font-family: var(--small-print); font-size: min(1rem, 5.4vw); font-weight: 600; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] .lever { gap: 9px; min-height: 44px; margin: 0; padding: 0; font-family: var(--small-print); font-size: min(1rem, 5.4vw); font-weight: 600; color: inherit; }
+[data-theme="boring"][data-art="machine"] .lever :is(.lever-off, .lever-on) { padding: 0; font-weight: 600; color: inherit !important; background: none !important; box-shadow: none !important; }
+[data-theme="boring"][data-art="machine"] .lever-body { position: relative; width: 62px; height: 26px; border-radius: 5px; background: linear-gradient(#cfbb97 0 0) 2px 50% / 28px 22px no-repeat var(--recess); box-shadow: none; }
+[data-theme="boring"][data-art="machine"] .lever-body::before { content: ""; position: absolute; inset: -6px; background: var(--b-switch-off) 0 0 / 100% 100% no-repeat; }
+[data-theme="boring"][data-art="machine"] .lever[aria-checked="true"] .lever-body { background-position: 32px 50%; }
+[data-theme="boring"][data-art="machine"] .lever[aria-checked="true"] .lever-body::before { background-image: var(--b-switch-on); }
+[data-theme="boring"][data-art="machine"] :is(.lever-nut, .lever-bat) { display: none; }
+[data-theme="boring"][data-art="machine"][data-theme] .regions { display: block; margin: 0 0 10px; }
+[data-theme="boring"][data-art="machine"] .region { display: block; }
+[data-theme="boring"][data-art="machine"] .device .region .region-key.region-key { display: block; min-height: 0; padding: 0; border-radius: 4px; font-family: var(--slip); font-size: var(--regions, clamp(12px, 3.9vw, .88rem)); line-height: 1.4; font-weight: 500; color: inherit; background: none; box-shadow: none; }
+[data-theme="boring"][data-art="machine"] .region-key b { display: inline; font-size: inherit; font-weight: 700; }
+[data-theme="boring"][data-art="machine"] .region-key b::after { content: ": "; white-space: pre; }
+/* While it is on: a ring to tick before each, and the chosen one stands on a brown strip */
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .regions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 -8px 12px; }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .device .region .region-key.region-key { display: flex; align-items: center; gap: .25em; min-height: 44px; padding: 5px 4px 5px 7px; line-height: 1.15; background-clip: padding-box; border: 2px solid transparent; }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .region-key b::before { content: ""; display: inline-block; box-sizing: border-box; width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; border: 1.75px solid currentColor; border-radius: 50%; }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .region input:checked + .region-key b::before { background: radial-gradient(circle, currentColor 42%, transparent 50%); }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .device .region input:checked + .region-key.region-key { color: var(--on-brown); background-image: linear-gradient(#5a3b2b, #492e21); }
+[data-theme="boring"][data-art="machine"][data-plastic="brown"] [data-alaska="on"] .device .region input:checked + .region-key.region-key { background-image: linear-gradient(#3c2519, #321d13); }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .region-key b { flex: none; white-space: nowrap; }
+
+/* The pictures of these two keys belong to the box around them and its frame to the box itself, because their rubbed letters need the keys' own background */
+[data-theme="boring"][data-art="machine"] .actions { position: relative; z-index: 0; display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 10px; margin: 0; padding: 7px; border: 1px solid transparent; border-image: var(--p) var(--s) fill / var(--w) / 8px; }
+[data-theme="boring"][data-art="machine"] .actions::before { grid-area: 1 / 1 / 2 / 2; } [data-theme="boring"][data-art="machine"] .actions::after { grid-area: 1 / 2 / 2 / 3; }
+[data-theme="boring"][data-art="machine"] .device .actions .key::before { content: none; }
+[data-theme="boring"][data-art="machine"] .device .actions .key { min-height: calc(1.5rem + 38px); font-size: 1.12rem; }
+[data-theme="boring"][data-art="machine"] .device :is(#calculate, #copy-dates) { background: none; box-shadow: none; }
+[data-theme="boring"][data-art="machine"] .device .actions #calculate { font-family: var(--font); font-size: min(1.4rem, 6.1vw); font-weight: 700; white-space: nowrap; }
+
+/* The most used legends are rubbed: letters cut out of ink with bare spots */
+[data-theme="boring"][data-art="machine"][data-art] :is(#calculate, #reset, .copy-words, .type-key:nth-child(-n + 2) input + span) { color: transparent !important; -webkit-background-clip: text !important; background-clip: text !important; background-image: var(--ink-dark) !important; background-position: 60% 55% !important; background-size: 210px 210px !important; background-repeat: repeat !important; }
+[data-theme="boring"][data-art="machine"][data-art] :is(#calculate, .copy-words, .type-key:nth-child(-n + 2):active input + span, .type-key:nth-child(-n + 2) input:checked + span) { background-image: var(--ink-light) !important; background-position: 35% 47% !important; background-size: 256px 256px !important; }
+
+/* Under the office lamps this key is paler, so its letters are too */
+[data-theme="boring"][data-art="machine"][data-art][data-light="office"] #calculate { background-image: linear-gradient(rgb(255 253 246 / .4) 0 0), var(--ink-light) !important; }
+
+/* The label on the cover of the roll, and the sticker beside it */
+[data-theme="boring"][data-art="machine"] .source { display: block; position: absolute; z-index: 1; left: 14px; bottom: 7px; max-width: calc(100% - 112px); margin: 0; padding: 4px 8px; font-family: var(--slip); font-size: max(12px, min(.78rem, 13.5px)); line-height: 1.25; font-weight: 500; color: #271d15; }
+[data-theme="boring"][data-art="machine"] .source::before { --p: var(--b-label); --w: 10px; --s: 20; --out: -2px; --plain: #e0cba5; --under: calc(100% - 8px) calc(100% - 8px); }
+[data-theme="boring"][data-art="machine"] .source span { display: block; }
+
+[data-theme="boring"][data-art="machine"] .pic-sticker { display: block; z-index: 1; right: 14px; bottom: -7px; width: 82px; height: 58px; background: var(--b-sticker, none) -21px -55px / 119px 119px no-repeat; }
+[data-theme="boring"][data-art="machine"] .sticker { display: grid; position: absolute; z-index: 2; right: 14px; bottom: -1px; width: 82px; height: 52px; place-content: center; margin: 0; text-align: center; rotate: -1.6deg; font-family: var(--slip); font-size: 12px; line-height: 15px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; color: #2f261e; }
+[data-theme="boring"][data-art="machine"] .sticker b { font-size: 13.5px; font-weight: 700; letter-spacing: .07em; }
+[data-theme="boring"][data-art="machine"] .sticker:empty { display: none; }
+[data-theme="boring"][data-art="machine"][data-sticker="name"] :is(.pic-sticker, .sticker) { right: 14px; bottom: 13px; width: 88px; height: 27px; }
+[data-theme="boring"][data-art="machine"][data-sticker="name"] .pic-sticker { background-position: -20px -68px; background-size: 120px 120px; }
+[data-theme="boring"][data-art="machine"][data-sticker="name"] .sticker { rotate: 1.3deg; font-family: var(--font); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: #fffaf0; }
+/* The tag hangs on a string round the axle of the roll */
+[data-theme="boring"][data-art="machine"][data-sticker="inspect"] :is(.pic-sticker, .sticker) { right: 20px; bottom: 0; width: 84px; height: 112px; }
+[data-theme="boring"][data-art="machine"][data-sticker="inspect"] .pic-sticker { background-position: -24px 0; background-size: 118px 118px; }
+[data-theme="boring"][data-art="machine"][data-sticker="inspect"] .sticker { height: 48px; rotate: 4deg; color: #1d1510; }
+
+/* ---------- The slip ---------- */
+
+[data-theme="boring"][data-art="machine"] .crt { position: relative; z-index: 1; display: block; margin: 0; padding: 22px 10px 0; color: var(--typed); scroll-margin-top: clamp(-13px, 100svh - var(--deck) - 34rem, 70px); }
+[data-theme="boring"][data-art="machine"] .screen { position: relative; display: flow-root; padding: 0; container-type: normal; }
+[data-theme="boring"][data-art="machine"] [data-state="ready"] .order { position: relative; z-index: 0; display: flex; flex-direction: column; margin: 0 8px; padding: 40px 18px 34px; color: var(--blue); font-family: var(--slip); }
+[data-theme="boring"][data-art="machine"] [data-state="ready"] .order::before { --p: var(--b-slip); --w: 52px 24px 38px 34px; --s: 104 48 76 68; --out: -8px -10px -15px -20px; --plain: var(--paper); --at: 66% 37%; --under: calc(100% - 33px) calc(100% - 38px); }
+[data-theme="boring"][data-art="machine"] .order::before { content: none; }
+[data-theme="boring"][data-art="machine"] [data-state="ready"] .order::before { content: ""; }
+[data-theme="boring"][data-art="machine"] .hero h2 { margin: 0; white-space: nowrap; font-size: min(1.12rem, 5.7vw); line-height: 1.2; font-weight: 600; }
+/* The two lines stand just clear of each other: the g of August over a 2 */
+/* --most is as large as the date can be, two lines of it, with the facts and the trip in sight too. The script says how much of it fits */
+[data-theme="boring"][data-art="machine"] .rdd { --most: clamp(44px, (100svh - var(--deck) - 17.5rem - var(--more, 0px)) / 2, 118px); margin: 2px 0 0; font-size: var(--most); line-height: 1; text-shadow: none; }
+[data-theme="boring"][data-art="machine"] .rdd-date b { font-weight: 700; }
+[data-theme="boring"][data-art="machine"] :is(.rdd-weekday, .rdd-date) { display: block; width: fit-content; padding-right: .08em; font-weight: 700; color: transparent; background: var(--ink-print) 0 0 / 256px 256px; -webkit-background-clip: text; background-clip: text; }
+[data-theme="boring"][data-art="machine"] .rdd-weekday { font-size: clamp(34px, calc(.62em * var(--fit, 1)), 58px); line-height: 1.12; padding-bottom: .12em; margin-bottom: -.12em; letter-spacing: -.005em; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] .rdd-date { font-family: "Desk Date", "Arial Narrow", Impact, sans-serif; font-size: calc(1em * var(--fit, 1)); line-height: .95; padding-bottom: .18em; margin-bottom: -.12em; letter-spacing: -.0102em; word-spacing: -.0612em; white-space: normal; }
+[data-theme="boring"][data-art="machine"] .stats { display: flex; flex-flow: row wrap; gap: 0 1.3em; margin: 5px 0 0; font-size: var(--facts, min(1.1rem, 4.55vw)); line-height: 1.34; font-weight: 500; }
+[data-theme="boring"][data-art="machine"] .stats div { display: flex; flex-wrap: wrap; gap: 0 .4em; }
+[data-theme="boring"][data-art="machine"] .stats :is(dt, dd) { font-size: inherit; line-height: inherit; color: inherit; }
+[data-theme="boring"][data-art="machine"] .stats dd { font-weight: 700; }
+[data-theme="boring"][data-art="machine"] #transit-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Notes: a yellow slip on the paper */
+[data-theme="boring"][data-art="machine"] .notes { order: 1; position: relative; z-index: 0; display: grid; gap: 4px; margin: 8px -6px 4px; padding: 7px 10px 9px 9px; font-size: .97rem; line-height: 1.15; font-weight: 600; color: #2b2013; }
+[data-theme="boring"][data-art="machine"] .notes::before { content: ""; position: absolute; z-index: -1; inset: -6px -8px -14px; border: solid transparent; border-width: 20px 28px 44px; border-image: var(--b-memo) 40 56 88 56 fill / 1; background-origin: border-box !important; background: linear-gradient(#e9ca6c 0 0) 50% 28% / calc(100% - 20px) calc(100% - 24px) no-repeat; }
+[data-theme="boring"][data-art="machine"] .notes li { position: relative; display: block; text-wrap: balance; padding: 0 0 0 1.4em; }
+[data-theme="boring"][data-art="machine"] .notes li > span { text-wrap: balance; }
+[data-theme="boring"][data-art="machine"] .notes .icon { position: absolute; left: 0; top: .08em; width: 1em; height: 1em; stroke-width: 2.1; }
+[data-theme="boring"][data-art="machine"] [data-state="empty"] .notes { margin: 26px 8px 0; font-family: var(--slip); }
+/* Notes, and the reasons for more days, take their room from the date, so that all of it is in sight. With many notes it takes one line */
+[data-theme="boring"][data-art="machine"] .order:has(.trip-days span) .rdd { --more: 1.2rem; }
+[data-theme="boring"][data-art="machine"] .order:has(.notes li:not(.rdd-moved)) .rdd { --more: 2.8rem; }
+[data-theme="boring"][data-art="machine"] .order:has(.notes li:not(.rdd-moved)):has(.trip-days span) .rdd { --more: 4rem; }
+[data-theme="boring"][data-art="machine"] .crt:has(.notes li:not(.rdd-moved)) { scroll-margin-top: clamp(-42px, 100svh - var(--deck) - 36rem, 70px); }
+[data-theme="boring"][data-art="machine"] .order:has(.notes li:nth-child(3 of :not(.rdd-moved))) .rdd { --most: 52px; }
+[data-theme="boring"][data-art="machine"] .device .notes .glass-button { position: relative; display: inline-block; min-height: 0; margin: 1px 0 1px .3em; padding: 3px 8px; border: 0; border-radius: 3px; font-family: inherit; font-size: 1em; font-weight: 700; line-height: 1.2; color: inherit; background: none; box-shadow: inset 0 0 0 1.5px currentColor; }
+[data-theme="boring"][data-art="machine"] .device .notes .glass-button:active { color: #fbf0cd; background: #2b2013; }
+[data-theme="boring"][data-art="machine"] .device .notes .glass-button::after { content: ""; position: absolute; inset: -10px -8px; }
+
+[data-theme="boring"][data-art="machine"] .trip { order: 2; margin: 6px 0 0; font-size: 1rem; line-height: 1.15; white-space: nowrap; }
+[data-theme="boring"][data-art="machine"] .trip-line { --long: 76px; --drive: 2.4s; --ride: ride-machine; --rock: none; --carton: none; --arrive: none; position: relative; display: block; padding-top: calc(41px + 2.3em); line-height: 1.15; }
+[data-theme="boring"][data-art="machine"] .trip-line > * { position: absolute; margin: 0; padding: 0; }
+[data-theme="boring"][data-art="machine"] .trip svg, [data-theme="boring"][data-art="machine"] .trip :is(.trip-box, .trip-wait, .trip-loading, .trip-carton, .trip-arrival), [data-theme="boring"][data-art="machine"] .trip-road::before { display: none; }
+[data-theme="boring"][data-art="machine"] .ruler { display: block; left: 0; right: 0; top: 10px; }
+[data-theme="boring"][data-art="machine"] .trip .ruler svg { display: block; width: 100%; height: 30px; stroke-width: 2; overflow: visible; }
+[data-theme="boring"][data-art="machine"] .trip-stop { top: 41px; color: inherit; }
+[data-theme="boring"][data-art="machine"] .trip-stop b { display: block; font-weight: 700; color: inherit; }
+[data-theme="boring"][data-art="machine"] .trip-stop.trip-pack { left: 0; padding: 0; }
+[data-theme="boring"][data-art="machine"] .trip-load { left: calc((var(--first, 0) + 8) * 1px); }
+[data-theme="boring"][data-art="machine"] [data-pack="false"] .trip-load { left: 0; }
+[data-theme="boring"][data-art="machine"] .trip-rdd { right: 0; text-align: right; }
+[data-theme="boring"][data-art="machine"] .trip-line .trip-days { position: static; display: block; padding: 4px 0 0; font-weight: 700; color: inherit; text-align: center; white-space: normal; text-wrap: balance; }
+[data-theme="boring"][data-art="machine"] .trip-days span { display: inline-block; }
+/* A short length stands between the dates. The script measures if there is room for it */
+[data-theme="boring"][data-art="machine"] .trip-line .trip-days[data-between] { position: absolute; top: calc(41px + 1.15em); left: calc(var(--between, 0) * 1px); padding: 0; white-space: nowrap; translate: -50%; }
+[data-theme="boring"][data-art="machine"] .trip-road { left: calc(var(--first, 0) * 1px); right: 0; top: 0; height: 37px; overflow: visible; }
+[data-theme="boring"][data-art="machine"] .trip-ride { position: relative; height: 100%; border: 0; }
+[data-theme="boring"][data-art="machine"] .trip-vehicle { right: 0; top: 0; width: var(--long); height: 36px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 40' fill='%23291f39'%3E%3Cpath d='M0 3h56v27H0zM59 9h14l10 11v10H59zM64 12.5v7.5h12.4l-6.4-7.500z' fill-rule='evenodd'/%3E%3Cpath d='M4 30h75v3H4z'/%3E%3Ccircle cx='12' cy='32.5' r='6.5'/%3E%3Ccircle cx='26.5' cy='32.5' r='6.5'/%3E%3Ccircle cx='71' cy='32.5' r='6.5'/%3E%3Cg fill='%23e9dfca'%3E%3Ccircle cx='12' cy='32.5' r='2.3'/%3E%3Ccircle cx='26.5' cy='32.5' r='2.3'/%3E%3Ccircle cx='71' cy='32.5' r='2.3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+
+/* ---------- The pad, and the two keys under it ---------- */
+
+/* --end is what is below the pad */
+[data-theme="boring"][data-art="machine"] { --end: 34px; }
+[data-theme="boring"][data-art="machine"] .message { --head-strip: 26px; position: relative; z-index: 0; display: grid; grid-template: var(--head-strip) auto auto / minmax(0, 1fr) minmax(0, 1fr); min-height: 0; margin: 30px -10px var(--end); padding: 18px 18px 26px; border: 0; }
+[data-theme="boring"][data-art="machine"] .message::after { inset: 2px 2px 10px; }
+[data-theme="boring"][data-art="machine"] .message-head { display: contents; }
+[data-theme="boring"][data-art="machine"] .message h2 { grid-area: 1 / 1 / 2 / 3; z-index: 1; align-self: center; padding: 1px 12px 0; font-size: .97rem; line-height: 1; font-weight: 700; letter-spacing: .02em; white-space: nowrap; color: var(--on-brown); }
+[data-theme="boring"][data-art="machine"] .message-text { grid-area: 2 / 1 / 3 / 3; position: relative; z-index: 0; margin: 0 0 9px; padding: 11px 12px 16px 13px; overflow: visible; font-family: "Desk Type", "Courier New", monospace; font-size: 1rem; line-height: 1.2; font-weight: 400; color: var(--typed); overflow-wrap: break-word; }
+[data-theme="boring"][data-art="machine"] .message-text::before { --p: var(--b-sheet); --w: 32px 18px 18px 14px; --s: 64 36 36 28; --out: calc(-1 * var(--head-strip) - 3px) -7px -8px -3px; --plain: var(--paper); --at: 26% 77%; --under: calc(100% - 15px) calc(100% - 44px); }
+[data-theme="boring"][data-art="machine"] .message-text:has(> .typed) { line-height: 8px; }
+[data-theme="boring"][data-art="machine"] .message-text .typed, [data-theme="boring"][data-art="machine"] .message-text b { font-size: 1em; font-weight: inherit; line-height: 1.2; color: inherit; background: none; }
+[data-theme="boring"][data-art="machine"] .device #copy-agent { grid-area: 3 / 1; align-self: stretch; justify-self: stretch; margin-right: 3px; }
+[data-theme="boring"][data-art="machine"] .device #edit-wording { grid-area: 3 / 2; margin-left: 3px; }
+[data-theme="boring"][data-art="machine"] .device .message :is(.glass-button, .text-button) { padding-inline: 8px; font-size: min(1rem, 4.3vw); }
+/* Two lines for "Blocked. Press Ctrl+C" */
+[data-theme="boring"][data-art="machine"] .device .message #copy-agent, [data-theme="boring"][data-art="machine"] #agent-label { white-space: normal; text-wrap: balance; }
+[data-theme="boring"][data-art="machine"] .stamp { grid-area: 1 / 2; z-index: 1; justify-self: end; align-self: center; display: block; margin: 0; padding: 0 12px; border: 0; font-size: .85rem; line-height: 1; letter-spacing: .04em; font-weight: 700; text-transform: none; transform: none; color: var(--on-brown); }
+
+/* ---------- The case at the foot of the window ---------- */
+
+[data-theme="boring"][data-art="machine"] .deck { position: sticky; bottom: 0; z-index: 9; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; margin: 0 calc(-1 * var(--side)); padding: 14px 14px calc(14px + env(safe-area-inset-bottom)); border: 0; background: none; box-shadow: none; }
+[data-theme="boring"][data-art="machine"] .deck::before { bottom: -64px; }
+[data-theme="boring"][data-art="machine"] .deck::after { inset: -1px -1px calc(1px + env(safe-area-inset-bottom)) -1px; }
+[data-theme="boring"][data-art="machine"] .types { min-width: 0; margin: 0; padding: 0; }
+[data-theme="boring"][data-art="machine"] .types legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="boring"][data-art="machine"] .type-keys { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+[data-theme="boring"][data-art="machine"] .device .type-key { position: relative; z-index: 0; isolation: isolate; display: grid; }
+[data-theme="boring"][data-art="machine"] .device .type-key span::before { content: none; }
+[data-theme="boring"][data-art="machine"] .device .types .type-key span { font-family: var(--small-print); min-height: 48px; padding-inline: 0; font-size: max(12px, min(1rem, 3.7vw)); }
+[data-theme="boring"][data-art="machine"] .device #copy-dates { min-height: 54px; margin: 0; font-size: 1.12rem; font-weight: 600; }
+[data-theme="boring"][data-art="machine"] .copy-words { display: block; text-align: center; }
+[data-theme="boring"][data-art="machine"] .copy-words small { display: block; font-size: max(12px, .8em); }
+[data-theme="boring"][data-art="machine"] [data-note="quiet"] .copy-words small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- The desk under all of it, and the light over it ---------- */
+
+/* The picture is as wide as the window and starts again below its end. Its two ends match, except in the evening, when one picture covers all */
+[data-theme="boring"][data-art="machine"] .pic-desk { display: block; z-index: -1; inset: 0; background: var(--b-desk) 50% 0 / 100% auto repeat-y; }
+[data-theme="boring"][data-art="machine"][data-light="evening"] .pic-desk { background-size: cover; }
+[data-theme="boring"][data-art="machine"] .pic-shade { display: block; z-index: 8; inset: 0; pointer-events: none; background: var(--b-shade, none) 50% 0 / 100% 640px repeat-y; }
+[data-theme="boring"][data-art="machine"][data-light="evening"] .pic-shade { background-size: 100% 100%; background-repeat: no-repeat; }
+
+/* Marks on the plastic, more of them the older it is */
+[data-theme="boring"][data-art="machine"] .alaska::after { content: ""; position: absolute; right: -2px; top: 40px; width: 84px; height: 28px; background: var(--b-scuff-1, none) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+[data-theme="boring"][data-art="machine"] .source::after { content: ""; position: absolute; z-index: -2; left: 74px; bottom: -34px; width: 150px; height: 50px; background: var(--b-scuff-3, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="boring"][data-art="machine"] [data-field="distance"]::after { content: ""; position: absolute; right: -4px; top: 0; width: 66px; height: 22px; background: var(--b-scuff-2, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="boring"][data-art="machine"] .types::after { content: ""; position: absolute; left: 34%; bottom: -14px; width: 66px; height: 22px; background: var(--b-scuff-4, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="boring"][data-art="machine"] [data-alaska="on"] .alaska::after { content: none; }
+
+/* ---------- Before an answer ---------- */
+
+[data-theme="boring"][data-art="machine"] [data-state="empty"] :is(.hero, .checklist) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="boring"][data-art="machine"] [data-state="empty"] .message { margin-top: 24px; }
+[data-theme="boring"][data-art="machine"] [data-state="empty"] .message-text { height: 112px; font-size: 0; visibility: hidden; }
+[data-theme="boring"][data-art="machine"] [data-state="empty"] .message-text::before { visibility: visible; }
+[data-theme="boring"][data-art="machine"] .lead { position: absolute; z-index: 1; inset: calc(100% - var(--end) - 179px) 26px auto 23px; display: block; min-height: 0; margin: 0; font-family: "Desk Type", "Courier New", monospace; font-size: 1rem; line-height: 1.25; color: var(--typed); }
+[data-theme="boring"][data-art="machine"] [data-state="ready"] .lead { display: none; }
+[data-theme="boring"][data-art="machine"] .device .lead .glass-button { position: relative; display: inline-block; min-height: 32px; margin-left: 1ch; padding: 0 .3ch; border: 0; font-size: 1em; font-weight: 400; color: inherit; background: none; box-shadow: none; text-decoration: underline; text-underline-offset: .2em; }
+
+/* The start-up lines stand on the pad */
+[data-theme="boring"][data-art="machine"] .booting .screen { visibility: visible; }
+[data-theme="boring"][data-art="machine"] .booting :is(.lead, .message-text, .notes) { visibility: hidden; }
+[data-theme="boring"][data-art="machine"] .boot-sequence { z-index: 2; inset: calc(100% - var(--end) - 183px) 32px auto 34px; height: 104px; padding: 0; font-family: "Desk Type", "Courier New", monospace; font-size: max(12px, .85rem); line-height: 1.22; color: var(--typed); text-shadow: none; }
+[data-theme="boring"][data-art="machine"] .boot-title { font-size: 1em; line-height: inherit; }
+[data-theme="boring"][data-art="machine"] .boot-sequence p { animation: none !important; }
+[data-theme="boring"][data-art="machine"] .skip-hint { font-size: 1em; color: inherit; }
+
+/* ---------- Narrow phones and larger text: the dates stand under each other ---------- */
+
+}
+@media (max-width: 22rem) { [data-theme="boring"][data-art="machine"] { --dates: 1 / -1; --typing: 1.18rem; } [data-theme="boring"][data-art="machine"] .order:has(.notes li:nth-child(3 of :not(.rdd-moved))) .rdd.rdd { --most: 44px; } }
+@media (max-width: 23rem) { [data-theme="boring"][data-art="machine"] .source { bottom: -8px; } [data-theme="boring"][data-art="machine"] .source span:first-child { width: 10.4em; } }
+@media (max-width: 24rem) { [data-theme="boring"][data-art="machine"] { --small-print: var(--slip); } }
+@media (max-width: 37.49rem) { [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) { --dates: 1 / -1; --typing: 1.18rem; --facts: min(1rem, 4.97vw); --regions: .88rem; --small-print: var(--slip); --plate: calc(2.4rem + 12px); }
+    [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .nameplate { flex-direction: column; justify-content: center; line-height: 1.1; }
+    [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"])[data-art] .order { margin-inline: 4px; padding-inline: 14px; }
+    [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .rdd.rdd { --most: clamp(44px, (100svh - var(--deck) - 18.6rem - var(--more, 0px)) / 2, 118px); }
+    [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .order:has(.notes li:nth-child(3 of :not(.rdd-moved))) .rdd.rdd { --most: 48px; } }
+@media (min-width: 37.5rem) and (max-width: 59.99rem) and (max-height: 30rem) { [data-theme="boring"][data-art="machine"][data-size="1.25"] .fields.fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-theme="boring"][data-art="machine"][data-size="1.25"] .controls.controls { --typing: 1.18rem; } }
+@media (max-width: 47rem) and (max-height: 30rem) { [data-theme="boring"][data-art="machine"][data-size="1.12"] .fields.fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-theme="boring"][data-art="machine"][data-size="1.12"] .controls.controls { --typing: 1.18rem; } }
+@media (max-width: 24rem) { [data-theme="boring"][data-art="machine"][data-size="1.25"] .fields .field { grid-column: 1 / -1; } }
+/* Short phones */
+@media (max-width: 37.49rem) and (max-height: 37.5rem) { [data-theme="boring"][data-art="machine"] .order.order { padding-top: 37px; } [data-theme="boring"][data-art="machine"] .order .stats { margin-top: 2px; } [data-theme="boring"][data-art="machine"] .order .trip { margin-top: 0; } [data-theme="boring"][data-art="machine"] .rdd-weekday.rdd-weekday { line-height: 1.04; } }
+@media (max-width: 37.49rem), (max-width: 59.99rem) and (max-height: 30rem) {
+[data-theme="boring"][data-art="machine"] .field:has(.pick) { grid-column: var(--dates, auto); }
+
+/* ---------- Low windows: a phone on its side, or high zoom ----------
+   The four windows stand in one row, the slip is wide, and the pad has the keys at its left. Nothing is pinned here, so nothing covers the page */
+
+@media (min-width: 37.5rem) {
+    [data-theme="boring"][data-art="machine"] { --side: 10px; --in: 18px; --deck: 0px; --end: 26px; --plate: var(--topkeys); --head: calc(var(--topkeys) + 38px); --typing: clamp(16px, 2.45vw, 1.18rem); --keys: 44vw; }
+    [data-theme="boring"][data-art="machine"] .top { grid-template: var(--topkeys) / minmax(0, 1fr) minmax(0, 7.6rem) minmax(0, 6.6rem); padding-top: 18px; }
+    [data-theme="boring"][data-art="machine"] .top::after { grid-area: 1 / 2 / 2 / 4; inset: -16px -16px; height: auto; }
+    [data-theme="boring"][data-art="machine"] .nameplate { grid-area: 1 / 1; margin-right: 24px; }
+    [data-theme="boring"][data-art="machine"][data-art] .top .settings-button.settings-button.settings-button { grid-row: 1; }
+    [data-theme="boring"][data-art="machine"] .controls { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 6px 24px; align-items: center; padding-bottom: calc(var(--roll) + 8px); }
+    [data-theme="boring"][data-art="machine"] .fields { grid-column: 1 / 3; grid-template-columns: repeat(2, minmax(0, 1.24fr)) repeat(2, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="machine"] .field label { font-size: min(.97rem, 2.2vw); }
+    [data-theme="boring"][data-art="machine"] .alaska { margin: 2px 0 0; }
+    [data-theme="boring"][data-art="machine"][data-theme] .regions { margin-bottom: 6px; }
+    [data-theme="boring"][data-art="machine"] .actions { margin-top: 8px; }
+    [data-theme="boring"][data-art="machine"] .device .actions #calculate { font-size: min(1.4rem, 3.1vw); }
+    [data-theme="boring"][data-art="machine"] .crt { padding-inline: 14px; }
+    [data-theme="boring"][data-art="machine"] [data-state="ready"] .order { padding-inline: 26px; }
+    [data-theme="boring"][data-art="machine"] .rdd { --most: clamp(30px, (100svh - 17.6rem - var(--more, 0px)) / 1.8, 66px); }
+    [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .rdd { --most: clamp(42px, (100svh - 17.6rem - var(--more, 0px)) / 1.8, 66px); }
+    [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .nameplate { flex-direction: column; justify-content: center; line-height: 1.1; }
+    [data-theme="boring"][data-art="machine"] .order:has(.notes li:nth-child(3 of :not(.rdd-moved))) .rdd { --most: 36px; }
+    [data-theme="boring"][data-art="machine"] .rdd-weekday { font-size: clamp(34px, .62em * var(--fit, 1), 46px); }
+    [data-theme="boring"][data-art="machine"] .rdd-date { line-height: .88; }
+    [data-theme="boring"][data-art="machine"] .stats { flex-wrap: nowrap; justify-content: space-between; font-size: min(1.1rem, 2.45vw); }
+    [data-theme="boring"][data-art="machine"] .stats div { flex-wrap: nowrap; white-space: nowrap; }
+    [data-theme="boring"][data-art="machine"] .notes { grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), auto)); justify-content: start; gap: 3px 20px; }
+    [data-theme="boring"][data-art="machine"] .message { margin: 30px -14px var(--end); padding-left: calc(var(--keys) + 12px); min-height: 212px; grid-template-rows: var(--head-strip) 1fr auto; }
+    [data-theme="boring"][data-art="machine"] .message::after { left: calc(var(--keys) - 4px); }
+    [data-theme="boring"][data-art="machine"] .device .message :is(.glass-button, .text-button) { font-size: min(1rem, 2.3vw); }
+    [data-theme="boring"][data-art="machine"] .lead { left: calc(var(--keys) + 18px); }
+    [data-theme="boring"][data-art="machine"] .boot-sequence { left: calc(var(--keys) + 26px); }
+    [data-theme="boring"][data-art="machine"] .output { position: relative; }
+    [data-theme="boring"][data-art="machine"] .deck { position: absolute; left: 26px; bottom: 60px; width: calc(var(--keys) - 58px); margin: 0; padding: 0; }
+    [data-theme="boring"][data-art="machine"] .deck::before { content: none; }
+    [data-theme="boring"][data-art="machine"] .deck::after { inset: -16px; }
+    /* Slots in the case, as many as there is room for above the keys */
+    [data-theme="boring"][data-art="machine"] .message-head::before { content: ""; position: absolute; left: 22px; top: 22px; width: calc(var(--keys) - 50px); height: round(down, 100% - 252px, 17px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='17' preserveAspectRatio='none' viewBox='0 0 300 17'%3E%3Crect y='1' width='300' height='9.500' rx='4.500' fill='%23fff' fill-opacity='.25'/%3E%3Crect y='1' width='300' height='8' rx='4' fill='%23271c15'/%3E%3C/svg%3E") 0 0 / 100% 17px repeat-y; }
+    [data-theme="boring"][data-art="machine"] .type-keys { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="machine"] .device .types .type-key span { font-size: 1rem; }
+    [data-theme="boring"][data-art="machine"] .device #copy-dates { font-size: min(1.12rem, 2.6vw); }
+}
+
+/* ---------- Under the keyboard ---------- */
+
+[data-theme="boring"][data-art="machine"] .device :focus-visible, [data-theme="boring"][data-art="machine"] .region input:focus-visible + .region-key.region-key, [data-theme="boring"][data-art="machine"] .type-key input:focus-visible + span { outline: 2.5px solid #1d140d !important; outline-offset: 0; box-shadow: 0 0 0 5px #fff3d0 !important; }
+[data-theme="boring"][data-art="machine"] .device :is(.region, .type-key) input:focus-visible { outline: none !important; box-shadow: none !important; }
+[data-theme="boring"][data-art="machine"] .device .message-text:focus-visible { outline-offset: -4px; box-shadow: none !important; }
+[data-theme="boring"][data-art="machine"] .device #delivery-date:focus-visible { outline: none !important; box-shadow: none !important; }
+
+/* Round the switch, not through "Off" and "On" beside it */
+[data-theme="boring"][data-art="machine"] .device .lever:focus-visible { outline: none !important; box-shadow: none !important; }
+[data-theme="boring"][data-art="machine"] .device .lever:focus-visible .lever-body { outline: 2.5px solid #1d140d; outline-offset: 5px; box-shadow: 0 0 0 10px #fff3d0; }
+
+/* ---------- What moves: the slip comes down out of the machine, cut off at the steel bar, then its truck drives ---------- */
+
+@media (prefers-reduced-motion: no-preference) { [data-theme="boring"][data-art="machine"][data-motion="on"] .order[data-feed] { animation-name: feed-machine-phone; } }
+
+/* A pointer over a key, where there is one */
+@media (hover: hover) {
+    [data-theme="boring"][data-art="machine"] .device :is(.top .key, .message .glass-button, .text-button, .pick):hover:not(:active) { background: linear-gradient(rgb(255 236 200 / .16) 0 0) 0 0 / 100% calc(100% - 11px) no-repeat; }
+    [data-theme="boring"][data-art="machine"] .device .type-key:hover:not(:active, :has(:checked))::after, [data-theme="boring"][data-art="machine"] .device #copy-dates:hover:not(:active)::after { content: ""; position: absolute; z-index: -1; inset: 2px 5px 14px; border-radius: 6px; background: rgb(255 236 200 / .13); }
+}
+}
+@keyframes feed-machine-phone {
+    from { transform: translateY(-100%); clip-path: inset(100% -24px -20px); }
+    to { transform: none; clip-path: inset(0 -24px -20px); }
+}
+
+
+/* ==========================================================================
+   10. SETTINGS, THE CALENDAR, CHECK RDDS
+   ========================================================================== */
+/* Settings is a manila folder at the right, so that the machine stays in sight while it is changed. The calendar is a desk calendar
+   on rings, and Check RDDs a sheet of printer paper with holes along its edges. Their keys are the keys of the machine.
+   The pictures are `panels` in js/themes.js. They come after the page, so under each lies its own plain color, and a panel is
+   complete and readable without them.
+   A frame or a key is stretched from its middle: the first numbers after the picture are the parts that keep their size, the second
+   how large these are shown, the third how far the picture stands out, because its shadow is in it.
+   Start every rule with [data-theme="boring"][data-art="machine"] */
+
+/* ---------- Names and colors ---------- */
+
+[data-theme="boring"][data-art="machine"] {
+    --paper: #f3e5ce; --manila: #e8cda2; --manila-tab: #d8b783; --memo: #efd076; --sheet: #fbf3e0;
+    --face-cream: #e2cdab; --face-tan: #cab08a; --face-tobacco: #785135; --face-brown: #604633;
+    --check-veil: rgb(22 14 8 / .58);
+}
+[data-theme="boring"][data-art="machine"][data-light="office"] { --paper: #efebda; --manila: #e4d4ac; --manila-tab: #d3bf90; --memo: #ebd77e; --sheet: #fbf7ea; --face-cream: #ded3b7; --face-tan: #c6b593; --face-tobacco: #7c5d3f; --face-brown: #5e4a3a; }
+[data-theme="boring"][data-art="machine"][data-light="evening"] { --paper: #f2d9b4; --manila: #e7c28d; --manila-tab: #d6ab70; --memo: #edc462; --sheet: #faebcf; --face-cream: #e1c294; --face-tan: #c8a775; --face-tobacco: #7d5230; --face-brown: #60412c; }
+[data-theme="boring"][data-art="machine"] :is(.hatch, .calendar) {
+    --words: #1d140d; --words-soft: #453627; --rule: rgb(61 40 20 / .34);
+    --case-text: var(--words); --case-text-soft: var(--words-soft); --key-text: var(--words);
+    --lit: var(--words); --dim: var(--words-soft); --soft: var(--words); --warning: #8a1a10; --warning-back: var(--memo);
+    border: 0 solid transparent; border-radius: 0; color: var(--words); box-shadow: none; font-weight: 500; line-height: 1.2; font-variant-numeric: lining-nums;
+}
+[data-theme="boring"][data-art="machine"] :is(.hatch, .calendar) :focus-visible { outline: 3px solid var(--words); outline-offset: 2px; }
+
+
+/* ---------- Keys: tan for what closes and takes away, cream to choose from, brown for what is chosen, reddish brown for the next thing to do ---------- */
+
+[data-theme="boring"][data-art="machine"] :is(.hatch, .calendar) :is(.key, .choice-key, .flip, .chip) {
+    --up: var(--b-key-cream); --down: var(--b-keydown-cream); --flat: var(--face-cream); --s: .6px;
+    isolation: isolate; min-height: 2.5rem; padding: .1rem .95rem .55rem; border: 0 solid transparent; border-radius: 6px;
+    border-image: var(--up) 23.256% 14.493% 30.233% fill / calc(20 * var(--s)) calc(20 * var(--s)) calc(26 * var(--s)) / calc(10 * var(--s)) calc(4 * var(--s)) calc(8 * var(--s));
+    background: linear-gradient(var(--flat) 0 0) 50% 50% / calc(100% - 6px) calc(100% - 6px) no-repeat; box-shadow: none; color: var(--words); font-weight: 600; line-height: 1.05; transition: none;
+}
+[data-theme="boring"][data-art="machine"] :is(.hatch, .calendar) .key:not([role="tab"]) { --up: var(--b-key-tan); --down: var(--b-keydown-tan); --flat: var(--face-tan); }
+[data-theme="boring"][data-art="machine"] .hatch .key.key.big:not(:disabled) { --up: var(--b-key-tobacco); --down: var(--b-keydown-tobacco); --flat: var(--face-tobacco); --s: .75px; padding: .1rem 1.4rem .7rem; color: #fff8e8; font-weight: 700; }
+[data-theme="boring"][data-art="machine"] .hatch :is([aria-selected="true"], .choice-key[aria-pressed="true"], .flip[aria-checked="true"]) { --up: var(--b-keydown-brown); --down: var(--b-keydown-brown); --flat: var(--face-brown); padding-block: .3rem .35rem; color: #fbf3e0; }
+[data-theme="boring"][data-art="machine"] :is(.hatch, .calendar) :is(.key, .choice-key, .flip, .chip):active:not(:disabled) { transform: none; border-image-source: var(--down); box-shadow: none; }
+[data-theme="boring"][data-art="machine"] :is(.hatch, .calendar) :is(.key, .choice-key, .flip, .chip):active:not(:disabled, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) { padding-block: .35rem .3rem; }
+[data-theme="boring"][data-art="machine"] :is(.hatch, .calendar) :is(.key, .chip):disabled { color: #403326; font-weight: 500; }
+/* Lighter under the pointer. It lies over the face of the key and under its word */
+[data-theme="boring"][data-art="machine"] :is(.hatch, .calendar) :is(.key, .choice-key, .flip, .chip)::before { content: ""; position: absolute; z-index: -1; inset: 2px 4px 9px; border-radius: 5px; }
+@media (hover: hover) { [data-theme="boring"][data-art="machine"] :is(.hatch, .calendar) :is(.key, .choice-key, .flip, .chip):hover:not(:disabled, :active, [aria-selected="true"], [aria-pressed="true"], [aria-checked="true"])::before { background: rgb(255 250 232 / .34); }
+[data-theme="boring"][data-art="machine"] .hatch .key.big:hover:not(:disabled, :active)::before { background: rgb(255 226 178 / .13) !important; } }
+
+
+/* ---------- Settings: the folder ---------- */
+
+[data-theme="boring"][data-art="machine"] .hatch h2 { font-size: 1.25rem; font-weight: 700; line-height: 1; }
+[data-theme="boring"][data-art="machine"] .hatch :is(h3, h4, #panel-messages label, .choice > span) { font-weight: 600; }
+[data-theme="boring"][data-art="machine"] #settings {
+    width: 28.5rem; padding: 0 1.4rem 1rem;
+    border-image: var(--b-folder) 14.667% 6.827% 7.556% 41.365% fill / 66px 34px 34px 206px / 8px 8px 10px 10px;
+    background: linear-gradient(var(--manila) 0 0) 0 44px / 100% calc(100% - 48px) no-repeat, linear-gradient(var(--manila-tab) 0 0) 16px 2px / 150px 44px no-repeat;
+}
+/* The name stands on the tab, and Close beside the three tabs of the panel */
+[data-theme="boring"][data-art="machine"] #settings .hatch-top { flex: none; display: block; height: 3.1rem; padding: 5px 0 0 .35rem; }
+[data-theme="boring"][data-art="machine"] #settings-close { position: absolute; right: 1.4rem; top: 3.1rem; }
+[data-theme="boring"][data-art="machine"] .tabs { flex: none; gap: .35rem; margin: 0 6.8rem 0 0; padding: 0; background: none; }
+[data-theme="boring"][data-art="machine"] .hatch .tabs .key { min-height: 2.5rem; padding-inline: .2rem; font-size: var(--size-label); }
+[data-theme="boring"][data-art="machine"] .hatch #settings-close { font-size: var(--size-label); padding-inline: .7rem .8rem; gap: .35rem; }
+[data-theme="boring"][data-art="machine"] .tabs [aria-selected="true"] { transform: none; box-shadow: none; }
+[data-theme="boring"][data-art="machine"] .panel { margin: .5rem -.6rem 0; padding: .35rem .6rem .5rem; scrollbar-color: var(--words-soft) transparent; }
+[data-theme="boring"][data-art="machine"] .nested { margin-top: .65rem; padding: .55rem 0 0; border-top: 1.5px solid var(--rule); background: none; box-shadow: none; border-radius: 0; }
+[data-theme="boring"][data-art="machine"] .hatch .nested > h3 { margin-bottom: .3rem; font-weight: 700; }
+[data-theme="boring"][data-art="machine"] .choice { border-color: var(--rule); }
+[data-theme="boring"][data-art="machine"] .choice:first-child { border-top: 0; }
+[data-theme="boring"][data-art="machine"] .hatch-foot { flex: none; padding-top: .7rem; border-top: 1.5px solid var(--rule); color: var(--words); }
+[data-theme="boring"][data-art="machine"] #look-restore { font-size: var(--size-label); }
+[data-theme="boring"][data-art="machine"] .hint.warn { border-radius: 0; font-weight: 600; box-shadow: 0 1px 3px rgb(61 40 20 / .4); }
+
+/* Small pictures with their names. The chosen one stands on brown, like a chosen key */
+[data-theme="boring"][data-art="machine"] .hatch :is(.theme-card, .pictures .choice-key) { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .25rem; min-height: 0; padding: .3rem .15rem .3rem; border-image: none; border-radius: 4px; background: none; box-shadow: none; font-family: var(--slip); font-size: calc(.9063rem * var(--t)); font-weight: 600; letter-spacing: -.005em; line-height: 1; text-align: center; color: var(--words); }
+[data-theme="boring"][data-art="machine"] .hatch .pictures .choice-key { padding-inline: .05rem; }
+[data-theme="boring"][data-art="machine"] .hatch :is(.theme-card, .pictures .choice-key)::before { content: none; }
+[data-theme="boring"][data-art="machine"] .hatch :is(.theme-card, .pictures .choice-key) i { flex: none; width: min(3.375rem, 100% - .4rem); height: 3.375rem; border-radius: 3px; background-color: var(--face-tan); box-shadow: 0 0 0 1px rgb(45 28 14 / .55), 0 1px 3px 1px rgb(45 28 14 / .35); }
+[data-theme="boring"][data-art="machine"] .hatch :is(.theme-card, .pictures .choice-key):hover:not([aria-pressed="true"]) { background: rgb(77 48 24 / .14); }
+[data-theme="boring"][data-art="machine"] .hatch :is(.theme-card, .pictures .choice-key):active { background: rgb(77 48 24 / .26); }
+[data-theme="boring"][data-art="machine"] .hatch :is(.theme-card, .pictures .choice-key)[aria-pressed="true"] { color: #fbf3e0; background: #5b4030; }
+[data-theme="boring"][data-art="machine"] .hatch :is(.theme-card, .pictures .choice-key)[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px #fbf3e0; }
+[data-theme="boring"][data-art="machine"] .themes { gap: .25rem; margin: 0 -.3rem; }
+[data-theme="boring"][data-art="machine"] .hatch .themes .theme-card i { width: calc(100% - .5rem); height: 2.6rem; }
+[data-theme="boring"][data-art="machine"] .pictures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; }
+/* A form: the name of the choice at the left, a line under each */
+[data-theme="boring"][data-art="machine"] .option { display: grid; grid-template-columns: 4.1rem minmax(0, 1fr); margin-right: -.3rem; }
+[data-theme="boring"][data-art="machine"] .nested { margin-right: -.3rem; }
+[data-theme="boring"][data-art="machine"] .nested .option { margin-right: 0; }
+[data-theme="boring"][data-art="machine"] .option[hidden] { display: none; }
+[data-theme="boring"][data-art="machine"] .option h3 { margin: .35rem 0 0; }
+[data-theme="boring"][data-art="machine"] .option + .option { margin-top: .3rem; padding-top: .3rem; border-top: 1px solid var(--rule); }
+
+/* The wording is typed on a white sheet, in the letters of the pad */
+[data-theme="boring"][data-art="machine"] .hatch textarea { border-radius: 0; color: var(--typed); font-family: "Desk Type", "Courier New", monospace; font-size: var(--size-text); line-height: 1.3; background: var(--sheet); box-shadow: inset 0 0 0 1px rgb(61 40 20 / .7), inset 0 2px 4px rgb(61 40 20 / .3); caret-color: var(--typed); }
+[data-theme="boring"][data-art="machine"] .hatch textarea::placeholder { color: #54473a; }
+[data-theme="boring"][data-art="machine"] .hatch textarea::selection { color: #fff8e8; background: #4d3326; }
+[data-theme="boring"][data-art="machine"] .hatch textarea:focus-visible { outline-offset: 0; }
+[data-theme="boring"][data-art="machine"] .segments { gap: .35rem; }
+[data-theme="boring"][data-art="machine"] .hatch .segments .choice-key { padding-inline: .6rem; }
+/* The six types and the agent reply in two rows */
+[data-theme="boring"][data-art="machine"][data-art] #edit-types { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+[data-theme="boring"][data-art="machine"][data-art] #edit-types :last-child { grid-column: span 2; }
+[data-theme="boring"][data-art="machine"] .choice-key.edited::after { right: .45rem; top: .4rem; }
+[data-theme="boring"][data-art="machine"] .chips { gap: .35rem; margin-top: .6rem; }
+[data-theme="boring"][data-art="machine"] .hatch :is(.chip, .wording-head .key, .flip) { min-height: 2.4rem; font-size: var(--size-label); }
+[data-theme="boring"][data-art="machine"] .hatch .chip { padding-inline: .3rem; }
+
+
+/* ---------- The calendar: a pad of days on rings ---------- */
+
+[data-theme="boring"][data-art="machine"] .calendar {
+    width: 21rem; padding: 3.7rem 1.25rem 1.1rem;
+    border-image: var(--b-calendar) 16.034% 28.866% 7.173% fill / 76px 112px 34px / 9px 9px 13px;
+    background: linear-gradient(var(--paper) 0 0) 50% 24px / calc(100% - 6px) calc(100% - 30px) no-repeat, linear-gradient(#6d5340 0 0) 50% 2px / calc(100% - 4px) 26px no-repeat;
+    scrollbar-width: thin; scrollbar-color: var(--words-soft) transparent;
+}
+[data-theme="boring"][data-art="machine"] .cal-head strong { font-family: var(--slip); font-size: 1.375rem; font-weight: 700; color: var(--blue); }
+[data-theme="boring"][data-art="machine"] .calendar .cal-head .key { width: 2.75rem; min-height: 2.5rem; padding: 0 0 .5rem; }
+[data-theme="boring"][data-art="machine"] .cal-grid { margin-top: .35rem; font-family: var(--slip); border-top: 1.5px solid var(--blue); color: var(--blue); }
+[data-theme="boring"][data-art="machine"] .cal-grid span { padding: .3rem 0 .2rem; font-size: .9375rem; font-weight: 600; color: var(--words-soft); }
+[data-theme="boring"][data-art="machine"] .cal-day { height: 2.4rem; border-radius: 3px; font-size: 1.1875rem; font-weight: 600; line-height: 1; color: inherit; }
+/* Weekends are printed lighter, holidays in red */
+[data-theme="boring"][data-art="machine"] .cal-day:is(.weekend, .holiday) { background: rgb(77 48 24 / .1); }
+[data-theme="boring"][data-art="machine"] .cal-day.weekend { color: #57465a; font-weight: 500; }
+[data-theme="boring"][data-art="machine"] .cal-day.holiday { color: #8f1d12; font-weight: 700; }
+[data-theme="boring"][data-art="machine"] .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--words-soft); }
+[data-theme="boring"][data-art="machine"] .cal-day.other { box-shadow: inset 0 -4px 0 #7d5a45; }
+[data-theme="boring"][data-art="machine"] .cal-day:hover { background: rgb(77 48 24 / .2); box-shadow: inset 0 0 0 1.5px var(--words-soft); }
+[data-theme="boring"][data-art="machine"] .cal-day[aria-pressed="true"] { color: #fff8e8; font-weight: 700; background: #5b4030; }
+[data-theme="boring"][data-art="machine"] .calendar .cal-day:focus-visible { outline: 3px solid var(--words); outline-offset: -1px; }
+[data-theme="boring"][data-art="machine"] .calendar .cal-day[aria-pressed="true"]:focus-visible { outline: 3px solid var(--words); outline-offset: 2px; }
+[data-theme="boring"][data-art="machine"] .cal-bottom { margin-top: .3rem; }
+[data-theme="boring"][data-art="machine"] .cal-bottom .key { font-size: var(--size-label); }
+
+
+/* ---------- Check RDDs: printer paper ---------- */
+
+[data-theme="boring"][data-art="machine"] .check {
+    --words: var(--blue); --words-soft: #473a4c;
+    --check-page: none; --check-head: var(--paper); --check-text: var(--words); --check-soft: var(--words-soft); --check-line: rgb(41 31 57 / .22); --check-hover: rgb(222 178 88 / .42);
+    --check-fix: #8a1a10; --check-none: #56277a; --check-later: #17466a; --check-match: #28522f; --check-asked: #8a1a10; --check-pad: 0rem; --check-foot: var(--paper);
+}
+[data-theme="boring"][data-art="machine"] #check {
+    padding: 1.3rem 3.6rem 1.4rem; gap: .6rem;
+    border-image: var(--b-printout) 7.263% 8.846% 8.939% fill / 26px 46px 32px / 6px 9px 7px 8px stretch round;
+    background: linear-gradient(var(--paper) 0 0) 50% 50% / calc(100% - 8px) calc(100% - 8px) no-repeat;
+}
+[data-theme="boring"][data-art="machine"] .check h2 { font-size: 1.5rem; }
+[data-theme="boring"][data-art="machine"] .check-sheet { border-radius: 0; border-top: 2px solid var(--words); }
+[data-theme="boring"][data-art="machine"] .check table { font-family: var(--slip); font-size: 1.0625rem; }
+[data-theme="boring"][data-art="machine"] .check thead th { font-weight: 600; font-size: var(--size-label); border-bottom: 1.5px solid var(--words); }
+[data-theme="boring"][data-art="machine"] .check :is(th, td) { border-bottom-color: transparent; }
+[data-theme="boring"][data-art="machine"] .check :is(th, td):is(:first-child) { padding-left: .5rem; }
+[data-theme="boring"][data-art="machine"] .check :is(th, td):is(:last-child) { padding-right: .8rem; }
+/* The pale green bars of printer paper. In the table they help the eye along a row. The first page is laid out in the same steps
+   as its bars, --bar, so that each line of print lies on one of them */
+[data-theme="boring"][data-art="machine"] #check { --bar: 2.25rem; }
+[data-theme="boring"][data-art="machine"] #check:not([data-step="results"]) .check-sheet { background: repeating-linear-gradient(rgb(112 146 104 / .14) 0 var(--bar), transparent var(--bar) calc(2 * var(--bar))); }
+[data-theme="boring"][data-art="machine"] .check-start { align-content: start; gap: var(--bar); padding-block: round(down, max(var(--bar), 50vh - 19.5rem), var(--bar)) 0; }
+[data-theme="boring"][data-art="machine"] .check-ways { --high: round(down, min(20.25rem, 46vh), var(--bar)); height: var(--high); }
+[data-theme="boring"][data-art="machine"] .check-needs { gap: 0; font-family: var(--slip); font-size: 1.125rem; line-height: var(--bar); }
+[data-theme="boring"][data-art="machine"] .check-needs div { grid-template-columns: 7rem 1fr; padding: 0 .6rem; }
+[data-theme="boring"][data-art="machine"] .check-or { gap: 0; }
+[data-theme="boring"][data-art="machine"] .check-or label { line-height: var(--bar); }
+[data-theme="boring"][data-art="machine"] .check-or .key { margin-top: .5rem; }
+[data-theme="boring"][data-art="machine"] .check tbody .first > * { border-top-color: transparent; }
+[data-theme="boring"][data-art="machine"] .check tbody tr:nth-child(odd):not(:hover, .opened) > * { background: rgb(112 146 104 / .2); }
+/* "Open" in a narrow column of its own */
+@container check-sheet (min-width: 56rem) and (max-width: 65.99rem) { [data-theme="boring"][data-art="machine"] .check .c-open { padding-inline: 0; text-align: right; } }
+/* Where a row is laid out as a small card, the bar lies behind all of it */
+@container check-sheet (max-width: 65.99rem) {
+    [data-theme="boring"][data-art="machine"][data-art] .check tbody tr:nth-child(odd):not(:hover, .opened) > * { background: none; }
+    [data-theme="boring"][data-art="machine"][data-art] .check tbody tr:is(:hover, .opened) > * { background: none; }
+    [data-theme="boring"][data-art="machine"] .check tbody tr.opened { background: var(--check-hover); }
+    [data-theme="boring"][data-art="machine"] .check tbody tr:nth-child(odd):not(.opened) { background: rgb(112 146 104 / .2); }
+    [data-theme="boring"][data-art="machine"] .check tbody tr { border-color: transparent !important; padding-inline: .6rem !important; }
+}
+[data-theme="boring"][data-art="machine"] .check tbody :is(.c-name, .c-calc, .c-word) { font-weight: 600; }
+[data-theme="boring"][data-art="machine"] .check .correct :is(.c-calc, .c-word) { font-weight: 700; }
+[data-theme="boring"][data-art="machine"] .check :is(.check-link, .check-about b, .check-ask h3, .check-needs dt, .check-or label) { font-weight: 600; }
+/* The names of the columns are the boxes of a printed form */
+[data-theme="boring"][data-art="machine"] .check-picks { gap: 0; padding: 0; margin: 0 1px; }
+[data-theme="boring"][data-art="machine"] .check-picks .check-pick { gap: 0; padding: .2rem .2rem 0 .6rem; box-shadow: 0 0 0 .75px var(--words); }
+[data-theme="boring"][data-art="machine"] .check-picks .check-pick:has(select:focus-visible) { z-index: 1; outline-offset: 0; }
+[data-theme="boring"][data-art="machine"] .check-picks .check-pick.check-pick::after { right: .6rem; bottom: .7rem; }
+[data-theme="boring"][data-art="machine"] .check-picks .check-pick > span { font-family: var(--slip); font-weight: 500; line-height: 1.1; color: var(--words-soft); }
+[data-theme="boring"][data-art="machine"] .check-picks select { border-bottom: 0; font-family: var(--slip); font-size: 1.0625rem; font-weight: 700; }
+[data-theme="boring"][data-art="machine"] .check-picks .unused select { font-weight: 500; color: var(--words-soft); }
+[data-theme="boring"][data-art="machine"] .check-totals { gap: .45rem; }
+[data-theme="boring"][data-art="machine"] .check-totals .choice-key { min-height: 2.75rem; padding-inline: .9rem; color: var(--words); }
+[data-theme="boring"][data-art="machine"] .check-totals .choice-key[aria-pressed="true"] { color: #fbf3e0; }
+[data-theme="boring"][data-art="machine"] .check-totals b { font-weight: 700; }
+[data-theme="boring"][data-art="machine"] .check-questions .check-pick select { border-color: transparent; border-radius: 0; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--words); }
+[data-theme="boring"][data-art="machine"] .check-questions .missing select { box-shadow: inset 0 0 0 3px var(--check-asked); }
+[data-theme="boring"][data-art="machine"] .check-drop { min-height: 0; border: 1.5px solid var(--words); outline: 1px solid var(--words); outline-offset: -7px; border-radius: 0; background: var(--paper); font-weight: 600; }
+[data-theme="boring"][data-art="machine"] .check-link { white-space: nowrap; }
+/* A file is held over the page */
+[data-theme="boring"][data-art="machine"] [data-over] .check-drop { border: 3px solid var(--blue); background: #ecd98c; }
+[data-theme="boring"][data-art="machine"] .check-needs dt { color: var(--words); }
+[data-theme="boring"][data-art="machine"] .check-sum { color: var(--words); }
+[data-theme="boring"][data-art="machine"] #check-sum { font-weight: 600; }
+[data-theme="boring"][data-art="machine"] .check-error { padding: .6rem .8rem; background: var(--memo); font-weight: 600; box-shadow: 0 1px 4px rgb(61 40 20 / .4); }
+
+
+/* ---------- Windows ---------- */
+
+/* The folder lies at the right, over the slip: the machine is what most choices change */
+@media (min-width: 60rem) {
+    [data-theme="boring"][data-art="machine"] #settings { inset: .7rem .8rem .8rem auto; }
+    [data-theme="boring"][data-art="machine"][data-size="1"] .themes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="machine"][data-size="1"] .hatch .theme-card { font-size: .875rem; white-space: nowrap; }
+}
+/* Room for six weeks in every month, so that the pad does not grow out of the window */
+@media (min-width: 60rem) { [data-theme="boring"][data-art="machine"] .cal-grid { align-content: start; min-height: 16.7rem; } }
+
+/* Small windows: the folder comes up from below, and the printer paper fills the window. Its strips of holes are narrower there */
+@media (max-width: 59.99rem) {
+    [data-theme="boring"][data-art="machine"] #settings { inset: auto 0 0; width: calc(100% - 12px); max-width: 34rem; height: 68vh; height: 68dvh; margin: 0 auto; padding: 0 1rem calc(.6rem + env(safe-area-inset-bottom)); }
+    [data-theme="boring"][data-art="machine"] #settings-close { right: 1rem; }
+    [data-theme="boring"][data-art="machine"] .panel { margin-inline: -.5rem; padding-inline: .5rem; }
+    [data-theme="boring"][data-art="machine"] #settings .hatch-foot { padding-top: .5rem; }
+    [data-theme="boring"][data-art="machine"][data-art] .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="machine"] :is(.calendar, .hatch) :is(.key, .choice-key, .flip, .chip) { min-height: 2.75rem; }
+    [data-theme="boring"][data-art="machine"] .calendar { width: min(22rem, calc(100vw - 1.5rem)); bottom: 1rem; }
+    [data-theme="boring"][data-art="machine"] .cal-day { height: 2.6rem; }
+    [data-theme="boring"][data-art="machine"] #check { padding: 0 1.75rem; border-width: .8rem 0 .9rem; border-image-width: 15px 27px 19px; border-image-outset: 3px 5px 3px 4px; background: linear-gradient(var(--paper) 0 0); }
+    [data-theme="boring"][data-art="machine"] #check .check-top { margin-inline: 0; padding: .3rem 0 .4rem; }
+    [data-theme="boring"][data-art="machine"][data-art] #check[data-step] .check-sheet { background: none; }
+    [data-theme="boring"][data-art="machine"] .check-start { gap: 1.25rem; }
+    [data-theme="boring"][data-art="machine"] .check-ways { height: auto; }
+    [data-theme="boring"][data-art="machine"] .check-drop { min-height: 11.25rem; }
+    /* The bars lie behind the three lines about columns */
+    [data-theme="boring"][data-art="machine"] .check-needs { line-height: 1.3; }
+    [data-theme="boring"][data-art="machine"] .check-needs div { grid-template-columns: 6rem 1fr; padding: .45rem .6rem; }
+    [data-theme="boring"][data-art="machine"] .check-needs dd { text-wrap: balance; }
+    [data-theme="boring"][data-art="machine"] .check-needs div:nth-child(odd) { background: rgb(112 146 104 / .2); }
+    [data-theme="boring"][data-art="machine"] .check-picks { padding-bottom: 0; margin-bottom: .6rem; }
+    [data-theme="boring"][data-art="machine"] .check-picks .check-pick.check-pick::after { bottom: 1.05rem; }
+    [data-theme="boring"][data-art="machine"] .check-link::after { inset: -.8rem -.9rem; }
+    [data-theme="boring"][data-art="machine"] .check-table { padding-inline: 0; }
+    [data-theme="boring"][data-art="machine"] .check tbody tr { padding-inline: .5rem !important; }
+    [data-theme="boring"][data-art="machine"] :is(.check-ask, .check-start) { padding-inline: 0; }
+    [data-theme="boring"][data-art="machine"] .check-totals { gap: .35rem; }
+    [data-theme="boring"][data-art="machine"][data-art] .check-totals .choice-key { padding: .1rem .75rem .55rem; }
+    [data-theme="boring"][data-art="machine"] #check .check-foot { margin-inline: 0; padding: .4rem 0 .3rem; }
+    [data-theme="boring"][data-art="machine"][data-art][data-art] #check .check-foot .key { padding: .1rem .7rem .6rem; }
+}
+/* A phone on its side */
+@media (max-width: 59.99rem) and (max-height: 30rem) {
+    [data-theme="boring"][data-art="machine"] #settings { height: 84vh; height: 84dvh; }
+    [data-theme="boring"][data-art="machine"] .hatch .themes .theme-card.theme-card i { height: 1.75rem; }
+    [data-theme="boring"][data-art="machine"][data-art] .calendar { inset: auto .7rem .4rem auto; margin: 0; transform: none; max-height: calc(100vh - .8rem); max-height: calc(100dvh - .8rem); overflow-y: auto; }
+    [data-theme="boring"][data-art="machine"] .cal-day { height: min(1.8rem, 6.6vh); }
+    [data-theme="boring"][data-art="machine"] .cal-day.holiday::after { left: auto; right: .3rem; bottom: .35rem; }
+    [data-theme="boring"][data-art="machine"] .calendar .cal-head { margin-bottom: 0; padding-bottom: .15rem; }
+    [data-theme="boring"][data-art="machine"] .calendar :is(.key, .flip) { min-height: 2.5rem; }
+}
+@media (max-width: 30rem) {
+    /* Close is a cross here, so that it fits beside the three tabs */
+    [data-theme="boring"][data-art="machine"][data-art] .hatch #settings-close { width: 2.9rem; gap: 0; padding-inline: 0; font-size: 0; }
+    [data-theme="boring"][data-art="machine"] #settings-close .icon { width: 1.25rem; height: 1.25rem; }
+    [data-theme="boring"][data-art="machine"] .tabs { margin-right: 3.3rem; gap: .25rem; }
+    [data-theme="boring"][data-art="machine"] .hatch .tabs .key { padding-inline: .1rem; }
+    /* Larger letters: narrower ones on the keys, and each choice under its name */
+    [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) :is(.tabs, .check-totals, .segments, .chips, .check-foot, .wording-head, .hatch-foot, .check-top) :is(.key, .choice-key, .chip) { font-family: var(--slip); }
+    [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .option { grid-template-columns: minmax(0, 1fr); margin-right: 0; }
+    [data-theme="boring"][data-art="machine"]:is([data-size="1.12"], [data-size="1.25"]) .option h3 { margin: 0 0 .1rem; }
+    [data-theme="boring"][data-art="machine"][data-art] #check[data-step] .check-totals:not([hidden]) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
+@media (max-width: 30rem) { [data-theme="boring"][data-art="machine"][data-size="1.25"] .pictures { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 24rem) {
+    [data-theme="boring"][data-art="machine"] .hatch .segments .choice-key { padding-inline: .1rem; }
+    [data-theme="boring"][data-art="machine"][data-size="1.25"] .segments { gap: .1rem; }
+    [data-theme="boring"][data-art="machine"] :is(.tabs, .check-totals) :is(.key, .choice-key) { font-family: var(--slip); }
+    [data-theme="boring"][data-art="machine"][data-art] .check-totals .choice-key { padding-inline: .55rem; }
+    [data-theme="boring"][data-art="machine"] .check h2 { font-size: 1.25rem; }
+    [data-theme="boring"][data-art="machine"] .hatch :is(.theme-card, .pictures .choice-key) { padding-inline: 0; font-size: min(.9063rem * var(--t), 5.3vw); }
+    [data-theme="boring"][data-art="machine"][data-size="1"] .hatch .pictures .choice-key { font-size: .875rem; letter-spacing: -.02em; }
+    [data-theme="boring"][data-art="machine"][data-size="1.12"] .pictures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="machine"][data-art] .hatch .tabs .key { font-size: min(var(--size-key), 5.6vw); }
+}
+@media (max-width: 22rem) {
+    [data-theme="boring"][data-art="machine"][data-art][data-size="1.25"] #check[data-step] .check-totals:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+    [data-theme="boring"][data-art="machine"] .option { grid-template-columns: minmax(0, 1fr); margin-right: 0; }
+    [data-theme="boring"][data-art="machine"] .option h3 { margin: 0 0 .1rem; }
+}
+
+/* Not much height: lower pictures, so that all the choices are in sight */
+@media (max-height: 55rem) { [data-theme="boring"][data-art="machine"] .hatch .pictures .choice-key.choice-key i { width: min(3.9rem, 100% - .4rem); height: 2.75rem; } }
+@media (max-height: 47rem) {
+    [data-theme="boring"][data-art="machine"] .hatch .themes .theme-card.theme-card i { height: 2.1rem; }
+    [data-theme="boring"][data-art="machine"] .hatch .pictures .choice-key.choice-key { gap: .15rem; padding: .15rem .05rem .2rem; }
+    [data-theme="boring"][data-art="machine"] .hatch .pictures .choice-key.choice-key i { width: min(3.6rem, 100% - .4rem); height: 2.1rem; }
+    [data-theme="boring"][data-art="machine"] .panel { margin-top: .3rem; padding-block: .2rem; }
+    [data-theme="boring"][data-art="machine"] .nested { margin-top: .4rem; padding-top: .4rem; }
+    [data-theme="boring"][data-art="machine"] .option + .option { margin-top: .2rem; padding-top: .2rem; }
+}
+@media (max-height: 42rem) {
+    [data-theme="boring"][data-art="machine"] .hatch .pictures .choice-key.choice-key i { height: 1.75rem; }
+    [data-theme="boring"][data-art="machine"] #settings .hatch-foot { padding-top: .5rem; }
+}
