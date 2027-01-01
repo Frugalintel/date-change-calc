@@ -289,7 +289,7 @@
     function set(id, value) {
         const s = current();
         if (!s) return;
-        s[id] = value;
+        Rules.change(s, id, value);
         save();
         render();
     }
@@ -318,10 +318,13 @@
             part.show(s, state === 'done');
             put(part.needs, needs);
         });
-        // The weight DPS will ask for, beside the box where it is needed
+        // How long docs still has, and the weight DPS will ask for, beside the box where it is needed
+        if (s.docs === 'yes' && ['waiting', 'open'].includes(facts.checks.entered.state)) put(parts.entered.needs, `Docs has until ${clock(Rules.docsDue(s))}`);
         const weight = Rules.weight(s.load === 'split' ? s.portionWeight : s.wholeWeight);
         if (facts.checks.arrivedDps.state === 'open' && weight) put(parts.arrivedDps.needs, `${s.load === 'split' ? 'Net weight of the portion' : 'Weight'}: ${pounds(weight)} lb`);
     }
+
+    const clock = time => new Date(time).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
     function render() {
         openId = location.hash.slice(1);
@@ -346,6 +349,7 @@
         render();
         if (!wide.matches) scrollTo(0, 0);
     });
+    setInterval(render, 20000);     // for a docs team that has run out of time
     wide.addEventListener('change', render);
     render();
     if (!sheets.length) $('add-name').focus();

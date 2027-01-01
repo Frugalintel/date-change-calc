@@ -6,6 +6,7 @@
      label    what stands beside the box, the choice or the field
      next     what the sheet tells you to do while it is open
      wait     what follows "Waiting on" while someone else has to act
+     late     what it says instead once the wait has taken too long
      options  the answers of a choice
    {load} becomes "whole" or "split".
 
@@ -22,9 +23,21 @@ const STEPS = [
         checks: [
             {
                 id: 'weightIn', kind: 'choice', label: 'Has the weight been entered?',
-                options: { yes: 'Yes', no: 'Not yet' },
-                next: 'Check if the weight has been entered',
-                wait: 'the weight to be entered'
+                options: { yes: 'Yes', no: 'No' },
+                next: 'Check if the weight has been entered'
+            },
+            {
+                id: 'docs', kind: 'choice', label: 'Can the docs team enter it within 30 minutes?',
+                options: { yes: 'Yes', no: 'No, they do not have it' },
+                next: 'Ask the docs team if they have the weight and can enter it within 30 minutes'
+            },
+            { id: 'haulerAsked', kind: 'box', label: 'Asked the hauler for the weight', next: 'Ask the hauler for the weight' },
+            { id: 'haulerSent', kind: 'box', label: 'The hauler sent the weight', wait: 'the weight from the hauler' },
+            {
+                id: 'entered', kind: 'box', label: 'The weight is entered now',
+                next: 'Enter the weight from the hauler yourself',
+                wait: 'the docs team to enter the weight',
+                late: 'Docs has had 30 minutes. If the weight is not in, change their answer to No and ask the hauler'
             },
             {
                 id: 'load', kind: 'choice', label: 'How is it arriving?',
@@ -45,8 +58,26 @@ const STEPS = [
     {
         title: 'Destination agent',
         checks: [
-            { id: 'daCorrect', kind: 'box', label: 'It is going to the correct DA', next: 'Check that the DA receiving it is the correct one' },
-            { id: 'daApproved', kind: 'box', label: 'The DA is SIT approved', next: 'Check that the DA is SIT approved' }
+            {
+                id: 'daCorrect', kind: 'choice', label: 'Is the DA receiving it the correct one?',
+                options: { yes: 'Yes', no: 'No' },
+                next: 'Check that the DA receiving it is the correct one'
+            },
+            { id: 'plannerAsked', kind: 'box', label: 'Asked the planner if it can go into SIT at this facility', next: 'Ask the planner if it can go into SIT at this facility' },
+            {
+                id: 'planner', kind: 'choice', label: 'What did the planner say?',
+                options: { confirmed: 'Confirmed and updated', denied: 'Denied' },
+                wait: 'the planner to confirm or deny this facility'
+            },
+            { id: 'driverTold', kind: 'box', label: 'The driver knows to go to the correct DA', next: 'Tell the driver to go to the correct DA' },
+            { id: 'driverThere', kind: 'box', label: 'The driver is at the correct DA', wait: 'the driver to get to the correct DA' },
+            {
+                id: 'daApproved', kind: 'choice', label: 'Is this DA SIT approved?',
+                options: { yes: 'Yes', no: 'No' },
+                next: 'Check that the DA is SIT approved'
+            },
+            { id: 'rerouteAsked', kind: 'box', label: 'Asked the planner to reroute the driver to a SIT approved facility', next: 'Ask the planner to reroute the driver to a SIT approved facility' },
+            { id: 'rerouted', kind: 'box', label: 'The driver is at the SIT approved facility', wait: 'the driver to get to a SIT approved facility' }
         ]
     },
     {
