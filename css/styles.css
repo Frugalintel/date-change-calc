@@ -648,9 +648,9 @@ symbol circle.cut { fill: var(--glass); }
 [data-theme="wasteland"] #theme-options-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 [data-theme="wasteland"] #theme-options > :first-child { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .3rem .9rem; }
 [data-theme="wasteland"] #theme-options > :first-child h3 { margin: 0; }
-[data-theme="wasteland"] #theme-options > :first-child .pictures { grid-template-columns: 1fr 1fr; gap: .5rem; }
-[data-theme="wasteland"] #theme-options > :first-child .choice-key { flex-direction: row; justify-content: flex-start; gap: .5rem; min-height: 2.1rem; padding: .15rem .3rem; text-align: left; }
-[data-theme="wasteland"] #theme-options > :first-child i { flex: none; width: 2.6rem; height: 1.7rem; }
+[data-theme="wasteland"] #theme-options > :first-child .pictures { grid-template-columns: repeat(3, auto); gap: .35rem; }
+[data-theme="wasteland"] #theme-options > :first-child .choice-key { min-height: 2.1rem; padding: .15rem .3rem; white-space: nowrap; }
+[data-theme="wasteland"] #theme-options > :first-child i { display: none; }        /* three names fill the row */
 [data-theme="wasteland"] #theme-options > :first-child ~ .option:has(.presets) { margin-top: .5rem; }
 [data-theme="wasteland"] .nested:has(#theme-options) { margin-top: .65rem; padding-top: .45rem; }
 /* Theme cards, with the chosen theme's own options boxed underneath */

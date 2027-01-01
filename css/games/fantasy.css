@@ -338,14 +338,22 @@
 [data-theme="games"][data-art="fantasy"] .themes { grid-template-columns: 1.2fr 1.1fr .85fr; gap: .25rem .4rem; }
 [data-theme="games"][data-art="fantasy"] .hatch .themes .theme-card { flex-direction: row; gap: .5rem; padding: .2rem .15rem .2rem .25rem; text-align: left; }
 [data-theme="games"][data-art="fantasy"] .hatch .themes .theme-card i { width: 2.75rem; height: var(--card); }
-/* Four pictures side by side in every row. Style and Place have two each and share a row */
-[data-theme="games"][data-art="fantasy"] #theme-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem .3rem; }
+/* Four pictures side by side in every row. Style has three and Place two, and they share a row of five */
+[data-theme="games"][data-art="fantasy"] #theme-options { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: .42rem .3rem; }
 [data-theme="games"][data-art="fantasy"] #theme-options .option { grid-column: 1 / -1; margin: 0; min-width: 0; }
 [data-theme="games"][data-art="fantasy"] #theme-options .option:is(:nth-child(1), :nth-child(2)) { grid-column: auto; }
 [data-theme="games"][data-art="fantasy"] #theme-options .option[hidden] { display: none; }
 [data-theme="games"][data-art="fantasy"] .option h3 { margin: 0 0 .1rem .25rem; font-size: .9375rem; line-height: 1.1; }
 [data-theme="games"][data-art="fantasy"] .pictures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 .3rem; }
-[data-theme="games"][data-art="fantasy"] #theme-options .option:is(:nth-child(1), :nth-child(2)) .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-theme="games"][data-art="fantasy"] #theme-options .option:nth-child(1) .pictures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+[data-theme="games"][data-art="fantasy"] #theme-options .option:nth-child(2) .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-theme="games"][data-art="fantasy"] #theme-options .option:is(:nth-child(1), :nth-child(2)) :is(.pictures, .choice-key) { column-gap: .15rem; font-size: .875rem; letter-spacing: -.01em; }
+/* On a narrow phone these names take two lines. In larger letters Style and Place get a row each, as wide as the rows below */
+@media (max-width: 29.99rem) {
+    [data-theme="games"][data-art="fantasy"] .hatch #theme-options .option:is(:nth-child(1), :nth-child(2)) .choice-key { white-space: normal; line-height: 1.1; }
+    [data-theme="games"][data-art="fantasy"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options .option:is(:nth-child(1), :nth-child(2)) { grid-column: 1 / -1; }
+    [data-theme="games"][data-art="fantasy"]:is([data-size="1.12"], [data-size="1.25"]) #theme-options .option:is(:nth-child(1), :nth-child(2)) .pictures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 [data-theme="games"][data-art="fantasy"] .hint { margin: .5rem 0; font-size: var(--size-label); line-height: 1.2; color: var(--quiet); }
 /* What there is to know about a row stands beside its name */
 [data-theme="games"][data-art="fantasy"] #theme-options .option { position: relative; }

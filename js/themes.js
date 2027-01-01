@@ -28,7 +28,7 @@
    and with `inLow: true` that counts in very low windows too, where the keys are not pinned.
    "The trip" in styles.css says how to give the steps (pack, pickup, RDD) drawings and a drive of their own. */
 // Raise it here, in index.html and in css/art/*.css together (see README.md)
-const VERSION = '2.12.0';
+const VERSION = '2.13.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 
@@ -609,6 +609,80 @@ const GAMES_STYLES = [
                 soon: { ...panels, ...from('ui', { warn: 'warn' }) }
             };
         }
+    },
+    {
+        ...BORING,
+        id: 'poster',
+        name: 'Movie poster',
+        css: 'css/games/poster.css',
+        js: 'js/games/poster.js',
+        folder: 'images/games/poster',
+        fonts: ['400 1em "Poster Title"', '400 1em "Poster Board"', '500 1em "Poster Board"', '400 1em "Poster Text"', '500 1em "Poster Text"', '600 1em "Poster Text"'],
+        letters: ['LeagueGothic-400', 'Oswald-400', 'Oswald-500', 'IBMPlexSansCondensed-400', 'IBMPlexSansCondensed-500', 'IBMPlexSansCondensed-600'].map(name => `Fonts/Games/${name}.woff2`),
+        whole: true,
+        /* TO ADD A MOVIE: one more line here, and its pictures in images/games/poster: wide/poster-dark-<key>, poster-lit-<key>, theater-lit-<key> and down-lit-<key>,
+           the same four for Alaska (poster-ak-dark-<key> and so on), each also in half the size with -1 at the end. For phones up/street-dark-<key>, up/street-lit-<key> and both with ak. And small/movie-<key> for Settings. README has the sizes */
+        options: [
+            ['movie', 'Movie', [['city', 'City'], ['farm', 'Farmhouse'], ['carnival', 'Carnival']]]
+        ],
+        bar: () => '#05080a',
+        // Snow and cold light while the Alaska switch is on. The page says so on <body>. Before there is one, the address does
+        alaska: () => document.body?.dataset.alaska ? document.body.dataset.alaska === 'on' : /[?&]alaska=(standard|remote)\b/.test(location.search),
+        sharp: false,
+        later: color => color.endsWith('phone') ? ['panel/note'] : ['ui/wrong', 'panel/note'],      // the boards wait until a hand comes near a key that opens one (js/games/poster.js)
+        // Windows under 960 wide have a layout of their own
+        sheets: color => color.endsWith('phone') ? ['css/games/poster-phone.css'] : [],
+        /* movie.weather.size.room. Two sizes of each picture, and 'large' for a large window of an ordinary screen. `room` says which pictures go on around the scene:
+           'wide' at the sides, 'tall' above and below. Windows under 960 wide: 'upright' or 'low' in the place of the size, and 'phone' */
+        color(now, size = 1, alaska = this.alaska()) {
+            const own = [now.movie, alaska ? 'alaska' : 'usual'];
+            if (matchMedia('(max-width: 59.99rem)').matches) return [...own, matchMedia('(min-width: 35rem) and (max-height: 30rem)').matches ? 'low' : 'upright', 'phone'].join('.');
+            const unit = Math.min(innerWidth / 1440, Math.max(innerHeight / 810, .74));
+            this.sharp ||= unit * devicePixelRatio > 1.05;
+            return [...own, !this.sharp ? '1x' : devicePixelRatio > 1.1 ? '2x' : 'large', innerWidth / unit > 1442 ? 'wide' : innerHeight / unit > 812 ? 'tall' : 'desk'].join('.');
+        },
+        wears(color) {
+            const [movie, weather, size, room] = color.split('.'), cold = weather === 'alaska', ak = cold ? '-ak' : '', end = size === '1x' ? '-1' : '';
+            const from = (folder, files, last = '') => Object.fromEntries(Object.entries(files).map(([name, file]) => [name, `${folder}/${file}${last}`]));
+            // What Settings, the calendar, Check RDDs and the wording are made of. Fetched when the hand comes to one of the keys that open these; while Settings is open the page waits for it
+            const panels = from('panel', { pboard: 'board', ppaper: 'paper', pkey: 'key', pkeyhover: 'key-hover', pkeydown: 'key-down', pgo: 'key-main', ptab: 'tab-on' });
+            /* Phones and other windows under 960 wide. `case` is the street with the case on its wall, and the curb. Upright it has the poster in it, from a picture of its own;
+               a low window has the two of the desk, in small. Its screens are dense, so the large files, but not for what is shown at half its size */
+            if (room === 'phone') {
+                const low = size === 'low', cool = cold ? 'ak-' : '', half = low ? '-1' : '';
+                return {
+                    needed: low ? { ...from('wide', { case: `theater${ak}-dark`, caselit: `theater${ak}-lit-${movie}` }, half), ...from('wide', { bill: `poster${ak}-dark-${movie}`, billlit: `poster${ak}-lit-${movie}` }) }
+                        : from('up', { case: `street${ak}-dark-${movie}`, caselit: `street${ak}-lit-${movie}` }),
+                    others: {
+                        ...document.getElementById('settings')?.open ? panels : {},
+                        ...from('up', {
+                            wall: 'wall', head: 'head', row: 'row', rowfocus: 'row-focus', rowwrong: 'row-wrong', win: 'window', plate: 'plate', calc: 'calc', calcdown: 'calc-down', clear: 'clear', cleardown: 'clear-down',
+                            copy: 'copy', copydown: 'copy-down', copydim: 'copy-dim', strip: 'bar', sheet: `sheet${ak}-dark`, sheetlit: `sheet${ak}-lit`, road: `down${ak}-dark`
+                        }),
+                        ...from('trip', Object.fromEntries(['cup', 'ball', 'shade', 'cup0', 'ball0'].map(name => [name, cool + name])), half),
+                        ...from('ui', { print: `print${ak}-1`, cal: 'cal', off: 'sw-off', on: 'sw-on', underlight: 'under-light', scratch: 'scratch' })
+                    },
+                    soon: { ...panels, ...from('panel', { note: 'note' }) }
+                };
+            }
+            return {
+                needed: from('wide', { theater: `theater${ak}-dark`, theaterlit: `theater${ak}-lit-${movie}`, poster: `poster${ak}-dark-${movie}`, posterlit: `poster${ak}-lit-${movie}` }, end),
+                others: {
+                    ...document.getElementById('settings')?.open ? panels : {},
+                    ...from('wide', {
+                        notice: `notice${ak}-dark`, noticelit: `notice${ak}-lit`,
+                        ...room === 'wide' && { left: `left${ak}-dark`, leftlit: `left${ak}-lit`, right: `right${ak}-dark`, rightlit: `right${ak}-lit` },
+                        ...room === 'tall' && { up: `up${ak}-dark`, uplit: `up${ak}-lit`, down: `down${ak}-dark`, downlit: `down${ak}-lit-${movie}` }
+                    }, end),
+                    ...from('trip', Object.fromEntries(['cup', 'ball', 'shade', 'cup0', 'ball0'].map(name => [name, (cold ? 'ak-' : '') + name])), end),
+                    ...from('ui', {
+                        calchover: `calc${ak}-hover`, calcdown: `calc${ak}-down`, clearhover: `clear${ak}-hover`, cleardown: `clear${ak}-down`, copyhover: `copy${ak}-hover`, copydown: `copy${ak}-down`, print: `print${ak}${end}`,
+                        cal: 'cal', calhover: 'cal-hover', off: 'sw-off', on: 'sw-on', focus: 'focus', rail: 'focus-rail', underlight: 'under-light', ring: 'ring', ringdim: 'ring-dim', scratch: 'scratch'
+                    })
+                },
+                soon: { ...panels, ...from('ui', { wrong: 'wrong' }), ...from('panel', { note: 'note' }) }
+            };
+        }
     }
 ];
 const gamesStyle = now => GAMES_STYLES.find(style => style.id === now.style) || GAMES_STYLES[0];
@@ -686,7 +760,7 @@ const THEMES = [
     {
         id: 'games',                // css/games, js/games and images/games. The styles are listed in GAMES_STYLES above, and Wasteland is one more
         name: 'Video games',
-        still: 'Motion is off, so the date and the wagon stay still.',
+        still: now => now.style === 'poster' ? 'Motion is off, so the lights and the cup stay still.' : 'Motion is off, so the date and the wagon stay still.',
         options: [
             { type: 'choice', key: 'style', name: 'Style', picture: id => id === 'wasteland' ? `images/games/style-wasteland.webp?v=${VERSION}` : stylePicture(id), list: [['wasteland', 'Wasteland'], ...GAMES_STYLES.map(({ id, name }) => [id, name])] },
             ...styleOptions(GAMES_STYLES, gamesStyle)

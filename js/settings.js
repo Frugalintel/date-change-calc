@@ -176,8 +176,9 @@
         [...$('text-size').children].forEach(b => press(b, b.dataset.value === Look.now.size));
         for (const id in SWITCHES) flip($(id), Look.now[SWITCHES[id]]);
         $('reduced-hint').hidden = !Look.reduced();
-        $('still-hint').textContent = Look.theme().still || '';
-        $('still-hint').hidden = Look.moving() || !Look.theme().still;
+        const still = Look.theme().still, words = typeof still === 'function' ? still(Look.options()) : still;
+        $('still-hint').textContent = words || '';
+        $('still-hint').hidden = Look.moving() || !words;
         drawStatus();
         $('saved-note').textContent = Look.canSave ? 'Saved on this device' : 'This browser is blocking saved settings';
     }
