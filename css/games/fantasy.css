@@ -1,0 +1,828 @@
+/* DARK FANTASY, a style of the look Video games: what its two places share. fantasy/campfire.css and fantasy/gate.css have the picture, the places of
+   the words and the fonts of each. js/art.js loads this file first and then the one of the place that shows; the other place is not loaded.
+   In this order: names and colors, every layout, the page from 960 wide, the panels, phones and other windows under 960 wide. The places keep the same order. */
+
+/* ---------- Names and colors ---------- */
+
+/* Worked out once for the page and not again for every box */
+@property --k { syntax: "<length>"; inherits: true; initial-value: 1px; }
+
+[data-theme="games"][data-art="fantasy"] { --bone: #ece3cd;            /* words on the dark */
+    --quiet: #c3bda9;           /* the quieter ones */
+    --pale: #fff6dc;            /* what is chosen, or under the hand */
+    --gold: #d9bf86;
+    --ink: #17110c;             /* on paper and on pale mist */
+    --plain: #101826;           /* under a picture that is late */
+    --plain-key: #131b29; --plain-calc: #8a2d12;
+    --title: "Campfire Title", "Campfire Title Plain", Georgia, "Times New Roman", serif;
+    --text: "Campfire Text", "Campfire Text Plain", "Segoe UI", Arial, sans-serif;
+    --t: var(--text-size);
+
+    /* The names the shared layout uses, for Settings, the calendar, the other panels and the phones */
+    --font: var(--text);
+    --case: #1a212d; --case-light: #26303f; --case-dark: #070a10; --metal: #3a4453;
+    --case-text: #ece3cd; --case-text-soft: #c3bda9;
+    --key: #202937; --key-light: #2d394b; --key-text: #ece3cd;
+    --warning: #ffb59a; --warning-back: #3a1a12;
+    --hue: 41; --saturation: 52%; --text-brightness: 78%; --dim-brightness: 66%;
+    --lit: #ece3cd; --dim: #c3bda9; --soft: #ece3cd; --ink-soft: #17110c;
+    --line: rgb(217 191 134 / .4); --mid: #33405a; --tint: rgb(217 191 134 / .1);
+    --glass: #0d131e; --glass-lit: #131b29;
+    --halo: transparent; --glow: 0; --text-glow: none; --groove: none; --grain: none; --scanlines: 0;
+    background: var(--b-bar); }
+
+/* ---------- Every layout ---------- */
+
+[data-theme="games"][data-art="fantasy"] body { background: var(--b-bar); font-family: var(--text); font-weight: 500; font-variant-numeric: lining-nums; }
+[data-theme="games"][data-art="fantasy"][data-cover] .device { opacity: 0; }
+[data-theme="games"][data-art="fantasy"] :is(.wear, .screw, .tube, .grille, .scanlines, .beam, .flicker, .lamps, .day-rest, .dated .optional, .actions kbd) { display: none; }
+[data-theme="games"][data-art="fantasy"] body > .vh { top: 0; }
+[data-theme="games"][data-art="fantasy"][data-motion] #lamp-power i::after { content: none; }
+[data-theme="games"][data-art="fantasy"][data-motion] .reveal .rdd { animation: none; }
+[data-theme="games"][data-art="fantasy"] .message-text b { font-weight: inherit; color: inherit; background: none; }
+[data-theme="games"][data-art="fantasy"] .pic { position: absolute; display: none; user-select: none; pointer-events: none; }
+[data-theme="games"][data-art="fantasy"] .rdd-date b { font-weight: inherit; }
+[data-theme="games"][data-art="fantasy"] .booting .screen { visibility: visible; }
+[data-theme="games"][data-art="fantasy"] .skip-hint { font-size: 1em; color: inherit; }
+[data-theme="games"][data-art="fantasy"][data-motion="off"] *, [data-theme="games"][data-art="fantasy"][data-motion="off"] ::before, [data-theme="games"][data-art="fantasy"][data-motion="off"] ::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { [data-theme="games"][data-art="fantasy"] *, [data-theme="games"][data-art="fantasy"] ::before, [data-theme="games"][data-art="fantasy"] ::after { animation: none !important; transition: none !important; } }
+
+/* ---------- The frame of the page, from 960 wide ---------- */
+
+@media (min-width: 60rem) {
+[data-theme="games"][data-art="fantasy"] { --k: min(100vw / 1440, max(100vh / 810, .74px));            /* a very low window scrolls, or its words would be too small */
+    --ox: calc((100vw - 1440 * var(--k)) / 2);                  /* where the picture starts */
+    --rest: calc(100vh - 810 * var(--k));
+    --oy: 0px; }
+[data-theme="games"][data-art="fantasy"] .device { display: block; position: relative; z-index: 0; width: auto; max-width: none; min-height: max(100vh, 810 * var(--k)); margin: 0; padding: 0; border: 0; border-radius: 0; overflow: clip; box-shadow: none; background: var(--plain); color: var(--bone); font-family: var(--text); font-size: calc(16 * var(--k)); line-height: 1.25; word-spacing: normal; font-variant-numeric: lining-nums tabular-nums; }
+
+/* What this layout has in another form, or says elsewhere */
+[data-theme="games"][data-art="fantasy"][data-art] .device :is(.key, .glass-button, .text-button) > .icon { display: none !important; }
+[data-theme="games"][data-art="fantasy"][data-art] .top .check-key.check-key.check-key > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+[data-theme="games"][data-art="fantasy"] .lever-body { display: none; }
+[data-theme="games"][data-art="fantasy"] :is(#transit-note, .message h2, .types legend, [data-note="quiet"] .copy-words small) { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+[data-theme="games"][data-art="fantasy"] .trip svg, [data-theme="games"][data-art="fantasy"] .trip :is(.trip-box, .trip-wait, .trip-loading, .trip-carton, .trip-arrival), [data-theme="games"][data-art="fantasy"] .trip-road::before { display: none; }
+
+/* Pictures: each has its box here, and the order is that of z-index */
+[data-theme="games"][data-art="fantasy"] .pic { left: calc(var(--ox) + var(--x) * var(--k)); top: calc(var(--oy) + var(--y) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); background: var(--p, none) 0 0 / 100% 100% no-repeat; }
+/* The scene that is going, for the moment in which Alaska changes the weather */
+[data-theme="games"][data-art="fantasy"] .pic-was { display: block; z-index: 3; --x: 0; --y: 0; --w: 1440; --h: 810; opacity: 0; }
+
+/* The page's own boxes. Only .device is a frame to place things in, and .order, which is as large as the scene. These would each be one too */
+[data-theme="games"][data-art="fantasy"] :is(.top, .body, .controls, .output, .crt, .screen, .deck, .types, .fields, .field, .well, .label-row, .alaska, .alaska-row, .regions, .actions, .message, .message-head, .nameplate, .rdd) { display: block; position: static; margin: 0; padding: 0; border: 0; border-radius: 0; min-height: 0; height: auto; background: none; box-shadow: none; isolation: auto; container-type: normal; transform: none; }
+[data-theme="games"][data-art="fantasy"] :where(h1, .maker, .check-key, #settings-open, .field label, .day, .well, .well input, .unit, .pick, .alaska-label, .lever, .region, #calculate, #reset, .source, .order, .hero, .hero h2, .rdd-weekday, .rdd-date, .stats, .trip, .type-keys, .message-text, .stamp, .lead, .checklist, .notes, .error, #copy-dates, #copy-agent, #edit-wording, .boot-sequence) { position: absolute; z-index: 20; margin: 0; padding: 0; min-width: 0; min-height: 0; max-width: none; border: 0; border-radius: 0; background: none; box-shadow: none; text-shadow: none; letter-spacing: normal;
+    left: calc(var(--ox) + var(--x) * var(--k)); top: calc(var(--oy) + var(--y) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); transform: none; }
+[data-theme="games"][data-art="fantasy"] :is(.well, .order) > *, [data-theme="games"][data-art="fantasy"] .hero > * { --ox: 0px; --oy: 0px; }
+[data-theme="games"][data-art="fantasy"] .order { z-index: 18; display: block; --x: 0; --y: 0; --w: 1440; --h: 810; color: var(--bone); pointer-events: none; }
+[data-theme="games"][data-art="fantasy"] .order > :not(.trip) { pointer-events: auto; }
+[data-theme="games"][data-art="fantasy"] .hero { display: block; container-type: normal; }
+
+/* Letters: --size units, larger with the text size of Settings up to --most, never under 12px */
+[data-theme="games"][data-art="fantasy"] :is(h1, .maker, .check-key, #settings-open, .field label, .day, .well input, .unit, .alaska-label, .lever, .region, .source, .hero h2, .stats, .trip, .type-key, .stamp, .lead, .checklist, .notes, .error, #copy-dates, #copy-agent, #edit-wording, #reset, #calculate) { --letters: max(12px, min(var(--size) * var(--k) * var(--t), var(--most, 100) * var(--k))); }
+[data-theme="games"][data-art="fantasy"] h1 { font-family: var(--title); font-size: var(--letters); line-height: 1; font-weight: 600; letter-spacing: calc(.2 * var(--k)); white-space: nowrap; text-transform: none; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .maker { display: block; font-family: var(--text); font-size: var(--letters); line-height: calc(17 * var(--k)); font-weight: 500; letter-spacing: calc(1.5 * var(--k)); white-space: nowrap; color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .field label, [data-theme="games"][data-art="fantasy"] .day, [data-theme="games"][data-art="fantasy"] .unit, [data-theme="games"][data-art="fantasy"] .alaska-label { font-family: var(--text); font-size: var(--letters); font-weight: 500; white-space: nowrap; text-transform: none; letter-spacing: normal; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .field :is(.day, .unit) { color: var(--quiet); pointer-events: none; }
+[data-theme="games"][data-art="fantasy"] .field .day.off { text-decoration: none; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .optional { margin-left: .4em; font: inherit; font-size: max(12px, .84em); color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .well input { font-family: var(--text); font-size: var(--letters); font-weight: 500; letter-spacing: calc(.2 * var(--k)); color: var(--bone); caret-color: var(--gold); cursor: text; }
+[data-theme="games"][data-art="fantasy"] .well input::placeholder { color: var(--quiet); opacity: 1; font-size: .72em; }
+[data-theme="games"][data-art="fantasy"] .well input:not(:focus)::placeholder { color: transparent; }
+[data-theme="games"][data-art="fantasy"] .well input::selection { background: var(--gold); color: #000; }
+/* Where one types: the stroke under it is lit */
+[data-theme="games"][data-art="fantasy"] .well::before { content: ""; position: absolute; z-index: -1; left: calc((var(--fx) - var(--x)) * var(--k)); top: calc((var(--fy) - var(--y)) * var(--k)); width: calc(var(--fw) * var(--k)); height: calc(var(--fh) * var(--k)); background: var(--b-field, none) 0 0 / 100% 100% no-repeat; opacity: 0; pointer-events: none; }
+[data-theme="games"][data-art="fantasy"] .well:focus-within::before { background-image: var(--b-focus, none); opacity: 1; }
+[data-theme="games"][data-art="fantasy"] .field.bad .well::before { background-image: var(--b-wrong, none); opacity: 1; }
+[data-theme="games"][data-art="fantasy"] .device .pick .icon { display: none; }
+[data-theme="games"][data-art="fantasy"] .device .pick { background: var(--b-cal, none) 50% 50% / calc(26 * var(--k)) no-repeat; }
+
+/* Keys are their words. The painted ones have their picture as background */
+[data-theme="games"][data-art="fantasy"] .device :is(.key, .text-button, .pick, :where(.message) .glass-button) { display: grid; place-items: center; place-content: center; gap: 0; border: 0; font-family: var(--text); font-weight: 500; text-align: center; text-decoration: none; letter-spacing: normal; text-transform: none; color: var(--bone); background-color: transparent; box-shadow: none; transform: none; transition: none; cursor: pointer; touch-action: manipulation; }
+[data-theme="games"][data-art="fantasy"][data-art] .top .settings-button.settings-button.settings-button { width: calc(var(--w) * var(--k)) !important; padding: 0 calc(10 * var(--k)) !important; font-size: var(--letters) !important; line-height: 1.2; white-space: nowrap; place-items: center end; place-content: center end; }
+[data-theme="games"][data-art="fantasy"] [data-state] #calculate.key { font-family: var(--title); font-size: var(--letters); line-height: 1; font-weight: 600; letter-spacing: normal; white-space: nowrap; --key-plain: linear-gradient(var(--plain-calc) 0 0); background: var(--b-calc, none) 0 0 / 100% 100% no-repeat, var(--key-plain) 40% 40% / 76% 46% no-repeat; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .device :is(#reset, #copy-agent, #edit-wording) { font-size: var(--letters); line-height: 1.2; white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates.key { font-size: var(--letters) !important; line-height: 1.1; font-weight: 700; white-space: nowrap; --key-plain: linear-gradient(var(--plain-key) 0 0); background: var(--b-key, none) 0 0 / 100% 100% no-repeat, var(--key-plain) 40% 50% / 78% 40% no-repeat; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .device .copy-words.copy-words { display: block; margin: 0; padding: 0; font-size: 1em; line-height: inherit; text-align: center; }
+[data-theme="games"][data-art="fantasy"] .copy-words small { display: block; font-size: max(12px, .82em); font-weight: 500; line-height: 1.05; }
+[data-theme="games"][data-art="fantasy"] .device :is(#copy-dates, #copy-agent)[aria-disabled="true"] { cursor: default; }
+
+/* The switch: one word says how it stands, and the switch is painted */
+[data-theme="games"][data-art="fantasy"] .device .lever { z-index: 21; display: block; background: none; box-shadow: none; cursor: pointer; }
+[data-theme="games"][data-art="fantasy"] .lever::before { content: ""; position: absolute; right: 0; top: 50%; translate: 0 -50%; width: calc(var(--wide) * var(--k)); height: calc(32 * var(--k)); background: var(--b-off, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="games"][data-art="fantasy"] .lever[aria-checked="true"]::before { background-image: var(--b-on, none); }
+[data-theme="games"][data-art="fantasy"] .lever :is(.lever-off, .lever-on) { position: absolute; right: calc((var(--wide) + var(--gap, 10)) * var(--k)); top: 53%; translate: 0 -50%; padding: 0; font-family: var(--text); font-size: var(--letters); line-height: 1.2; font-weight: 500; text-transform: none; color: var(--bone) !important; background: none !important; box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"] .lever[aria-checked="false"] .lever-on, [data-theme="games"][data-art="fantasy"] .lever[aria-checked="true"] .lever-off { display: none; }
+/* The two choices of days: small print while it is off. While it is on each has a mark before it, filled for the chosen one */
+[data-theme="games"][data-art="fantasy"] .region { display: block; color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .region input { inset: 0; }
+[data-theme="games"][data-art="fantasy"] .device .region .region-key.region-key { position: absolute; left: calc(var(--in) * var(--k)); top: 50%; translate: 0 -50%; display: block; width: max-content; min-height: 0; height: auto; padding: 0; border-radius: 0; font-family: var(--text); font-size: var(--letters); line-height: 1.2; font-weight: 500; text-align: left; white-space: nowrap; letter-spacing: normal; color: inherit; background: none; box-shadow: none; pointer-events: none; }
+[data-theme="games"][data-art="fantasy"] .region-key :is(b, span) { display: inline; font-size: inherit; line-height: inherit; font-weight: inherit; color: inherit; opacity: 1; }
+[data-theme="games"][data-art="fantasy"] .region-key b::after { content: ": "; }
+[data-theme="games"][data-art="fantasy"] [data-alaska="on"] .region { cursor: pointer; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] [data-alaska="on"] .region::before { content: ""; position: absolute; left: calc((var(--in) - 15.5) * var(--k)); top: 50%; width: calc(8 * var(--k)); height: calc(8 * var(--k)); translate: 0 -50%; rotate: 45deg; box-sizing: border-box; border: max(1px, 1.3 * var(--k)) solid var(--gold); }
+[data-theme="games"][data-art="fantasy"] [data-alaska="on"] .region:has(:checked) { color: var(--pale); }
+[data-theme="games"][data-art="fantasy"] [data-alaska="on"] .region:has(:checked)::before { background: var(--gold); }
+
+[data-theme="games"][data-art="fantasy"] .source { font-family: var(--text); font-size: var(--letters); font-weight: 500; white-space: nowrap; color: var(--quiet); }
+
+/* ---------- The answer ---------- */
+
+[data-theme="games"][data-art="fantasy"] .hero h2 { font-family: var(--text); font-size: var(--letters); font-weight: 500; letter-spacing: normal; text-align: center; white-space: nowrap; text-transform: none; }
+[data-theme="games"][data-art="fantasy"] :is(.rdd-weekday, .rdd-date) { font-family: var(--title); font-weight: 600; text-align: center; white-space: nowrap; font-variant-numeric: lining-nums proportional-nums; }
+[data-theme="games"][data-art="fantasy"] .stats { display: flex; flex-flow: row nowrap; justify-content: center; gap: calc(34 * var(--k)); font-family: var(--text); font-size: var(--letters); font-weight: 500; white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .stats[hidden] { display: none; }
+[data-theme="games"][data-art="fantasy"] .stats div { display: flex; align-items: baseline; gap: .24em; margin: 0; padding: 0; border: 0; }
+[data-theme="games"][data-art="fantasy"] .stats :is(dt, dd) { font: inherit; letter-spacing: normal; color: inherit; }
+[data-theme="games"][data-art="fantasy"] .trip { --x: 0; --y: 0; --w: 1440; --h: 810; font-family: var(--text); font-size: var(--letters); font-weight: 500; white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .trip-line { --drive: 3s; --rock: none; --carton: none; --arrive: none; display: block; position: relative; height: 100%; margin: 0; padding: 0; }
+[data-theme="games"][data-art="fantasy"] .trip-line > * { position: absolute; margin: 0; padding: 0; }
+[data-theme="games"][data-art="fantasy"] .trip-line .pic { --ox: 0px; --oy: 0px; }
+[data-theme="games"][data-art="fantasy"] .trip-ride { border: 0; }
+[data-theme="games"][data-art="fantasy"] .trip-stop, [data-theme="games"][data-art="fantasy"] .trip-line .trip-days { width: auto; padding: 0; text-align: center; font-size: 1em; font-weight: 500; }
+[data-theme="games"][data-art="fantasy"] .trip-stop b { font: inherit; color: inherit; }
+[data-theme="games"][data-art="fantasy"] .trip-days span { white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .trip[data-pack="false"] .trip-pack { display: none; }
+
+/* ---------- The message ---------- */
+
+[data-theme="games"][data-art="fantasy"] .type-keys { display: flex; flex-flow: row nowrap; justify-content: space-between; gap: 0; }
+[data-theme="games"][data-art="fantasy"] .type-key { position: relative; width: auto; height: 100%; margin: 0 calc(-7 * var(--k)); padding: 0; background: none; cursor: pointer; }
+[data-theme="games"][data-art="fantasy"] .type-key input { z-index: 2; }
+[data-theme="games"][data-art="fantasy"] .device .type-key input + span { display: grid; place-items: center; position: relative; z-index: 0; height: 100%; min-height: 0; padding: 0 calc(7 * var(--k)); border: 0; border-radius: 0; font: 500 var(--letters)/1.2 var(--text); letter-spacing: normal; color: inherit; background: none; box-shadow: none; transform: none; transition: none; }
+[data-theme="games"][data-art="fantasy"] .device .type-key input:checked + span { font-weight: 700; background: none; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .device .type-key input:checked + span::before { content: ""; position: absolute; z-index: -1; background: var(--b-mark, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="games"][data-art="fantasy"] .message-text { box-sizing: border-box; padding: 0; overflow: auto; scrollbar-width: none; overscroll-behavior: auto; font-family: var(--text); font-weight: 500; --grade: calc(max(12px, var(--size) * var(--k) * var(--tight, 1)) * var(--t)); --lead: 1.28; font-size: var(--grade); line-height: calc(var(--lead) * var(--grade)); white-space: pre-wrap; }
+[data-theme="games"][data-art="fantasy"] .device:not([data-on]) .message-text { visibility: hidden; }
+/* js/games/fantasy.js puts the words in .typed, so that an empty line between them can be a small gap */
+[data-theme="games"][data-art="fantasy"] .message-text:has(> .typed) { line-height: calc(var(--gap, .5) * var(--grade)); }
+[data-theme="games"][data-art="fantasy"] .message-text :is(.typed, b) { font-size: 1em; line-height: calc(var(--lead) * var(--grade)); }
+
+/* ---------- Before an answer ---------- */
+
+[data-theme="games"][data-art="fantasy"] [data-state="empty"] .rdd { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="games"][data-art="fantasy"] .device:not([data-on]) .hero h2 { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }        /* the line below says it */
+[data-theme="games"][data-art="fantasy"] [data-state="ready"] .lead { display: none; }
+/* What to enter, on a dark stroke where the date will be */
+[data-theme="games"][data-art="fantasy"] :is(.lead, .boot-sequence) { display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--k)); font-family: var(--text); font-size: var(--letters); line-height: 1.2; font-weight: 500; text-align: center; color: var(--pale); }
+[data-theme="games"][data-art="fantasy"] .lead::before { content: ""; position: absolute; z-index: -1; left: calc(-60 * var(--k)); right: calc(-60 * var(--k)); top: calc(-27 * var(--k)); height: calc(114 * var(--k)); background: var(--b-key, none) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+[data-theme="games"][data-art="fantasy"] [data-state="empty"] .checklist { display: flex; justify-content: center; gap: calc(30 * var(--k)); list-style: none; font-family: var(--text); font-size: var(--letters); line-height: 1.2; font-weight: 500; white-space: nowrap; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .checklist li { position: relative; display: flex; align-items: center; gap: calc(9 * var(--k)); margin: 0; padding: 0; border: 0; }
+[data-theme="games"][data-art="fantasy"] .checklist b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* A small mark for each, filled when it is there */
+[data-theme="games"][data-art="fantasy"] .device .checklist i { box-sizing: border-box; flex: none; width: calc(9 * var(--k)); height: calc(9 * var(--k)); rotate: 45deg; border: max(1px, 1.4 * var(--k)) solid var(--gold); border-radius: 0; background: none; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .device .checklist [data-status="ok"] i { background: var(--gold); }
+[data-theme="games"][data-art="fantasy"] .device .lead .glass-button { flex: none; display: inline-block; min-height: 0; height: auto; padding: calc(3 * var(--k)) calc(4 * var(--k)); border: 0; background: none; box-shadow: none; font: inherit; color: var(--pale); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .28em; }
+[data-theme="games"][data-art="fantasy"] .device :is(#copy-agent, #edit-wording, #reset, #check-open, #settings-open) { min-height: 0; }
+[data-theme="games"][data-art="fantasy"] .device .lead .glass-button[hidden] { display: none; }
+[data-theme="games"][data-art="fantasy"] .boot-sequence { display: block; overflow: visible; text-shadow: 0 0 calc(6 * var(--k)) #000, 0 0 calc(12 * var(--k)) #000; line-height: 1.45; font-size: max(12px, 18 * var(--k)); }
+[data-theme="games"][data-art="fantasy"] .boot-sequence::before { content: ""; position: absolute; z-index: -1; inset: calc(-34 * var(--k)) calc(-60 * var(--k)) calc(-24 * var(--k)); background: 0 0 / 100% 100% no-repeat; }
+[data-theme="games"][data-art="fantasy"] .boot-title { font-size: 1.4em; }
+[data-theme="games"][data-art="fantasy"] .booting :is(.lead, .checklist, .notes) { visibility: hidden; }
+
+/* ---------- Under the hand and under the keyboard ---------- */
+
+/* A key can be pressed a little around its words too */
+[data-theme="games"][data-art="fantasy"] .device :is(#reset, #copy-agent, #edit-wording)::after { content: ""; position: absolute; inset: calc(-3 * var(--k)) calc(-4 * var(--k)); }
+@media (hover: hover) {
+    [data-theme="games"][data-art="fantasy"] .device :is(#check-open, #settings-open, #reset, #copy-agent:not([aria-disabled="true"]), #edit-wording):hover { background: none; box-shadow: none; color: var(--under, var(--pale)); text-decoration: underline; text-decoration-color: var(--under-line, var(--gold)); text-decoration-thickness: max(1px, 1.5 * var(--k)); text-underline-offset: .32em; }
+    [data-theme="games"][data-art="fantasy"] .device .type-key:hover input:not(:checked) + span { color: var(--under, var(--pale)); text-decoration: underline; text-decoration-color: var(--under-line, var(--gold)); text-decoration-thickness: max(1px, 1.5 * var(--k)); text-underline-offset: .32em; }
+    [data-theme="games"][data-art="fantasy"] .device #calculate.key:hover { background-image: var(--b-calchover, none), var(--key-plain); }
+    [data-theme="games"][data-art="fantasy"] .device #copy-dates.key:not([aria-disabled="true"]):hover { background-image: var(--b-keyhover, none), var(--key-plain); }
+    [data-theme="games"][data-art="fantasy"] .well:hover:not(:focus-within)::before { background-image: var(--b-focus, none); opacity: .5; }
+    [data-theme="games"][data-art="fantasy"] .device .pick:hover { background-image: var(--b-calhover, none); }
+    [data-theme="games"][data-art="fantasy"] .device .lever:hover:not(:active) { filter: brightness(1.2); }
+    [data-theme="games"][data-art="fantasy"] [data-alaska="on"] .region:hover { color: var(--pale); }
+    [data-theme="games"][data-art="fantasy"] [data-alaska="on"] .region:hover .region-key b { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .25em; }
+}
+[data-theme="games"][data-art="fantasy"] .device #calculate.key:active { background-image: var(--b-calcdown, none), var(--key-plain); padding-top: calc(4 * var(--k)); }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates.key[aria-disabled="true"] { background-image: var(--b-keydim, none); }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates.key:not([aria-disabled="true"]):active { background-image: var(--b-keydown, none), var(--key-plain); padding-top: calc(3 * var(--k)); }
+[data-theme="games"][data-art="fantasy"] .device :is(.pick, #check-open, #settings-open, #reset, #copy-agent:not([aria-disabled="true"]), #edit-wording):active { background-color: transparent; box-shadow: none; translate: 0 calc(1.5 * var(--k)); filter: brightness(.86); }
+[data-theme="games"][data-art="fantasy"] .device .pick[aria-expanded="true"] { filter: brightness(1.3); }
+
+/* A gold and a dark line around the key. Where one types, the lit stroke shows it */
+[data-theme="games"][data-art="fantasy"] .device :focus-visible { outline: max(2px, 1.8 * var(--k)) solid var(--gold) !important; outline-offset: calc(2 * var(--k)); box-shadow: 0 0 0 max(5px, 5 * var(--k)) #0a0d12 !important; border-radius: calc(3 * var(--k)); }
+[data-theme="games"][data-art="fantasy"] .device :is(.type-key, .region) input:focus-visible + :is(span, .region-key) { outline: none; box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"] .device :is(.type-key, .region):has(input:focus-visible) { outline: max(2px, 1.8 * var(--k)) solid var(--gold); outline-offset: calc(1 * var(--k)); box-shadow: 0 0 0 max(4px, 4.5 * var(--k)) #0a0d12; border-radius: calc(3 * var(--k)); }
+[data-theme="games"][data-art="fantasy"] .device .region:has(input:focus-visible) { outline-offset: calc(-.5 * var(--k)); box-shadow: none; }        /* the two stand close together */
+[data-theme="games"][data-art="fantasy"] .device :is(.well input, .region input, .type-key input, #delivery-date):focus-visible { outline: none !important; box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"] .device .well:focus-within { outline: none; box-shadow: none; }
+
+/* ---------- What moves, once for each answer ---------- */
+
+/* Only opacity and transform. The new light starts half bright, so that the date can be read from the first moment */
+@keyframes wake-fantasy { from { opacity: var(--from-light, .55); } to { opacity: 1; } }
+@keyframes gone-fantasy { from { opacity: 1; } to { opacity: 0; } }
+[data-theme="games"][data-art="fantasy"][data-motion="on"] .pic-was[data-going] { animation: gone-fantasy .7s ease-out; }
+[data-theme="games"][data-art="fantasy"] :is(.error, .notes)[hidden] { display: none; }
+
+/* ---------- Wrong entries ---------- */
+
+/* The stroke behind the entry turns red and gets a second line, and the word about it stands beside the name of the field, which stays */
+[data-theme="games"][data-art="fantasy"] .error .icon { display: none; }
+[data-theme="games"][data-art="fantasy"] .error { z-index: 21; width: max-content; height: auto; font-family: var(--text); font-size: var(--letters); font-weight: 700; white-space: nowrap; color: #ffb59a; pointer-events: none; }
+[data-theme="games"][data-art="fantasy"] .field.bad .well:hover:not(:focus-within)::before { background-image: var(--b-wrong, none); opacity: 1; }
+/* Typing in it: the second line is gold */
+[data-theme="games"][data-art="fantasy"] .field.bad .well:focus-within::before { background-image: var(--b-wrong, none); }
+[data-theme="games"][data-art="fantasy"] .field.bad .well:focus-within::after { content: ""; position: absolute; left: calc((var(--fx) + 24 - var(--x)) * var(--k)); top: calc((var(--fy) + var(--fh) - 11 - var(--y)) * var(--k)); width: calc((var(--fw) - 70) * var(--k)); height: max(2px, 1.8 * var(--k)); background: linear-gradient(90deg, transparent, var(--gold) 6%, var(--pale) 60%, transparent); pointer-events: none; }
+
+/* ---------- Notes and warnings ---------- */
+
+/* All of them on one board under Calculate RDD, each with its mark */
+[data-theme="games"][data-art="fantasy"] .notes { display: flex; flex-flow: column nowrap; box-sizing: border-box; width: max-content; max-width: calc(var(--most-wide) * var(--k)); height: auto; z-index: 22; list-style: none; font-family: var(--text); font-size: var(--letters); font-weight: 500; line-height: 1.2; color: #f1e8d2; background: linear-gradient(var(--board) 0 0) 50% 50% / calc(100% - 18 * var(--k)) calc(100% - 20 * var(--k)) no-repeat border-box; }
+[data-theme="games"][data-art="fantasy"] .notes li { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 0 calc(8 * var(--k)); margin: 0; padding: 0; border: 0; line-height: inherit; }
+[data-theme="games"][data-art="fantasy"] .notes li > span { grid-column: 2; }
+[data-theme="games"][data-art="fantasy"] .notes .icon { display: block; width: 1.05em; height: 1.05em; margin: .06em 0 0; color: #ffb45c; }
+[data-theme="games"][data-art="fantasy"] .device .notes .glass-button { grid-column: 2; justify-self: start; position: relative; display: inline; min-height: 0; margin: calc(2 * var(--k)) 0 0; padding: 0 calc(1 * var(--k)); border: 0; background: none; box-shadow: none; font: inherit; font-weight: 700; color: var(--pale); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: max(1px, 1.5 * var(--k)); text-underline-offset: .25em; }
+[data-theme="games"][data-art="fantasy"] .device .notes .glass-button:focus-visible { outline-offset: calc(1 * var(--k)); box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"] .device .notes .glass-button::after { content: ""; position: absolute; inset: calc(-5 * var(--k)) calc(-8 * var(--k)); }
+
+/* ---------- Copied, and copying that was blocked ---------- */
+
+/* The key says it itself, with a mark, and stays lit. Blocked: what to do stands in the key */
+[data-theme="games"][data-art="fantasy"] .stamp { display: none; }
+[data-theme="games"][data-art="fantasy"][data-art] [data-copied="true"] #copy-dates.key > .icon { display: block !important; width: 1.05em; height: 1.05em; color: inherit; }
+[data-theme="games"][data-art="fantasy"] [data-copied="true"] .device #copy-dates.key { grid-auto-flow: column; gap: .4em; }
+[data-theme="games"][data-art="fantasy"] [data-copied="true"] .device #copy-dates.key { background-image: var(--b-keyhover, none), var(--key-plain); }
+[data-theme="games"][data-art="fantasy"] [data-copied="reply"] .device #copy-agent { color: var(--under, var(--pale)); text-decoration: underline; text-decoration-color: var(--under-line, var(--gold)); text-decoration-thickness: max(1px, 1.5 * var(--k)); text-underline-offset: .32em; }
+[data-theme="games"][data-art="fantasy"] .device #copy-agent[data-note="blocked"] { letter-spacing: -.025em; word-spacing: -.08em; }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates[data-note="blocked"] #copy-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates[data-note="blocked"] small { max-width: 13.5em; font-size: max(12px, 13.5 * var(--k)); line-height: 1.1; font-weight: inherit; white-space: normal; text-wrap: balance; }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates.key[data-note="blocked"] { background-size: 100% 150%, 78% 60%; background-position: 0 50%, 40% 50%; padding: 0; }
+
+/* ---------- Before an answer, and while an entry is changed ---------- */
+
+/* An entry is changed or wrong after an answer: the scene stays, with the wagon where it is and the banner hanging. Only the words go */
+[data-theme="games"][data-art="fantasy"] [data-on] .trip[hidden] { display: block !important; }
+[data-theme="games"][data-art="fantasy"] .trip[hidden] :is(.trip-stop, .trip-days, .vh) { visibility: hidden; }
+
+/* ---------- What is pressed ---------- */
+
+[data-theme="games"][data-art="fantasy"] .device .type-key:active input:not(:checked) + span { translate: 0 calc(1.5 * var(--k)); color: var(--under, var(--gold)); }
+[data-theme="games"][data-art="fantasy"] [data-alaska="on"] .region:active { translate: 0 calc(1 * var(--k)); color: var(--gold); }
+[data-theme="games"][data-art="fantasy"] .device :is(.lead, .notes) .glass-button:active { translate: 0 calc(1.5 * var(--k)); color: var(--gold); }
+
+/* ---------- A message longer than its place ---------- */
+
+/* js/games/fantasy.js: --cut is what the last line that has no room left would need. The arrow stands between the message and the keys */
+[data-theme="games"][data-art="fantasy"] .message-text { height: calc(var(--h) * var(--k) - var(--cut, 0px)); }
+[data-theme="games"][data-art="fantasy"] [data-on] .message:has(> .message-text[data-more])::after { content: ""; position: absolute; z-index: 20; left: calc(var(--ox) + var(--x) * var(--k)); top: calc(var(--oy) + var(--y) * var(--k)); width: calc(18 * var(--k)); height: calc(10 * var(--k)); background: var(--arrow); clip-path: polygon(0 0, 100% 0, 50% 100%); pointer-events: none; }
+}
+
+/* ---------- The panels: Settings, the wording, the calendar, Check RDDs ---------- */
+
+[data-theme="games"][data-art="fantasy"] { --board: #101827; --board-in: #0b111d; --sheet-in: #ab9b78; --go: #8a2f12; --go-in: #5f1f0d; --go-word: #fff6df; --key-in: #1b2740; --flat-day: #a03a15; --print: #130e08; --check-veil: rgb(4 7 13 / .55); }
+[data-theme="games"][data-art="fantasy"] :is(.hatch, .calendar) { --rule: rgb(217 191 134 / .34);
+    --case-text: var(--bone); --case-text-soft: var(--quiet); --key-text: var(--bone); --lit: var(--bone); --dim: var(--quiet);
+    isolation: isolate; border: 0 solid transparent; border-radius: 0; box-shadow: none;
+    border-image: var(--b-pboard, none) 7.5% 5.625% fill / 36px / 6px;
+    background: linear-gradient(var(--board) 0 0) 50% 50% / calc(100% - 4px) calc(100% - 4px) no-repeat;
+    color: var(--bone); font-family: var(--text); font-weight: 500; line-height: 1.2; font-variant-numeric: lining-nums; }
+[data-theme="games"][data-art="fantasy"] :is(.hatch, .calendar) :focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 2px; box-shadow: 0 0 0 2px var(--board), 0 0 0 5px #05080d !important; border-radius: 3px; }
+
+/* ---------- Keys: a stroke of paint under a word ---------- */
+
+[data-theme="games"][data-art="fantasy"] :is(.hatch, .calendar) :is(.key, .choice-key, .flip, .chip) { --stroke: var(--b-pkey, none); --flat: var(--key-in);
+    min-height: 2.4rem; padding: .1rem 1.05rem .2rem; border: 0 solid transparent; border-radius: 3px;
+    border-image: var(--stroke) 0 17.86% fill / 0 1.5rem / 0;
+    background: linear-gradient(var(--flat) 0 0) 45% 50% / calc(100% - 1.4rem) 62% no-repeat;
+    box-shadow: none; color: var(--bone); font-family: var(--text); font-size: 1rem; font-weight: 700; line-height: 1.05; letter-spacing: normal; text-shadow: none; text-transform: none; transform: none; transition: none; filter: none; }
+/* The next thing to do, and what is on */
+[data-theme="games"][data-art="fantasy"] .hatch :is(.key.key.big, .choice-key[aria-pressed="true"]) { --stroke: var(--b-pgo, none); --flat: var(--go); color: var(--go-word); }
+[data-theme="games"][data-art="fantasy"] .hatch .key.key.big { font-family: var(--title); font-weight: 600; }
+[data-theme="games"][data-art="fantasy"] :is(.hatch, .calendar) :is(.key, .choice-key, .chip):active:not(:disabled, [aria-pressed="true"]) { --stroke: var(--b-pkeydown, none); --flat: var(--board-in); padding-block: .2rem .1rem; }
+[data-theme="games"][data-art="fantasy"] .hatch .key.key.big:active:not(:disabled) { --stroke: var(--b-pgodown, none); --flat: var(--go-in); color: #fff6df; padding-block: .2rem .1rem; }
+[data-theme="games"][data-art="fantasy"] :is(.hatch, .calendar) :is(.key, .choice-key, .chip):disabled, [data-theme="games"][data-art="fantasy"] .hatch .key.key.big:disabled { --stroke: var(--b-pkeydim, none); --flat: var(--board-in); color: #a9a598; font-weight: 500; }
+@media (hover: hover) {
+    [data-theme="games"][data-art="fantasy"] :is(.hatch, .calendar) :is(.key, .choice-key, .chip):hover:not(:disabled, :active, [aria-pressed="true"]) { --stroke: var(--b-pkeyhover, none); color: var(--pale); }
+    [data-theme="games"][data-art="fantasy"] .hatch .key.key.big:hover:not(:disabled, :active) { --stroke: var(--b-pgohover, none); color: var(--go-word); }
+}
+
+/* ---------- Settings ---------- */
+
+[data-theme="games"][data-art="fantasy"] .hatch h2 { font-family: var(--title); font-size: 1.625rem; font-weight: 600; line-height: 1; letter-spacing: normal; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .hatch :is(h3, h4) { font-family: var(--text); font-weight: 700; color: var(--gold); }
+[data-theme="games"][data-art="fantasy"] #settings { width: 28rem; padding: 1.35rem 1.6rem 1.1rem 1.7rem; --card: 1.8rem; --pic: 2.875rem; }
+[data-theme="games"][data-art="fantasy"] #settings .hatch-top { flex: none; min-height: 2.2rem; }
+[data-theme="games"][data-art="fantasy"] :is(#settings-close, #check-close) { gap: .35rem; font-size: var(--size-label); }
+[data-theme="games"][data-art="fantasy"] :is(#settings-close, #check-close) .icon { width: .95rem; height: .95rem; stroke-width: 2.4; }
+/* The three parts are words, with a stroke of gold under the one that shows */
+[data-theme="games"][data-art="fantasy"] .tabs { flex: none; display: flex; gap: 1.5rem; margin: .35rem 0 0; padding: 0; border-radius: 0; background: none; }
+[data-theme="games"][data-art="fantasy"] .hatch .tabs .key.key { position: relative; min-height: 2rem; padding: 0 .1rem .25rem; border-image: none; background: none; font-size: 1.0625rem; font-weight: 500; color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .hatch .tabs .key.key[aria-selected="true"] { font-weight: 700; color: var(--pale); }
+[data-theme="games"][data-art="fantasy"] .hatch .tabs .key.key[aria-selected="true"]::after { content: ""; position: absolute; left: -.3rem; right: -.3rem; bottom: -.05rem; height: 10px; background: var(--b-ptab, linear-gradient(var(--gold) 0 0)) 50% 50% / 100% 100% no-repeat; }
+@media (hover: hover) { [data-theme="games"][data-art="fantasy"] .hatch .tabs .key.key:hover { color: var(--pale); } }
+[data-theme="games"][data-art="fantasy"] .panel { margin: .3rem -.5rem 0; padding: .4rem .5rem .2rem; scrollbar-color: var(--gold) transparent; }
+[data-theme="games"][data-art="fantasy"] .nested { margin: .5rem 0 0; padding: .65rem 0 0; border: 0; border-radius: 0; background: var(--b-pline, linear-gradient(var(--rule) 0 0) 0 0 / 100% 1px) 0 0 / 100% 8px no-repeat; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .nested > h3 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+[data-theme="games"][data-art="fantasy"] .hatch-foot { flex: none; margin-top: .35rem; padding-top: .6rem; border: 0; background: var(--b-pline, none) 0 0 / 100% 8px no-repeat; color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] #look-restore { font-size: var(--size-label); white-space: nowrap; }
+
+/* A picture with its name. The chosen one lies in a gold frame with a tick */
+[data-theme="games"][data-art="fantasy"] .hatch :is(.theme-card, .pictures .choice-key) { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .3rem; min-height: 0; padding: .15rem 0 .1rem; border: 0; border-image: none; border-radius: 2px; background: none; box-shadow: none; color: var(--bone); font-family: var(--text); font-size: .9375rem; font-weight: 500; line-height: 1.05; text-align: center; white-space: nowrap; transform: none; }
+[data-theme="games"][data-art="fantasy"] .hatch :is(.theme-card, .pictures .choice-key):active:not([aria-pressed="true"]) { padding: .2rem 0 .05rem; }
+[data-theme="games"][data-art="fantasy"] .hatch :is(.theme-card, .pictures .choice-key) i { box-sizing: border-box; flex: none; width: calc(100% - .5rem); height: var(--pic); border: 0 solid transparent; border-radius: 0; background-color: #2a313d; box-shadow: 0 0 0 1px rgb(0 0 0 / .8); }
+/* Where there is little height a picture is a strip of itself: the part that tells it apart */
+[data-theme="games"][data-art="fantasy"] .hatch .pictures i[style*="/gate-weather-"] { background-position: 50% 0; }
+[data-theme="games"][data-art="fantasy"] .hatch .pictures i[style*="/gate-banner-"] { background-position: 50% 45%; }
+[data-theme="games"][data-art="fantasy"] .hatch .pictures i:is([style*="/style-fantasy"], [style*="/place-campfire"]) { background-position: 50% 62%; }
+[data-theme="games"][data-art="fantasy"] .hatch .pictures i[style*="/cloak-"] { background-position: 50% 70%; }
+[data-theme="games"][data-art="fantasy"] .hatch :is(.theme-card, .pictures .choice-key)[aria-pressed="true"] { color: var(--pale); font-weight: 700; }
+[data-theme="games"][data-art="fantasy"] .hatch :is(.theme-card, .pictures .choice-key)[aria-pressed="true"] i { box-shadow: 0 0 0 1px var(--gold); border-image: var(--b-ppick, linear-gradient(var(--gold) 0 0)) 27.42% 21.74% 24.19% 16.3% / 18px 21px 16px 16px / 4px; }
+@media (hover: hover) {
+    [data-theme="games"][data-art="fantasy"] .hatch :is(.theme-card, .pictures .choice-key):hover:not([aria-pressed="true"]) { background: none; color: var(--pale); }
+    [data-theme="games"][data-art="fantasy"] .hatch :is(.theme-card, .pictures .choice-key):hover:not([aria-pressed="true"]) i { box-shadow: 0 0 0 2px var(--gold); }
+}
+[data-theme="games"][data-art="fantasy"] .hatch :is(.theme-card, .pictures .choice-key):focus-visible { outline-offset: 0; }
+/* The themes: the picture and beside it the name */
+[data-theme="games"][data-art="fantasy"] .themes { grid-template-columns: 1.2fr 1.1fr .85fr; gap: .25rem .4rem; }
+[data-theme="games"][data-art="fantasy"] .hatch .themes .theme-card { flex-direction: row; gap: .5rem; padding: .2rem .15rem .2rem .25rem; text-align: left; }
+[data-theme="games"][data-art="fantasy"] .hatch .themes .theme-card i { width: 2.75rem; height: var(--card); }
+/* Four pictures side by side in every row. Style and Place have two each and share a row */
+[data-theme="games"][data-art="fantasy"] #theme-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem .3rem; }
+[data-theme="games"][data-art="fantasy"] #theme-options .option { grid-column: 1 / -1; margin: 0; min-width: 0; }
+[data-theme="games"][data-art="fantasy"] #theme-options .option:is(:nth-child(1), :nth-child(2)) { grid-column: auto; }
+[data-theme="games"][data-art="fantasy"] #theme-options .option[hidden] { display: none; }
+[data-theme="games"][data-art="fantasy"] .option h3 { margin: 0 0 .1rem .25rem; font-size: .9375rem; line-height: 1.1; }
+[data-theme="games"][data-art="fantasy"] .pictures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 .3rem; }
+[data-theme="games"][data-art="fantasy"] #theme-options .option:is(:nth-child(1), :nth-child(2)) .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-theme="games"][data-art="fantasy"] .hint { margin: .5rem 0; font-size: var(--size-label); line-height: 1.2; color: var(--quiet); }
+/* What there is to know about a row stands beside its name */
+[data-theme="games"][data-art="fantasy"] #theme-options .option { position: relative; }
+[data-theme="games"][data-art="fantasy"] #theme-options .option > .hint { position: absolute; right: .25rem; top: 0; margin: 0; font-size: .875rem; line-height: 1.15; color: var(--pale); }
+[data-theme="games"][data-art="fantasy"] #still-hint { margin: .4rem .25rem 0; }
+
+/* Display */
+[data-theme="games"][data-art="fantasy"] .choice { min-height: 3.6rem; border-top: 1px solid var(--rule); font-size: 1.0625rem; }
+[data-theme="games"][data-art="fantasy"] .choice:first-child { border-top: 0; }
+[data-theme="games"][data-art="fantasy"] .hatch .segments { gap: .3rem; }
+[data-theme="games"][data-art="fantasy"] .hatch .segments .choice-key { padding-inline: .7rem 1.1rem; font-size: var(--size-label); }        /* the painted key ends a little before its right edge */
+/* The switch of the page: a word and the painted switch beside it */
+[data-theme="games"][data-art="fantasy"] .hatch .flip { min-width: 6.4rem; padding: 0 4.6rem .1rem .3rem; border-image: none; text-align: right; background: var(--b-poff, linear-gradient(var(--key-in) 0 0)) 100% 50% / 3.9rem 2rem no-repeat; font-weight: 500; font-size: 1.0625rem; }
+[data-theme="games"][data-art="fantasy"] .hatch .flip[aria-checked="true"] { color: var(--pale); background-image: var(--b-pon, linear-gradient(var(--go) 0 0)); }
+@media (hover: hover) { [data-theme="games"][data-art="fantasy"] .hatch .flip:hover { color: var(--pale); } }
+
+/* ---------- The wording: written on worn paper ---------- */
+
+[data-theme="games"][data-art="fantasy"] #panel-messages:not([hidden]) { display: flex; flex-direction: column; }
+[data-theme="games"][data-art="fantasy"] #panel-messages > * { flex: none; }
+/* The types are words, the chosen one on the same mark as on the page */
+[data-theme="games"][data-art="fantasy"] #edit-types { display: flex; justify-content: space-between; gap: 0; margin: 0 .3rem; }
+[data-theme="games"][data-art="fantasy"] .hatch #edit-types .choice-key { position: relative; isolation: isolate; min-height: 2.25rem; padding: 0 .15rem; border-image: none; background: none; color: var(--bone); font-size: 1rem; font-weight: 500; white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .hatch #edit-types .choice-key[aria-pressed="true"] { color: #fff3dc; font-weight: 700; }
+[data-theme="games"][data-art="fantasy"] .hatch #edit-types .choice-key[aria-pressed="true"]::before { content: ""; position: absolute; z-index: -1; inset: .05rem calc(-.7rem - 14%) .05rem -.45rem; background: var(--b-pflag, linear-gradient(var(--go) 0 0)) 0 0 / 100% 100% no-repeat; }
+@media (hover: hover) { [data-theme="games"][data-art="fantasy"] .hatch #edit-types .choice-key:hover:not([aria-pressed="true"]) { color: var(--pale); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; text-underline-offset: .32em; } }
+[data-theme="games"][data-art="fantasy"] .choice-key.edited::after { right: -.3rem; top: .35rem; background: var(--gold); }
+[data-theme="games"][data-art="fantasy"] .wording-head { margin: .5rem 0 .55rem; }
+[data-theme="games"][data-art="fantasy"] .hatch :is(.wording-head label, #panel-messages > label) { font-size: 1rem; font-weight: 700; color: var(--gold); }
+[data-theme="games"][data-art="fantasy"] .hatch .optional { font-weight: 500; }
+[data-theme="games"][data-art="fantasy"] .hatch :is(.chip, .wording-head .key) { min-height: 2.1rem; font-size: var(--size-label); }
+[data-theme="games"][data-art="fantasy"] .hatch textarea { border: solid transparent; border-width: 1.25rem 1.2rem 1.15rem 1.3rem; border-radius: 0; padding: 0; border-image: var(--b-psheet, none) 11.67% 8.75% fill / 34px / 5px;
+    background: linear-gradient(var(--sheet-in) 0 0) 50% 50% / calc(100% - 16px) calc(100% - 16px) no-repeat border-box; box-shadow: none; resize: none;
+    color: var(--print); caret-color: var(--print); font: 500 1.0625rem/1.23 var(--text); scrollbar-width: thin; scrollbar-color: rgb(40 28 14 / .7) transparent; }
+[data-theme="games"][data-art="fantasy"] .hatch textarea::placeholder { color: #2b2114; }
+[data-theme="games"][data-art="fantasy"] .hatch textarea::selection { color: #fff6df; background: #4a2310; }
+[data-theme="games"][data-art="fantasy"] .hatch textarea:focus-visible { outline-offset: 3px; box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"] #edit-text { flex: 1 1 auto; min-height: 9.5rem; max-height: 24rem; }
+[data-theme="games"][data-art="fantasy"] #edit-nopack { border-width: .8rem 1.1rem .75rem 1.2rem; border-image-width: 22px; border-image-outset: 4px; min-height: 4.2rem; font-size: 1rem; line-height: 1.2; }
+[data-theme="games"][data-art="fantasy"] .chips { gap: .3rem .3rem; margin-top: .55rem; }
+[data-theme="games"][data-art="fantasy"] .hatch .chip { padding-inline: .3rem; }
+[data-theme="games"][data-art="fantasy"] #panel-messages > label { margin: .5rem 0 .4rem; }
+[data-theme="games"][data-art="fantasy"] .hint.warn { padding: .3rem .7rem; border-radius: 0; color: var(--warning); background: #3a1a12; font-weight: 700; }
+
+/* ---------- The calendar ---------- */
+
+[data-theme="games"][data-art="fantasy"] .calendar { width: 20.5rem; padding: 1.2rem 1.35rem 1.05rem; overflow: visible; }
+[data-theme="games"][data-art="fantasy"] .cal-head strong { font-family: var(--title); font-size: 1.5rem; font-weight: 600; line-height: 1; }
+[data-theme="games"][data-art="fantasy"] .calendar .cal-head .key { display: grid; place-items: center; width: 2.5rem; min-height: 2.25rem; padding: 0; border-image: none; background: none; }
+[data-theme="games"][data-art="fantasy"] .calendar .cal-head .key .icon { width: 1.25rem; height: 1.25rem; stroke-width: 2; }
+@media (hover: hover) { [data-theme="games"][data-art="fantasy"] .calendar .cal-head .key:hover { background: var(--b-pdayhover, linear-gradient(var(--key-in) 0 0)) 0 0 / 100% 100% no-repeat; } }
+[data-theme="games"][data-art="fantasy"] .cal-grid { margin-top: .3rem; padding-top: .45rem; background: var(--b-pline, linear-gradient(var(--rule) 0 0) 0 0 / 100% 1px) 0 0 / 100% 8px no-repeat; }
+[data-theme="games"][data-art="fantasy"] .cal-grid span { padding: .1rem 0 .2rem; font-size: .9375rem; color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .cal-day { height: 2.3rem; padding: 0 0 .1rem; border-radius: 0; font-family: var(--text); font-size: 1.0625rem; font-weight: 500; line-height: 1; color: var(--bone); background: none; }
+[data-theme="games"][data-art="fantasy"] .cal-day:is(.weekend, .holiday) { background: none; }
+[data-theme="games"][data-art="fantasy"] .cal-day.weekend { color: #a9a598; }
+[data-theme="games"][data-art="fantasy"] .cal-day.holiday { color: var(--gold); font-weight: 700; }
+[data-theme="games"][data-art="fantasy"] .cal-day.holiday::after { bottom: .1rem; width: .3rem; height: .3rem; margin-left: -.15rem; }
+[data-theme="games"][data-art="fantasy"] .cal-day.today { box-shadow: none; background: var(--b-ptoday, none) 50% 50% / min(3rem, 100%) 100% no-repeat; }
+/* The other date of the page: a stroke under it */
+[data-theme="games"][data-art="fantasy"] .cal-day.other { box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .cal-day.other::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: .08rem; height: 6px; background: var(--b-ptab, linear-gradient(var(--gold) 0 0)) 50% 50% / 100% 100% no-repeat; }
+@media (hover: hover) { [data-theme="games"][data-art="fantasy"] .cal-day:hover:not([aria-pressed="true"]) { box-shadow: none; color: var(--pale); background: var(--b-pdayhover, linear-gradient(var(--key-in) 0 0)) 50% 50% / min(3rem, 100%) 100% no-repeat; } }
+[data-theme="games"][data-art="fantasy"] .calendar .cal-day[aria-pressed="true"] { color: var(--go-word); font-weight: 700; box-shadow: none; background: var(--b-pday, linear-gradient(var(--flat-day) 0 0)) 50% 50% / min(3.1rem, 118%) 108% no-repeat, linear-gradient(var(--flat-day) 0 0) 50% 48% / min(2rem, 74%) 64% no-repeat; }
+[data-theme="games"][data-art="fantasy"] .calendar .cal-day:focus-visible { outline: 2px solid var(--gold) !important; outline-offset: -1px; box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"] .calendar .cal-day[aria-pressed="true"]:focus-visible { outline-offset: 1px; }
+[data-theme="games"][data-art="fantasy"] .cal-bottom { margin-top: .3rem; }
+[data-theme="games"][data-art="fantasy"] .cal-foot { min-height: 2.4em; font-size: .9375rem; line-height: 1.2; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .cal-bottom .key { min-height: 2.25rem; font-size: var(--size-label); }
+
+/* ---------- Check RDDs ---------- */
+
+[data-theme="games"][data-art="fantasy"] .check { --check-page: none; --check-head: var(--board); --check-text: var(--bone); --check-soft: var(--quiet); --check-line: rgb(217 191 134 / .2); --check-hover: rgb(217 191 134 / .11);
+    --check-fix: #ffb08a; --check-none: #ffd9a0; --check-later: #bcd6f2; --check-match: #c4d6a8; --check-asked: #ff9a6e; --check-pad: .25rem; --check-foot: var(--board); }
+[data-theme="games"][data-art="fantasy"] #check { padding: 1.5rem 2rem 1.5rem; gap: .6rem; }
+[data-theme="games"][data-art="fantasy"] #check .check-top { min-height: 2.4rem; }
+[data-theme="games"][data-art="fantasy"] .check-about { font-size: 1rem; }
+
+[data-theme="games"][data-art="fantasy"] .check-about b { font-weight: 700; color: var(--pale); }
+[data-theme="games"][data-art="fantasy"] .check-private { color: var(--quiet); font-size: var(--size-label); }
+[data-theme="games"][data-art="fantasy"] .check-sheet { border-radius: 0; background: var(--b-pline, linear-gradient(var(--rule) 0 0) 0 0 / 100% 1px) 0 0 / 100% 8px no-repeat; padding-top: 8px; }
+[data-theme="games"][data-art="fantasy"] .check table { font-size: 1.0625rem; font-variant-numeric: lining-nums; }
+[data-theme="games"][data-art="fantasy"] .check .c-num { font-variant-numeric: lining-nums tabular-nums; }
+[data-theme="games"][data-art="fantasy"] .check thead th { padding-top: .4rem; font-size: var(--size-label); font-weight: 500; border-bottom: 1px solid var(--rule); }
+[data-theme="games"][data-art="fantasy"] .check tbody .first > * { border-top-color: transparent; }
+[data-theme="games"][data-art="fantasy"] .check tbody :is(.c-name, .c-calc, .c-word) { font-weight: 700; }
+[data-theme="games"][data-art="fantasy"] .check .correct .c-calc { color: var(--pale); }
+[data-theme="games"][data-art="fantasy"] .check-link { font-weight: 700; color: var(--pale); text-decoration-color: var(--gold); white-space: nowrap; }
+/* The columns: a word over a line of gold, as the entries of the page */
+[data-theme="games"][data-art="fantasy"] .check-picks .check-pick { gap: 0; color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .check-pick::after { border-color: var(--gold); }
+[data-theme="games"][data-art="fantasy"] .check-picks select { border-bottom: 1px solid var(--gold); font-size: 1.0625rem; font-weight: 500; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .check-picks .unused select { border-bottom: 1px dashed rgb(217 191 134 / .55); color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .check-totals { gap: .5rem; }
+[data-theme="games"][data-art="fantasy"] .check-totals .choice-key { min-height: 2.75rem; padding-inline: 1.15rem 1.4rem; font-size: 1.0625rem; }
+[data-theme="games"][data-art="fantasy"] .check-totals b { font-family: var(--title); font-size: 1.4em; font-weight: 600; font-variant-numeric: lining-nums; }
+/* To start: a smaller board for a file, and a sheet for rows that are pasted */
+[data-theme="games"][data-art="fantasy"] .check-start { gap: 1.6rem; }
+[data-theme="games"][data-art="fantasy"] .check-ways { gap: 2rem; }
+[data-theme="games"][data-art="fantasy"] .check-drop { min-height: min(17rem, 40vh); border-radius: 0; font-family: var(--title); font-size: 1.75rem; line-height: 1.15; border: 0 solid transparent; border-image: var(--b-pboard, none) 7.5% 5.625% fill / 36px / 6px; background: linear-gradient(var(--board-in) 0 0) 50% 50% / calc(100% - 14px) calc(100% - 14px) no-repeat; }
+[data-theme="games"][data-art="fantasy"] .check-drop > .icon { color: var(--gold); }
+[data-theme="games"][data-art="fantasy"] .hatch .check-drop .key.big { min-height: 3.5rem; padding-inline: 1.9rem 2.1rem; font-size: 1.375rem; }
+[data-theme="games"][data-art="fantasy"] [data-over] .check-drop { outline: 3px solid var(--gold); outline-offset: 4px; }
+[data-theme="games"][data-art="fantasy"] [data-over]:not([data-step="start"]) .check-sheet { outline: 3px solid var(--gold); outline-offset: 0; }
+[data-theme="games"][data-art="fantasy"] .check-or label { font-weight: 700; color: var(--gold); }
+[data-theme="games"][data-art="fantasy"] .check-needs { gap: 0; }
+[data-theme="games"][data-art="fantasy"] .check-needs div { padding: .4rem .1rem; border-bottom: 1px solid var(--check-line); }
+
+[data-theme="games"][data-art="fantasy"] .check-needs div:last-child { border-bottom: 0; }
+[data-theme="games"][data-art="fantasy"] .check-needs dt { color: var(--gold); font-weight: 700; }
+[data-theme="games"][data-art="fantasy"] .check-error { padding: .6rem 1rem .65rem; color: #ffd2bd; background: #3a1a12; font-weight: 700; }
+[data-theme="games"][data-art="fantasy"] .check-busy { font-family: var(--title); }
+[data-theme="games"][data-art="fantasy"] #check .check-ask h3 { font-family: var(--title); font-weight: 600; font-size: 1.625rem; color: var(--bone); }
+/* A question is an entry of the page: a dark stroke with a gold line, red while it has no answer */
+[data-theme="games"][data-art="fantasy"] .check-questions .check-pick select { min-height: 3rem; border: 0 solid transparent; border-radius: 0; border-image: var(--b-pentry, none) 0 13.64% fill / 0 30px; padding: 0 2.6rem .25rem 1.1rem; background: linear-gradient(var(--board-in) 0 0) 50% 40% / calc(100% - 1rem) 80% no-repeat; box-shadow: none; font-size: 1.1875rem; font-weight: 500; }
+[data-theme="games"][data-art="fantasy"] .check-questions .check-pick::after { right: 1.5rem; bottom: 1.4rem; }
+[data-theme="games"][data-art="fantasy"] .check-questions .missing select { border-image-source: var(--b-pentrybad, none); box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .check-questions .check-pick select:focus-visible { border-image-source: var(--b-pentryfocus, none); }
+[data-theme="games"][data-art="fantasy"] .check-sum { color: var(--bone); }
+
+[data-theme="games"][data-art="fantasy"] #check-sum { font-weight: 700; }
+
+[data-theme="games"][data-art="fantasy"] .check-keeps { color: var(--quiet); font-size: var(--size-label); }
+[data-theme="games"][data-art="fantasy"] #check .check-foot { margin-top: 0; padding: .85rem 0 0; background: var(--b-pline, none) 0 0 / 100% 8px no-repeat; }
+[data-theme="games"][data-art="fantasy"] .hatch .check-foot .key { min-height: 2.9rem; padding-inline: 1.4rem 1.6rem; }
+[data-theme="games"][data-art="fantasy"] .hatch .check-foot .key.big { font-size: 1.25rem; }
+[data-theme="games"][data-art="fantasy"] .check select option { font-family: "Segoe UI", Arial, sans-serif; }
+@container check-sheet (max-width: 55.99rem) { [data-theme="games"][data-art="fantasy"] .check tbody tr { padding-inline: .1rem; } }
+
+/* ---------- From 960 wide ---------- */
+
+@media (min-width: 60rem) {
+    [data-theme="games"][data-art="fantasy"] #settings { inset: .75rem auto .75rem .75rem; }
+    [data-theme="games"][data-art="fantasy"] #check { inset-block: 1.1rem; }
+    /* All choices in sight without scrolling: what is left of the height goes to the pictures */
+    [data-theme="games"][data-art="fantasy"] #settings { --pic: clamp(1.9rem, (100vh - 34.1rem - var(--more, 0rem)) / 5, 3.6rem); }
+    [data-theme="games"][data-art="fantasy"] #settings:has(#still-hint:not([hidden])) { --more: 1.5rem; }
+    /* Room for six weeks in every month, and never over the date */
+    [data-theme="games"][data-art="fantasy"] .cal-grid { align-content: start; min-height: 15.9rem; }
+    [data-theme="games"][data-art="fantasy"] .calendar { --wide: clamp(16.5rem, var(--ox) + var(--date-left) * var(--k) - .4rem, 22rem); width: var(--wide); left: max(.3rem, min(var(--x) - 1.3rem, var(--ox) + var(--date-left) * var(--k) - var(--wide))); }
+}
+/* In low windows the three parts stand between the name and Close. With larger letters in higher windows too */
+@media (min-width: 60rem) and (max-height: 45rem) {
+    [data-theme="games"][data-art="fantasy"] #settings { inset-block: .5rem; padding-block: 1.05rem .85rem; --pic: clamp(1.4rem, (100vh - 29.95rem - var(--more, 0rem)) / 5, 3.6rem); --card: 1.55rem; }
+    [data-theme="games"][data-art="fantasy"] #settings h2 { font-size: 1.5rem; }
+    [data-theme="games"][data-art="fantasy"] .tabs { gap: .9rem; margin: -2.15rem 6.2rem 0 6.5rem; white-space: nowrap; }
+    [data-theme="games"][data-art="fantasy"] .hatch .tabs .key.key { font-size: 1rem; }
+    [data-theme="games"][data-art="fantasy"] .panel { margin-top: .5rem; }
+    [data-theme="games"][data-art="fantasy"] #check { inset-block: .6rem; padding-block: 1.15rem; }
+}
+@media (min-width: 60rem) and (min-height: 45.01rem) and (max-height: 50.5rem) {
+    [data-theme="games"][data-art="fantasy"][data-size="1.12"] #settings { inset-block: .5rem; padding-block: 1.05rem .85rem; --pic: clamp(1.4rem, (100vh - 29.95rem - var(--more, 0rem)) / 5, 3.6rem); --card: 1.55rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.12"] #settings h2 { font-size: 1.5rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.12"] .tabs { gap: .9rem; margin: -2.15rem 6.2rem 0 6.5rem; white-space: nowrap; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.12"] .hatch .tabs .key.key { font-size: 1rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.12"] .panel { margin-top: .5rem; }
+}
+@media (min-width: 60rem) and (min-height: 45.01rem) and (max-height: 57rem) {
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] #settings { inset-block: .5rem; padding-block: 1.05rem .85rem; --pic: clamp(1.4rem, (100vh - 29.95rem - var(--more, 0rem)) / 5, 3.6rem); --card: 1.55rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] #settings h2 { font-size: 1.5rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .tabs { gap: .9rem; margin: -2.15rem 6.2rem 0 6.5rem; white-space: nowrap; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .hatch .tabs .key.key { font-size: 1rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .panel { margin-top: .5rem; }
+}
+
+/* ---------- Under 960 wide: the boards come up from below, and Check RDDs fills the window ---------- */
+
+@media (max-width: 59.99rem) {
+    [data-theme="games"][data-art="fantasy"] #settings { --card: 1.9rem; --pic: clamp(2.6rem, 14.5vw, 4.4rem); inset: auto 0 0; width: calc(100% - 12px); max-width: 34rem; height: 70vh; height: 70dvh; margin: 0 auto; padding: 1.15rem 1.35rem calc(1rem + env(safe-area-inset-bottom)); }
+    [data-theme="games"][data-art="fantasy"] #settings .hatch-top { min-height: 2.75rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch .tabs .key.key { min-height: 2.75rem; }
+    [data-theme="games"][data-art="fantasy"] .tabs { margin-top: 0; }
+    [data-theme="games"][data-art="fantasy"] :is(.calendar, .hatch) :is(.key, .choice-key, .flip, .chip) { min-height: 2.75rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch :is(.chip.chip, .wording-head .key.key) { min-height: 2.75rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch .pictures .choice-key { min-height: 0; }
+    [data-theme="games"][data-art="fantasy"] .hatch .themes .theme-card.theme-card { min-height: 2.75rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch #edit-types .choice-key { min-height: 2.75rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch #edit-types .choice-key[aria-pressed="true"]::before { inset-block: .3rem; }
+    [data-theme="games"][data-art="fantasy"] #theme-options { row-gap: .7rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch .pictures .choice-key { padding-bottom: .35rem; }
+    [data-theme="games"][data-art="fantasy"] .calendar { bottom: .9rem; width: min(22.5rem, 100vw - 1.75rem); padding: 1.1rem 1.25rem 1rem; }
+    [data-theme="games"][data-art="fantasy"] .cal-day { height: 2.75rem; }
+    [data-theme="games"][data-art="fantasy"] .calendar .cal-head .key { width: 2.75rem; min-height: 2.75rem; }
+    /* The list needs the whole width: the board without its frame */
+    [data-theme="games"][data-art="fantasy"] #check { padding: 0 1rem; border-image: none; background: var(--board); scroll-padding-block: 4.5rem 7.5rem; }
+    [data-theme="games"][data-art="fantasy"] #check .check-top { margin-inline: 0; padding: .55rem 0 .35rem; }
+    [data-theme="games"][data-art="fantasy"] #check .check-top #check-new { border-image: none; color: var(--pale); font-weight: 700; text-decoration-color: var(--gold); }
+    [data-theme="games"][data-art="fantasy"] .check-table { padding-inline: 0; }
+    [data-theme="games"][data-art="fantasy"] .check-start, [data-theme="games"][data-art="fantasy"] .check-ask { padding-inline: 0; }
+    [data-theme="games"][data-art="fantasy"] .check-start { gap: 1.3rem; }
+    [data-theme="games"][data-art="fantasy"] .check-ways { gap: 1.3rem; }
+    [data-theme="games"][data-art="fantasy"] .check-drop { min-height: 11.5rem; font-size: 1.375rem; margin: 6px; }
+    [data-theme="games"][data-art="fantasy"] .check-or { padding-inline: 5px; }
+    [data-theme="games"][data-art="fantasy"] .check-needs div { grid-template-columns: 6.9rem 1fr; line-height: 1.3; }
+    [data-theme="games"][data-art="fantasy"] .check-totals .choice-key { padding-inline: .9rem 1.1rem; font-size: 1rem; }
+    [data-theme="games"][data-art="fantasy"] .check-picks { padding-bottom: .6rem; }
+    [data-theme="games"][data-art="fantasy"] .check-link::after { inset: -.8rem -.9rem; }
+    [data-theme="games"][data-art="fantasy"] #check .check-foot { margin-inline: -1rem; padding: .85rem 1rem calc(.8rem + env(safe-area-inset-bottom)); background: var(--b-pline, none) 0 0 / 100% 8px no-repeat, linear-gradient(var(--board) 0 0); box-shadow: none; }
+}
+@media (max-width: 30rem) {
+        [data-theme="games"][data-art="fantasy"] .themes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch .themes .theme-card { flex-direction: column; gap: .25rem; padding: .2rem 0 .3rem; text-align: center; }
+    [data-theme="games"][data-art="fantasy"] .hatch .themes .theme-card i { width: calc(100% - .5rem); height: 2.6rem; }
+    [data-theme="games"][data-art="fantasy"] #edit-types { flex-wrap: wrap; justify-content: flex-start; gap: 0 1.35rem; }
+}
+@media (max-width: 22rem) {
+    [data-theme="games"][data-art="fantasy"] .check-totals.check-totals .choice-key { min-height: 3rem; line-height: 1.05; }
+}
+@media (max-width: 24rem) {
+    [data-theme="games"][data-art="fantasy"] :is(.calendar, .hatch) :is(.key, .choice-key, .chip) { border-image-width: 0 1rem; padding-inline: .7rem .75rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch .pictures .choice-key { white-space: normal; padding-inline: 0; font-size: .875rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch .themes .theme-card { font-size: .875rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch .segments .choice-key { padding-inline: .38rem .62rem; }
+    [data-theme="games"][data-art="fantasy"] .hatch .chip { padding-inline: .1rem; }
+    [data-theme="games"][data-art="fantasy"] .check-totals.check-totals .choice-key { padding-inline: .5rem 1rem; gap: .35rem; font-size: .9375rem; }
+}
+/* Two keys below the results: beside each other while the words fit, else below each other */
+@media (max-width: 30rem) {
+    [data-theme="games"][data-art="fantasy"] #check .check-foot { flex-wrap: wrap; gap: .3rem .6rem; }
+    [data-theme="games"][data-art="fantasy"] #check .check-foot .key.key.key { flex: 1 1 auto; padding-inline: .5rem .9rem; font-size: .9375rem; white-space: nowrap; }
+    [data-theme="games"][data-art="fantasy"] .check-totals.check-totals .choice-key { padding-inline: .55rem 1.15rem; gap: .4rem; }
+}
+/* Larger letters on a phone: the four totals below each other, and less space around the words */
+@media (max-width: 30rem) {
+    [data-theme="games"][data-art="fantasy"]:is([data-size="1.12"], [data-size="1.25"]) #check[data-step="results"] .check-totals { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    [data-theme="games"][data-art="fantasy"]:is([data-size="1.12"], [data-size="1.25"]) .check-totals.check-totals .choice-key { min-height: 2.75rem; }
+    [data-theme="games"][data-art="fantasy"]:is([data-size="1.12"], [data-size="1.25"]) .hatch .pictures .choice-key { white-space: normal; padding-inline: 0; font-size: .875rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .hatch .themes .theme-card { font-size: .875rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .hatch .segments { gap: .1rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .hatch .segments .choice-key { padding-inline: .36rem .54rem; border-image-width: 0 .5rem; font-size: .8125rem; }
+}
+@media (max-width: 24rem) {
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] #settings { padding-inline: 1.1rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .hatch .tabs { gap: .95rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .hatch .tabs .key.key { font-size: 1rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .check-drop.check-drop { padding-inline: .5rem; font-size: 1.1875rem; }
+    [data-theme="games"][data-art="fantasy"][data-size="1.25"] .hatch .check-drop .key.big { padding-inline: 1.1rem 1.2rem; font-size: 1.125rem; }
+}
+/* A phone on its side: the parts between the name and Close, and the calendar beside what one types */
+@media (max-width: 59.99rem) and (max-height: 30rem) {
+    [data-theme="games"][data-art="fantasy"] #settings { height: calc(100vh - 10px); height: calc(100dvh - 10px); padding-block: .85rem .7rem; }
+    [data-theme="games"][data-art="fantasy"] .tabs { gap: 1rem; margin: -2.75rem 6.4rem 0 7rem; }
+    [data-theme="games"][data-art="fantasy"] .calendar { inset: auto .9rem .7rem auto; margin: 0; transform: none; width: 20rem; padding-block: .75rem .6rem; max-height: calc(100vh - 1.2rem); max-height: calc(100dvh - 1.2rem); overflow-y: auto; }
+    [data-theme="games"][data-art="fantasy"] .cal-day { height: min(1.9rem, 7.2vh); }
+    [data-theme="games"][data-art="fantasy"] .calendar .cal-head .key { min-height: 2.25rem; }
+    [data-theme="games"][data-art="fantasy"] .cal-foot { min-height: 0; }
+}
+@media (max-width: 59.99rem) {
+    [data-theme="games"][data-art="fantasy"] .boot-sequence::before { content: ""; position: absolute; z-index: -1; inset: -1.5rem -1rem -1.3rem; background: radial-gradient(closest-side, rgb(6 9 15 / .84) 62%, rgb(6 9 15 / 0)); }
+}
+/* With the largest letters the last column gives some room to the others */
+@media (min-width: 60rem) { [data-theme="games"][data-art="fantasy"][data-size="1.25"] .check :is(td, th):last-child { padding-inline: .2rem; } }
+
+/* ---------- PHONES AND OTHER WINDOWS UNDER 960 WIDE ---------- */
+
+/* The page is a phone's where color() of the style in js/themes.js says "phone".
+   From the top: title and two keys, the four entries, Alaska, Calculate and Clear, the date in its scene, the trip, the message. The six types and Copy are in
+   a bar at the foot of the window. The page grows with its words.
+   Three shapes. upright: phones. side: 600 to 959 wide, and all windows that are 480 wide or more and up to 480 high; there the bar is not pinned.
+   .order is the scene: as wide as the window, with date, facts, notes and trip in it, and js/games/fantasy.js puts the pictures into it. They may go on above it,
+   behind the entries, and below it, behind the message. The files of the places say how each looks. --k is one unit of their picture. */
+
+@media (max-width: 59.99rem) {
+[data-theme="games"][data-art="fantasy"] { --side: max(16px, 4.6vw, env(safe-area-inset-left), env(safe-area-inset-right));       /* from the window to the words */
+    --cap: 1;                       /* how much larger letters may be that are held to the width of the window */
+    --stops: max(12px, min(1rem, 3.9vw * var(--cap)));     /* letters of the trip */
+    --row: 52px;                    /* one entry */
+    --types: 50px; --copy: 54px;    /* the two rows of the bar. Copy comes with the answer */
+    scroll-padding-bottom: calc(var(--types) + var(--copy) + 20px);
+    overflow-anchor: none; }        /* a link opens at the answer and stays there while the scene is laid out */
+[data-theme="games"][data-art="fantasy"][data-size="1.12"] { --cap: 1.08; } [data-theme="games"][data-art="fantasy"][data-size="1.25"] { --cap: 1.16; }
+[data-theme="games"][data-art="fantasy"] .device { --deck: calc(var(--types) + 8px + env(safe-area-inset-bottom)); }
+[data-theme="games"][data-art="fantasy"] .device[data-on] { --deck: calc(var(--types) + var(--copy) + 8px + env(safe-area-inset-bottom)); }
+
+[data-theme="games"][data-art="fantasy"] .device { display: block; position: relative; z-index: 0; width: auto; max-width: none; min-height: 100vh; min-height: 100svh; margin: 0; padding: 0 var(--side) calc(var(--deck) + 14px); border: 0; border-radius: 0; overflow: clip; box-shadow: none; background: var(--plain); color: var(--bone); font-family: var(--text); font-size: 1rem; line-height: 1.25; word-spacing: normal; font-variant-numeric: lining-nums tabular-nums; }
+[data-theme="games"][data-art="fantasy"] :is(.body, .controls, .output, .screen, .message, .label-row, .alaska, .regions) { display: block; position: static; margin: 0; padding: 0; border: 0; border-radius: 0; min-height: 0; background: none; box-shadow: none; container-type: normal; isolation: auto; }
+[data-theme="games"][data-art="fantasy"] :is(.nameplate, .top, .fields, .alaska, .actions, .message) { position: relative; z-index: 1; }
+[data-theme="games"][data-art="fantasy"][data-art] .device :is(.key, .glass-button, .text-button, .pick) > .icon { display: none !important; }
+[data-theme="games"][data-art="fantasy"] :is(button, input, label) { -webkit-tap-highlight-color: transparent; }
+[data-theme="games"][data-art="fantasy"] :is(.lever-body, .trip svg, .trip-box, .trip-wait, .trip-loading, .trip-carton, .trip-arrival), [data-theme="games"][data-art="fantasy"] .trip-road::before { display: none; }
+[data-theme="games"][data-art="fantasy"] :is(#transit-note, .message h2, .types legend, [data-note="quiet"] .copy-words small) { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* Keys are their words. Those with a picture have it as background */
+[data-theme="games"][data-art="fantasy"] .device :is(.key, .text-button, .pick, :where(.message) .glass-button) { position: relative; display: grid; place-items: center; place-content: center; gap: 0; box-sizing: border-box; min-width: 0; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 3px; font-family: var(--text); font-weight: 500; line-height: 1.15; text-align: center; text-decoration: none; text-shadow: none; letter-spacing: normal; text-transform: none; color: var(--bone); background: none; box-shadow: none; transform: none; transition: none; cursor: pointer; touch-action: manipulation; }
+
+/* ---------- Title and two keys ---------- */
+
+[data-theme="games"][data-art="fantasy"] .top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 0; margin: 0; padding: max(9px, env(safe-area-inset-top)) 0 5px; }
+[data-theme="games"][data-art="fantasy"] .nameplate { flex: 1 1 auto; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 2px; min-width: 0; margin: 0; padding: 0; background: none; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] h1 { margin: 0; font-family: var(--title); font-size: min(1.8rem, 6.9vw, 9.6vw - 10px); line-height: 1; font-weight: 600; letter-spacing: 0; white-space: nowrap; text-transform: none; text-shadow: none; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .maker { display: block; margin: 0; padding: 0; font-family: var(--text); font-size: 12px; line-height: 14px; font-weight: 500; letter-spacing: 1.3px; white-space: nowrap; color: var(--quiet); background: none; box-shadow: none; transform: none; }
+[data-theme="games"][data-art="fantasy"][data-art] .top .settings-button.settings-button.settings-button { flex: none; width: auto !important; max-width: 6.2em; height: auto; min-height: 44px; margin: 0; padding: 0 5px !important; font-size: min(1.02rem, 4vw) !important; line-height: 1.15; text-wrap: balance; background: none; }
+[data-theme="games"][data-art="fantasy"][data-art] .top .check-key + .settings-button.settings-button.settings-button { margin-right: -5px; }
+[data-theme="games"][data-art="fantasy"][data-art] .top .check-key.check-key.check-key > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+
+/* ---------- What is typed: the name at the left, the entry at the right ---------- */
+
+[data-theme="games"][data-art="fantasy"] .fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 4px 0 0; padding: 0; }
+[data-theme="games"][data-art="fantasy"] .field { position: relative; display: grid; grid-template-columns: minmax(0, 35%) minmax(0, 1fr); align-items: center; min-width: 0; min-height: var(--row); margin: 0; }
+[data-theme="games"][data-art="fantasy"] .label-row { display: contents; }
+[data-theme="games"][data-art="fantasy"] .field label { grid-area: 1 / 1; display: block; margin: 0; padding: 0; font-family: var(--text); font-size: min(1.06rem, 4.25vw * var(--cap)); line-height: 1.1; font-weight: 500; letter-spacing: normal; white-space: nowrap; text-transform: none; text-shadow: none; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .device .optional { display: block; margin: 1px 0 0; font: inherit; font-size: max(12px, .78em); color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .device .dated .optional { display: none; }
+[data-theme="games"][data-art="fantasy"] .device .well { grid-area: 1 / 2; position: relative; display: block; height: 48px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; outline: none; }
+[data-theme="games"][data-art="fantasy"] .well input { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 0 0 0 clamp(8px, 3vw, 12px); border: 0; border-radius: 0; background: none; box-shadow: none; outline: none; font-family: var(--text); font-size: min(1.5rem, 6vw * var(--cap)); line-height: 1.2; font-weight: 500; letter-spacing: .01em; text-shadow: none; color: var(--bone); caret-color: var(--gold); cursor: text; }
+[data-theme="games"][data-art="fantasy"] .well input::placeholder { color: var(--quiet); opacity: 1; font-size: .72em; }
+[data-theme="games"][data-art="fantasy"] .well input:not(:focus)::placeholder { color: transparent; }
+[data-theme="games"][data-art="fantasy"] .well input::selection { background: var(--gold); color: #000; }
+[data-theme="games"][data-art="fantasy"] :is(.day, .unit) { position: absolute; z-index: 1; margin: 0; padding: 0; font-family: var(--text); font-size: min(1rem, 4vw * var(--cap)); line-height: 1.2; font-weight: 500; white-space: nowrap; letter-spacing: normal; text-shadow: none; color: var(--quiet); pointer-events: none; }
+[data-theme="games"][data-art="fantasy"] .day { right: 48px; top: calc(var(--row) / 2); translate: 0 -50%; }
+[data-theme="games"][data-art="fantasy"] .day.off { text-decoration: none; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .unit { right: 14px; top: 50%; translate: 0 -50%; }
+[data-theme="games"][data-art="fantasy"] .device .pick { position: absolute; z-index: 2; right: 0; top: 1px; width: 46px; height: 46px; background: var(--b-cal, none) 50% 50% / 26px no-repeat; }
+/* A wrong entry says why under its line */
+[data-theme="games"][data-art="fantasy"] .error { grid-area: 2 / 1 / 3 / 3; position: relative; margin: 1px 0 7px; padding: 0; border: 0; background: none; box-shadow: none; font-family: var(--text); font-size: max(12px, .96rem); line-height: 1.2; font-weight: 700; text-shadow: none; color: var(--warning); }
+[data-theme="games"][data-art="fantasy"] .error[hidden] { display: none; }
+[data-theme="games"][data-art="fantasy"] .error .icon { display: none; }
+
+/* ---------- Alaska, Calculate, Clear ---------- */
+
+[data-theme="games"][data-art="fantasy"] .alaska-row { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin: 0; padding: 0; }
+[data-theme="games"][data-art="fantasy"] .alaska-label { margin: 0; padding: 0; font-family: var(--text); font-size: min(1.06rem, 4.25vw * var(--cap)); line-height: 1.2; font-weight: 500; white-space: nowrap; letter-spacing: normal; text-shadow: none; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .device .lever { position: relative; flex: none; display: block; width: 124px; height: 46px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; touch-action: manipulation; }
+[data-theme="games"][data-art="fantasy"] .lever::before { content: ""; position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 62px; height: 32px; background: var(--b-off, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="games"][data-art="fantasy"] .lever[aria-checked="true"]::before { background-image: var(--b-on, none); }
+[data-theme="games"][data-art="fantasy"] .lever :is(.lever-off, .lever-on) { position: absolute; right: 72px; top: 50%; translate: 0 -50%; padding: 0; font-family: var(--text); font-size: min(1.06rem, 4.25vw * var(--cap)); line-height: 1.2; font-weight: 500; text-transform: none; text-shadow: none; color: var(--bone) !important; background: none !important; box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"] .lever[aria-checked="false"] .lever-on, [data-theme="games"][data-art="fantasy"] .lever[aria-checked="true"] .lever-off { display: none; }
+/* The two choices of days come with the switch. A mark before each, filled for the chosen one */
+[data-theme="games"][data-art="fantasy"] [data-alaska="off"] .regions { display: none; }
+[data-theme="games"][data-art="fantasy"] [data-alaska="on"] .regions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 6px; }
+[data-theme="games"][data-art="fantasy"] .region { position: relative; display: grid; align-items: center; min-height: 46px; color: var(--bone); cursor: pointer; }
+[data-theme="games"][data-art="fantasy"] .region input { inset: 0; }
+[data-theme="games"][data-art="fantasy"] .device .region .region-key.region-key { display: block; min-height: 0; margin: 0; padding: 3px 0 3px 22px; border: 0; border-radius: 0; font-family: var(--text); font-size: max(12px, min(.98rem, 3.9vw * var(--cap))); line-height: 1.2; font-weight: 500; text-align: left; white-space: normal; letter-spacing: normal; text-shadow: none; color: inherit; background: none; box-shadow: none; transform: none; }
+[data-theme="games"][data-art="fantasy"] .region-key :is(b, span) { display: inline; font-size: inherit; line-height: inherit; font-weight: inherit; color: inherit; opacity: 1; }
+[data-theme="games"][data-art="fantasy"] .region-key b { white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .region-key b::after { content: ": "; }
+[data-theme="games"][data-art="fantasy"] .region::before { content: ""; position: absolute; left: 3px; top: 50%; width: 10px; height: 10px; translate: 0 -50%; rotate: 45deg; box-sizing: border-box; border: 1.5px solid var(--gold); }
+[data-theme="games"][data-art="fantasy"] .region:has(:checked) { color: var(--pale); }
+[data-theme="games"][data-art="fantasy"] .region:has(:checked) .region-key b { font-weight: 700; }
+[data-theme="games"][data-art="fantasy"] .region:has(:checked)::before { background: var(--gold); }
+
+[data-theme="games"][data-art="fantasy"] .actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .device #calculate { flex: 0 1 auto; font-family: var(--title); font-size: min(1.62rem, 6.5vw * var(--cap)); line-height: 1; font-weight: 600; white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .device #reset { min-width: 60px; padding: 0 8px; font-size: min(1.1rem, 4.4vw * var(--cap)); }
+
+/* ---------- The scene, with the date, the facts, the notes and the trip ---------- */
+
+[data-theme="games"][data-art="fantasy"] .crt { position: relative; display: block; margin: 0 calc(-1 * var(--side)); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; scroll-margin-top: 0; }
+[data-theme="games"][data-art="fantasy"] .order { position: relative; z-index: 0; isolation: isolate; display: flow-root; margin: 0; border: 0; background: none; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .order > :not(.pic) { position: relative; z-index: 20; }
+[data-theme="games"][data-art="fantasy"] .order > .pic { background: var(--p, none) 0 0 / 100% 100% no-repeat; left: calc(var(--x) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); }
+[data-theme="games"][data-art="fantasy"] .hero { display: block; margin: 0; padding: 0; container-type: normal; text-align: center; }
+[data-theme="games"][data-art="fantasy"] .hero h2 { margin: 0; font-family: var(--text); font-size: max(12px, min(1rem, 4.2vw * var(--cap))); line-height: 1.25; font-weight: 500; letter-spacing: normal; text-transform: none; color: inherit; }
+[data-theme="games"][data-art="fantasy"] .rdd { margin: 0; padding: 0; font-family: var(--title); font-weight: 600; font-variant-numeric: lining-nums proportional-nums; text-align: center; color: inherit; }
+[data-theme="games"][data-art="fantasy"] :is(.rdd-weekday, .rdd-date) { display: block; font-family: var(--title); font-weight: 600; white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .stats { display: flex; flex-flow: row wrap; justify-content: center; gap: 0 1.1em; margin: 0; padding: 0; border: 0; font-family: var(--text); font-size: max(12px, min(1.02rem, 4.1vw * var(--cap))); line-height: 1.35; font-weight: 500; }
+[data-theme="games"][data-art="fantasy"] .stats[hidden] { display: none; }
+[data-theme="games"][data-art="fantasy"] .stats div { display: flex; align-items: baseline; gap: .28em; margin: 0; padding: 0; border: 0; white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .stats :is(dt, dd) { margin: 0; font: inherit; letter-spacing: normal; color: inherit; }
+
+/* Before an answer: what to enter, where the date will be */
+[data-theme="games"][data-art="fantasy"] [data-state="empty"] .rdd, [data-theme="games"][data-art="fantasy"] .device:not([data-on]) .hero h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="games"][data-art="fantasy"] [data-state="ready"] :is(.lead, .checklist) { display: none; }
+[data-theme="games"][data-art="fantasy"] .lead { display: flex; flex-flow: row wrap; align-items: center; justify-content: center; gap: 0 14px; min-height: 0; margin: 0; padding: 0; font-family: var(--title); font-size: min(1.32rem, 5.3vw * var(--cap)); line-height: 1.2; font-weight: 600; text-align: center; text-wrap: balance; color: var(--pale); }
+[data-theme="games"][data-art="fantasy"] [data-state="empty"] .checklist { display: flex; flex-flow: row wrap; justify-content: center; gap: 4px 22px; margin: 6px 0 0; padding: 0; list-style: none; font-family: var(--text); font-size: min(1.02rem, 4.1vw * var(--cap)); line-height: 1.25; font-weight: 500; white-space: nowrap; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .checklist li { position: relative; display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font-size: 1em; color: inherit; }
+[data-theme="games"][data-art="fantasy"] .checklist b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="games"][data-art="fantasy"] .device .checklist i { box-sizing: border-box; flex: none; width: 9px; height: 9px; margin: 0; rotate: 45deg; border: 1.4px solid var(--gold); border-radius: 0; background: none; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .device .checklist [data-status="ok"] i { background: var(--gold); }
+[data-theme="games"][data-art="fantasy"] .device .lead .glass-button { flex: none; display: grid; place-content: center; min-height: 44px; margin: 0; padding: 0 8px; border: 0; background: none; box-shadow: none; font: inherit; color: var(--pale); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .28em; }
+[data-theme="games"][data-art="fantasy"] .device .lead .glass-button[hidden] { display: none; }
+[data-theme="games"][data-art="fantasy"] .booting :is(.lead, .checklist, .notes) { visibility: hidden; }
+[data-theme="games"][data-art="fantasy"] .boot-sequence { position: absolute; z-index: 24; inset: 10px var(--side) auto; height: auto; margin: 0; padding: 0; font-family: var(--text); font-size: max(12px, min(.96rem, 4.2vw)); overflow: visible; line-height: 1.35; font-weight: 500; text-align: center; color: var(--pale); text-shadow: 0 0 6px #000, 0 0 12px #000; background: none; }
+[data-theme="games"][data-art="fantasy"] .boot-title { font-size: 1.3em; }
+
+/* Notes and warnings on one board, between the facts and the picture. They push it down */
+[data-theme="games"][data-art="fantasy"] .notes[hidden] { display: none; }
+[data-theme="games"][data-art="fantasy"] .notes { display: flex; flex-flow: column nowrap; gap: 7px; box-sizing: border-box; max-width: 34rem; margin: 9px auto 0; padding: 14px 30px 15px 18px; list-style: none; font-family: var(--text); font-size: max(12px, 1rem); line-height: 1.22; font-weight: 500; text-align: left; color: #f1e8d2; }
+[data-theme="games"][data-art="fantasy"] .notes li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 1px 9px; margin: 0; padding: 0; border: 0; line-height: inherit; }
+[data-theme="games"][data-art="fantasy"] .notes .icon { display: block; width: 1.08em; height: 1.08em; margin: .06em 0 0; color: #ffb45c; }
+[data-theme="games"][data-art="fantasy"] .device .notes .glass-button { grid-column: 2; justify-self: start; position: relative; display: inline; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; font-weight: 700; white-space: nowrap; color: var(--pale); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
+[data-theme="games"][data-art="fantasy"] .device .notes .glass-button::after { content: ""; position: absolute; inset: calc((100% - 46px) / 2) -10px; }
+
+/* The trip */
+[data-theme="games"][data-art="fantasy"] .trip { margin: 0; padding: 0; container-type: normal; font-family: var(--text); font-size: var(--stops); line-height: 1.2; font-weight: 500; white-space: nowrap; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .device:not([data-on]) .trip[hidden] { display: none; }
+/* An entry is changed after an answer: the scene stays as it is, with the wagon, and only the words go */
+[data-theme="games"][data-art="fantasy"] [data-on] .trip[hidden] { display: block !important; }
+[data-theme="games"][data-art="fantasy"] .trip[hidden] :is(.trip-stop, .trip-days, .vh) { visibility: hidden; }
+[data-theme="games"][data-art="fantasy"] .trip-line { --drive: 3s; --rock: none; --carton: none; --arrive: none; position: relative; display: block; margin: 0; padding: 0; line-height: 1.2; }
+[data-theme="games"][data-art="fantasy"] .trip-line > * { position: absolute; margin: 0; padding: 0; }
+[data-theme="games"][data-art="fantasy"] .trip-line .pic { background: var(--p, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="games"][data-art="fantasy"] .trip-ride { position: absolute; inset: 0; border: 0; }
+[data-theme="games"][data-art="fantasy"] .trip-line .trip-days { width: auto; padding: 0; text-align: center; font-size: 1em; line-height: 1.2; font-weight: 500; color: inherit; }
+[data-theme="games"][data-art="fantasy"] .trip-stop { width: auto; padding: 0; text-align: center; font-size: 1em; line-height: 1.2; font-weight: 500; color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .trip-stop b { display: block; font: inherit; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"] .trip[data-pack="false"] .trip-pack { display: none; }
+
+/* ---------- The message, and what stands under it ---------- */
+
+[data-theme="games"][data-art="fantasy"] .message { display: grid; grid-template-columns: auto auto; justify-content: space-between; min-width: 0; }
+[data-theme="games"][data-art="fantasy"] .device:not([data-on]) .message { display: none; }
+[data-theme="games"][data-art="fantasy"] .message-head { display: contents; }
+[data-theme="games"][data-art="fantasy"] .message-text { grid-area: 1 / 1 / 2 / 3; flex: none; margin: 0; padding: 0; overflow: visible; font-family: var(--text); font-size: max(12px, 1.04rem); line-height: 1.32; font-weight: 500; letter-spacing: normal; white-space: pre-wrap; overflow-wrap: anywhere; text-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .message-text:has(> .typed) { line-height: .7; }
+[data-theme="games"][data-art="fantasy"] .message-text :is(.typed, b) { line-height: 1.32; }
+[data-theme="games"][data-art="fantasy"] .device :is(#copy-agent, #edit-wording) { width: auto; padding: 0 6px; font-size: min(1.02rem, 4.1vw * var(--cap)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+[data-theme="games"][data-art="fantasy"] .device #copy-agent { grid-area: 2 / 1; margin-left: -6px; justify-self: start; } [data-theme="games"][data-art="fantasy"] .device #edit-wording { grid-area: 2 / 2; margin-right: -6px; justify-self: end; }
+[data-theme="games"][data-art="fantasy"] .device #copy-agent[aria-disabled="true"] { text-decoration: none; cursor: default; }
+[data-theme="games"][data-art="fantasy"] .stamp { display: none; }         /* the key says it itself */
+[data-theme="games"][data-art="fantasy"] .source { position: absolute; z-index: 1; left: var(--side); right: var(--side); bottom: calc(var(--deck) + 8px); display: flex; flex-flow: row wrap; justify-content: center; gap: 0 1em; margin: 0; padding: 0; font-family: var(--text); font-size: max(12px, min(.84rem, 3.6vw)); line-height: 1.3; font-weight: 500; text-align: center; color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"] .device { padding-bottom: calc(var(--deck) + max(3.4rem, 54px)); }
+
+/* ---------- The bar: six types, and Copy with the answer ---------- */
+
+[data-theme="games"][data-art="fantasy"] .deck { position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; box-sizing: border-box; height: var(--deck); margin: 0; padding: 6px var(--side) env(safe-area-inset-bottom); border: 0; border-radius: 0; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .deck::before { content: none; }
+[data-theme="games"][data-art="fantasy"] .types { min-width: 0; margin: 0; padding: 0; border: 0; }
+[data-theme="games"][data-art="fantasy"] .type-keys { display: flex; flex-flow: row nowrap; justify-content: space-between; gap: 0; height: var(--types); margin: 0 -8px; padding: 0; background: none; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .type-key { position: relative; flex: 0 1 auto; min-width: 44px; height: 100%; margin: 0; padding: 0; background: none; cursor: pointer; }
+[data-theme="games"][data-art="fantasy"] .type-key input { z-index: 2; }
+[data-theme="games"][data-art="fantasy"] .device .type-key input + span { display: grid; place-items: center; position: relative; z-index: 0; height: 100%; min-height: 0; padding: 0 8px; border: 0; border-radius: 0; font: 500 min(1.06rem, 4.1vw * var(--cap))/1.2 var(--text); letter-spacing: normal; text-shadow: none; color: var(--bone); background: none; box-shadow: none; transform: none; transition: none; }
+[data-theme="games"][data-art="fantasy"] .device .type-key input:checked + span { font-weight: 700; background: none; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .device .type-key input:checked + span::before { content: ""; position: absolute; z-index: -1; background: var(--b-mark, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates { width: 100%; height: 46px; font-size: min(1.14rem, 4.7vw * var(--cap)) !important; font-weight: 700; white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"] .device:not([data-on]) #copy-dates { display: none; }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates[aria-disabled="true"] { cursor: default; }
+[data-theme="games"][data-art="fantasy"] .device .copy-words.copy-words { display: block; margin: 0; padding: 0; font-size: 1em; line-height: 1.05; text-align: center; }
+/* Copied: a mark on the key. Blocked by the browser: what to do stands in the key */
+[data-theme="games"][data-art="fantasy"][data-art] [data-copied="true"] #copy-dates.key > .icon { display: block !important; width: 1.05em; height: 1.05em; color: inherit; }
+[data-theme="games"][data-art="fantasy"] [data-copied="true"] .device #copy-dates.key { grid-auto-flow: column; gap: .45em; }
+[data-theme="games"][data-art="fantasy"] [data-copied="reply"] .device #copy-agent { font-weight: 700; }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates[data-note="blocked"] #copy-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[data-theme="games"][data-art="fantasy"] .device #copy-dates[data-note="blocked"] small { font-size: max(12px, .9rem); white-space: normal; text-wrap: balance; }
+[data-theme="games"][data-art="fantasy"] .copy-words small { display: block; font-size: max(12px, .74em); font-weight: 500; line-height: 1.05; }
+
+/* ---------- 600 to 959 wide: two entries in a row, and one row in the bar ---------- */
+
+@media (min-width: 37.5rem), (min-width: 30rem) and (max-height: 30rem) {
+    [data-theme="games"][data-art="fantasy"] { --types: 52px; --copy: 0px; }
+    [data-theme="games"][data-art="fantasy"] .fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(18px, 4vw, 40px); }
+    [data-theme="games"][data-art="fantasy"] .field { grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; }
+    [data-theme="games"][data-art="fantasy"] .field label { min-width: 6.6em; }
+    [data-theme="games"][data-art="fantasy"] .controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(18px, 4vw, 40px); align-items: start; }
+    [data-theme="games"][data-art="fantasy"] .fields { grid-column: 1 / -1; }
+    [data-theme="games"][data-art="fantasy"] :is(.field label, .alaska-label) { font-size: max(12px, min(1.06rem, 2.35vw * var(--cap))); }
+    [data-theme="games"][data-art="fantasy"] .well input { font-size: min(1.5rem, 3.3vw * var(--cap)); }
+    [data-theme="games"][data-art="fantasy"] :is(.day, .unit) { font-size: max(12px, min(1rem, 2.2vw * var(--cap))); }
+    [data-theme="games"][data-art="fantasy"] .device #calculate { font-size: min(1.62rem, 3.6vw * var(--cap)); }
+    [data-theme="games"][data-art="fantasy"] .deck { grid-template-columns: minmax(0, 1fr) auto; gap: clamp(12px, 3vw, 30px); align-items: center; }
+    [data-theme="games"][data-art="fantasy"] .device #copy-dates.key { width: auto; min-width: 190px; padding-inline: 24px; }
+    [data-theme="games"][data-art="fantasy"] .message { grid-template-columns: auto minmax(0, 1fr); gap: 0 26px; }
+    [data-theme="games"][data-art="fantasy"] .device #edit-wording { justify-self: start; }
+    [data-theme="games"][data-art="fantasy"] .notes li { grid-template-columns: auto auto minmax(0, 1fr); } [data-theme="games"][data-art="fantasy"] .device .notes .glass-button { grid-column: 3; margin-left: 10px; }
+}
+/* Under 600 wide the types and Copy need a row each */
+@media (max-width: 37.49rem) and (max-height: 30rem) { [data-theme="games"][data-art="fantasy"] .deck { grid-template-columns: minmax(0, 1fr); gap: 4px; } [data-theme="games"][data-art="fantasy"] .device #copy-dates { height: 48px; } [data-theme="games"][data-art="fantasy"] .notes li { grid-template-columns: auto minmax(0, 1fr); } [data-theme="games"][data-art="fantasy"] .device .notes .glass-button { grid-column: 2; margin-left: 0; } }
+/* Up to 480 high nothing is pinned, or the bar would cover too much */
+@media (max-height: 30rem) {
+    [data-theme="games"][data-art="fantasy"] { scroll-padding-bottom: 8px; }
+    [data-theme="games"][data-art="fantasy"] .device { padding-bottom: 0; }
+    [data-theme="games"][data-art="fantasy"] .deck { position: relative; height: auto; margin: 0 calc(-1 * var(--side)); padding-bottom: calc(2.2rem + env(safe-area-inset-bottom)); }
+    [data-theme="games"][data-art="fantasy"] .source { z-index: 40; bottom: calc(.55rem + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Keyboard, and a pointer in a small window ---------- */
+
+[data-theme="games"][data-art="fantasy"] .device :focus-visible { outline: 2px solid var(--gold) !important; outline-offset: 1px; box-shadow: 0 0 0 5px #0a0d12 !important; border-radius: 3px; }
+[data-theme="games"][data-art="fantasy"] .device :is(.type-key, .region) input:focus-visible + :is(span, .region-key) { outline: none; box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"] .device :is(.type-key, .region):has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: -3px; border-radius: 3px; }
+[data-theme="games"][data-art="fantasy"] .device :is(.well input, .region input, .type-key input, #delivery-date):focus-visible { outline: none !important; box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"] .device .well:focus-within { outline: none; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"] .device .pick:focus-visible { outline-offset: -3px; box-shadow: none !important; }        /* clear of the weekday beside it */
+@media (hover: hover) {
+    [data-theme="games"][data-art="fantasy"] .device :is(#check-open, #settings-open, #reset):hover, [data-theme="games"][data-art="fantasy"] .device .type-key:hover input:not(:checked) + span { background: none; color: var(--pale); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .32em; }
+}
+
+@keyframes wake-fantasy { from { opacity: var(--from-light, .55); } to { opacity: 1; } }
+@keyframes gone-fantasy { from { opacity: 1; } to { opacity: 0; } }
+}

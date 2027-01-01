@@ -55,7 +55,8 @@ Open Settings and pick a theme. Its own options appear underneath, and each them
 
 | Theme | Its options |
 | --- | --- |
-| Wasteland | Screen color, housing paint, glow, scan lines |
+| Video games, Wasteland | The green screen the page starts with. Screen color, housing paint, glow, scan lines |
+| Video games, Dark fantasy | Two painted places: a campfire in a winter forest, or the bridge to a gate. Fire (orange, blue, green, violet), banner (red, black, gold, gray), weather (snow, ash, rain, clear), cloak (gray, red, black, fur). While Alaska is on, both have a weather of their own |
 | Neon 80s | Two neon colors, sky, grid speed, glow, flickering sign |
 | Intake | Four rooms (hall, records, dock, corridor), time of day, haze, the figure at the window, failing lights |
 | Art Box | Eight styles, each with four colors. Kids' art: cut paper, sidewalk chalk, paint project, art table. Studio art: watercolor, newspaper comic, blueprint, leaded glass |
@@ -118,8 +119,11 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 | Coffee maker colors and layout | `css/boring/coffee.css`. Its parts are listed at the top. `js/boring/coffee.js` puts the pictures behind the page, draws the segments of the screen that are off and the line of the trip, lights the panel and fills the cup |
 | Boring options and what is written on the stickers | `BORING_STYLES` in `js/themes.js`, and `STICKERS` at the top of `js/boring/machine.js` |
 | Another style for Boring | Its files are one stylesheet, one script and one folder of pictures. TO ADD ONE above `BORING_STYLES` in `js/themes.js` has the steps. Settings shows it as one more choice by itself, with the picture `small/style-<id>.webp` from its folder |
+| Dark fantasy pictures | `images/games/fantasy`: `campfire` and `gate` have one folder each. `wide` has the scene in each weather with what lies over it (knight, banners, light, fire, what falls), `up` or `phone` the scene for phones, `ui` the pieces of the page such as entries and keys. `panel` has the boards, keys and the paper of Settings, the calendar and Check RDDs, `small` the pictures on the buttons in Settings, those of the gate begin with `gate-`. Files ending in `-1` are for ordinary screens, the others for large and dense ones |
+| Dark fantasy colors and layout | `css/games/fantasy.css` has what both places share, `campfire.css` and `gate.css` in `css/games/fantasy` the picture, layout and fonts of each. Only the one for the chosen place is loaded, after the shared one. `js/games/fantasy.js` puts the pictures behind the page, lays the date on the banner of the gate, and lights the fire or opens the gate once for an answer |
+| Dark fantasy options, and another style for Video games | `GAMES_STYLES` in `js/themes.js`. Another style is one entry there, one stylesheet in `css/games`, one script in `js/games` and one folder of pictures in `images/games`. TO ADD ONE above the list has the steps, and Settings shows the style as one more choice in the row Style by itself. The picture on the card is `images/games/card.webp` |
 | How the steps (pack, pickup, RDD) are laid out and how the truck drives | the part headed THE TRIP in `css/styles.css` |
-| Drawings of the steps | Wasteland and Neon 80s: the ones whose names start with `t-` and `n-` at the top of `index.html`. Intake, Art Box and Semi truck: with their other pictures. Boring: the truck is in `machine.css`, `box.css`, `fridge.css` and `coffee.css` in `css/boring` |
+| Drawings of the steps | Wasteland and Neon 80s: the ones whose names start with `t-` and `n-` at the top of `index.html`. Intake, Art Box and Semi truck: with their other pictures. Boring: the truck is in `machine.css`, `box.css`, `fridge.css` and `coffee.css` in `css/boring`. Dark fantasy: with its other pictures |
 | How a file is read and checked | `js/check.js` |
 | The Check RDDs panel | `js/check-panel.js` and `css/check.css`. `js/check-key.js` loads them, so the page itself starts without them |
 | How the panel looks in one theme | the block headed CHECK RDDS at the end of that theme's stylesheet. The names it can set are at the top of `css/check.css` |
@@ -127,7 +131,7 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 
 After changing a file, raise its `?v=` number in `index.html` so browsers load the new copy.
 
-For Art Box, Semi truck and Boring, and for `js/check.js`, `js/check-panel.js` and `css/check.css`, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. The three have to match, because a style's script knows where each letter is in its pictures.
+For Art Box, Semi truck, Boring and Dark fantasy, and for `js/check.js`, `js/check-panel.js` and `css/check.css`, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. They have to match, because a style's script knows where each letter is in its pictures.
 
 The rules are in `js/calc.js`. The other files in `js` run the page, the calendar and Settings.
 
@@ -135,4 +139,4 @@ To try changes on your own computer, download the project and double-click `inde
 
 ## License
 
-MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake, Art Box, Semi truck and Boring fonts use the same license, in `Fonts/Intake`, `Fonts/ArtBox`, `Fonts/Truck` and `Fonts/Boring`. The cardboard box uses Archivo, cut down to the letters, weights and widths it needs, and IBM Plex Mono. The break room fridge uses Sofia Sans, Sofia Sans Extra Condensed and, for the writing on the board, Board Hand, a font by Kimberly Geswein with the letters it needs. The coffee maker uses Sofia Sans in four widths, Public Sans for the message and, for the numbers on the screen, Readout Seven: the ten digits of DSEG7 Classic by keshikan, with a plain 7. Semi truck also uses two of the Art Box fonts, and the beige machine one of the Intake fonts.
+MIT License. The Neon 80s fonts are under the SIL Open Font License; each license is next to its font in `Fonts/Neon`. The Intake, Art Box, Semi truck and Boring fonts use the same license, in `Fonts/Intake`, `Fonts/ArtBox`, `Fonts/Truck` and `Fonts/Boring`. Dark fantasy uses EB Garamond, Alegreya Sans, Vollkorn and Source Sans 3 under it too, in `Fonts/Games`. The cardboard box uses Archivo, cut down to the letters, weights and widths it needs, and IBM Plex Mono. The break room fridge uses Sofia Sans, Sofia Sans Extra Condensed and, for the writing on the board, Board Hand, a font by Kimberly Geswein with the letters it needs. The coffee maker uses Sofia Sans in four widths, Public Sans for the message and, for the numbers on the screen, Readout Seven: the ten digits of DSEG7 Classic by keshikan, with a plain 7. Semi truck also uses two of the Art Box fonts, and the beige machine one of the Intake fonts.

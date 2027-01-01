@@ -1257,7 +1257,7 @@
 [data-theme="boring"][data-art="coffee"] .hatch :is(.theme-card, .pictures .choice-key):active { background: rgb(60 36 18 / .24); padding-block: .2rem .28rem; }
 [data-theme="boring"][data-art="coffee"] .hatch :is(.theme-card, .pictures .choice-key)[aria-pressed="true"] { padding-block: .2rem .28rem; color: #fff3dc; background: var(--lid); font-weight: 700; }
 [data-theme="boring"][data-art="coffee"] .hatch :is(.theme-card, .pictures .choice-key)[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px #f0cf9b; }
-[data-theme="boring"][data-art="coffee"] .themes { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .15rem; margin: 0 -.3rem; }
+[data-theme="boring"][data-art="coffee"] .themes { grid-template-columns: minmax(0, 1.2fr) repeat(5, minmax(0, 1fr)); gap: .15rem; margin: 0 -.3rem; }
 [data-theme="boring"][data-art="coffee"] .hatch .themes .theme-card { padding-inline: 0; font-size: .875rem; }
 [data-theme="boring"][data-art="coffee"] .hatch .themes .theme-card i { width: calc(100% - .4rem); height: var(--card); }
 [data-theme="boring"][data-art="coffee"] .pictures { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .2rem; }
@@ -1550,7 +1550,7 @@
 @media (max-width: 59.99rem) and (max-height: 30rem) {
     [data-theme="boring"][data-art="coffee"] #settings { height: 86vh; height: 86dvh; }
     /* As in low windows of a computer: the tabs between the name and Close, and all themes in one row */
-    [data-theme="boring"][data-art="coffee"][data-art] .themes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="coffee"][data-art] .themes { grid-template-columns: minmax(0, 1.2fr) repeat(5, minmax(0, 1fr)); }
     [data-theme="boring"][data-art="coffee"] .hatch .themes .theme-card.theme-card { font-size: .875rem; }
     [data-theme="boring"][data-art="coffee"] .hatch .themes .theme-card.theme-card i { height: 1.9rem; }
     [data-theme="boring"][data-art="coffee"] #settings .hatch-top { min-height: 2.75rem; }

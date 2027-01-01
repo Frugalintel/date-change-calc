@@ -1,0 +1,537 @@
+/* DARK FANTASY, THE GATE. It comes after ../fantasy.css, which has what both places share. */
+
+@font-face { font-family: "Gate Title"; font-weight: 600; src: url("../../../Fonts/Games/Vollkorn-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gate Text"; font-weight: 500; src: url("../../../Fonts/Games/SourceSans3-500.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Gate Text"; font-weight: 600; src: url("../../../Fonts/Games/SourceSans3-600.woff2") format("woff2"); font-display: swap; }
+/* If a font file is missing: letters of the system, made as wide as the missing ones, so that nothing runs into anything */
+@font-face { font-family: "Gate Title Plain"; font-weight: 600; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Liberation Serif Bold"); size-adjust: 104%; ascent-override: 91%; descent-override: 42%; line-gap-override: 0%; }
+@font-face { font-family: "Gate Text Plain"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 93.5%; ascent-override: 109%; descent-override: 43%; line-gap-override: 0%; }
+@font-face { font-family: "Gate Text Plain"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 89%; ascent-override: 115%; descent-override: 45%; line-gap-override: 0%; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] { --bone: #ebe2cc; --quiet: #b9b09c; --gold: #dcb868; --ink: #16130f; --plain: #191919; --plain-key: #1f1c17; --plain-calc: #b58a3c;
+    --title: "Gate Title", "Gate Title Plain", Georgia, "Times New Roman", serif;
+    --text: "Gate Text", "Gate Text Plain", "Segoe UI", Arial, sans-serif;
+    --case: #1f1e1c; --case-light: #2e2c29; --case-dark: #0b0b0a; --metal: #45423c;
+    --key: #2a2824; --key-light: #3a3731; --glass: #151412; --glass-lit: #1d1b18; --mid: #4a4437; }
+
+/* The banner falls with the whole date on it from its first picture on: only its torn lower end still rolls down */
+@keyframes fall-fantasy { from { clip-path: polygon(36% 0, 96% 0, 96% 38.7%, 93.1% 41.7%, 89.9% 39.1%, 86.6% 40.8%, 82.9% 39%, 79.7% 41.8%, 76% 40.1%, 74.7% 43.9%, 72.3% 39.8%, 68.5% 42.9%, 65.6% 40.2%, 62% 43.9%, 60.5% 40.9%, 58% 43.5%, 56.2% 41%, 53.5% 44.9%, 50.8% 41.4%, 49.6% 45.7%, 47.8% 42.3%, 45.9% 44.8%, 42.2% 42.8%, 39% 44.9%, 37.4% 43.3%, 36% 45.5%); } to { clip-path: polygon(36% 0, 96% 0, 96% 58.8%, 93.1% 61.7%, 89.9% 59.2%, 86.6% 60.8%, 82.9% 58.9%, 79.7% 61.7%, 76% 60%, 74.7% 63.8%, 72.3% 59.6%, 68.5% 62.7%, 65.6% 60%, 62% 63.7%, 60.5% 60.6%, 58% 63.2%, 56.2% 60.6%, 53.5% 64.5%, 50.8% 60.9%, 49.6% 65.3%, 47.8% 61.8%, 45.9% 64.3%, 42.2% 62.3%, 39% 64.3%, 37.4% 62.7%, 36% 64.9%); } }
+
+/* ---------- FROM 960 WIDE ---------- */
+
+/* The scene stands in the window with more rock around it. */
+@media (min-width: 60rem) {
+[data-theme="games"][data-art="fantasy"][data-place="gate"] { --oy: max(0px, var(--rest) * .4); --date-left: 560; }        /* the calendar ends before the date */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] body { background: #0b0b0c; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".alaska."] body { background: #060a0d; }
+
+/* ---------- The pictures, from the back to the front ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .at-gate { display: block; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-left { z-index: 10; --x: -484; --y: 0; --w: 528; --h: 810; --p: var(--b-left, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-right { z-index: 10; --x: 1396; --y: 0; --w: 528; --h: 810; --p: var(--b-right, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-up { z-index: 10; --x: 0; --y: -560; --w: 1440; --h: 604; --p: var(--b-up, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-down { z-index: 10; --x: 0; --y: 766; --w: 1440; --h: 600; --p: var(--b-down, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-base { z-index: 2; --x: 0; --y: 0; --w: 1440; --h: 810; --p: var(--b-base, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.pic-knight, .pic-knightlit) { --x: 487; --y: 521; --w: 128; --h: 152; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-knight { z-index: 4; --p: var(--b-knight, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-roll { z-index: 5; --x: 544; --y: 96; --w: 816; --h: 112; --p: var(--b-roll, none); }
+/* All the light of the gate and the torches. The size of this picture is not the same in every weather */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device { --gx: 403; --gy: 106; --gw: 1012; --gh: 700; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".snow."] .device { --gx: 405; --gy: 112; --gw: 967; --gh: 690; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".snow."] .device { --gx: 405; --gy: 113; --gw: 966; --gh: 658; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".snow."] .device { --gx: 405; --gy: 113; --gw: 966; --gh: 687; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".ash."] .device { --gx: 405; --gy: 118; --gw: 1008; --gh: 684; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".ash."] .device { --gx: 405; --gy: 115; --gw: 963; --gh: 659; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".ash."] .device { --gx: 406; --gy: 120; --gw: 962; --gh: 613; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".ash."] .device { --gx: 406; --gy: 122; --gw: 962; --gh: 648; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".rain."] .device { --gx: 359; --gy: 103; --gw: 1081; --gh: 707; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".rain."] .device { --gx: 359; --gy: 128; --gw: 1081; --gh: 682; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".rain."] .device { --gx: 359; --gy: 130; --gw: 1081; --gh: 680; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".rain."] .device { --gx: 359; --gy: 129; --gw: 1081; --gh: 681; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".clear."] .device { --gx: 404; --gy: 91; --gw: 1012; --gh: 710; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".clear."] .device { --gx: 403; --gy: 126; --gw: 958; --gh: 675; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".clear."] .device { --gx: 406; --gy: 127; --gw: 959; --gh: 642; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".clear."] .device { --gx: 404; --gy: 129; --gw: 959; --gh: 669; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".alaska."] .device { --gx: 403; --gy: 96; --gw: 1017; --gh: 712; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".alaska."] .device { --gx: 406; --gy: 126; --gw: 960; --gh: 681; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".alaska."] .device { --gx: 405; --gy: 124; --gw: 961; --gh: 646; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".alaska."] .device { --gx: 406; --gy: 124; --gw: 961; --gh: 676; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-glow { z-index: 6; --x: var(--gx); --y: var(--gy); --w: var(--gw); --h: var(--gh); --p: var(--b-glow, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-gate { z-index: 7; --x: 888; --y: 398; --w: 82; --h: 113; --p: var(--b-gate, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-leafleft { z-index: 8; --x: 888; --y: 398; --w: 41; --h: 113; --p: var(--b-leafleft, none); transform-origin: 0 50%; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-leafright { z-index: 8; --x: 928; --y: 398; --w: 42; --h: 113; --p: var(--b-leafright, none); transform-origin: 100% 50%; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-knightlit { z-index: 9; --p: var(--b-knightlit, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-ground { z-index: 9; --x: 960; --y: 496; --w: 480; --h: 314; --p: var(--b-ground, none); }
+/* The dark stone goes on to the right in a wide window */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-groundright { z-index: 10; --x: 1394; --y: 496; --w: 150; --h: 314; --p: var(--b-groundright, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"]:not([data-color$=".wide"]) .pic-groundright { display: none; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-fall { z-index: 11; --x: 368; --y: 0; --w: 1072; --h: 810; --p: var(--b-fall, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device > :is(.pic-glow, .pic-gate, .pic-knightlit, .pic-ground, .pic-groundright), [data-theme="games"][data-art="fantasy"][data-place="gate"] [data-on] > .pic-roll { opacity: 0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-on] > :is(.pic-glow, .pic-gate, .pic-knightlit, .pic-ground, .pic-groundright) { opacity: 1; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device > :is(.pic-leafleft, .pic-leafright) { visibility: hidden; }         /* only while the gate opens */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-rows { z-index: 15; --x: 22; --y: 124; --w: 340; --h: 264; --p: var(--b-rows, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-line { z-index: 15; --x: 986; --y: 543; --w: 428; --h: 20; --p: var(--b-line, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .pic-line { --y: 751; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".alaska."] .device:not([data-on]) .type-keys { background: linear-gradient(transparent 4%, #11191b 30%); }        /* the long icicles end above the words */
+
+/* ---------- What is typed ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] h1 { letter-spacing: 0; --size: 27; --most: 28; --x: 40; --y: 34; --w: 260; --h: 27; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .maker { --size: 14; --most: 14.5; --x: 41; --y: 65; --w: 200; --h: 17; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(#check-open, #settings-open) { --size: 15; --most: 17.5; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] #check-open { --x: 1242; --y: 4; --w: 109; --h: 38; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] #settings-open { --x: 1355; --y: 4; --w: 73; --h: 38; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-field="packDate"] { --row: 118; } [data-theme="games"][data-art="fantasy"][data-place="gate"] [data-field="loadDate"] { --row: 186; } [data-theme="games"][data-art="fantasy"][data-place="gate"] [data-field="weight"] { --row: 254; } [data-theme="games"][data-art="fantasy"][data-place="gate"] [data-field="distance"] { --row: 322; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field label { --size: 15; --most: 17.4; --x: 40; --y: var(--row); --w: 200; --h: 19; line-height: calc(19 * var(--k)); color: #cfc6b1; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .well { --x: 40; --y: calc(var(--row) + 20); --w: 300; --h: 36; --fx: 22; --fy: calc(var(--row) + 10); --fw: 340; --fh: 54; position: absolute; height: calc(var(--h) * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .well input { --size: 29; --most: 31; --x: 0; --y: 0; --w: 262; --h: 36; line-height: calc(36 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .day { z-index: 21; --size: 16; --most: 18; --x: 216; --y: calc(var(--row) + 23); --w: 50; --h: 36; line-height: calc(36 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .unit { --size: 16; --most: 18; --x: 176; --y: 3; --w: 60; --h: 36; line-height: calc(36 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pick { --x: 262; --y: -2; --w: 40; --h: 40; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .alaska-label { --size: 16; --most: 18.4; --x: 40; --y: 404; --w: 190; --h: 40; line-height: calc(40 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .lever { --size: 16; --most: 18.4; --wide: 64; --gap: 6; --x: 216; --y: 404; --w: 130; --h: 40; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .region { --size: 13.5; --most: 14.2; --in: 16; --x: 24; --y: 442; --w: 340; --h: 18.5; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .region + .region { --y: 460.5; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] #calculate { --size: 25.5; --most: 29; --x: 24; --y: 492; --w: 278; --h: 90; padding: 0 0 calc(3 * var(--k)); color: #140b02; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] #reset { --size: 15.5; --most: 18; --x: 302; --y: 514; --w: 54; --h: 40; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .source { display: block; --size: 14; --most: 14.4; --x: 40; --y: 757; --w: 300; --h: 34; line-height: calc(17 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .source #source { display: inline-block; max-width: 10.5em; white-space: normal; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .source span + span { margin-left: -.6em; }
+
+/* ---------- The banner with the date ---------- */
+
+/* .hero is as large as the scene and unrolls as one piece: the cloth, what lies on it, and the words. The words are laid on the four corners of
+   the cloth: --lay, from js/games/fantasy.js. The row of facts is laid the same way */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .hero { --x: 0; --y: 0; --w: 1440; --h: 810; pointer-events: none; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .hero .pic { --ox: 0px; --oy: 0px; z-index: 0; --x: 544; --y: 96; --w: 812; --h: 372; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .hero .pic { display: none; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-banner { --p: var(--b-banner, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .hero .pic-hem { --x: 752; --y: 336; --w: 296; --h: 84; --p: var(--b-hem, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.hero h2, .rdd-weekday, .rdd-date) { pointer-events: auto; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.hero h2, .rdd-weekday, .rdd-date, .stats) { --x: 0; --w: 1000; transform-origin: 0 calc(-1 * var(--y) * var(--k)); transform: var(--lay); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .hero h2 { --size: 23; --most: 26; --y: 6; --h: 28; line-height: calc(28 * var(--k)); color: #f8eed3; }
+/* A soft shade of the cloth itself under the small words: its light folds run through them */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] { --fold: #33100f; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="black"] { --fold: #0c0c0d; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gold"] { --fold: #2b1f0b; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] { --fold: #bdbab0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.hero h2, .stats, [data-on] .lead, [data-on] .checklist) { text-shadow: 0 0 calc(3 * var(--k)) var(--fold), 0 0 calc(6 * var(--k)) var(--fold), 0 0 calc(10 * var(--k)) var(--fold); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-size="1.25"] .hero h2 { --y: 3; }        /* larger letters: clear of the weekday */
+/* The color of the letters is a woven picture. A plain one under it, for a picture that is late */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.rdd-weekday, .rdd-date) { color: #ecdcb4; background: var(--b-thread, none) 0 calc(-1 * var(--y) * var(--k)) / calc(1000 * var(--k)) calc(290 * var(--k)) #ecdcb4; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* Gray is a pale cloth: dark words on it */
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] :is(.hero h2, .stats) { color: #0c0a07; font-weight: 600; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] :is(.rdd-weekday, .rdd-date) { color: #110f0c; background-color: #110f0c; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .rdd-weekday { --y: 35; --h: 58; font-size: calc(50 * var(--k)); line-height: calc(58 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .rdd-date { --y: 89; --h: 155; font-size: calc(155 * var(--k) * var(--fit, 1)); line-height: calc(155 * var(--k)); letter-spacing: calc(-1 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .stats { --size: 23; --most: 25.5; --y: 259; --h: 28; line-height: calc(28 * var(--k)); word-spacing: calc(.5 * var(--k)); color: #f8eed3; }
+
+/* The trip over the bridge: dark words on the mist, pale ones on the wall beside the gate */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip { --size: 15.5; --most: 17; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop { left: calc(var(--at) * var(--k)); top: calc(var(--top) * var(--k)); translate: -50% 0; line-height: 1.2; color: var(--ink); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop b { display: block; font-weight: 600; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop.trip-pack { --at: 492; --top: 530; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop.trip-load { --at: 686; --top: 518; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop.trip-rdd { left: calc(997 * var(--k)); --top: 400; translate: none; text-align: left; color: #f6ecd4; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-line .trip-days { left: calc(997 * var(--k)); top: calc(400 * var(--k) + 2.4em); right: auto; bottom: auto; text-align: left; line-height: 1.2; white-space: nowrap; color: #f6ecd4; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip:is([data-room="some"], [data-room="much"], [data-room="most"]) .trip-rdd b { display: inline; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip:is([data-room="some"], [data-room="much"], [data-room="most"]) .trip-days { top: calc(400 * var(--k) + 1.2em); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip:is([data-room="some"], [data-room="much"], [data-room="most"]) .trip-days span { display: block; }
+/* The wagon: 150 x 130 units with its feet at 34, 116. The road says where they go and how small it is there (the keyframes below) */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-road { left: 0; top: 0; width: 0; height: 0; overflow: visible; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.trip-ride, .trip-vehicle) { position: absolute; left: 0; top: 0; width: calc(150 * var(--k)); height: calc(130 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-ride { transform-origin: calc(34 * var(--k)) calc(116 * var(--k)); background: var(--b-wagon, none) 0 0 / 100% 100% no-repeat; transform: translate(calc(857.2 * var(--k)), calc(420.7 * var(--k))) scale(0.5625); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-vehicle { background: var(--b-wagonlit, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-line { --ride: ride-gate; --drive: 4.2s; }
+/* The pole of one torch stands in front of the road, over the wagon */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .pic-post { z-index: 3; --x: 742; --y: 548; --w: 26; --h: 72; --p: var(--b-post, none); }
+
+/* ---------- The message on the dark stone ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .type-keys { --x: 998; --y: 521; --w: 408; --h: 28; color: #c9c0ab; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .type-keys { --y: 729; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .type-key { --size: 15.5; --most: 17.2; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device .type-key input:checked + span { font-weight: 600; color: var(--chosen, #f3cd7a); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-fire="blue"] { --chosen: #bfe6f2; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-fire="green"] { --chosen: #cbe79a; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-fire="violet"] { --chosen: #d8c4f0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device .type-key input:checked + span::before { left: calc(-3 * var(--k)); right: calc(-3 * var(--k)); top: calc(23 * var(--k)); height: calc(16 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .message-text { --size: 15.5; --lead: 1.3; --x: 998; --y: 564; --w: 414; --h: 190; color: #efe7d3; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] #copy-dates { --size: 15.5; --most: 17; --x: 988; --y: 760; --w: 180; --h: 48; padding: 0 0 calc(2 * var(--k)); font-weight: 600; color: #f6e9c8; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] #copy-dates[aria-disabled="true"] { color: #b9b09c; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device :is(#copy-agent, #edit-wording) { --size: 15.5; --most: 16.4; --y: 762; --h: 40; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] #copy-agent { --x: 1182; --w: 122; } [data-theme="games"][data-art="fantasy"][data-place="gate"] #edit-wording { --x: 1308; --w: 96; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] #copy-agent[aria-disabled="true"] { color: var(--quiet); }
+
+@media (max-width: 64rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.type-keys, .message-text) { --x: 990; --w: 424; } [data-theme="games"][data-art="fantasy"][data-place="gate"] #copy-dates { --x: 980; } [data-theme="games"][data-art="fantasy"][data-place="gate"] #copy-agent { --x: 1164; --w: 132; } [data-theme="games"][data-art="fantasy"][data-place="gate"] #edit-wording { --x: 1306; --w: 108; } }
+
+/* Small letters are larger here than in the picture: the second choice goes on in a second line, before it comes to the pale wall */
+@media (max-width: 70rem) {
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .region { --y: 438.5; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .region + .region { --y: 457; --h: 41; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .device .region + .region .region-key.region-key { top: 0; translate: none; width: calc(300 * var(--k)); white-space: normal; line-height: calc(20 * var(--k)); text-wrap: pretty; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .region + .region::before { top: 25%; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] #calculate { --y: 500; } [data-theme="games"][data-art="fantasy"][data-place="gate"] #reset { --y: 522; }
+}
+/* An upright window has room under the picture: the message goes on there */
+@media (max-width: 70rem) and (max-aspect-ratio: 3/2) {
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .message-text { --h: 260; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .device { --lower: 70; }
+    /* The same dark stone, turned, goes on down under the keys */
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .device > .pic-groundright.pic-groundright { display: block; opacity: 1; --x: 950; --y: 745; --w: 170; --h: 500; transform-origin: 0 0; transform: matrix(0, 1, 1, 0, 0, 0); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] #copy-dates { --y: calc(760 + var(--lower)); } [data-theme="games"][data-art="fantasy"][data-place="gate"] .device :is(#copy-agent, #edit-wording) { --y: calc(762 + var(--lower)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .type-keys { --y: calc(729 + var(--lower)); } [data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .pic-line { --y: calc(751 + var(--lower)); }
+}
+
+/* Letters are not under 12px: in low and narrow windows these two lines are wider than in the picture. They end before the pale mist */
+@media (max-height: 46rem), (max-width: 79rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] .region .region-key { letter-spacing: -.035em; word-spacing: -.05em; text-shadow: 0 0 3px #0b0b0b, 0 0 6px #0b0b0b, 0 0 9px #0b0b0b; } [data-theme="games"][data-art="fantasy"][data-place="gate"] [data-alaska="off"] .region { color: #cdc4ae; } }
+
+/* ---------- Before an answer ---------- */
+
+/* On the wall itself, which is dark enough for words from x 740 to 1200 */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.lead, .checklist) { text-shadow: 0 0 calc(4 * var(--k)) #1c1d1b, 0 0 calc(10 * var(--k)) #1c1d1bcc; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .lead { --size: 34; --most: 37; --x: 725; --y: 210; --w: 470; --h: 88; font-family: var(--title); font-weight: 600; text-wrap: balance; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .lead::before { content: none; }
+/* After Clear: one line, and Undo clear under it */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .lead:has(#undo:not([hidden])) { --size: 27; --most: 28; flex-flow: column nowrap; justify-content: center; gap: calc(3 * var(--k)); white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .lead .glass-button { font-size: .8em; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-state="empty"] .checklist { --size: 17; --most: 20; --x: 725; --y: 306; --w: 470; --h: 24; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .boot-sequence { --x: 650; --y: 180; --w: 590; --h: 170; }
+
+/* ---------- What moves: the light comes on, the banner comes down, the wagon drives ---------- */
+
+/* From the pickup to the gate, along the middle of the road: made by a script from the drawing of the bridge */
+@keyframes ride-gate { 0% { transform: translate(calc(635.2 * var(--k)), calc(519.1 * var(--k))) scale(0.9546); } 6.78% { transform: translate(calc(666.8 * var(--k)), calc(507.5 * var(--k))) scale(0.9128); } 13.56% { transform: translate(calc(693.0 * var(--k)), calc(497.6 * var(--k))) scale(0.8740); } 20.34% { transform: translate(calc(715.1 * var(--k)), calc(489.0 * var(--k))) scale(0.8380); } 27.12% { transform: translate(calc(734.4 * var(--k)), calc(481.4 * var(--k))) scale(0.8047); } 33.9% { transform: translate(calc(751.5 * var(--k)), calc(474.4 * var(--k))) scale(0.7738); } 40.68% { transform: translate(calc(766.9 * var(--k)), calc(467.9 * var(--k))) scale(0.7452); } 47.46% { transform: translate(calc(780.8 * var(--k)), calc(461.8 * var(--k))) scale(0.7186); } 54.24% { transform: translate(calc(793.5 * var(--k)), calc(455.9 * var(--k))) scale(0.6938); } 61.02% { transform: translate(calc(805.2 * var(--k)), calc(450.3 * var(--k))) scale(0.6707); } 67.8% { transform: translate(calc(816.1 * var(--k)), calc(444.8 * var(--k))) scale(0.6490); } 74.58% { transform: translate(calc(826.2 * var(--k)), calc(439.4 * var(--k))) scale(0.6286); } 81.36% { transform: translate(calc(835.4 * var(--k)), calc(434.1 * var(--k))) scale(0.6095); } 88.14% { transform: translate(calc(843.9 * var(--k)), calc(429.1 * var(--k))) scale(0.5915); } 94.92% { transform: translate(calc(851.7 * var(--k)), calc(424.2 * var(--k))) scale(0.5746); } 100% { transform: translate(calc(857.2 * var(--k)), calc(420.7 * var(--k))) scale(0.5625); } }
+@keyframes leaf-fantasy { from, 99% { visibility: visible; } to { visibility: hidden; transform: perspective(calc(260 * var(--k))) rotateY(var(--turn)); } }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] > .pic-glow { animation: wake-fantasy 1s ease-out; --from-light: 0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] > .pic-knightlit { animation: wake-fantasy .6s ease-out; --from-light: 0; }
+/* The two leaves turn inward, away from the eye. Then the trip begins */
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] > :is(.pic-leafleft, .pic-leafright) { --turn: 84deg; animation: leaf-fantasy .6s cubic-bezier(.5, 0, .7, .6) both; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] > .pic-leafright { --turn: -84deg; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] .hero { animation: fall-fantasy .45s ease-out; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] .stats { animation: wake-fantasy .25s .15s ease-out backwards; --from-light: 0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-late] .trip-line { --from: .5s backwards; }        /* the wagon waits for the gate */
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] .go .trip-vehicle { animation: warm-fantasy var(--drive) var(--from) linear; animation-fill-mode: backwards; }
+@keyframes warm-fantasy { from { opacity: 0; } 30% { opacity: .35; } 85% { opacity: 1; } }
+
+/* ---------- Wrong entries ---------- */
+
+/* Gate: in the line of the name, up to the end of the row */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field { --label: max(12px, min(15 * var(--k) * var(--t), 15.4 * var(--k))); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field.bad label { --most: 15.4; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-field="packDate"] { --name: 4.12; } [data-theme="games"][data-art="fantasy"][data-place="gate"] [data-field="loadDate"] { --name: 7.15; } [data-theme="games"][data-art="fantasy"][data-place="gate"] [data-field="weight"] { --name: 3.1; } [data-theme="games"][data-art="fantasy"][data-place="gate"] [data-field="distance"] { --name: 3.82; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .error { --size: 14.5; --most: 15; left: calc(var(--ox) + 48 * var(--k) + var(--name) * var(--label)); --y: var(--row); line-height: calc(19 * var(--k)); font-weight: 600; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field.bad .optional { display: none; }
+
+/* ---------- Notes and warnings ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .notes { --board: #17150f; --size: 14.5; --most: 16; --x: 24; --y: 588; --most-wide: 380; gap: calc(4 * var(--k)); padding: calc(12 * var(--k)) calc(17 * var(--k)) calc(13 * var(--k)) calc(16 * var(--k)); border: 0 solid transparent; border-image: var(--b-note, none) 23.08% 7.7% fill / calc(24 * var(--k)) stretch; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .notes:has(li:nth-child(4)) { --most: 15.4; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .notes:has(li:nth-child(5)) { gap: calc(1.5 * var(--k)); line-height: 1.12; padding-top: calc(10 * var(--k)); padding-bottom: calc(10 * var(--k)); }
+
+/* ---------- Copied, and copying that was blocked ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .message-text ::selection { background: #dcb868; color: #14100a; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .message-text::selection { background: #dcb868; color: #14100a; }
+
+/* ---------- Before an answer, and while an entry is changed ---------- */
+
+/* The wagon stands on the bridge before the first answer */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .trip[hidden] { display: block !important; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .trip-ride { transform: translate(calc(635.2 * var(--k)), calc(519.1 * var(--k))) scale(.9546); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .trip-vehicle { opacity: 0; }
+/* At the gate the words are on the banner then, like the date */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-on] :is(.lead, .checklist) { --x: 0; --w: 1000; transform-origin: 0 calc(-1 * var(--y) * var(--k)); transform: var(--lay); color: var(--cloth-ink, #f8eed3); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-on] .lead { --size: 34; --most: 38; --y: 96; --h: 50; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-state="empty"] [data-on] .checklist { --size: 24; --most: 27; --y: 158; --h: 32; gap: calc(44 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device[data-on] .checklist i { width: calc(12 * var(--k)); height: calc(12 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] { --cloth-ink: #0a0806; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] .device[data-on] .checklist i { border-color: currentColor; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] .device[data-on] .checklist [data-status="ok"] i { background: currentColor; }
+
+/* Dark words on the gray banner */
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] :is(.stats, [data-on] .lead, [data-on] .checklist) { font-weight: 600; }
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] .device:not([data-on]) > :is(.pic-glow, .pic-gate, .pic-knightlit, .pic-ground, .pic-groundright) { transition: opacity .45s ease-out; }
+
+/* ---------- A message longer than its place ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .message { --x: 1392; --y: calc(757 + var(--lower, 0)); --arrow: var(--gold); }
+
+/* An upright window has room under the picture: the line with the source goes down there, clear of a full board */
+@media (max-width: 70rem) and (max-aspect-ratio: 3/2) { [data-theme="games"][data-art="fantasy"][data-place="gate"] .source { --y: calc(757 + 48); } }
+
+/* ---------- On a slow line, or without a picture ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"][style*="--b-ground: none"] [data-on] > .pic-ground { background-color: #161513; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][style*="--b-base: none"] .device > :is(.pic-glow, .pic-gate, .pic-knightlit, .pic-leafleft, .pic-leafright) { visibility: hidden; }        /* no light before there is a wall for it */
+[data-theme="games"][data-art="fantasy"][data-place="gate"][style*="--b-base: none"] .trip-stop { color: #f6ecd4; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] { --plain-cloth: #471618; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="black"] { --plain-cloth: #1a1918; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gold"] { --plain-cloth: #4c3a1c; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] { --plain-cloth: #b9b9b5; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][style*="--b-banner: none"] .pic-banner { background: var(--plain-cloth); clip-path: polygon(4% 14%, 97% 3%, 97% 73%, 4% 84%); }
+}
+
+/* ---------- The panels ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] { --board: #181715; --board-in: #100f0e; --go: #c59b4f; --go-in: #59401b; --go-word: #160c02; --key-in: #2b2925; --flat-day: #c59b4f; --check-veil: rgb(8 7 6 / .58); }
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .hatch #edit-types .choice-key[aria-pressed="true"]::before { inset: auto -.35rem -.1rem; height: .9rem; }
+
+@media (max-width: 59.99rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] .hatch #edit-types .choice-key[aria-pressed="true"]::before { inset-block: auto .2rem; } }
+
+/* ---------- The words at the start ---------- */
+
+/* They stand on the wall too, with a soft shade of its own color under them */
+@media (min-width: 60rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] .boot-sequence::before { inset: calc(-40 * var(--k)) calc(-90 * var(--k)) calc(-46 * var(--k)); background: radial-gradient(closest-side, rgb(24 24 21 / .72) 45%, transparent); } }
+/* In a low window the words at the start would end under the bar */
+@media (max-width: 37.49rem) and (max-height: 45rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] .boot-sequence { translate: 0 -5.6rem; } }
+
+/* ---------- PHONES AND OTHER WINDOWS UNDER 960 WIDE ---------- */
+
+/* The page is one wall of dark stone, and the scene is an opening in it. Upright phones have a picture of their own, 430 units wide: the date in four lines on a
+   banner that hangs high, the lit gate and the knight under it. From 600 wide on, and on phones that lie on their side, it is the picture of the desk, from
+   400 to 1420 units, with the rock closed over it and the stone of the page under it.
+   --open is the place in the picture where .order starts, --words where its words begin: the stops of the trip on phones, then the notes, then the message.
+   .hero is as large as the picture. The words of the date are laid on the cloth by --lay, from js/games/fantasy.js. */
+
+@media (max-width: 59.99rem) {
+[data-theme="games"][data-art="fantasy"][data-place="gate"] { --k: calc(100vw / 430); --cut: 0; --sw: 430; --sh: 740.56; --open: 58; --words: 724; --foot: calc(2.4 * var(--stops) + 18px); --stone: #161616; --script: #f8eed3; --fit-small: 1; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".alaska."] { --stone: #11161a; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".clear."] { --stone: #12141a; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".rain."] { --stone: #111516; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] { --script: #0c0a07; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] body { background: var(--stone); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device { background: var(--b-stone, none) 50% 0 / 100vw auto repeat-y, var(--stone); }
+
+/* ---------- The pictures, from the back to the front ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order { position: relative; height: auto; padding: calc((var(--words) - var(--open)) * var(--k) + var(--foot)) var(--side) 0; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .crt { scroll-margin-top: calc(-14 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .at-gate { display: block; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic { left: calc((var(--x) - var(--cut)) * var(--k)); top: calc((var(--y) - var(--open)) * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > :is(.pic-base, .pic-was) { --x: 0; --y: 0; --w: var(--sw); --h: var(--sh); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-base { z-index: 2; --p: var(--b-base, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-was { display: block; z-index: 3; opacity: 0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > :is(.pic-knight, .pic-knightlit) { --x: 29.46; --y: 482.56; --w: 101.93; --h: 121.04; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-knight { z-index: 4; --p: var(--b-knight, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-roll { z-index: 5; --x: 51.76; --y: 129; --w: 303.39; --h: 75.65; --p: var(--b-roll, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".clear."] .order > .pic-roll { --y: 129.8; --h: 74.85; }
+/* All the light of the gate and the torches. The size of this picture is not the same in every weather */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order { --gx: 16.72; --gy: 144.13; --gw: 413.28; --gh: 566.17; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".snow."] .order { --gx: 18.31; --gy: 151.3; --gw: 411.69; --gh: 558.2; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".snow."] .order { --gx: 17.52; --gy: 151.3; --gw: 385.41; --gh: 555.81; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".snow."] .order { --gx: 18.31; --gy: 152.09; --gw: 408.5; --gh: 556.61; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".ash."] .order { --gx: 18.31; --gy: 152.09; --gw: 411.69; --gh: 562.98; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".ash."] .order { --gx: 18.31; --gy: 152.09; --gw: 411.69; --gh: 560.59; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".ash."] .order { --gx: 19.11; --gy: 152.09; --gw: 406.11; --gh: 559; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".ash."] .order { --gx: 19.11; --gy: 152.09; --gw: 409.3; --gh: 559.8; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".rain."] .order { --gx: 0; --gy: 143.33; --gw: 430; --gh: 595.63; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".rain."] .order { --gx: 0; --gy: 155.28; --gw: 430; --gh: 583.69; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".rain."] .order { --gx: 0; --gy: 155.28; --gw: 430; --gh: 583.69; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".rain."] .order { --gx: 0; --gy: 154.48; --gw: 430; --gh: 584.48; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".clear."] .order { --gx: 17.52; --gy: 143.33; --gw: 412.48; --gh: 571.74; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".clear."] .order { --gx: 18.31; --gy: 157.67; --gw: 411.69; --gh: 556.61; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".clear."] .order { --gx: 18.31; --gy: 154.48; --gw: 404.52; --gh: 556.61; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".clear."] .order { --gx: 18.31; --gy: 156.87; --gw: 411.69; --gh: 556.61; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".alaska."] .order { --gx: 16.72; --gy: 143.33; --gw: 413.28; --gh: 571.74; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".alaska."] .order { --gx: 18.31; --gy: 152.89; --gw: 411.69; --gh: 557.41; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".alaska."] .order { --gx: 17.52; --gy: 152.89; --gw: 386.2; --gh: 556.61; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".alaska."] .order { --gx: 17.52; --gy: 152.89; --gw: 412.48; --gh: 555.81; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-glow { z-index: 6; --x: var(--gx); --y: var(--gy); --w: var(--gw); --h: var(--gh); --p: var(--b-glow, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-gate { z-index: 7; --x: 283.48; --y: 404.52; --w: 65.3; --h: 89.98; --p: var(--b-gate, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-leafleft { z-index: 8; --x: 283.48; --y: 404.52; --w: 32.65; --h: 89.98; --p: var(--b-leafleft, none); transform-origin: 0 50%; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-leafright { z-index: 8; --x: 315.33; --y: 404.52; --w: 33.44; --h: 89.98; --p: var(--b-leafright, none); transform-origin: 100% 50%; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-knightlit { z-index: 9; --p: var(--b-knightlit, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > :is(.pic-left, .pic-right, .pic-up, .pic-down, .pic-ground, .pic-groundright, .pic-rows, .pic-line, .pic-fall) { display: none; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > :is(.pic-glow, .pic-gate, .pic-knightlit), [data-theme="games"][data-art="fantasy"][data-place="gate"] [data-on] .order > .pic-roll { opacity: 0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-on] .order > :is(.pic-glow, .pic-gate, .pic-knightlit) { opacity: 1; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > :is(.pic-leafleft, .pic-leafright) { visibility: hidden; }
+
+/* ---------- Title, entries, keys ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field label { color: #dcd3bd; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field label:has(.optional) { translate: 0 -4px; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .field .dated label:has(.optional) { translate: none; }
+/* The largest letters: name, date and weekday still fit in one row */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field label { font-size: min(1.06rem, 4.25vw * var(--cap), 4.45vw); } [data-theme="games"][data-art="fantasy"][data-place="gate"] .well input { font-size: min(1.5rem, 6.1vw * var(--cap), 6.35vw); }
+/* The dark stroke with its gold line runs from the name of the field to the end of the row */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .fields { isolation: isolate; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field::before { content: ""; position: absolute; z-index: -1; left: -14px; right: -9%; top: calc(var(--row) - 53px); height: 54px; background: var(--b-row, none) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field:focus-within::before { background-image: var(--b-focus, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .field.bad::before { background-image: var(--b-wrong, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device #calculate.key { width: min(100%, 17.2rem, 68vw); height: auto; aspect-ratio: 278 / 90; margin: 0 0 0 -15px; padding: 0 0 3px; color: #140b02; --key-plain: linear-gradient(var(--plain-calc) 0 0); background: var(--b-calc, none) 0 0 / 100% 100% no-repeat, var(--key-plain) 40% 40% / 76% 46% no-repeat; box-shadow: none; }
+/* The ring of the keyboard stands on the edge of the painted plate, which is smaller than its picture */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device #calculate.key:focus-visible { outline-offset: -12px; box-shadow: none !important; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device #calculate.key:active { background-image: var(--b-calcdown, none), var(--key-plain); padding-top: 4px; }
+
+/* ---------- The date on the banner ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .hero { position: absolute; z-index: 18; left: calc(-1 * var(--cut) * var(--k)); top: calc(-1 * var(--open) * var(--k)); width: calc(var(--sw) * var(--k)); height: calc(var(--sh) * var(--k)); text-align: center; pointer-events: none; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .hero .pic { left: calc(var(--x) * var(--k)); top: calc(var(--y) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); background: var(--p, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-on] .hero .pic { display: block; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .hero .pic-banner { --x: 23.89; --y: 131.39; --w: 374.26; --h: 322.5; --p: var(--b-banner, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".alaska."] .hero .pic-banner { --h: 324.89; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .hero .pic-hem { --x: 230.13; --y: 349.57; --w: 124.22; --h: 66.09; --p: var(--b-hem, none); }
+/* Without its picture the banner is plain */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] { --plain-cloth: #471618; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="black"] { --plain-cloth: #1a1918; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gold"] { --plain-cloth: #4c3a1c; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] { --plain-cloth: #b9b9b5; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][style*="--b-banner: none"] .hero .pic-banner { background: var(--plain-cloth); clip-path: polygon(4% 14%, 97% 3%, 97% 73%, 4% 79%); }
+/* Each line has its place --y in the box of the words, --bw wide, before it is laid on the cloth */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .rdd { position: static; font-size: inherit; line-height: inherit; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.hero h2, .rdd-weekday, .rdd-date, .order > .stats) { --bw: 900; position: absolute; left: 0; top: calc(var(--y) * var(--k)); width: calc(var(--bw) * var(--k)); height: auto; margin: 0; transform-origin: 0 calc(-1 * var(--y) * var(--k)); transform: var(--lay); pointer-events: auto; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .stats { left: calc(-1 * var(--cut) * var(--k)); top: calc((var(--y) - var(--open)) * var(--k)); z-index: 19; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.hero h2, .stats) { color: var(--script); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] :is(.hero h2, .stats) { font-weight: 600; }
+/* On the cloth a letter comes out a third as large */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .hero h2 { --y: 0; font-size: max(36px, 42 * var(--k)); line-height: calc(52 * var(--k)); white-space: nowrap; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .rdd-weekday { --y: 50; font-size: calc(86 * var(--k)); line-height: calc(90 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .rdd-date { --y: 122; padding-top: calc(70 * var(--k) * (1 - var(--fit, 1))); font-size: calc(188 * var(--k) * var(--fit, 1)); line-height: calc((94 + 97 * var(--fit, 1)) * var(--k)); letter-spacing: calc(-1 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .rdd-year { display: block; font-size: calc(94 * var(--k) * (1 + var(--fit, 1))); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .stats { --y: 482; gap: 0 calc(34 * var(--k)); font-size: max(36px, min(40 * var(--k) * var(--cap), 47 * var(--k))); line-height: max(38px, 50 * var(--k)); word-spacing: calc(-1 * var(--k)); }
+/* The color of the letters is a woven picture. A plain one under it, for a picture that is late */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.rdd-weekday, .rdd-date) { color: var(--thread, #ecdcb4); background: var(--b-thread, none) 0 calc(-1 * var(--y) * var(--k)) / calc(var(--bw) * var(--k)) auto var(--thread, #ecdcb4); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] { --thread: #110f0c; }
+
+/* ---------- What to enter: on the wall between the rolled banner and the gate. While an entry is changed after an answer: on the banner ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .lead { position: absolute; left: calc(94 * var(--k)); width: calc(282 * var(--k)); top: calc((209 - var(--open)) * var(--k)); font-family: var(--title); font-weight: 600; font-size: min(1.6rem, 23 * var(--k) * var(--cap)); line-height: 1.24; color: #f3ead6; text-shadow: 0 0 2px #1c1d1b, 0 0 6px #1c1d1b, 0 0 11px #1c1d1b; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .checklist { position: absolute; left: calc(74 * var(--k)); width: calc(322 * var(--k)); top: calc((281 - var(--open)) * var(--k)); margin: 0; gap: 4px 18px; font-size: max(13px, min(1rem, 15 * var(--k) * var(--cap))); color: #f3ead6; text-shadow: 0 0 2px #1c1d1b, 0 0 5px #1c1d1b, 0 0 9px #1c1d1b; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .lead:has(#undo:not([hidden])) ~ .checklist { top: calc((281 - var(--open)) * var(--k) + 44px); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device[data-on] .order > :is(.lead, .checklist) { --bw: 900; --y: 150; left: calc(-1 * var(--cut) * var(--k)); top: calc((var(--y) - var(--open)) * var(--k)); width: calc(var(--bw) * var(--k)); padding: 0 calc(60 * var(--k)); transform-origin: 0 calc(-1 * var(--y) * var(--k)); transform: var(--lay); font-size: calc(78 * var(--k)); color: var(--script); text-shadow: 0 0 3px var(--fold), 0 0 6px var(--fold), 0 0 10px var(--fold); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device[data-on] .order > .checklist { --y: 380; gap: 0 calc(50 * var(--k)); font-size: max(38px, 46 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device[data-on] .checklist li { gap: .5em; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .device[data-on] .checklist i { width: .6em; height: .6em; border-width: .09em; border-color: var(--script); } [data-theme="games"][data-art="fantasy"][data-place="gate"] .device[data-on] .checklist [data-status="ok"] i { background: var(--script); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .boot-sequence { inset: calc((206 - var(--open)) * var(--k)) calc(60 * var(--k)) auto calc(90 * var(--k)); }
+
+/* The words at the start: only a soft shade of the wall's own color under them */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device .boot-sequence::before { inset: -26px -40px; background: radial-gradient(closest-side, rgb(24 24 21 / .66) 40%, transparent); }
+/* On a short phone they stand higher, over the rolled banner, and need more of it */
+@media (max-width: 37.49rem) and (max-height: 45rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] .device .boot-sequence::before { background: radial-gradient(closest-side, rgb(20 20 18 / .88) 66%, transparent); } }
+@media (max-width: 37.49rem) and (max-height: 38rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] .device .boot-sequence { translate: 0 -7.2rem; } }
+
+/* ---------- The trip: the wagon drives over the bridge, and the stops stand in a row under the picture ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .trip { position: absolute; z-index: 17; left: 0; right: 0; top: 0; height: calc((var(--words) - var(--open)) * var(--k) + var(--foot)); padding: 0; pointer-events: none; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .trip[hidden] { display: block !important; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-line { --ride: ride-gate-up; --drive: 4s; height: 100%; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-road { left: calc(-1 * var(--cut) * var(--k)); top: calc(-1 * var(--open) * var(--k)); width: 0; height: 0; overflow: visible; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.trip-ride, .trip-vehicle) { position: absolute; inset: auto; left: 0; top: 0; width: calc(150 * var(--k)); height: calc(130 * var(--k)); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-ride { transform-origin: calc(34 * var(--k)) calc(116 * var(--k)); background: var(--b-wagon, none) 0 0 / 100% 100% no-repeat; transform: translate(calc(252.1 * var(--k)), calc(399.0 * var(--k))) scale(0.4479); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .trip-ride { transform: translate(calc(188.7 * var(--k)), calc(432.8 * var(--k))) scale(0.5770); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-vehicle { background: var(--b-wagonlit, none) 0 0 / 100% 100% no-repeat; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .trip-vehicle { opacity: 0; }
+/* The pole of the near torch stands in front of the road */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-line .pic-post { display: block; z-index: 3; left: calc((var(--x) - var(--cut)) * var(--k)); top: calc((var(--y) - var(--open)) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); --x: 167.22; --y: 523.96; --w: 20.7; --h: 57.33; --p: var(--b-post, none); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop, [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-line .trip-days { top: calc((var(--words) - var(--open)) * var(--k)); color: var(--quiet); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop b { font-weight: 600; color: var(--bone); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop.trip-pack { left: var(--side); text-align: left; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop.trip-load { left: 38%; translate: -50% 0; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-stop.trip-rdd { right: var(--side); text-align: right; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-line .trip-days { left: 65%; translate: -50% 0; margin-top: 1.2em; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip[data-pack="false"] .trip-stop.trip-load { left: var(--side); translate: none; text-align: left; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip[data-pack="false"] .trip-line .trip-days { left: 50%; }
+/* A sum of days, such as "18 days + 1 day (Sunday)", has a line of its own under the stops */
+[data-theme="games"][data-art="fantasy"][data-place="gate"]:has([data-on] .trip[data-sum]) { --foot: calc(4.8 * var(--stops) + 18px); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .trip[data-sum][data-sum] .trip-line .trip-days { left: var(--side); right: var(--side); translate: none; margin-top: calc(2.4em + 4px); text-align: right; justify-content: end; justify-items: end; white-space: normal; text-wrap: balance; }
+
+/* ---------- Notes, and the message on the stone ---------- */
+
+/* All notes on one board, as on the desk */
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .notes { width: max-content; max-width: calc(100% + 16px); margin: 10px -8px 6px; padding: 14px 24px 15px 18px; color: #f1e8d2; background: linear-gradient(#17150f 0 0) 50% 50% / calc(100% - 20px) calc(100% - 22px) no-repeat; border: 0 solid transparent; border-image: var(--b-note, none) 23.08% 7.7% fill / 24px stretch; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .message { margin: 6px var(--side) 0; padding: 0; color: #efe7d3; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .message-text { color: #efe7d3; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .message-text ::selection { background: #dcb868; color: #14100a; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .message-text::selection { background: #dcb868; color: #14100a; }
+
+/* ---------- The bar ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .deck { background: var(--b-strip, none) 0 0 / 100% 100% no-repeat, #0f0e0d; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device .type-key input + span { color: #c9c0ab; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device .type-key input:checked + span { font-weight: 600; color: var(--chosen, #f3cd7a); }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-fire="blue"] { --chosen: #bfe6f2; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-fire="green"] { --chosen: #cbe79a; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-fire="violet"] { --chosen: #d8c4f0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device .type-key input:checked + span::before { left: -1px; right: -1px; bottom: 4px; height: 16px; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device #copy-dates.key { font-weight: 600; color: #f6e9c8; --key-plain: linear-gradient(var(--plain-key) 0 0); background: var(--b-key, none) 0 0 / 100% 100% no-repeat, var(--key-plain) 50% 50% / 70% 36% no-repeat; box-shadow: none; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device #copy-dates.key:active { background-image: var(--b-keydown, none), var(--key-plain); padding-top: 3px; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] .device #copy-dates.key[aria-disabled="true"] { color: #b9b09c; background-image: var(--b-keydim, none), var(--key-plain); padding-top: 0; }
+
+/* A short phone: the page moves on until the beam of the banner is at the top, and the bar is lower, so that the trip is seen too */
+@media (max-width: 37.49rem) and (max-height: 43rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] { --types: 46px; --copy: 50px; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .crt { scroll-margin-top: calc(-62 * var(--k)); } }
+@media (max-width: 37.49rem) and (max-height: 41rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] { --types: 44px; --copy: 48px; } }
+
+/* ---------- 600 to 959 wide, and low windows: the picture of the desk ---------- */
+
+@media (min-width: 37.5rem), (min-width: 30rem) and (max-height: 30rem) {
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] { --k: calc(100vw / 1020); --cut: 400; --sw: 1440; --sh: 810; --open: -72; --words: 758; --foot: 0px; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .crt { scroll-margin-top: calc(-124 * var(--k)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order { min-height: calc(((var(--words) - var(--open)) * var(--k))); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > :is(.pic-knight, .pic-knightlit) { --x: 487; --y: 521; --w: 128; --h: 152; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-roll.pic-roll { --x: 544; --y: 96; --w: 816; --h: 112; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order { --gx: 403; --gy: 106; --gw: 1012; --gh: 700; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".snow."] .order { --gx: 405; --gy: 112; --gw: 967; --gh: 690; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".snow."] .order { --gx: 405; --gy: 113; --gw: 966; --gh: 658; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".snow."] .order { --gx: 405; --gy: 113; --gw: 966; --gh: 687; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".ash."] .order { --gx: 405; --gy: 118; --gw: 1008; --gh: 684; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".ash."] .order { --gx: 405; --gy: 115; --gw: 963; --gh: 659; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".ash."] .order { --gx: 406; --gy: 120; --gw: 962; --gh: 613; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".ash."] .order { --gx: 406; --gy: 122; --gw: 962; --gh: 648; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".rain."] .order { --gx: 359; --gy: 103; --gw: 1081; --gh: 707; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".rain."] .order { --gx: 359; --gy: 128; --gw: 1081; --gh: 682; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".rain."] .order { --gx: 359; --gy: 130; --gw: 1081; --gh: 680; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".rain."] .order { --gx: 359; --gy: 129; --gw: 1081; --gh: 681; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".clear."] .order { --gx: 404; --gy: 91; --gw: 1012; --gh: 710; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".clear."] .order { --gx: 403; --gy: 126; --gw: 958; --gh: 675; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".clear."] .order { --gx: 406; --gy: 127; --gw: 959; --gh: 642; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".clear."] .order { --gx: 404; --gy: 129; --gw: 959; --gh: 669; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".alaska."] .order { --gx: 403; --gy: 96; --gw: 1017; --gh: 712; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".blue."][data-color*=".alaska."] .order { --gx: 406; --gy: 126; --gw: 960; --gh: 681; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".green."][data-color*=".alaska."] .order { --gx: 405; --gy: 124; --gw: 961; --gh: 646; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".violet."][data-color*=".alaska."] .order { --gx: 406; --gy: 124; --gw: 961; --gh: 676; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-gate { --x: 888; --y: 398; --w: 82; --h: 113; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-leafleft { --x: 888; --y: 398; --w: 41; --h: 113; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-leafright { --x: 928; --y: 398; --w: 42; --h: 113; }
+    /* The rock closes over the picture and goes on behind the entries. Below it the stone of the page breaks in */
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-up { display: block; z-index: 10; --x: 400; --y: -560; --w: 1020; --h: 604; --p: var(--b-up, none); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-down { display: block; z-index: 12; --x: 400; --y: 630; --w: 1020; --h: 207.8; --p: var(--b-down, none); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .pic-fall { display: block; z-index: 11; --x: 368; --y: 0; --w: 1072; --h: 810; --p: var(--b-fall, none); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .hero .pic-banner.pic-banner { --x: 544; --y: 96; --w: 812; --h: 372; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .hero .pic-hem { --x: 752; --y: 336; --w: 296; --h: 84; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.hero h2, .rdd-weekday, .rdd-date, .order > .stats) { --bw: 1000; }
+    /* On this cloth a letter comes out 7 tenths as large */
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] :is(.hero h2, .stats) { font-weight: 600; text-shadow: 0 0 6px rgb(0 0 0 / .55), 0 0 12px rgb(0 0 0 / .4); } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-banner="gray"] :is(.hero h2, .stats) { font-weight: 700; color: #050403; text-shadow: 0 0 7px #b9b6ab, 0 0 13px #b9b6ab; } [data-theme="games"][data-art="fantasy"][data-place="gate"]:not([data-banner="gray"]) { --script: #fff4dc; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .hero h2 { --y: 9; font-size: max(17.2px, 23 * var(--k) * var(--cap)); line-height: calc(28 * var(--k)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .rdd-weekday { --y: 37; font-size: calc(50 * var(--k)); line-height: calc(58 * var(--k)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .rdd-date { --y: 89; padding: 0; font-size: calc(155 * var(--k) * var(--fit, 1)); line-height: calc(155 * var(--k)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .rdd-year { display: inline; font-size: 1em; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .stats { --y: 256; flex-wrap: nowrap; gap: min(26 * var(--k), 2.6vw - 6px); font-size: max(17.2px, min(23 * var(--cap), 27) * var(--k)); line-height: calc(30 * var(--k)); word-spacing: 0; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .stats div { flex: none; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .lead { left: calc(170 * var(--k)); width: calc(750 * var(--k)); top: auto; bottom: calc((var(--words) - 256) * var(--k)); font-size: max(16px, min(27 * var(--cap), 29) * var(--k)); white-space: nowrap; gap: 0 10px; flex-wrap: nowrap; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .lead:has(#undo:not([hidden])) ~ .checklist { top: calc((264 - var(--open)) * var(--k)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .checklist { left: calc(170 * var(--k)); width: calc(750 * var(--k)); top: calc((264 - var(--open)) * var(--k)); font-size: max(13px, 18 * var(--k) * var(--cap)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .device[data-on] .order > .lead { bottom: auto; --bw: 1000; --y: 90; font-size: max(24px, 36 * var(--k)); } [data-theme="games"][data-art="fantasy"][data-place="gate"] .device[data-on] .order > .checklist { --bw: 1000; --y: 160; font-size: max(18px, 26 * var(--k)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .boot-sequence { inset: calc((190 - var(--open)) * var(--k)) calc(200 * var(--k)) auto calc(240 * var(--k)); }
+    /* The stops stand in the picture: dark words on the mist, pale ones on the wall beside the gate */
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-line { --ride: ride-gate; --drive: 4.2s; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip { font-size: max(12px, 15.5 * var(--k) * var(--cap)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-ride { transform: translate(calc(857.2 * var(--k)), calc(420.7 * var(--k))) scale(0.5625); } [data-theme="games"][data-art="fantasy"][data-place="gate"] .device:not([data-on]) .trip-ride { transform: translate(calc(635.2 * var(--k)), calc(519.1 * var(--k))) scale(0.9546); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip-line .pic-post { --x: 742; --y: 548; --w: 26; --h: 72; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip .trip-stop, [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip .trip-stop b { color: #16130f; } [data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".alaska."] .trip .trip-stop, [data-theme="games"][data-art="fantasy"][data-place="gate"][data-color*=".alaska."] .trip .trip-stop b { color: #07121e; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip .trip-stop { left: calc((var(--at) - var(--cut)) * var(--k)); right: auto; top: calc((var(--top) - var(--open)) * var(--k)); translate: -50% 0; text-align: center; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip .trip-stop.trip-pack { --at: 499; --top: 506; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip .trip-stop.trip-load { --at: 686; --top: 518; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip .trip-stop.trip-rdd { --at: 997; --top: 400; translate: none; text-align: left; } [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip .trip-stop.trip-rdd, [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip .trip-stop.trip-rdd b { color: #f6ecd4; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip .trip-line .trip-days { left: calc((997 - var(--cut)) * var(--k)); right: auto; top: calc((400 - var(--open)) * var(--k)); margin-top: 2.4em; translate: none; text-align: left; white-space: nowrap; color: #f6ecd4; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"]:has([data-on] .trip[data-sum]) { --foot: 0px; }
+    /* A sum of days: on the dark ledge right of the gate, two lines at most */
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .trip[data-sum][data-sum] .trip-line .trip-days { left: calc((930 - var(--cut)) * var(--k)); right: calc(12 * var(--k)); top: calc((533 - var(--open)) * var(--k)); height: calc(54 * var(--k)); margin: 0; display: grid; align-content: center; text-align: left; justify-content: start; justify-items: start; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .device #calculate.key { width: min(100%, 14.4rem); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .device .type-key input + span { font-size: min(1.06rem, 2.8vw); padding: 0 5px; }
+    /* The name of a field stands over it, as on the desk */
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] { --row: 70px; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .field { display: block; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .well input { font-size: min(1.5rem, 3.3vw * var(--cap)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .field label { height: 18px; line-height: 18px; font-size: min(1rem, 2.4vw * var(--cap)); }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .field label:has(.optional) { translate: none; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .device .optional { display: inline; margin: 0 0 0 .4em; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .device .dated .optional { display: none; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .well input { padding-left: 0; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .day { top: 42px; }
+    [data-theme="games"][data-art="fantasy"][data-place="gate"] .order > .notes { margin: 0 -8px 6px; }
+}
+
+/* ---------- What moves: the light comes on, the leaves turn inward, the banner comes down with the whole date on it, the wagon drives ---------- */
+
+[data-theme="games"][data-art="fantasy"][data-place="gate"][style*="--b-base: none"] .order > :is(.pic-glow, .pic-gate, .pic-knightlit, .pic-leafleft, .pic-leafright) { visibility: hidden; }
+@keyframes drop-gate-up { from { clip-path: polygon(0% 0, 100% 0, 100% 42.5%, 94.8% 44.3%, 83.9% 43%, 79.5% 44.8%, 70.6% 43.1%, 66.5% 46.3%, 61.2% 43.3%, 50% 45.3%, 45% 43.9%, 36.5% 47.3%, 29.5% 44.5%, 22.6% 47%, 15.3% 44.6%, 10.4% 47.4%, 0% 45%); } to { clip-path: polygon(0% 0, 100% 0, 100% 62.8%, 94.8% 64.6%, 83.9% 63.2%, 79.5% 64.9%, 70.6% 63.2%, 66.5% 66.4%, 61.2% 63.4%, 50% 65.2%, 45% 63.8%, 36.5% 67.2%, 29.5% 64.3%, 22.6% 66.7%, 15.3% 64.3%, 10.4% 67.1%, 0% 64.6%); } }
+@keyframes ride-gate-up { 0% { transform: translate(calc(188.7 * var(--k)), calc(432.8 * var(--k))) scale(0.5770); } 8% { transform: translate(calc(195.4 * var(--k)), calc(429.8 * var(--k))) scale(0.5640); } 16% { transform: translate(calc(201.7 * var(--k)), calc(426.8 * var(--k))) scale(0.5516); } 24% { transform: translate(calc(207.8 * var(--k)), calc(423.9 * var(--k))) scale(0.5397); } 32% { transform: translate(calc(213.5 * var(--k)), calc(421.1 * var(--k))) scale(0.5284); } 40% { transform: translate(calc(218.9 * var(--k)), calc(418.3 * var(--k))) scale(0.5175); } 48% { transform: translate(calc(224.2 * var(--k)), calc(415.5 * var(--k))) scale(0.5070); } 56% { transform: translate(calc(229.1 * var(--k)), calc(412.8 * var(--k))) scale(0.4969); } 64% { transform: translate(calc(233.8 * var(--k)), calc(410.2 * var(--k))) scale(0.4872); } 72% { transform: translate(calc(238.2 * var(--k)), calc(407.6 * var(--k))) scale(0.4779); } 80% { transform: translate(calc(242.4 * var(--k)), calc(405.0 * var(--k))) scale(0.4689); } 88% { transform: translate(calc(246.4 * var(--k)), calc(402.5 * var(--k))) scale(0.4603); } 96% { transform: translate(calc(250.2 * var(--k)), calc(400.1 * var(--k))) scale(0.4520); } 100% { transform: translate(calc(252.1 * var(--k)), calc(399.0 * var(--k))) scale(0.4479); } }
+@keyframes ride-gate { 0% { transform: translate(calc(635.2 * var(--k)), calc(519.1 * var(--k))) scale(0.9546); } 6.78% { transform: translate(calc(666.8 * var(--k)), calc(507.5 * var(--k))) scale(0.9128); } 13.56% { transform: translate(calc(693.0 * var(--k)), calc(497.6 * var(--k))) scale(0.8740); } 20.34% { transform: translate(calc(715.1 * var(--k)), calc(489.0 * var(--k))) scale(0.8380); } 27.12% { transform: translate(calc(734.4 * var(--k)), calc(481.4 * var(--k))) scale(0.8047); } 33.9% { transform: translate(calc(751.5 * var(--k)), calc(474.4 * var(--k))) scale(0.7738); } 40.68% { transform: translate(calc(766.9 * var(--k)), calc(467.9 * var(--k))) scale(0.7452); } 47.46% { transform: translate(calc(780.8 * var(--k)), calc(461.8 * var(--k))) scale(0.7186); } 54.24% { transform: translate(calc(793.5 * var(--k)), calc(455.9 * var(--k))) scale(0.6938); } 61.02% { transform: translate(calc(805.2 * var(--k)), calc(450.3 * var(--k))) scale(0.6707); } 67.8% { transform: translate(calc(816.1 * var(--k)), calc(444.8 * var(--k))) scale(0.6490); } 74.58% { transform: translate(calc(826.2 * var(--k)), calc(439.4 * var(--k))) scale(0.6286); } 81.36% { transform: translate(calc(835.4 * var(--k)), calc(434.1 * var(--k))) scale(0.6095); } 88.14% { transform: translate(calc(843.9 * var(--k)), calc(429.1 * var(--k))) scale(0.5915); } 94.92% { transform: translate(calc(851.7 * var(--k)), calc(424.2 * var(--k))) scale(0.5746); } 100% { transform: translate(calc(857.2 * var(--k)), calc(420.7 * var(--k))) scale(0.5625); } }
+@keyframes leaf-fantasy { from, 99% { visibility: visible; } to { visibility: hidden; transform: perspective(calc(260 * var(--k))) rotateY(var(--turn)); } }
+@keyframes warm-fantasy { from { opacity: 0; } 30% { opacity: .35; } 85% { opacity: 1; } }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] .pic-glow { animation: wake-fantasy 1s ease-out; --from-light: 0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] .pic-knightlit { animation: wake-fantasy .6s ease-out; --from-light: 0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] :is(.pic-leafleft, .pic-leafright) { --turn: 84deg; animation: leaf-fantasy .6s cubic-bezier(.5, 0, .7, .6) both; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] .pic-leafright { --turn: -84deg; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] .hero { animation: var(--drop, drop-gate-up) .45s ease-out; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] [data-wake] .order > .stats { animation: wake-fantasy .25s .15s ease-out backwards; --from-light: 0; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"] [data-late] .trip-line { --from: .5s backwards; }        /* the wagon waits for the gate */
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] .go .trip-vehicle { animation: warm-fantasy var(--drive) var(--from) linear; animation-fill-mode: backwards; }
+[data-theme="games"][data-art="fantasy"][data-place="gate"][data-motion="on"] .pic-was[data-going] { animation: gone-fantasy .75s ease-out; }
+@media (min-width: 37.5rem), (min-width: 30rem) and (max-height: 30rem) { [data-theme="games"][data-art="fantasy"][data-place="gate"] { --drop: fall-fantasy; } }
+}

@@ -1231,7 +1231,7 @@
 /* The paper lies at the right, over the label */
 @media (min-width: 60rem) {
     [data-theme="boring"][data-art="box"] #settings { inset: .75rem .9rem .85rem auto; }
-    [data-theme="boring"][data-art="box"] .themes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="box"] .themes { grid-template-columns: minmax(0, 1.2fr) repeat(5, minmax(0, 1fr)); }
     [data-theme="boring"][data-art="box"] .cal-grid { align-content: start; min-height: 16.7rem; }       /* room for six weeks in every month, so that it does not grow out of the window */
     [data-theme="boring"][data-art="box"] #check { inset-block: 1.4rem 1.2rem; }
     [data-theme="boring"][data-art="box"] .check-frame { display: block; }
@@ -1301,7 +1301,7 @@
 @media (max-width: 59.99rem) and (max-height: 30rem) {
     [data-theme="boring"][data-art="box"] #settings { height: 86vh; height: 86dvh; }
     /* As in low windows of a computer: the tabs between the name and Close, and all themes in one row */
-    [data-theme="boring"][data-art="box"][data-art][data-art] .themes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="box"][data-art][data-art] .themes { grid-template-columns: minmax(0, 1.2fr) repeat(5, minmax(0, 1fr)); }
     [data-theme="boring"][data-art="box"] .hatch .themes .theme-card.theme-card i { height: 1.9rem; }
     [data-theme="boring"][data-art="box"] #settings .hatch-top { min-height: 2.75rem; }
     [data-theme="boring"][data-art="box"] .tabs { gap: .25rem; margin: -2.75rem 6rem 0 7rem; }

@@ -35,6 +35,7 @@ const Art = (() => {
     const files = {};           // style id: 'loading', 'ready' or 'failed'
     const pictures = {};        // style id/color: 'loading', 'ready' or 'failed'
     const loaded = {};          // address of a picture: true, false if it can't be had, or a promise of either
+    const sheets = {};          // address of a style's second stylesheet: true, false if it can't be had, or a promise of either
     const kept = {};            // address of a picture: the picture. The browser may drop one that nobody holds, and a look put on again would start without it
     const hooks = {};           // style id: what its script gave to Art.style
     let started = false;        // the page is built and its scripts have run
@@ -51,6 +52,10 @@ const Art = (() => {
     // The same ?v= as in the style's css, or the browser would fetch each picture twice
     const pictureOf = (id, name) => `${artStyle(id).folder || `images/art/${id}`}/${name}.webp?v=${VERSION}`;
     const picturesOf = (id, color) => (artStyle(id).pictures?.(color) || []).map(name => pictureOf(id, name));
+    // `fonts` and `letters` of a style may be functions of the color, for a style whose places have letters of their own
+    const lettersOf = (id, list, color) => { const all = artStyle(id)[list] || []; return typeof all === 'function' ? all(color) : all; };
+    // Stylesheets for one color only, after the one of the style: a style with several layouts loads the one that is worn
+    const sheetsOf = (id, color) => (artStyle(id).sheets?.(color) || []).map(file => `${file}?v=${VERSION}`);
     const othersOf = (id, color) => (artStyle(id).others?.(color) || []).map(name => pictureOf(id, name));
     // On screen only: print and high contrast use the plain look in theme-artbox.css
     const LINK = { rel: 'stylesheet', media: 'screen' };
@@ -59,8 +64,19 @@ const Art = (() => {
     function failed(id) {
         files[id] = 'failed';
         document.querySelectorAll(`[data-art-file="${id}"]`).forEach(el => el.remove());
+        if (artStyle(id).sheets) {      // they are gone too, so every color starts again
+            for (const url in sheets) delete sheets[url];
+            for (const key in pictures) if (key.startsWith(`${id}/`)) delete pictures[key];
+        }
         if (root.dataset.art === id) Look.apply();
     }
+    // One color is given up, and the page is plain while that one is chosen
+    function plain(id, color) {
+        for (const url of sheetsOf(id, color)) if (!document.querySelector(`link[href="${url}"]`)?.sheet) sheets[url] = false;
+        pictures[`${id}/${color}`] = 'failed';
+        if (root.dataset.art === id && root.dataset.color === color) Look.apply();
+    }
+    const fetchSheets = (id, color) => Promise.all(sheetsOf(id, color).map(url => sheets[url] ??= tag(id, 'link', { ...LINK, href: url }).then(() => true, () => false).then(ok => sheets[url] = ok))).then(all => all.every(Boolean));
 
     // Fetches a picture and gets it ready to paint. A second try covers a connection that dropped for a moment
     function load(url) {
@@ -76,27 +92,27 @@ const Art = (() => {
         const all = await Promise.all(needed);
         for (const name of artStyle(id).later?.(color) || []) load(pictureOf(id, name));       // nothing waits for these
         if (all.every(Boolean)) return;
-        pictures[`${id}/${color}`] = 'failed';
-        if (root.dataset.art === id && root.dataset.color === color) Look.apply();
+        plain(id, color);
     }
 
     // While the head is being read, the browser waits for tags written this way before it paints anything
     function writeFiles(id, color) {
         const mark = `data-art-file="${id}"`;
         // Never from a disk: the browser does not take a font it fetched early there
-        const letters = location.protocol === 'file:' ? [] : artStyle(id).letters || [];
+        const letters = location.protocol === 'file:' ? [] : lettersOf(id, 'letters', color);
         document.write(letters.map(url => `<link rel="preload" as="font" type="font/woff2" href="${url}" crossorigin>`).join('') + picturesOf(id, color).map(url => `<link rel="preload" as="image" href="${url}">`).join('')
             + `<link rel="${LINK.rel}" media="${LINK.media}" href="${cssOf(id)}" ${mark} onerror="Art.failed('${id}')">`
+            + sheetsOf(id, color).map(url => { sheets[url] = true; return `<link rel="${LINK.rel}" media="${LINK.media}" href="${url}" ${mark} onerror="this.remove(); Art.plain('${id}', '${color}')">`; }).join('')
             + (scripted(id) ? `<script src="${jsOf(id)}" ${mark}${artStyle(id).js ? ` onerror="Art.failed('${id}')"` : ''}><\/script>` : ''));
         files[id] = 'ready';
         pictures[`${id}/${color}`] = 'ready';
         const loading = loadColor(id, color);
-        if (artStyle(id).covered) cover(id, loading);
+        if (artStyle(id).covered) cover(id, color, loading);
     }
     // The words can be typed over and pressed under the cover, so nobody has to wait for it
-    async function cover(id, loading) {
+    async function cover(id, color, loading) {
         root.dataset.cover = '';
-        const fonts = built.then(() => Promise.allSettled(artStyle(id).fonts.map(font => document.fonts.load(font))));
+        const fonts = built.then(() => Promise.allSettled(lettersOf(id, 'fonts', color).map(font => document.fonts.load(font))));
         await Promise.race([Promise.all([loading, fonts]), wait(PATIENCE.pictures)]);
         if (on?.id === id) run(id, 'look');
         hold(id);
@@ -124,10 +140,12 @@ const Art = (() => {
         }),
         wait(PATIENCE.files).then(() => { throw new Error('too slow'); })
     ]);
-    async function fetchFiles(id) {
+    async function fetchFiles(id, color) {
         files[id] = 'loading';
         try {
-            await tag(id, 'link', { ...LINK, href: cssOf(id) });
+            const css = tag(id, 'link', { ...LINK, href: cssOf(id) });
+            fetchSheets(id, color);         // on its way too. fetchPictures waits for them
+            await css;
             if (artStyle(id).js) await tag(id, 'script', { src: jsOf(id) });
         } catch { return failed(id); }
         // An Art Box style is complete without its script, so a missing one is not a failure
@@ -137,8 +155,10 @@ const Art = (() => {
     async function fetchPictures(id, color) {
         const key = `${id}/${color}`;
         pictures[key] = 'loading';
-        const fonts = (artStyle(id).fonts || []).map(font => document.fonts.load(font));
-        await Promise.race([Promise.allSettled([loadColor(id, color), ...fonts]), wait(PATIENCE.pictures)]);
+        const own = fetchSheets(id, color);         // the letters are named in it
+        const fonts = own.then(() => Promise.allSettled(lettersOf(id, 'fonts', color).map(font => document.fonts.load(font))));
+        await Promise.race([Promise.allSettled([loadColor(id, color), fonts]), wait(PATIENCE.pictures)]);
+        if (!await own) plain(id, color);
         if (pictures[key] === 'loading') pictures[key] = 'ready';
     }
 
@@ -148,7 +168,7 @@ const Art = (() => {
         if (highContrast.matches || files[id] === 'failed' || pictures[key] === 'failed') return true;
         if (!document.body && document.readyState === 'loading' && !files[id]) { writeFiles(id, color); return true; }
         if (files[id] === 'ready' && pictures[key] === 'ready') return true;
-        if (!files[id]) fetchFiles(id).then(again);
+        if (!files[id]) fetchFiles(id, color).then(again);
         else if (files[id] === 'ready' && !pictures[key]) fetchPictures(id, color).then(again);
         return false;
     }
@@ -160,7 +180,7 @@ const Art = (() => {
     // Forgets what failed, so that choosing the style again tries again
     function retry() {
         [files, pictures].forEach(list => { for (const key in list) if (list[key] === 'failed') delete list[key]; });
-        for (const url in loaded) if (loaded[url] === false) delete loaded[url];
+        for (const list of [loaded, sheets]) for (const url in list) if (list[url] === false) delete list[url];
     }
     highContrast.addEventListener('change', () => Look.apply());
 
@@ -245,7 +265,7 @@ const Art = (() => {
     }
 
     return {
-        ready, show, failed, status, retry,
+        ready, show, failed, plain, status, retry,
         style(id, own) {
             const late = !hooks[id] && on?.id === id;       // a slow script, after its style was put on without it
             hooks[id] = own;

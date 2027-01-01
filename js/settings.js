@@ -6,7 +6,9 @@
 
     /* ---------- Themes ---------- */
 
-    THEMES.forEach(({ id, name }) => {
+    // Themes that share a card: Wasteland stands under Video games
+    const cardOf = theme => theme.card || theme.id;
+    THEMES.filter(theme => !theme.card).forEach(({ id, name }) => {
         const button = makeButton('theme-card');
         button.dataset.card = id;
         button.append(make('i'), make('span', '', name));
@@ -35,7 +37,12 @@
         return [box, row];
     }
     const press = (button, on) => button.setAttribute('aria-pressed', on);
-    const choose = values => { Look.changeOptions(values); draw(); };
+    const choose = values => {
+        const last = Look.theme();
+        Look.changeOptions(values);
+        if (Look.theme() !== last) App.refreshLead();       // the row Style under Video games changes the theme
+        draw();
+    };
 
     const BUILD = {
         presets(o) {
@@ -83,7 +90,16 @@
                 }
                 if (o.picture) {
                     const picture = make('i');
-                    picture.style.backgroundImage = `url("${o.picture(value)}")`;
+                    // It can depend on another choice. The next one shows when it is here, so that nothing blinks
+                    let url;
+                    const show = now => {
+                        const last = url;
+                        if ((url = o.picture(value, now)) === last) return;
+                        const put = () => { picture.style.backgroundImage = `url("${url}")`; };
+                        if (last) Object.assign(new Image(), { src: url }).decode().then(put, put); else put();
+                    };
+                    show(Look.options());
+                    redraw.push(show);
                     button.prepend(picture);
                 }
                 if (o.swatch) {
@@ -96,6 +112,14 @@
                 column.append(button);
             });
             if (o.hint) box.append(make('p', 'hint', o.hint));
+            // Something to know for now, such as that Alaska has a weather of its own
+            const note = o.note?.();
+            if (note) {
+                const line = make('p', 'hint', note);
+                line.id = `option-${++ids}`;
+                row.setAttribute('aria-describedby', line.id);
+                box.append(line);
+            }
             return box;
         },
         switch(o) {
@@ -117,10 +141,13 @@
             return box;
         }
     };
+    let members = [];       // the chosen theme, and any that share its card
     function build() {
         redraw = [];
-        const { name, options } = Look.theme();
-        $('theme-options-title').textContent = `${name} options`;
+        const card = cardOf(Look.theme());
+        members = [THEMES.find(theme => theme.id === card), ...THEMES.filter(theme => theme.card === card)];       // the row Style first
+        const options = members.flatMap(theme => theme.card ? theme.options.map(o => ({ ...o, when: () => Look.theme() === theme })) : theme.options.map(o => o.when ? { ...o, when: now => Look.theme() === theme && o.when(now) } : o));
+        $('theme-options-title').textContent = `${members[0].name} options`;
         $('theme-options').replaceChildren(...options.map(o => {
             const box = BUILD[o.type](o);
             if (o.when) redraw.push(now => { box.hidden = !o.when(now); });
@@ -143,8 +170,9 @@
     $('look-restore').addEventListener('click', () => { Look.resetOptions(); draw(); });
 
     function draw() {
-        redraw.forEach(show => show(Look.options()));
-        [...$('themes').children].forEach(b => press(b, b.dataset.card === Look.now.theme));
+        const values = Object.assign({}, ...members.map(theme => Look.now[theme.id]));
+        redraw.forEach(show => show(values));
+        [...$('themes').children].forEach(b => press(b, b.dataset.card === cardOf(Look.theme())));
         [...$('text-size').children].forEach(b => press(b, b.dataset.value === Look.now.size));
         for (const id in SWITCHES) flip($(id), Look.now[SWITCHES[id]]);
         $('reduced-hint').hidden = !Look.reduced();

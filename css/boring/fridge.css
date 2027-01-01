@@ -1441,7 +1441,7 @@
 /* The sheet hangs at the left, over the white board */
 @media (min-width: 60rem) {
     [data-theme="boring"][data-art="fridge"] #settings { inset: .65rem auto .85rem .5rem; }
-    [data-theme="boring"][data-art="fridge"] .themes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="fridge"] .themes { grid-template-columns: minmax(0, 1.2fr) repeat(5, minmax(0, 1fr)); }
     [data-theme="boring"][data-art="fridge"] .cal-grid { align-content: start; min-height: 16.9rem; }       /* room for six weeks in every month, so that it does not grow out of the window */
     [data-theme="boring"][data-art="fridge"] #check { inset-block: 1.1rem 1.2rem; }
     [data-theme="boring"][data-art="fridge"] #settings:has(#still-hint:not([hidden])) { --more: 1.55rem; } [data-theme="boring"][data-art="fridge"] #still-hint { margin: .3rem 0 0; }      /* the line that motion is off */
@@ -1508,7 +1508,7 @@
 @media (max-width: 59.99rem) and (max-height: 30rem) {
     [data-theme="boring"][data-art="fridge"] #settings { height: 86vh; height: 86dvh; }
     /* As in low windows of a computer: the tabs between the name and Close, and all themes in one row */
-    [data-theme="boring"][data-art="fridge"][data-art][data-art] .themes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="fridge"][data-art][data-art] .themes { grid-template-columns: minmax(0, 1.2fr) repeat(5, minmax(0, 1fr)); }
     [data-theme="boring"][data-art="fridge"] .hatch .themes .theme-card.theme-card { font-size: .875rem; }
     [data-theme="boring"][data-art="fridge"] .hatch .themes .theme-card.theme-card i { height: 1.9rem; }
     [data-theme="boring"][data-art="fridge"] #settings .hatch-top { min-height: 2.75rem; }

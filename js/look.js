@@ -30,7 +30,7 @@ const Look = (() => {
     const optionsOf = theme => theme.options.flatMap(o => o.type === 'group' ? o.options : o).filter(o => o.key);
     const startOf = o => o.type === 'slider' ? Math.round(fromCss(o.css) * (o.scale || 1)) : o.type === 'choice' ? o.start || o.list[0][0] : true;
 
-    const DEFAULTS = { theme: THEMES[0].id, size: String(fromCss('--text-size') || 1), motion: true, boot: true };
+    const DEFAULTS = { theme: 'wasteland', size: String(fromCss('--text-size') || 1), motion: true, boot: true };
     THEMES.forEach(theme => { DEFAULTS[theme.id] = Object.fromEntries(optionsOf(theme).map(o => [o.key, startOf(o)])); });
     const defaultPaint = css.getPropertyValue('--case').trim();
 
@@ -43,6 +43,13 @@ const Look = (() => {
         if (o.type === 'switch') return typeof saved === 'boolean' ? saved : start;
         if (saved === null || saved === undefined || saved === '' || !Number.isFinite(Number(saved))) return start;
         return Math.min(o.max, Math.max(o.min, Number(saved)));
+    }
+
+    /* Wasteland and the theme `games` share the card Video games (see GAMES_STYLES in themes.js). With the style Wasteland the theme `games`
+       is the theme Wasteland, and games.style always says which of them was used last */
+    function group(all) {
+        if (all.theme === 'games' && all.games.style === 'wasteland') all.theme = 'wasteland';
+        else if (all.theme === 'wasteland') all.games.style = 'wasteland';
     }
 
     // Settings from before there were themes
@@ -66,6 +73,7 @@ const Look = (() => {
             const own = saved[theme.id] && typeof saved[theme.id] === 'object' ? saved[theme.id] : {};
             all[theme.id] = Object.fromEntries(optionsOf(theme).map(o => [o.key, clean(o, own[o.key], DEFAULTS[theme.id][o.key])]));
         });
+        group(all);
         return all;
     }
 
@@ -168,8 +176,12 @@ const Look = (() => {
     addEventListener('pagehide', () => { if (timer) save(); });
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     function changed(id, values) {
+        const last = now.theme;
         Object.assign(id ? now[id] : now, values);
         Object.keys(values).forEach(key => touched.push([id, key]));
+        if (id === 'games') now.theme = id;     // its row Style shows while Wasteland is on too
+        group(now);
+        if (now.theme !== last || 'theme' in values) touched.push([null, 'theme'], ...['games', 'wasteland'].includes(now.theme) ? [['games', 'style']] : []);
         Art.retry();
         apply();
         clearTimeout(timer);
@@ -181,8 +193,9 @@ const Look = (() => {
         apply,
         options: () => now[now.theme],                                  // the active theme's values
         change: values => changed(null, values),                        // theme, size, motion, boot
-        changeOptions: values => changed(now.theme, values),
-        resetOptions: () => changed(now.theme, DEFAULTS[now.theme]),
+        changeOptions: values => changed('style' in values && theme().card || now.theme, values),
+        // One of the video games stays itself. In Boring and Art Box the first style comes back too
+        resetOptions: () => changed(now.theme, now.theme === 'games' ? { ...DEFAULTS.games, style: now.games.style } : DEFAULTS[now.theme]),
         reduced: () => reduced.matches,
         moving: () => now.motion && !reduced.matches
     };

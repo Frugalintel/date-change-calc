@@ -1073,7 +1073,7 @@
 /* The folder lies at the right, over the slip: the machine is what most choices change */
 @media (min-width: 60rem) {
     [data-theme="boring"][data-art="machine"] #settings { inset: .7rem .8rem .8rem auto; }
-    [data-theme="boring"][data-art="machine"][data-size="1"] .themes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    [data-theme="boring"][data-art="machine"][data-size="1"] .themes { grid-template-columns: minmax(0, 1.2fr) repeat(5, minmax(0, 1fr)); }
     [data-theme="boring"][data-art="machine"][data-size="1"] .hatch .theme-card { font-size: .875rem; white-space: nowrap; }
 }
 /* Room for six weeks in every month, so that the pad does not grow out of the window */

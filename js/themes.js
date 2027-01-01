@@ -28,7 +28,7 @@
    and with `inLow: true` that counts in very low windows too, where the keys are not pinned.
    "The trip" in styles.css says how to give the steps (pack, pickup, RDD) drawings and a drive of their own. */
 // Raise it here, in index.html and in css/art/*.css together (see README.md)
-const VERSION = '2.11.0';
+const VERSION = '2.12.0';
 const HUE = { type: 'slider', min: 0, max: 360, rainbow: true };
 const PERCENT = { type: 'slider', min: 0, max: 100 };
 
@@ -262,7 +262,9 @@ const TRUCK = {
      4. images/boring/<id>/. wears(color) names the pictures the page wears, as name: file. A stylesheet has them as var(--b-name).
         `needed` are the ones the words lie on: without one of these the page is plain. The page waits for `others` too,
         but does without. Nobody waits for `soon`.
-        May have: letters, font files to fetch before the pictures, and whole: true, a picture that is late shows only once all of it is here. */
+        May have: letters, font files to fetch before the pictures, whole: true, a picture that is late shows only once all of it is here,
+        small(key, id, now), the name of a small picture that depends on another choice, note(key), a line under a row of Settings,
+        and sheets(color), stylesheets for that color only, loaded after css. */
 const BORING = {
     covered: true,              // the page stays covered until its pictures are here, then all of it shows at once
     pictures(color) { return Object.values(this.wears(color).needed); },
@@ -498,13 +500,152 @@ const BORING_STYLES = [
 ];
 const boringStyle = now => BORING_STYLES.find(style => style.id === now.style) || BORING_STYLES[0];
 
-const artStyle = id => [TRUCK, ...BORING_STYLES, ...ART_STYLES].find(style => style.id === id);
+/* The styles of the Video games theme, next to Wasteland. Settings has one card, Video games, for all of them, with a row Style under it.
+   Wasteland is older than the card and stays a theme of its own with its own name in what a browser has saved, so every look saved since
+   version 2.0 is still the same. The others are styles of the theme `games`. `card: 'games'` in the entry of Wasteland puts it under the card,
+   and look.js keeps the two together: games.style is the one that was used last, so the card comes back to it.
+   TO ADD ONE: the same four steps as for Boring above, with this list, css/games, js/games, images/games and [data-theme="games"].
+   Its options need keys and data names that no other style here and no option of Wasteland uses. */
+const GAMES_STYLES = [
+    {
+        ...BORING,
+        id: 'fantasy',
+        name: 'Dark fantasy',
+        css: 'css/games/fantasy.css',
+        sheets: color => [`css/games/fantasy/${color.split('.')[0]}.css`],       // each place has a layout of its own, and only that one is loaded
+        js: 'js/games/fantasy.js',
+        folder: 'images/games/fantasy',
+        // Each place has its own letters, and only those are fetched
+        fonts: color => color.startsWith('gate') ? ['600 1em "Gate Title"', '500 1em "Gate Text"', '600 1em "Gate Text"'] : ['600 1em "Campfire Title"', '500 1em "Campfire Text"', '700 1em "Campfire Text"'],
+        letters: color => (color.startsWith('gate') ? ['Vollkorn-600', 'SourceSans3-500', 'SourceSans3-600'] : ['EBGaramond-600', 'AlegreyaSans-500', 'AlegreyaSans-700']).map(name => `Fonts/Games/${name}.woff2`),
+        whole: true,
+        options: [
+            ['place', 'Place', [['campfire', 'Campfire'], ['gate', 'Gate']]],
+            ['fire', 'Fire', [['orange', 'Orange'], ['blue', 'Blue'], ['green', 'Green'], ['violet', 'Violet']]],
+            ['banner', 'Banner', [['red', 'Red'], ['black', 'Black'], ['gold', 'Gold'], ['gray', 'Gray']]],
+            ['weather', 'Weather', [['snow', 'Snow'], ['ash', 'Ash'], ['rain', 'Rain'], ['clear', 'Clear']]],
+            ['cloak', 'Cloak', [['gray', 'Gray'], ['red', 'Red'], ['black', 'Black'], ['fur', 'Fur']]]
+        ],
+        // The small pictures show the place that is chosen
+        small: (key, id, now) => now.place === 'gate' && key !== 'place' ? `gate-${key}-${id}` : `${key}-${id}`,
+        note(key) { return key === 'weather' && this.alaska() ? 'Alaska is on and brings its own weather.' : ''; },
+        later(color) { return Object.values(this.wears(color).soon).filter(file => !file.startsWith('panel/')); },
+        bar: ({ place }) => place === 'gate' ? '#141414' : '#0a0f18',
+        // Alaska has a weather of its own, which wins while the switch is on. The page says so on <body>. Before there is one, the address does
+        alaska: () => document.body?.dataset.alaska ? document.body.dataset.alaska === 'on' : /[?&]alaska=(standard|remote)\b/.test(location.search),
+        sharp: false,
+        /* place.fire.banner.weather.cloak.size.room. Two sizes of each picture, and 'large' as above. `room` says which pictures go on around the scene: 'wide' at the sides,
+           'tall' above and below. Windows under 960 wide have the layout of the phones: 'upright' or 'side' in the place of the size, and 'phone' */
+        color(now, size = 1, alaska = this.alaska()) {
+            const own = [now.place, now.fire, now.banner, alaska ? 'alaska' : now.weather, now.cloak];
+            if (matchMedia('(max-width: 59.99rem)').matches) return [...own, matchMedia('(max-width: 37.49rem) and (min-height: 30.01rem), (max-width: 29.99rem)').matches ? 'upright' : 'side', 'phone'].join('.');
+            const unit = Math.min(innerWidth / 1440, Math.max(innerHeight / 810, .74));
+            this.sharp ||= unit * devicePixelRatio > 1.05;
+            return [...own, !this.sharp ? '1x' : devicePixelRatio > 1.1 ? '2x' : 'large', innerWidth / unit > 1442 ? 'wide' : innerHeight / unit > 812 ? 'tall' : 'desk'].join('.');
+        },
+        wears(color) {
+            const [place, fire, banner, weather, cloak, size, room] = color.split('.'), end = size === '1x' ? '-1' : '';
+            const from = (folder, files, last = end) => Object.fromEntries(Object.entries(files).map(([name, file]) => [name, `${place}/${folder}/${file}${last}`]));
+            /* What Settings, the calendar, Check RDDs and the wording are made of: boards and keys of the two places, one sheet of paper for both. It is fetched when the
+               hand comes to one of the keys that open these (js/games/fantasy.js). Only while Settings is open the page waits for it, so that both change together */
+            const gate = place === 'gate', own = Object.entries({ pboard: 'board', pkey: 'key', pkeyhover: 'key-hover', pkeydown: 'key-down', pkeydim: 'key-dim', pgo: 'go', pgohover: 'go-hover', pgodown: 'go-down', pentry: 'entry', pentryfocus: 'entry-focus', pentrybad: 'entry-bad', pday: 'day-on', pdayhover: 'day-hover', ppick: 'pick' });
+            const panels = {
+                ...Object.fromEntries(own.map(([name, file]) => [name, `panel/${gate ? 'gate-' : ''}${file}${end}`])), ...Object.fromEntries(Object.entries({ psheet: 'paper', ptoday: 'day-today', pdayfocus: 'day-focus', pline: 'line', ptab: 'tab-on' }).map(([name, file]) => [name, `panel/${file}${end}`])),
+                ...from('ui', gate ? { pflag: `mark-${fire}`, poff: 'switch-off', pon: `switch-on-${fire}` } : { pflag: `pennant-${banner}`, poff: 'ak-off', pon: 'ak-on' })
+            };
+            const waited = document.getElementById('settings')?.open ? panels : {};
+            // Phones and other windows under 960 wide: always the large pictures. `size` is 'upright' or 'side' there, see the last part of css/games/fantasy.css
+            // The gate: a picture of its own on upright phones, from 600 wide on the one of the desk with the rock closed over it. The stone of the page under both
+            if (room === 'phone' && place === 'gate') { const up = size === 'upright', scene = up ? 'phone' : 'wide'; return {
+                needed: from(scene, { base: `base-${weather}`, banner: `banner-${weather}-${banner}` }),
+                others: {
+                    ...waited, ...from('phone', { stone: `ground-${weather}`, strip: 'bar', ...!up && { up: `arch-${weather}`, down: `edge-${weather}` } }),
+                    ...from(scene, { roll: `roll-${weather}-${banner}`, glow: `glow-${weather}-${fire}`, hem: `hem-${fire}`, ...!up && weather !== 'clear' && { fall: `fall-${weather}` } }),
+                    ...from('wide', { knight: `knight-${weather}-${cloak}`, knightlit: `knight-${weather}-${cloak}-${fire}`, gate: `gate-${fire}`, wagon: 'wagon-cold', wagonlit: `wagon-${fire}`, post: `post-${weather}` }), ...from('wide', { thread: banner === 'gray' ? 'thread-dark' : 'thread' }, '-1'),
+                    ...from('ui', { row: 'row', focus: `row-focus-${fire}`, wrong: 'row-wrong', calc: 'calc', calcdown: 'calc-down', key: 'copy', keydown: 'copy-down', keydim: 'copy-dim', cal: 'calendar', off: 'switch-off', on: `switch-on-${fire}`, mark: `mark-${fire}` })
+                },
+                soon: { ...panels, ...from('wide', { leafleft: `leaf-left-${weather}`, leafright: `leaf-right-${weather}` }), ...from('ui', { note: 'note' }) }
+            }; }
+            if (room === 'phone') return {
+                needed: from(size === 'side' ? 'wide' : 'up', { base: `base-${weather}-dusk`, night: `base-${weather}-night` }),
+                others: {
+                    ...waited, ...from(size === 'side' ? 'wide' : 'up', { light: `light-${fire}`, ...weather !== 'clear' && { fall: `fall-${weather}` } }), ...from('up', { strip: 'bar', ...size === 'side' && { over: `over-${weather}` } }),
+                    key: 'panel/key', keydown: 'panel/key-down', keydim: 'panel/key-dim',
+                    ...from('wide', { banner: `banner-${banner}`, knight: `knight-${cloak}-${weather}`, flame: `flame-${fire}`, ...size === 'side' && { down: `down-${weather}` } }),
+                    ...from('ui', {
+                        band: `band-${weather === 'alaska' ? 'snow' : weather}`, field: 'field', focus: 'field-focus', wrong: 'field-bad', calc: 'calc', calcdown: 'calc-down', cal: 'cal', off: 'ak-off', on: 'ak-on', mark: `pennant-${banner}`,
+                        path: 'path', wagon: 'wagon-up', camp: `camp-${fire}`, paper: ['snow', 'alaska'].includes(weather) ? 'paper-up' : 'paper-up-dry', stone: ['ash', 'rain'].includes(weather) ? 'stone-bare' : 'stone'
+                    })
+                },
+                soon: { ...panels, ...from('ui', { warn: 'warn' }) }
+            };
+            if (place === 'gate') return {
+                needed: from('wide', { base: `base-${weather}`, banner: `banner-${weather}-${banner}` }),
+                others: {
+                    ...waited,
+                    ...from('wide', {
+                        knight: `knight-${weather}-${cloak}`, knightlit: `knight-${weather}-${cloak}-${fire}`, roll: `roll-${weather}-${banner}`, gate: `gate-${fire}`, glow: `glow-${weather}-${fire}`, hem: `hem-${fire}`,
+                        wagon: 'wagon-cold', wagonlit: `wagon-${fire}`, ground: `ground-${weather}`, post: `post-${weather}`, thread: banner === 'gray' ? 'thread-dark' : 'thread',
+                        ...weather !== 'clear' && { fall: `fall-${weather}` },
+                        ...room === 'wide' && { left: `left-${weather}`, right: `right-${weather}` }, ...room !== 'desk' && { groundright: `ground-right-${weather}` }, ...room === 'tall' && { up: `up-${weather}`, down: `down-${weather}` }
+                    }),
+                    ...from('ui', { rows: 'rows', focus: `row-focus-${fire}`, wrong: 'row-wrong', calc: 'calc', calchover: 'calc-hover', calcdown: 'calc-down', key: 'copy', keyhover: 'copy-hover', keydown: 'copy-down', keydim: 'copy-dim', cal: 'calendar', calhover: 'calendar-hover', off: 'switch-off', on: `switch-on-${fire}`, mark: `mark-${fire}`, line: 'types-line' })
+                },
+                soon: { ...panels, ...from('wide', { leafleft: `leaf-left-${weather}`, leafright: `leaf-right-${weather}` }), ...from('ui', { note: 'note' }) }
+            };
+            return {
+                needed: from('wide', { base: `base-${weather}-dusk`, night: `base-${weather}-night` }),
+                others: {
+                    ...waited,
+                    ...from('wide', {
+                        banner: `banner-${banner}`, knight: `knight-${cloak}-${weather}`, light: `light-${fire}`, flame: `flame-${fire}`, ...weather !== 'clear' && { fall: `fall-${weather}` },
+                        ...room === 'wide' && { left: `left-${weather}`, right: `right-${weather}` }, ...room === 'tall' && { down: `down-${weather}` }
+                    }),
+                    ...from('ui', {
+                        band: `band-${weather === 'alaska' ? 'snow' : weather}`, field: 'field', focus: 'field-focus', wrong: 'field-bad', label: 'label-line', calc: 'calc', calchover: 'calc-hover', calcdown: 'calc-down', key: 'copy', keyhover: 'copy-hover', keydown: 'copy-down', keydim: 'copy-dim',
+                        cal: 'cal', calhover: 'cal-hover', off: 'ak-off', on: 'ak-on', mark: `pennant-${banner}`, path: 'path', wagon: 'wagon', camp: `camp-${fire}`, paper: ['snow', 'alaska'].includes(weather) ? 'paper' : 'paper-dry', stone: ['ash', 'rain'].includes(weather) ? 'stone-bare' : 'stone'
+                    })
+                },
+                soon: { ...panels, ...from('ui', { warn: 'warn' }) }
+            };
+        }
+    }
+];
+const gamesStyle = now => GAMES_STYLES.find(style => style.id === now.style) || GAMES_STYLES[0];
+
+const artStyle = id => [TRUCK, ...BORING_STYLES, ...GAMES_STYLES, ...ART_STYLES].find(style => style.id === id);
 const artColor = (style, id) => artStyle(style).colors.find(color => color.id === id);
+
+/* What Boring and Video games have in common. The chosen style, which styleOf finds, says what the page wears */
+const wearsStyle = styleOf => ({
+    browserColor: now => styleOf(now).bar(now),
+    ask: 'Enter the pickup date, weight and distance.',
+    typing: 'Finish typing to get the date.',
+    inView: '#stats > div',
+    inLow: true,
+    ready: (now, again, size) => Art.ready(styleOf(now).id, styleOf(now).color(now, size), again),
+    finish(now, set, { root, size }) {
+        const style = styleOf(now), color = style.color(now, size);
+        // Without its files the page is plain but complete
+        if (!Art.usable(style.id, color)) return;
+        Object.assign(root.dataset, { art: style.id, color }, Object.fromEntries(style.options.map(([key]) => [key, now[key]])));
+        const { needed, others, soon } = style.wears(color);
+        for (const [name, file] of Object.entries({ ...soon, ...others, ...needed })) set(`--b-${name}`, `url("${new URL(`${style.folder}/${file}.webp?v=${VERSION}`, document.baseURI)}")`);
+        set('--b-bar', style.bar(now));
+    },
+    wears: (now, size) => [styleOf(now).id, styleOf(now).color(now, size)]
+});
+const stylePicture = id => `${artStyle(id).folder}/small/style-${id}.webp?v=${VERSION}`;
+const styleOptions = (styles, styleOf) => styles.flatMap(style => style.options.map(([key, name, list, start]) => ({
+    type: 'choice', key, name, data: key, list, start, when: now => styleOf(now) === style, picture: (id, now) => `${style.folder}/small/${style.small?.(key, id, now) || `${key}-${id}`}.webp?v=${VERSION}`,
+    ...style.note && { note: () => style.note(key) }
+})));
 
 const THEMES = [
     {
         id: 'wasteland',            // styles.css
         name: 'Wasteland',
+        card: 'games',              // stands in Settings under the card Video games
         browserColor: '#15170f',
         inView: '.hero',            // on a phone, Calculate scrolls until these are clear of the Copy bar
         options: [
@@ -541,6 +682,16 @@ const THEMES = [
             // On a red screen, warnings turn yellow so they still stand out
             root.dataset.redScreen = now.saturation > 30 && (now.hue > 325 || now.hue < 28);
         }
+    },
+    {
+        id: 'games',                // css/games, js/games and images/games. The styles are listed in GAMES_STYLES above, and Wasteland is one more
+        name: 'Video games',
+        still: 'Motion is off, so the date and the wagon stay still.',
+        options: [
+            { type: 'choice', key: 'style', name: 'Style', picture: id => id === 'wasteland' ? `images/games/style-wasteland.webp?v=${VERSION}` : stylePicture(id), list: [['wasteland', 'Wasteland'], ...GAMES_STYLES.map(({ id, name }) => [id, name])] },
+            ...styleOptions(GAMES_STYLES, gamesStyle)
+        ],
+        ...wearsStyle(gamesStyle)
     },
     {
         id: 'neon',                 // theme-neon.css
@@ -665,29 +816,12 @@ const THEMES = [
     {
         id: 'boring',               // css/boring, js/boring and images/boring, a set of files for each style. The styles are listed in BORING_STYLES above
         name: 'Boring',
-        browserColor: now => boringStyle(now).bar(now),
         still: 'Motion is off, so the date and the truck stay still.',
-        ask: 'Enter the pickup date, weight and distance.',
-        typing: 'Finish typing to get the date.',
-        inView: '#stats > div',
-        inLow: true,
         options: [
             // Only once there are two
-            ...(BORING_STYLES.length > 1 ? [{ type: 'choice', key: 'style', name: 'Style', picture: id => `${artStyle(id).folder}/small/style-${id}.webp?v=${VERSION}`, list: BORING_STYLES.map(({ id, name }) => [id, name]) }] : []),
-            ...BORING_STYLES.flatMap(style => style.options.map(([key, name, list, start]) => ({
-                type: 'choice', key, name, data: key, list, start, when: now => boringStyle(now) === style, picture: id => `${style.folder}/small/${key}-${id}.webp?v=${VERSION}`
-            })))
+            ...(BORING_STYLES.length > 1 ? [{ type: 'choice', key: 'style', name: 'Style', picture: stylePicture, list: BORING_STYLES.map(({ id, name }) => [id, name]) }] : []),
+            ...styleOptions(BORING_STYLES, boringStyle)
         ],
-        ready: (now, again, size) => Art.ready(boringStyle(now).id, boringStyle(now).color(now, size), again),
-        finish(now, set, { root, size }) {
-            const style = boringStyle(now), color = style.color(now, size);
-            // Without its files the page is plain but complete
-            if (!Art.usable(style.id, color)) return;
-            Object.assign(root.dataset, { art: style.id, color }, Object.fromEntries(style.options.map(([key]) => [key, now[key]])));
-            const { needed, others, soon } = style.wears(color);
-            for (const [name, file] of Object.entries({ ...soon, ...others, ...needed })) set(`--b-${name}`, `url("${new URL(`${style.folder}/${file}.webp?v=${VERSION}`, document.baseURI)}")`);
-            set('--b-bar', style.bar(now));
-        },
-        wears: (now, size) => [boringStyle(now).id, boringStyle(now).color(now, size)]
+        ...wearsStyle(boringStyle)
     }
 ];
