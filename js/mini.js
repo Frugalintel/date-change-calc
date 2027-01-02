@@ -1,8 +1,9 @@
-/* MINI WINDOW (test)
-   The small calculator of mini.html. It can move into a window of its own that stays on top of other programs
-   (Document Picture-in-Picture, in Chrome and Edge on a computer). The rules and the messages are the site's own. */
-(() => {
-    const VERSION = '2';
+/* THE MINI WINDOW
+   A small calculator in a window of its own, which stays on top of other programs (Document Picture-in-Picture, in Chrome and Edge
+   on a computer). The key for it on the calculator's page is in mini-key.js; mini.html and mini-3d.html show it on a page.
+   The rules and the messages are the site's own. */
+const MiniWindow = (() => {
+    const VERSION = new URL(document.currentScript.src).searchParams.get('v') || '1';
     // Size of each layout's picture in px, and the boxes cut out of it: x, y, width, height (see css/mini.css for where the words go)
     const LAYOUTS = {
         tall: { name: 'Tall', w: 330, h: 566, icon: 'M7 3h10v18H7zM7 15h10' },
@@ -12,8 +13,54 @@
     const COLORS = [['green', 'Green'], ['amber', 'Amber'], ['blue', 'Blue'], ['white', 'White']];
     const KEY = 'rddMini', FIELDS = ['pack', 'load', 'weight', 'distance'];
 
+    const SHELL = `
+        <section class="mini" id="mini" aria-label="RDD calculator" data-layout="tall" data-state="empty">
+            <div class="case" aria-hidden="true"></div>
+            <div class="tube" id="tube">
+                <div class="fields">
+                    <label class="field"><span>Pack</span><input id="pack" inputmode="numeric" autocomplete="off" placeholder="optional" maxlength="30"><em id="pack-day"></em></label>
+                    <label class="field"><span>Pickup</span><input id="load" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" maxlength="30"><em id="load-day"></em></label>
+                    <label class="field"><span>Weight</span><input id="weight" inputmode="numeric" autocomplete="off" maxlength="14"><em>lbs</em></label>
+                    <label class="field"><span>Miles</span><input id="distance" inputmode="numeric" autocomplete="off" maxlength="14"><em></em></label>
+                </div>
+                <div class="alaska" role="radiogroup" aria-label="To or from Alaska">
+                    <span aria-hidden="true">Alaska</span>
+                    <label title="Not to or from Alaska"><input type="radio" name="alaska" value="off" checked><b>Off</b></label>
+                    <label title="Anchorage, Fairbanks, all other areas"><input type="radio" name="alaska" value="standard"><b>+5</b></label>
+                    <label title="Adak, Kodiak, Juneau, Ketchikan, Sitka, nearby"><input type="radio" name="alaska" value="remote"><b>+16</b></label>
+                    <button type="button" id="clear">Clear</button>
+                </div>
+                <div class="answer">
+                    <p class="day" id="day">RDD</p>
+                    <p class="date" id="date"></p>
+                    <p class="facts" id="facts"></p>
+                    <p class="spread" id="spread"></p>
+                    <ul class="warn" id="warn"></ul>
+                </div>
+                <div class="types" id="types" role="radiogroup" aria-label="Message type"></div>
+                <div class="picks">
+                    <label>Alaska <select id="alaska-pick" aria-label="To or from Alaska"><option value="off">Off</option><option value="standard">+5</option><option value="remote">+16</option></select></label>
+                    <label>Type <select id="type-pick" aria-label="Message type"></select></label>
+                    <button type="button" id="clear-small">Clear</button>
+                </div>
+                <div class="list" id="list" aria-label="Copied so far">
+                    <button type="button" data-copy="agent"><i></i>Agent</button>
+                    <button type="button" data-copy="message"><i></i>Message</button>
+                    <button type="button" data-copy="dpsr"><i></i>DPS</button>
+                </div>
+            </div>
+            <div class="glass" aria-hidden="true"></div>
+            <button type="button" class="knob" id="color"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+            <button type="button" class="size" id="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="layout-icon"/></svg></button>
+            <button type="button" class="copy" id="copy"><span id="copy-label">Copy</span><small id="copy-note"></small></button>
+            <p class="vh" id="live" aria-live="polite"></p>
+        </section>`;
+
+    // `home` is its place on mini.html. On the calculator's page it has none, and only exists on screen while its window is open
+    const home = document.getElementById('home');
+    const mini = Object.assign(document.createElement('div'), { innerHTML: SHELL }).firstElementChild;
+    home?.append(mini);
     // Kept here because the calculator can move to another window, where document.getElementById doesn't find it
-    const mini = document.getElementById('mini'), home = document.getElementById('home');
     const all = Object.fromEntries([...mini.querySelectorAll('[id]')].map(el => [el.id, el]));
     const $ = id => all[id];
     const status = document.getElementById('status'), open = document.getElementById('open');
@@ -42,17 +89,19 @@
         $('layout').title = words; $('layout').setAttribute('aria-label', words);
         $('layout-icon').setAttribute('d', LAYOUTS[next(layouts, layout)].icon);
         try { localStorage.setItem(KEY, JSON.stringify(look)); } catch { /* the choice lasts until the page closes */ }
+        document.dispatchEvent(new Event('mini'));       // the key on the calculator's page shows this color
         fit();
     }
 
     // The whole device grows and shrinks with its window. On the page it has its own size
     function fit() {
+        if (!home && !out) return;
         const size = LAYOUTS[look.layout], win = view(), alone = mini.parentElement !== home || document.documentElement.dataset.alone === 'yes';
         const k = alone ? Math.min(win.innerWidth / size.w, win.innerHeight / size.h) : Math.min(1.25, (document.querySelector('main').clientWidth) / size.w);
         mini.style.setProperty('--k', `${Math.max(.8, Math.round(k * 1000) / 1000)}px`);
         mini.style.setProperty('--w', size.w);
         mini.style.setProperty('--h', size.h);
-        home.style.minHeight = mini.parentElement === home && !alone ? '' : home.style.minHeight;
+        if (home && mini.parentElement === home && !alone) home.style.minHeight = '';
     }
 
     // The knob goes on to the next color. A click on one of the little lamps chooses that one
@@ -79,14 +128,19 @@
 
     let screen = null, asked = 0;
     const script = src => new Promise((done, fail) => document.head.append(Object.assign(document.createElement('script'), { src: `${src}?v=${VERSION}`, onload: done, onerror: fail })));
-    let solid = document.body.dataset.solid === 'yes', light = {};      // solid: mini-3d.html, the device as real shapes (js/mini-3d.js)
+    let solid = !home || document.body.dataset.solid === 'yes', light = {};      // solid: the device as real shapes (js/mini-3d.js). mini.html shows the flat one
     const lightOf = layout => light[layout] ??= script(`js/${solid ? 'mini-3d' : 'mini-light'}/${layout}.js`).then(() => window.MiniLight[layout]).catch(() => null);
+    // The calculator's page fetches what draws the screen only when the mini window is about to open
+    let engine = null;
+    const engines = () => engine ??= home ? Promise.resolve() : script('js/mini-screen.js').then(() => script('js/mini-3d.js')).catch(() => { engine = null; });
     async function shine() {
         const turn = ++asked, { layout } = look;
+        await engines();
+        if (turn !== asked) return;
         if (view().matchMedia('(forced-colors: active)').matches || typeof MiniScreen === 'undefined') return;
         const data = await lightOf(layout);
         if (!data || turn !== asked) return;
-        const made = await (solid ? window.Mini3D : MiniScreen).make(mini, data).catch(() => null);
+        const made = await (solid ? window.Mini3D : MiniScreen)?.make(mini, data).catch(() => null);
         if (turn !== asked) return void made?.stop();
         // No real graphics card: real shapes would be slow, the flat glass screen is quick enough
         if (!made && solid) { solid = false; light = {}; return shine(); }
@@ -129,6 +183,7 @@
         if (r.loadNote) list.push(`Pickup is on ${/^S(atur|un)day$/.test(r.loadNote) ? `a ${r.loadNote}` : r.loadNote}`);
         if (r.weight > 30000) list.push(`Check the weight, ${wide(r.weight)} lbs`);
         if (r.distance > 3000 && alaska() === 'off') list.push('Over 3,000 miles. Alaska?');
+        if (!filled('message')) list.push('This wording needs a pack date');
         return list;
     }
 
@@ -288,20 +343,28 @@
 
     /* ---------- Copying ---------- */
 
-    const wording = what => what === 'agent' ? AGENT_REPLY : MESSAGES.find(({ id }) => id === (what === 'dpsr' ? 'dpsr' : type));
+    // In the visitor's own words, if they changed them in Settings
+    function wording(what) {
+        const id = what === 'agent' ? AGENT_REPLY.id : what === 'dpsr' ? 'dpsr' : type;
+        if (typeof App !== 'undefined') return App.messageFor(id);
+        let own = null;
+        try { own = JSON.parse(localStorage.getItem('rddMessages'))?.[id]; } catch { /* nothing saved, or not allowed */ }
+        return { ...[...MESSAGES, AGENT_REPLY].find(m => m.id === id), ...(typeof own?.text === 'string' && { text: own.text, textNoPack: typeof own.textNoPack === 'string' ? own.textNoPack : null }) };
+    }
+    const filled = what => { const text = result ? Calc.fillMessage(wording(what), result) : ''; return text.trim() && text; };
     function label() {
         const { name, about } = wording('message');
         $('copy-label').textContent = blocked ? 'Blocked' : done.has(`message ${type}`) ? 'Copied' : 'Copy';
         $('copy-note').textContent = blocked ? 'Use Ctrl+C' : name;
         $('copy').title = about;
-        $('copy').setAttribute('aria-disabled', !result);
+        $('copy').setAttribute('aria-disabled', !filled('message'));
         mini.querySelectorAll('[name="type"]').forEach(el => { el.checked = el.value === type; });
         $('type-pick').value = type;
         $('alaska-pick').value = alaska();
         mini.querySelectorAll('[data-copy]').forEach(el => {
             const ticked = el.dataset.copy === 'message' ? [...done].some(x => x.startsWith('message')) : done.has(el.dataset.copy);
             el.dataset.done = ticked;
-            el.setAttribute('aria-disabled', !result);
+            el.setAttribute('aria-disabled', !filled(el.dataset.copy));
             const words = { agent: 'agent reply', message: `${name} message`, dpsr: 'DPS remark' }[el.dataset.copy];
             el.title = ticked ? `Copied. Copy the ${words} again` : `Copy the ${words}`;
             el.setAttribute('aria-label', el.title);
@@ -332,11 +395,14 @@
             point(mini.querySelector('[aria-invalid="true"]') || $('load'));
             return;
         }
-        const ok = await write(Calc.fillMessage(wording(what), result));
+        const text = filled(what);
+        if (!text) return;      // the warning says why
+        const ok = await write(text);
         blocked = !ok;
         if (ok) done.add(what === 'message' ? `message ${type}` : what);
         if (ok && what === 'message' && type === 'dpsr') done.add('dpsr');
         label();
+        if (ok && typeof App !== 'undefined') App.forgetCopy();       // "Copied" on the page is about something else now
         if (ok) screen?.set({ flash: 1 });
         $('live').textContent = ok ? `${wording(what).name} copied. RDD ${Calc.toLong(result.rdd)}.` : 'Copying was blocked.';
     }
@@ -437,54 +503,81 @@
 
     const floats = 'documentPictureInPicture' in window;
     let out = null;
+    const note = text => { if (status) status.textContent = text; };
+    const told = () => { if (open) open.textContent = out ? 'Bring it back' : 'Open mini window'; document.dispatchEvent(new Event('mini')); };
+
+    // Entries from elsewhere: { pack, load, weight, distance, alaska, type }. Without `load` the boxes stay as they are
+    function take(given) {
+        if (!given) return;
+        if ('load' in given) {
+            FIELDS.forEach(id => { $(id).value = given[id] || ''; });
+            (mini.querySelector(`[name="alaska"][value="${CSS.escape(given.alaska || 'off')}"]`) || mini.querySelector('[name="alaska"]')).checked = true;
+        }
+        if (MESSAGES.some(({ id }) => id === given.type)) type = given.type;
+        update();
+    }
     function back() {
         out = null;
         dark();
-        home.append(mini);
-        home.style.minHeight = '';
-        home.removeAttribute('data-away');
-        open.textContent = 'Open mini window';
-        status.textContent = '';
-        fit();
-        shine();
+        shut();
+        if (home) {
+            home.append(mini);
+            home.style.minHeight = '';
+            home.removeAttribute('data-away');
+            fit();
+            shine();
+        } else mini.remove();
+        note('');
+        told();
     }
-    open.addEventListener('click', async () => {
-        if (out) return void out.close();
+    // Opens the window, or closes it. Says whether it went well: 'open', 'plain' (an ordinary window), 'closed' or 'blocked'
+    async function toggle(given) {
+        if (out) { out.close(); return 'closed'; }
         const size = LAYOUTS[look.layout];
         if (!floats) {
-            // No window that stays on top here: a small ordinary one, with its own copy of the calculator
-            const other = window.open(`${location.pathname}?window=1`, 'rddMini', `popup,width=${size.w},height=${size.h}`);
-            status.textContent = other ? "This browser can't keep it on top. It opened as an ordinary small window." : 'The browser blocked the window. Allow pop-ups for this page and try again.';
-            return;
+            // No window that stays on top here: a small ordinary one, with its own copy of the calculator. The entries go after the #, which is never sent
+            const other = window.open(`${home ? location.pathname : 'mini-3d.html'}?window=1${given ? `#${new URLSearchParams(given)}` : ''}`, 'rddMini', `popup,width=${size.w},height=${size.h}`);
+            note(other ? "This browser can't keep it on top. It opened as an ordinary small window." : 'The browser blocked the window. Allow pop-ups for this page and try again.');
+            other?.focus();
+            return other ? 'plain' : 'blocked';
         }
         try {
             out = await documentPictureInPicture.requestWindow({ width: size.w, height: size.h });
         } catch (error) {
             out = null;
-            status.textContent = `The browser didn't open it: ${error.message}`;
-            return;
+            note(`The browser didn't open it: ${error.message}`);
+            return 'blocked';
         }
-        const doc = out.document;
+        const doc = out.document, now = out;
         doc.documentElement.lang = 'en';
         doc.documentElement.dataset.alone = 'yes';
+        doc.documentElement.style.background = '#0c0d0a';
         doc.title = 'RDD';
-        const dressed = new Promise(done => doc.head.append(Object.assign(doc.createElement('link'), { onload: done, onerror: done, rel: 'stylesheet', href: document.querySelector('link[rel="stylesheet"]').href }))), now = out;
-        home.style.minHeight = '8rem';
+        const dressed = new Promise(done => doc.head.append(Object.assign(doc.createElement('link'), { onload: done, onerror: done, rel: 'stylesheet', href: new URL(`css/mini.css?v=${VERSION}`, location.href).href })));
+        if (home) { home.style.minHeight = '8rem'; home.dataset.away = 'yes'; }
         dark();
         doc.body.append(mini);
-        home.dataset.away = 'yes';
-        open.textContent = 'Bring it back';
-        status.textContent = 'The mini window is open. Keep this tab open.';
+        take(given);
+        note('The mini window is open. Keep this tab open.');
+        told();
         out.addEventListener('resize', fit);
         out.addEventListener('pagehide', back, { once: true });
         fit();
         dressed.then(() => { if (out === now) { fit(); shine(); } });      // the screen is measured from the styles
         (result ? $('copy') : $('load')).focus();
-    });
-    if (new URLSearchParams(location.search).has('window')) document.documentElement.dataset.alone = 'yes';
-    addEventListener('resize', fit);
+        return 'open';
+    }
+    open?.addEventListener('click', () => toggle());
+    const handed = () => { if (location.hash.includes('=')) take(Object.fromEntries(new URLSearchParams(location.hash.slice(1)))); };
+    if (home) {
+        if (new URLSearchParams(location.search).has('window')) document.documentElement.dataset.alone = 'yes';
+        addEventListener('resize', fit);
+        addEventListener('hashchange', handed);
+    }
 
     wear();
     update();
-    shine();
+    if (home) { handed(); shine(); }
+
+    return { toggle, warm: () => { engines(); lightOf(look.layout); }, isOpen: () => Boolean(out), color: () => look.color };
 })();

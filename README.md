@@ -95,16 +95,17 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 =HYPERLINK("https://frugalintel.github.io/date-change-calc/?loadDate="&TEXT(A2,"yyyy-mm-dd")&"&weight="&B2&"&distance="&C2, "RDD")
 ```
 
-## The mini window (test)
+## The mini window
 
-`mini.html` is a small calculator that opens in a window of its own and stays on top of other programs (Chrome and Edge on a computer; elsewhere it is an ordinary small window). Nothing on the main page links to it yet. It uses the same rules and messages as the site.
+The little device beside Check RDDs opens a small calculator in a window of its own, which stays on top of other programs (Chrome and Edge on a computer; elsewhere it is an ordinary small window). The tab it came from has to stay open. It uses the same rules and messages as the site, with the visitor's own wording if they changed it in Settings. What is filled in on the page goes along; if nothing there is new, the mini window keeps its own entries. On phones the key isn't shown.
 
+- `js/mini-key.js` is the key. Its place in each theme is in `css/styles.css`, under "THE MINI WINDOW". Its pictures are `images/mini/icon-*.webp`, one per screen color.
 - `js/mini.js` does the work: entries, answer, copying, layouts, colors and the window.
-- While a date box is being filled in, a calendar lies under it. Typing works as before and the calendar follows. Without a year (`7/15`), the year nearest to today is filled in on Tab or Enter; a pickup never comes before its pack date. The main page still asks for the year.
+- While a date box is being filled in, a calendar lies under it. Typing works as before and the calendar follows. Without a year (`7/15`), the year is filled in on Tab or Enter: the one nearest to the other date, or else the one that is most likely still to come. The main page still asks for the year.
 - `js/mini-screen.js` draws the glass screen with the graphics card. The numbers that set its look are at the top, under `SET`. Without a graphics card the page shows a still picture of the device instead.
 - `js/mini-light/` holds the light on the device for each layout, `images/mini/` the still pictures.
 
-`mini-3d.html` is the same calculator as a solid object, made with Three.js (the only page that loads it). Housing, glass, keys and knob are real shapes with physical materials.
+Where the computer has a graphics card, the device is a solid object made with Three.js, which is only fetched when the pointer comes to the key. Housing, glass, keys and knob are real shapes with physical materials. Without one it is the flat glass screen. `mini-3d.html` and `mini.html` show the two on a page of their own; `mini-3d.html` is also what opens in browsers without a window that stays on top.
 
 - `js/mini-3d.src.js` is the code to read and change. `js/mini-3d.js` is made from it, together with Three.js: in a folder with both installed (`npm i three esbuild`), run `npx esbuild mini-3d.src.js --bundle --minify --format=iife --outfile=mini-3d.js`.
 - `js/mini-3d/` holds the shapes, the materials and the soft light for each layout, made in Blender.
@@ -149,7 +150,7 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 
 After changing a file, raise its `?v=` number in `index.html` so browsers load the new copy.
 
-For Art Box, Semi truck, Boring, Dark fantasy and Movie poster, and for `js/check.js`, `js/check-panel.js` and `css/check.css`, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. They have to match, because a style's script knows where each letter is in its pictures.
+For Art Box, Semi truck, Boring, Dark fantasy and Movie poster, and for `js/check.js`, `js/check-panel.js`, `css/check.css` and everything of the mini window, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. They have to match, because a style's script knows where each letter is in its pictures.
 
 The rules are in `js/calc.js`. The other files in `js` run the page, the calendar and Settings.
 

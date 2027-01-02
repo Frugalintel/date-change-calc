@@ -679,6 +679,7 @@ const App = (() => {
 
     return {
         BLANKS, WORDINGS, ownWording, loadWording, messageFor, chooseType, renderMessage, readForm, setDate, fill, writeClipboard, start,
+        chosen: () => ({ type }),   // the type of message that is chosen, also while the reply to the agent is shown
         type: shownType,            // what the message box shows: one of the six types, or the reply to the agent
         // Something else is on the clipboard now, such as the list from Check RDDs
         forgetCopy: () => { endCopied(); renderCopy(); },
