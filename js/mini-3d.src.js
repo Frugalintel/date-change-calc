@@ -1,16 +1,17 @@
 /* THE MINI WINDOW AS REAL SHAPES (test), made with Three.js. Source of js/mini-3d.js.
-   The housing, the well, the glass, the keys and the knob are meshes. The light of the room on them was worked out in Blender
-   and is laid over the shapes from the front. What moves is worked out live: the words, their light on everything round them,
-   their mirror image in the black rim, the room in the glass, the keys going down and the knob turning.
+   Housing, well, glass, keys and knob are meshes with physical (PBR) materials: each has its color, roughness, metalness and
+   fine bumps in pictures made in Blender, seen from the front. Worked out live: the highlights of the lamps, the room mirrored in
+   glass, metal and plastic, the words and their light, their mirror image in the black rim, the keys and the knob.
+   Worked out in Blender: the soft light of the room (a light map) and how each part of the screen lights what is round it.
    The words are read from the page by the same code as in js/mini-screen.js. */
-import { WebGLRenderer, Scene, PerspectiveCamera, OrthographicCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, GLSL3, Texture, CanvasTexture, WebGLRenderTarget, LinearFilter, NoColorSpace, RGBAFormat, UnsignedByteType, Vector2, Vector3, Vector4 } from 'three';
+import { WebGLRenderer, Scene, PerspectiveCamera, OrthographicCamera, Mesh, BufferGeometry, BufferAttribute, ShaderMaterial, MeshPhysicalMaterial, MeshBasicMaterial, BoxGeometry, PlaneGeometry, BackSide, DoubleSide, Group, PMREMGenerator, CubeCamera, WebGLCubeRenderTarget, HalfFloatType, LinearMipmapLinearFilter, NoToneMapping, GLSL3, Texture, CanvasTexture, WebGLRenderTarget, LinearFilter, NoColorSpace, RGBAFormat, UnsignedByteType, Vector2, Vector3, Vector4 } from 'three';
 
 const SET = {
-    lamp: .95, spill: .75, key: .8,
+    lamp: .72, spill: .75, key: .8,
     core: 1.5, hot: 1, halo: [.48, .26, .18],
     lines: .2, grain: .1, bend: .010,
-    mirror: 1.5,                // the words in the rim
-    inner: .075, window: .075, dust: .55,
+    mirror: 3,                // the words in the rim
+    inner: .075, window: .46, dust: .55,
     breath: .012, band: .018, noise: .012,
     strike: 1.25, settle: 230, fade: 85
 };
@@ -32,53 +33,112 @@ const BLUR = `in vec2 vUv; out vec4 o; uniform sampler2D from; uniform vec2 step
 const LIGHT = `in vec2 vUv; out vec4 o; uniform sampler2D zoneT; uniform vec2 zn; uniform float z[15]; void main(){ vec2 p=vec2(vUv.x,1.-vUv.y), e=.5*zn/vec2(textureSize(zoneT,0)); p=clamp(p,e,1.-e);
     float sum=0.; for(int i=0;i<int(zn.x*zn.y);i++){ float v=texture(zoneT,(vec2(float(i%int(zn.x)),float(i/int(zn.x)))+p)/zn).r; sum+=v*v*z[i]; } o=vec4(sqrt(sum*.25)+(h2(gl_FragCoord.xy)-.5)/255.); }`;
 
-const SHAPE_VERT = `uniform float press, turn; uniform vec2 axis; out vec3 P, N; out vec2 rest;
-    const float D=${DIST}.; void main(){ vec3 p=position, n=normal; vec2 r=p.xy*D/(D-p.z); rest=r;
-    if(turn!=0.){ float c=cos(turn), s=sin(turn); mat2 m=mat2(c,s,-s,c); p.xy=axis+m*(p.xy-axis); n.xy=m*n.xy; }
-    p.z-=press; P=p; N=n; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`;
-// Everything that isn't glass
-const SHAPE = `in vec3 P, N; in vec2 rest; out vec4 o;
-uniform sampler2D upT, downT, lightT, keyT, knobT, g0, g1, g2; uniform vec2 size; uniform vec3 tint; uniform vec4 tube, knobBox; uniform float down, press1, mine, gloss, lamp, spill, keyK, keyOn, mirror, own;
-void main(){ const float D=${DIST}.; vec2 s=P.xy*D/(D-P.z), a=rest/size+.5, b=s/size+.5; vec2 duv=vec2(b.x,1.-b.y), ruv=vec2(a.x,1.-a.y);
-    vec3 room; if(mine>1.5) room=lin(texture(knobT,(duv*size-knobBox.xy)/knobBox.zw).rgb);
-    else room=mix(lin(texture(upT,mine>.5?ruv:duv).rgb),lin(texture(downT,duv).rgb),down);
-    vec3 col=room*lamp; float l=texture(lightT,b).r; col+=tint*l*l*4.*spill;
-    float kv=texture(keyT,mine>.5&&mine<1.5?ruv:duv).r; kv*=kv*keyOn; col+=tint*kv*keyK*(1.-.22*press1*own); col+=vec3(.5,.55,.5)*kv*kv*.16;
-    if(gloss>0.){ // the words, mirrored in the black plastic: where does the look go when it bounces off here?
-        vec3 n=normalize(N), v=normalize(vec3(0.,0.,D)-P), r=reflect(-v,n);
-        r=normalize(r+(vec3(h3(vec3(floor(P.xy*1.5),1.)),h3(vec3(floor(P.xy*1.5),2.)),0.)-vec3(.5,.5,0.))*.03);
-        float far=(-44.-P.z)/min(r.z,-.02); vec3 h=P+r*far; vec2 q=h.xy*D/(D-h.z); vec2 t=(vec2(q.x,-q.y)+size*.5-tube.xy)/tube.zw; t.y=1.-t.y;
-        float f=.045+.955*pow(1.-max(dot(n,v),0.),4.), blur=clamp(far/70.,0.,1.);
-        float hit=step(r.z,-.02)*smoothstep(-.10,.06,t.x)*smoothstep(1.10,.94,t.x)*smoothstep(-.06,.03,t.y)*smoothstep(1.06,.97,t.y);
-        float w=mix(texture(g0,t).r,texture(g1,t).r*1.3,smoothstep(0.,.5,blur)); w=mix(w,texture(g2,t).r*1.5,smoothstep(.4,1.,blur));
-        col+=mix(tint,vec3(1.),.08)*w*f*hit*mirror*gloss; }
-    o=vec4(srgb(col)+(h3(vec3(gl_FragCoord.xy,3.))-.5)/255.,1.); }`;
-const GLASS = `in vec3 P, N; in vec2 rest; out vec4 o;
-uniform sampler2D textT, wordsT, lightT, g0, g1, g2, dustT; uniform vec2 size, head; uniform vec4 glass, seen, tube, pane; uniform vec3 tint, halo; uniform float lamp, core, hot, lines, pitch, grain, bend, inner, win, dust, breath, band, noise, now, radius;
+// The lamps of the room: middle, two half sides, color and strength. The same as in the Blender scene
+const LAMPS = (w, h) => { const m = Math.max(w, h); return [
+    [[-w * .8 - 1, h * .6 + 2.6, 4.2], [0, -h * .1, 0], 2.1, 1.6, 980 * (m / 5.6) ** 1.2, [1, .95, .86]],
+    [[w * .5 + 4, -h * .3, 6], [0, 0, 0], 4, 4, 170, [.72, .84, 1]],
+    [[0, h * .5 + 5.5, 2.4], [0, h * .2, 0], 5, .8, 150, [1, .97, .9]]
+]; };
+// Added to Three's own physical material
+const VERT_HEAD = 'attribute vec2 front; varying vec2 vFront; varying vec3 vPlace;\n';
+const FRAG_HEAD = `varying vec2 vFront; varying vec3 vPlace; uniform mat3 normalMatrix;
+uniform sampler2D colorT, normalT, surfaceT, lightMapT, glowT, keyT, g0, g1, g2; uniform vec3 tint; uniform vec4 words; uniform vec2 size;
+uniform float lightK, albedoK, room, spill, keyK, keyOn, mirror, gloss, sunk, fixedLight; uniform vec3 lampAt[3], lampX[3], lampY[3], lampC[3];
+float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+vec3 unsrgb(vec3 c){ return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c)); }
+float part(sampler2D t,float i,float n){ vec2 e=.5/vec2(textureSize(t,0)); return texture2D(t,vec2(vFront.x,(i+clamp(1.-vFront.y,e.y*n,1.-e.y*n))/n)).r; }
+// The highlight of a lamp with a size: the point of it that is nearest to the way the look bounces off
+vec3 lampShine(vec3 P,vec3 n,vec3 v,vec3 f0,float rough){ vec3 sum=vec3(0.), r=reflect(-v,n); float a=rough*rough, nv=max(dot(n,v),.001);
+    for(int i=0;i<3;i++){ vec3 L=lampAt[i]-P, nL=normalize(cross(lampX[i],lampY[i])); float hx=length(lampX[i]), hy=length(lampY[i]); vec3 X=lampX[i]/hx, Y=lampY[i]/hy;
+        float t=dot(L,nL)/dot(r,nL); vec3 hit=t>0.?r*t-L:normalize(r-nL*dot(r,nL))*1e3; vec3 q=L+X*clamp(dot(hit,X),-hx,hx)+Y*clamp(dot(hit,Y),-hy,hy);
+        float d=length(q); vec3 l=q/d, h=normalize(l+v); float nl=max(dot(n,l),0.), nh=max(dot(n,h),0.), wide=clamp(sqrt(hx*hy)/(2.*d)+a,0.,1.), a2=a*a, k=nh*nh*(a2-1.)+1.;
+        float D=a2/(3.14159*k*k)*(a*a)/(wide*wide), g=(a+1.)*(a+1.)/8., G=1./((nl*(1.-g)+g)*(nv*(1.-g)+g)*4.); vec3 F=f0+(1.-f0)*pow(1.-max(dot(v,h),0.),5.);
+        float area=4.*hx*hy; sum+=F*D*G*nl*lampC[i]*area*max(dot(-l,-nL)*sign(dot(L,nL)),0.)/(d*d); }
+    return sum; }
+`;
+const shaped = {      // pieces of Three's shader, and what stands there instead
+    '#include <map_fragment>': 'diffuseColor.rgb=unsrgb(texture2D(colorT,vFront).rgb);',
+    '#include <roughnessmap_fragment>': 'float roughnessFactor=clamp(part(surfaceT,0.,3.),.06,1.);',
+    '#include <metalnessmap_fragment>': 'float metalnessFactor=part(surfaceT,1.,3.);',
+    '#include <normal_fragment_maps>': 'vec2 bumpXY=vec2(part(normalT,0.,2.),part(normalT,1.,2.))*2.-1.; normal=normalize(normalMatrix*vec3(bumpXY,sqrt(max(1.-dot(bumpXY,bumpXY),.0004)))); ',
+    '#include <lights_fragment_maps>': `float openTo=part(surfaceT,2.,3.); vec3 map=texture2D(lightMapT,vFront).rgb; map*=map*lightK/albedoK; vec3 eye=normalize(vec3(0.,0.,${DIST}.)-vPlace);
+        irradiance+=PI*map*room*mix(.62,1.,1.-sunk); radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*room;
+        #ifdef USE_CLEARCOAT
+            clearcoatRadiance+=getIBLRadiance(geometryViewDir,geometryClearcoatNormal,material.clearcoatRoughness)*room;
+        #endif`,
+    '#include <aomap_fragment>': `float nv=saturate(dot(geometryNormal,geometryViewDir)), so=saturate(pow(nv+openTo,exp2(-16.*material.roughness-1.))-1.+openTo); so*=smoothstep(.0,.12,nv); reflectedLight.indirectSpecular*=so; 
+        #ifdef USE_CLEARCOAT
+            clearcoatSpecularIndirect*=so;
+        #endif
+        float reached=smoothstep(.01,.16,dot(map,vec3(.33))); vec3 shine=lampShine(vPlace*.01,geometryNormal,eye,material.specularColor,material.roughness);
+        #ifdef USE_CLEARCOAT
+            shine+=lampShine(vPlace*.01,normalize(nonPerturbedNormal),eye,vec3(.04),material.clearcoatRoughness)*material.clearcoat;
+        #endif
+        reflectedLight.directSpecular+=min(shine,vec3(1.6))*reached*room*smoothstep(.03,.2,nv);
+        float lit=texture2D(glowT,vFront).r, kv=texture2D(keyT,vFront).r; kv*=kv*keyOn;
+        totalEmissiveRadiance+=tint*lit*lit*4.*spill+tint*kv*keyK*mix(1.,.76,sunk)+vec3(.5,.55,.5)*kv*kv*.16;
+        if(gloss>0.){ // the words in the black rim: where does the look go when it bounces off here?
+            vec3 r=reflect(-eye,geometryNormal); float far=(-44.-vPlace.z)/min(r.z,-.02); vec3 h=vPlace+r*far; vec2 q=h.xy*${DIST}./(${DIST}.-h.z), t=(vec2(q.x,-q.y)+size*.5-words.xy)/words.zw; t.y=1.-t.y;
+            vec3 F=material.specularColor+(1.-material.specularColor)*pow(1.-max(dot(geometryNormal,eye),0.),5.); float blur=clamp(far/60.*material.roughness*3.,0.,1.);
+            float hit=step(r.z,-.02)*smoothstep(-.10,.06,t.x)*smoothstep(1.10,.94,t.x)*smoothstep(-.06,.03,t.y)*smoothstep(1.06,.97,t.y);
+            float w=mix(texture2D(g0,t).r,texture2D(g1,t).r*1.3,smoothstep(0.,.5,blur)); w=mix(w,texture2D(g2,t).r*1.5,smoothstep(.4,1.,blur));
+            totalEmissiveRadiance+=mix(tint,vec3(1.),.08)*w*F*hit*mirror*smoothstep(.02,.14,nv); }`,
+    '#include <opaque_fragment>': '#include <opaque_fragment>\n gl_FragColor.rgb=mix(gl_FragColor.rgb,.6+.4*(1.-exp(-(gl_FragColor.rgb-.6)/.4)),step(.6,gl_FragColor.rgb));',
+    '#include <dithering_fragment>': 'gl_FragColor.rgb+=(h2(gl_FragCoord.xy)-.5)/255.;'
+};
+const GLASS_HEAD = `varying vec2 vFront; varying vec3 vPlace;
+uniform sampler2D textT, wordsT, glowT, g0, g1, g2, dustT; uniform samplerCube roomT; uniform vec2 size, head; uniform vec4 glass, seen, words; uniform vec3 tint, halo; uniform float room, core, hot, lines, pitch, grain, bend, inner, win, dust, breath, band, noise, now, radius;
+float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+float h3(vec3 p){ return h2(p.xy+p.z*17.13); }
 float box(vec2 p,vec2 c,vec2 h,float r){ vec2 d=abs(p-c)-h+r; return length(max(d,0.))+min(max(d.x,d.y),0.)-r; }
-// the room behind the viewer: a window with blinds, a strip of ceiling light, an open door
-float room(vec2 d){ vec2 w=(d-pane.xy)/pane.zw; w.x+=w.y*.12; float e=.14;
-    float p=smoothstep(1.+e,1.-e,abs(w.x))*smoothstep(1.+e,1.-e,abs(w.y)); p*=1.-.85*smoothstep(.10,.04,abs(w.x+.02)); p*=.62+.38*smoothstep(-.5,.5,sin(w.y*19.)); p*=.75+.35*smoothstep(1.,-1.,w.y);
-    float top=exp(-pow((d.y+.93)/.09,2.))*.34*smoothstep(.95,.2,abs(d.x-.1)), door=smoothstep(.05,.0,abs(d.x+.86)-.02)*smoothstep(.55,.1,abs(d.y-.1))*.2; return p+top+door; }
-void main(){ const float D=${DIST}.; vec2 s=P.xy*D/(D-P.z), p=vec2(s.x,-s.y)+size*.5, duv=p/size; vec3 nn=normalize(N), v=normalize(vec3(0.,0.,D)-P);
-    vec2 n=clamp((p-glass.xy)/glass.zw,-1.,1.), a=pow(abs(n),vec2(2.6)), c=p-glass.xy; float sd=-box(p,seen.xy,seen.zw,radius);
-    vec2 q=glass.xy+c*(1.+bend*(n.yx*n.yx)*1.3+bend*.25*n*n-bend*.35); q-=head*.5*(1.-a.x*a.y);
-    vec2 t=(q-tube.xy)/tube.zw, tt=vec2(t.x,1.-t.y); float in1=step(abs(t.x-.5),.5)*step(abs(t.y-.5),.5);
-    float I=texture(textT,tt).r/.44*in1, b0=texture(g0,tt).r, b1=texture(g1,tt).r, b2=texture(g2,tt).r, row=.5+.5*cos(6.28318*q.y/pitch), wide=b1*.5+b2;
-    float live=1.+breath*sin(now*1.7)+band*exp(-pow((fract(now*.11)*1.5-.25-duv.y)/.09,2.));
-    float beam=I*(1.-lines*row*(1.-.35*min(I,1.)))*(1.-grain*h2(floor(q*2.))), shade=.25+.75*smoothstep(-.5,11.,sd);
-    vec3 light=tint*beam*core+mix(tint,vec3(1.),.55)*pow(min(beam,2.),2.)*hot*(.12+1.25*b0*b0);
-    light+=tint*(b0*halo.x+b1*halo.y+b2*halo.z)*(.94+.06*row)+tint*.0035+vec3(.0042,.005,.0047)*lamp;
-    vec3 w=texture(wordsT,tt).rgb; light*=live*shade*(1.-.86*max(0.,w.b-w.r)*in1);
-    light+=mix(tint,vec3(1.),.15)*texture(g0,tt+vec2(.9+head.x*.9,-3.6+head.y*.9)/tube.zw).r*inner*shade;      // second image from the inside of the glass
-    float fres=.04+.96*pow(1.-max(dot(nn,v),0.),5.); vec2 d=n*(1.-.16*n.yx*n.yx*min(vec2(1.),glass.wz/glass.zw))-head*vec2(.05,.035); float r=room(d);
-    light+=vec3(.78,.9,1.)*r*win*(.9+6.*fres)*lamp;
-    // at its edge the glass turns away and shows the lit wall of the well
-    vec2 o1=normalize(c/glass.zw+1e-4); float l=texture(lightT,vec2(duv.x+o1.x*.055,1.-duv.y-o1.y*.035)).r; float edge=smoothstep(26.,0.,sd); light+=tint*l*l*4.*edge*edge*.30;
-    vec2 du=texture(dustT,duv).rg; light+=(vec3(.8,.9,1.)*(r*.10+.014)*lamp+tint*wide*.17)*(du.r*.9+du.g*.35)*dust;
-    float line=smoothstep(1.2,0.,abs(sd-1.7))*.9+smoothstep(4.,0.,abs(sd-4.5))*.22; light+=(tint*(wide*.9+l*l*.5)+vec3(.03,.033,.037)*lamp*smoothstep(-.2,1.,n.y*.7+n.x*.5))*line;
-    light*=smoothstep(-1.,1.4,sd)*.97+.03; light*=1.+noise*(h3(vec3(gl_FragCoord.xy,fract(now*7.)*91.))-.5)*2.;
-    o=vec4(srgb(light)+(h3(vec3(gl_FragCoord.xy,3.))-.5)/255.,1.); }`;
+float sd, edgeOn; vec2 nn;
+`;
+const glassed = {
+    '#include <normal_fragment_maps>': `vec2 p=vec2(vFront.x,1.-vFront.y)*size; nn=clamp((p-glass.xy)/glass.zw,-1.,1.); sd=-box(p,seen.xy,seen.zw,radius);
+        normal=normalize(vec3(nn.x*${.33}+head.x*.012,-nn.y*${.5}-head.y*.012,1.)); edgeOn=smoothstep(14.,0.,sd); normal=normalize(normal+vec3(nn.x,-nn.y,0.)*edgeOn*edgeOn*.5);`,
+    '#include <lights_fragment_maps>': '',
+    '#include <aomap_fragment>': `vec2 duv=p/size, a=pow(abs(nn),vec2(2.6)), c=p-glass.xy; vec3 eye=normalize(vec3(0.,0.,${DIST}.)-vPlace);
+        vec2 q=glass.xy+c*(1.+bend*(nn.yx*nn.yx)*1.3+bend*.25*nn*nn-bend*.35); q-=head*.5*(1.-a.x*a.y);
+        vec2 t=(q-words.xy)/words.zw, tt=vec2(t.x,1.-t.y); float in1=step(abs(t.x-.5),.5)*step(abs(t.y-.5),.5);
+        float I=texture2D(textT,tt).r/.44*in1, b0=texture2D(g0,tt).r, b1=texture2D(g1,tt).r, b2=texture2D(g2,tt).r, row=.5+.5*cos(6.28318*q.y/pitch), wide=b1*.5+b2;
+        float live=1.+breath*sin(now*1.7)+band*exp(-pow((fract(now*.11)*1.5-.25-duv.y)/.09,2.)), beam=I*(1.-lines*row*(1.-.35*min(I,1.)))*(1.-grain*h2(floor(q*2.))), shade=.25+.75*smoothstep(-.5,11.,sd);
+        vec3 light=tint*beam*core+mix(tint,vec3(1.),.55)*min(beam,2.)*min(beam,2.)*hot*(.12+1.25*b0*b0);
+        light+=tint*(b0*halo.x+b1*halo.y+b2*halo.z)*(.94+.06*row)+tint*.0035+vec3(.0042,.005,.0047)*room;
+        vec3 w=texture2D(wordsT,tt).rgb; light*=live*shade*(1.-.86*max(0.,w.b-w.r)*in1);
+        light+=mix(tint,vec3(1.),.15)*texture2D(g0,tt+vec2(.9+head.x*.9,-3.6+head.y*.9)/words.zw).r*inner*shade;
+        // the glass itself: the room mirrored in its front
+        vec3 r=reflect(-eye,normal); float f=.043+.957*pow(1.-max(dot(normal,eye),0.),5.); vec3 seenRoom=textureCube(roomT,r,1.5).rgb; light+=seenRoom*f*win*room;
+        float l=texture2D(glowT,vFront).r; vec2 o1=normalize(c/glass.zw+1e-4); float wall=texture2D(glowT,vec2(duv.x+o1.x*.055,1.-duv.y-o1.y*.035)).r; light+=tint*wall*wall*4.*edgeOn*edgeOn*.35;
+        vec2 du=texture2D(dustT,vec2(duv.x,1.-duv.y)).rg; light+=(vec3(.8,.9,1.)*(dot(seenRoom,vec3(.33))*.02+.014)*room+tint*wide*.17)*(du.r*.9+du.g*.35)*dust;
+        float line=smoothstep(1.2,0.,abs(sd-1.7))*.9+smoothstep(4.,0.,abs(sd-4.5))*.22; light+=(tint*(wide*.9+wall*wall*.5)+vec3(.03,.033,.037)*room*smoothstep(-.2,1.,nn.y*.7+nn.x*.5))*line;
+        light*=smoothstep(-1.,1.4,sd)*.97+.03; light*=1.+noise*(h3(vec3(gl_FragCoord.xy,fract(now*7.)*91.))-.5)*2.;
+        totalEmissiveRadiance=light; reflectedLight.indirectSpecular=reflectedLight.directSpecular=vec3(0.);`,
+    '#include <opaque_fragment>': shaped['#include <opaque_fragment>'],
+    '#include <dithering_fragment>': shaped['#include <dithering_fragment>']
+};
+
+// The office behind the viewer, for the reflections: a window with blinds and a long ceiling light
+function office(data) {
+    const room = new Scene(), paint = (r, g, b, side = DoubleSide) => { const m = new MeshBasicMaterial({ side }); m.color.setRGB(r, g, b); return m; };
+    const add = (geo, mat, x, y, z) => { const m = new Mesh(geo, mat); m.position.set(x, y, z); room.add(m); return m; };
+    add(new BoxGeometry(12, 8, 14), paint(.05, .052, .05, BackSide), 0, 1, 1);
+    add(new PlaneGeometry(12, 14), paint(.10, .10, .095), 0, 4.9, 1).rotation.x = Math.PI / 2;
+    add(new PlaneGeometry(12, 14), paint(.022, .022, .021), 0, -2.9, 1).rotation.x = Math.PI / 2;
+    add(new PlaneGeometry(6.5, .3), paint(1.7, 1.8, 1.75), 0, 4.85, -3.4).rotation.x = Math.PI / 2;
+    // The window stands where it is mirrored in an empty part of the glass
+    const [px, py, pw, ph] = data.pane, bounce = (x, y) => {
+        const n = new Vector3(x * .33, -y * .5, 1).normalize(), eye = new Vector3(data.w / 2 - data.glass[0] - x * data.glass[2], data.glass[1] + y * data.glass[3] - data.h / 2, DIST).normalize();
+        return n.multiplyScalar(2 * n.dot(eye)).sub(eye).normalize();
+    };
+    const far = 4.4, at = bounce(px, py).multiplyScalar(far), w = bounce(px + pw, py).multiplyScalar(far).distanceTo(at) * 2, h = bounce(px, py + ph).multiplyScalar(far).distanceTo(at) * 2, win = new Group();
+    const piece = (geo, mat, x, y, z) => { const m = new Mesh(geo, mat); m.position.set(x, y, z); win.add(m); };
+    piece(new PlaneGeometry(w, h), paint(7, 8.4, 9.6), 0, 0, 0);
+    piece(new PlaneGeometry(w, h * .3), paint(3.2, 3.9, 3.6), 0, -h * .35, .01);
+    for (let i = 0; i < 11; i++) piece(new PlaneGeometry(w, h * .034), paint(1.5, 1.6, 1.6), 0, h * (.46 - i * .092), .03);
+    piece(new PlaneGeometry(w * .05, h), paint(.12, .12, .12), 0, 0, .05); piece(new PlaneGeometry(w * 1.1, h * .05), paint(.12, .12, .12), 0, -h * .5, .05); piece(new PlaneGeometry(w * 1.1, h * .05), paint(.12, .12, .12), 0, h * .5, .05);
+    win.position.copy(at); win.lookAt(0, 0, 0); win.rotateZ(px * .25); room.add(win);
+    return room;
+}
 
 const bytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0)).buffer;
 
@@ -92,6 +152,7 @@ async function make(mini, data) {
     const pictures = Object.fromEntries(await Promise.all(Object.entries(data.pictures).map(async ([name, src]) => [name, await load(src)])));
     const info = gl.getExtension('WEBGL_debug_renderer_info'), soft = /swiftshader|software|llvmpipe|basic render/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '');
     const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true });
+    renderer.toneMapping = NoToneMapping;
     renderer.autoClear = false;
     renderer.setClearColor(0x000000, 1);
 
@@ -101,34 +162,48 @@ async function make(mini, data) {
     const shape = name => {
         const m = data.mesh[name], g = new BufferGeometry(), p = new Float32Array(new Int16Array(bytes(m.p))).map(v => v / 40), n = new Float32Array(new Int8Array(bytes(m.n))).map(v => v / 120);
         g.setAttribute('position', new BufferAttribute(p, 3));
+        g.setAttribute('front', new BufferAttribute(new Float32Array(p.length / 3 * 2).map((_, i) => { const q = Math.floor(i / 2) * 3, d = DIST / (DIST - p[q + 2]); return i % 2 ? p[q + 1] * d / H + .5 : p[q] * d / W + .5; }), 2));
         g.setAttribute('normal', new BufferAttribute(n, 3));
         g.setIndex(new BufferAttribute(m.big ? new Uint32Array(bytes(m.i)) : new Uint16Array(bytes(m.i)), 1));
         return g;
     };
     const picture = (image, flip = false) => Object.assign(new Texture(image), { flipY: flip, colorSpace: NoColorSpace, minFilter: LinearFilter, magFilter: LinearFilter, generateMipmaps: false, needsUpdate: true });
     const canvasOf = (w, h) => Object.assign(doc.createElement('canvas'), { width: w, height: h });
-    const down = canvasOf(pictures.device.width, pictures.device.height), dx = down.getContext('2d');
-    dx.drawImage(pictures.device, 0, 0);
-    ['copy', 'size'].forEach(name => dx.drawImage(pictures[name], ...data.patches[name]));
-    const turns = data.turns, knobC = canvasOf(turns.w, turns.h), kx = knobC.getContext('2d'), knobT = Object.assign(new CanvasTexture(knobC), { flipY: false, colorSpace: NoColorSpace, generateMipmaps: false, minFilter: LinearFilter });
-
     const number = name => parseFloat(win.getComputedStyle(mini).getPropertyValue(name));
     const area = [number('--x') - MARGIN, number('--y') - MARGIN, number('--tw') + 2 * MARGIN, number('--th') + 2 * MARGIN], [nx, ny] = data.zones;
     const u = value => ({ value });
+    const sheen = new PMREMGenerator(renderer), behind = office(data), cube = new WebGLCubeRenderTarget(512, { type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter }), eye = new CubeCamera(.05, 40, cube);
+    eye.update(renderer, behind);
+    const around = sheen.fromScene(behind, .01, .05, 40);
+    sheen.dispose();
+    renderer.setRenderTarget(null);
+    const lamps = LAMPS(W / 100, H / 100).map(([at, to, w, h, power, color]) => { const o = new Group(); o.up.set(0, 1, 0); o.position.set(...at); o.lookAt(...to); o.updateMatrixWorld(); return { at: o.position.clone(), x: new Vector3(w / 2, 0, 0).applyQuaternion(o.quaternion), y: new Vector3(0, h / 2, 0).applyQuaternion(o.quaternion), color: new Vector3(...color).multiplyScalar(power / (Math.PI * w * h)) }; });
     const shared = {
-        upT: u(picture(pictures.device)), downT: u(picture(down)), lightT: u(null), keyT: u(picture(pictures.key)), knobT: u(knobT), dustT: u(picture(dustPicture(W, H))), textT: u(null), wordsT: u(null), g0: u(null), g1: u(null), g2: u(null),
-        size: u(new Vector2(W, H)), head: u(new Vector2()), tint: u(new Vector3()), tube: u(new Vector4(...area)), knobBox: u(new Vector4(...turns.box)), glass: u(new Vector4(...data.glass)), seen: u(new Vector4(...data.seen)), pane: u(new Vector4(...data.pane)), radius: u(data.radius),
-        lamp: u(SET.lamp), spill: u(SET.spill * data.zoneMax), keyK: u(SET.key), keyOn: u(0), mirror: u(SET.mirror), core: u(SET.core), hot: u(SET.hot), halo: u(new Vector3(...SET.halo)), lines: u(SET.lines), pitch: u(2), grain: u(SET.grain), bend: u(SET.bend), inner: u(SET.inner), win: u(SET.window), dust: u(SET.dust), breath: u(0), band: u(0), noise: u(0), now: u(0)
+        colorT: u(picture(pictures.color, true)), normalT: u(picture(pictures.normal)), surfaceT: u(picture(pictures.surface)), lightMapT: u(picture(pictures.light, true)), glowT: u(null), keyT: u(picture(pictures.key, true)), dustT: u(picture(dustPicture(W, H), true)), textT: u(null), wordsT: u(null), g0: u(null), g1: u(null), g2: u(null), roomT: u(cube.texture),
+        size: u(new Vector2(W, H)), head: u(new Vector2()), tint: u(new Vector3()), words: u(new Vector4(...area)), glass: u(new Vector4(...data.glass)), seen: u(new Vector4(...data.seen)), radius: u(data.radius), lightK: u(data.lightMax),
+        lampAt: u(lamps.map(l => l.at)), lampX: u(lamps.map(l => l.x)), lampY: u(lamps.map(l => l.y)), lampC: u(lamps.map(l => l.color)),
+        room: u(SET.lamp), spill: u(SET.spill * data.zoneMax), keyK: u(SET.key), keyOn: u(0), mirror: u(SET.mirror), core: u(SET.core), hot: u(SET.hot), halo: u(new Vector3(...SET.halo)), lines: u(SET.lines), pitch: u(2), grain: u(SET.grain), bend: u(SET.bend), inner: u(SET.inner), win: u(SET.window), dust: u(SET.dust), breath: u(0), band: u(0), noise: u(0), now: u(0)
     };
-    const solid = (name, own = {}, fragment = SHAPE) => {
-        const uniforms = { ...shared, press: u(0), turn: u(0), axis: u(new Vector2()), down: u(0), press1: u(0), mine: u(0), gloss: u(0), own: u(0), ...own };
-        const mesh = new Mesh(shape(name), new ShaderMaterial({ glslVersion: GLSL3, vertexShader: SHAPE_VERT, fragmentShader: COMMON + fragment, uniforms }));
+    // `of` is how bright the material was while its light map was made
+    const solid = (name, of, own = {}, looks = {}, head = FRAG_HEAD, pieces = shaped) => {
+        const uniforms = { ...shared, albedoK: u(of), sunk: u(0), gloss: u(0), ...own }, material = new MeshPhysicalMaterial({ envMap: around.texture, ...looks });
+        material.customProgramCacheKey = () => name === 'glass' ? 'glass' : `shape ${Boolean(looks.clearcoat)}`;
+        material.onBeforeCompile = shader => {
+            Object.assign(shader.uniforms, uniforms);
+            shader.vertexShader = VERT_HEAD + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vFront=front; vPlace=(modelMatrix*vec4(position,1.)).xyz;');
+            shader.fragmentShader = head + Object.entries(pieces).reduce((code, [from, to]) => { if (!code.includes(from)) console.warn('mini 3d: not found', from); return code.replace(from, () => to); }, shader.fragmentShader);
+        };
+        const mesh = new Mesh(shape(name), material);
         mesh.frustumCulled = false;
         scene.add(mesh);
-        return uniforms;
+        return { mesh, uniforms };
     };
-    const plate = solid('plate'), ring = solid('ring', { gloss: u(1) }), copy = solid('copy', { mine: u(1), own: u(1) }), size = solid('lay', { mine: u(1) }), knob = solid('knob', { mine: u(2), axis: u(new Vector2(data.axis[0] - W / 2, H / 2 - data.axis[1])) });
-    solid('glass', {}, GLASS);
+    solid('plate', .16);
+    solid('ring', .05, { gloss: u(1) }, { clearcoat: .35, clearcoatRoughness: .12 });
+    const copy = solid('copy', .10, {}, { clearcoat: .5, clearcoatRoughness: .12 }), size = solid('lay', .06, {}, { clearcoat: .35, clearcoatRoughness: .18 }), knob = solid('knob', .06, {}, { clearcoat: .25, clearcoatRoughness: .2 });
+    solid('glass', 1, {}, { color: 0x000000, roughness: .05, side: DoubleSide }, GLASS_HEAD, glassed);
+    // The knob turns round its own middle
+    const axis = new Group(); axis.position.set(data.axis[0] - W / 2, H / 2 - data.axis[1], 0); scene.add(axis); axis.add(knob.mesh); knob.mesh.position.copy(axis.position).negate();
 
     /* ---------- The words, and their glow ---------- */
     const flatCam = new OrthographicCamera(-1, 1, 1, -1, 0, 1), full = new BufferGeometry();
@@ -137,11 +212,11 @@ async function make(mini, data) {
     const target = (w, h) => new WebGLRenderTarget(Math.max(1, Math.ceil(w)), Math.max(1, Math.ceil(h)), { depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter, format: RGBAFormat, type: UnsignedByteType, generateMipmaps: false });
     const phosphor = pass(PHOSPHOR, { text: u(null), last: u(null), k: u(new Vector2()), strike: u(0), open: u(1) }), blur = pass(BLUR, { from: u(null), step1: u(new Vector2()), gain: u(1) });
     const z = new Float32Array(15), spread = target(W / 2, H / 2), lit = pass(LIGHT, { zoneT: u(picture(pictures.zones)), zn: u(new Vector2(nx, ny)), z: u(z) });
-    shared.lightT.value = spread.texture;
+    shared.glowT.value = spread.texture;
 
     const colors = Object.keys(TINT);
     const state = { color: mini.dataset.color, down: '', ready: mini.dataset.state === 'ready', still: false, tint: tintOf(mini.dataset.color), key: 0, head: [0, 0], look: [0, 0], open: 0, copy: 0, size: 0, angle: colors.indexOf(mini.dataset.color) * 36 };
-    let words, wctx, wordsT, back, front, glow, scale = 0, unit = 1, want = new Array(nx * ny).fill(0), shownTurn = -1;
+    let words, wctx, wordsT, back, front, glow, scale = 0, unit = 1, want = new Array(nx * ny).fill(0);
     const tiny = canvasOf(nx * 8, ny * 8), tctx = tiny.getContext('2d', { willReadFrequently: true });
     let dirty = true, born = null, last = null, drawn = -1e9, until = 0, blink = 0, gone = false, asked = 0, level = soft ? 2 : 0, slow = 0;
 
@@ -205,13 +280,9 @@ async function make(mini, data) {
             });
             lit.draw(spread);
         }
-        // The knob: the picture of it at this angle
-        const turn = Math.max(0, Math.min(turns.count - 1, Math.round(state.angle / turns.step)));
-        if (turn !== shownTurn) { shownTurn = turn; kx.drawImage(pictures.turns, -(turn % turns.columns) * turns.w, -Math.floor(turn / turns.columns) * turns.h); knobT.needsUpdate = true; }
-        knob.turn.value = -turn * turns.step * Math.PI / 180;
-        copy.press.value = state.copy * 8; copy.press1.value = state.copy; copy.down.value = state.copy;
-        size.press.value = state.size * 7; size.down.value = state.size;
-        plate.down.value = Math.max(state.copy, state.size);
+        axis.rotation.z = -state.angle * Math.PI / 180;
+        copy.mesh.position.z = -8 * state.copy; copy.uniforms.sunk.value = state.copy;
+        size.mesh.position.z = -7 * state.size; size.uniforms.sunk.value = state.size;
         shared.textT.value = front.texture;
         shared.tint.value.set(...state.tint); shared.head.value.set(...state.head); shared.keyOn.value = state.key * data.keyMax;
         ['breath', 'band', 'noise'].forEach(name => { shared[name].value = state.still ? 0 : SET[name]; });
@@ -258,7 +329,7 @@ async function make(mini, data) {
     const screen = {
         canvas, state, count: 0, test: false, soft, set3: shared, step: draw, blink: n => { blink = n; dirty = true; }, touch,
         set(part) { Object.assign(state, part); touch(); },
-        stop() { gone = true; on.forEach(off => off()); canvas.remove(); delete mini.dataset.live; renderer.dispose(); gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+        stop() { gone = true; on.forEach(off => off()); canvas.remove(); delete mini.dataset.live; around.dispose(); cube.dispose(); renderer.dispose(); gl.getExtension('WEBGL_lose_context')?.loseContext(); }
     };
     await doc.fonts.load('16px Monofonto').catch(() => {});
     wake();
