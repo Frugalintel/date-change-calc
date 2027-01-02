@@ -87,6 +87,30 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 .picks option { background: #0b120e; color: #e4e6d3; text-shadow: none; }
 .picks select:focus-visible { outline: 1px solid var(--lit); outline-offset: 2px; }
 
+/* ---------- The calendar, in the place of everything under the dates ---------- */
+.dates { display: none; min-width: 0; }
+.mini[data-dates] .dates { display: grid; grid-template-rows: auto 1fr auto; }
+.mini[data-dates] .tube :is(.alaska, .answer, .types, .picks, .list) { display: none; }
+.months { display: flex; align-items: center; gap: calc(2 * var(--k)); }
+.month { font-weight: 400; font-size: calc(15 * var(--k)); text-align: center; width: calc(122 * var(--k)); }
+.tube :is(.step, .shut) { cursor: pointer; padding: calc(4 * var(--k)) calc(9 * var(--k)); }
+.tube .step { font-size: calc(15 * var(--k)); }
+.tube .shut { margin-left: auto; padding-right: 0; color: var(--dim); text-decoration: underline; text-underline-offset: .2em; }
+.tube .step:hover, .days button:hover { background: color-mix(in srgb, var(--lit) 24%, transparent); }
+.tube .shut:hover { color: var(--lit); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: auto repeat(var(--weeks, 5), 1fr); text-align: center; }
+.days span { color: var(--dim); font-size: calc(12 * var(--k)); padding-bottom: calc(2 * var(--k)); }
+.tube .days button { cursor: pointer; display: grid; place-content: center; border: 1px solid transparent; font-size: calc(14.5 * var(--k)); line-height: 1; }
+/* No business that day: weekends and holidays */
+.tube .days [data-free="true"] { color: var(--dim); }
+.tube .days [data-mark="today"] { text-decoration: underline; text-underline-offset: .2em; }
+.tube .days [data-mark="other"] { border-color: color-mix(in srgb, var(--lit) 60%, transparent); }
+.tube .days [aria-pressed="true"] { background: var(--lit); color: var(--ink); text-shadow: none; }
+.hint { min-height: 1.2em; white-space: nowrap; overflow: hidden; }
+.mini[data-dates="pack"] .field:has(#pack), .mini[data-dates="load"] .field:has(#load) { border-color: var(--lit); }
+[data-layout="tall"][data-dates] .tube { align-content: start; gap: calc(12 * var(--k)); }
+[data-layout="tall"] .dates { height: calc(246 * var(--k)); }
+
 /* Wide: entries at the left, the answer at the right, what is copied along the bottom */
 [data-layout="wide"] .tube { grid-template-columns: minmax(0, 180fr) minmax(0, 234fr); column-gap: calc(12 * var(--k)); }
 [data-layout="wide"] { --aw: 234; --big: 36; }
@@ -98,6 +122,12 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 [data-layout="wide"] .types b { padding-inline: 0; font-size: calc(12.5 * var(--k)); }
 [data-layout="wide"] .list { grid-column: 1 / -1; padding-top: calc(2 * var(--k)); justify-content: flex-start; gap: calc(22 * var(--k)); }
 [data-layout="wide"] .fields .field { padding-top: calc(2.5 * var(--k)); }
+[data-layout="wide"][data-dates] .tube { align-content: start; grid-template-rows: auto auto 1fr; row-gap: calc(11 * var(--k)); }
+[data-layout="wide"][data-dates] .tube .alaska { display: flex; }
+[data-layout="wide"] .dates { grid-area: 1 / 2 / 4 / 3; height: calc(171 * var(--k)); }
+[data-layout="wide"] .tube :is(.step, .shut) { padding-block: calc(1 * var(--k)); }
+[data-layout="wide"] .tube .days button { font-size: calc(13.5 * var(--k)); }
+[data-layout="wide"] .days span { padding: 0; }
 
 /* Small: two boxes to a line, lists instead of keys */
 [data-layout="small"] { --aw: 224; --big: 31; line-height: 1.15; }
@@ -110,6 +140,15 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 [data-layout="small"] .picks { display: flex; justify-content: space-between; align-items: baseline; color: var(--dim); font-size: calc(12.5 * var(--k)); order: 2; }
 [data-layout="small"] .picks select { color: var(--lit); }
 [data-layout="small"] #clear-small { padding: 0; }
+[data-layout="small"][data-dates] .field:has(:is(#weight, #distance)) { display: none; }
+[data-layout="small"][data-dates] .tube { align-content: start; gap: calc(2 * var(--k)); }
+[data-layout="small"] .dates { height: calc(124 * var(--k)); position: relative; }
+[data-layout="small"] .month { width: calc(64 * var(--k)); font-size: calc(12.5 * var(--k)); }
+[data-layout="small"] .tube :is(.step, .shut) { padding: calc(1 * var(--k)) calc(6 * var(--k)); font-size: calc(12.5 * var(--k)); }
+[data-layout="small"] .tube .shut { padding-right: 0; text-decoration: none; }
+[data-layout="small"] .hint { position: absolute; left: calc(101 * var(--k)); top: calc(-1 * var(--k)); width: calc(86 * var(--k)); font-size: calc(12 * var(--k)); text-align: center; }
+[data-layout="small"] .tube .days button { font-size: calc(12.5 * var(--k)); }
+[data-layout="small"] .days span { padding: calc(1.5 * var(--k)) 0 0; line-height: 1; }
 [data-layout="small"] .answer { order: 3; }
 [data-layout="small"] .day { font-size: calc(14 * var(--k)); }
 [data-layout="small"] .facts { font-size: calc(12.5 * var(--k)); }
@@ -139,13 +178,18 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 :is([data-layout="tall"], [data-layout="small"]) .copy { display: flex; align-items: baseline; justify-content: center; gap: calc(7 * var(--k)); line-height: calc(var(--bh) * var(--k)); }
 :is([data-layout="tall"], [data-layout="small"]) .copy > * { font-size: calc(18 * var(--k)); line-height: calc(var(--bh) * var(--k)); }
 .size svg { position: relative; z-index: 1; display: block; width: 52%; margin: auto; fill: none; stroke: #ece7d2; stroke-width: 1.8; }
-/* The four colors round the knob */
-.dots i { position: absolute; left: 50%; top: 50%; width: calc(4 * var(--k)); height: calc(4 * var(--k)); margin: calc(-2 * var(--k)); border-radius: 50%; background: var(--c); transform: rotate(var(--a)) translateY(calc((var(--bw) / 2 + 2) * -1 * var(--k))); opacity: .55; }
+/* The four color lamps round the knob: a glass dome in a small metal ring. In the 3D version they are real shapes */
+.dots i { --s: 7.6; position: absolute; left: 50%; top: 50%; width: calc(var(--s) * var(--k)); height: calc(var(--s) * var(--k)); margin: calc(var(--s) / -2 * var(--k)); border-radius: 50%; transform: rotate(var(--a)) translateY(calc((var(--bw) / 2 + 4.5) * -1 * var(--k))) rotate(calc(var(--a) * -1));
+    background: radial-gradient(circle at 36% 27%, rgb(255 255 255 / .6) 0 5%, transparent 17%), radial-gradient(circle, color-mix(in srgb, var(--c) 62%, #000) 0 12%, color-mix(in srgb, var(--c) 34%, #000) 44%, color-mix(in srgb, var(--c) 14%, #000) 60%, #0a0b08 63% 66%, transparent 67%), linear-gradient(150deg, #a3a294, #4b4b42 45%, #1d1e19 75%, #55554b); box-shadow: 0 calc(1 * var(--k)) calc(1.6 * var(--k)) rgb(0 0 0 / .6); }
+.dots i::after { content: ""; position: absolute; inset: calc(-3 * var(--k)); border-radius: 50%; }
 .dots :nth-child(1) { --a: -54deg; --c: #27f38e; }
 .dots :nth-child(2) { --a: -18deg; --c: #ffbd42; }
 .dots :nth-child(3) { --a: 18deg; --c: #74c7f7; }
 .dots :nth-child(4) { --a: 54deg; --c: #e5e9e7; }
-[data-color="green"] .dots :nth-child(1), [data-color="amber"] .dots :nth-child(2), [data-color="blue"] .dots :nth-child(3), [data-color="white"] .dots :nth-child(4) { opacity: 1; box-shadow: 0 0 calc(4 * var(--k)) var(--c); }
+[data-color="green"] .dots :nth-child(1), [data-color="amber"] .dots :nth-child(2), [data-color="blue"] .dots :nth-child(3), [data-color="white"] .dots :nth-child(4) {
+    background: radial-gradient(circle at 36% 27%, rgb(255 255 255 / .85) 0 5%, transparent 17%), radial-gradient(circle, color-mix(in srgb, var(--c) 22%, #fff) 0 15%, var(--c) 42%, color-mix(in srgb, var(--c) 72%, #000) 60%, #0a0b08 63% 66%, transparent 67%), linear-gradient(150deg, color-mix(in srgb, var(--c) 35%, #a3a294), #55554b 45%, #2a2b25 75%, color-mix(in srgb, var(--c) 30%, #55554b));
+    box-shadow: 0 0 calc(4 * var(--k)) color-mix(in srgb, var(--c) 75%, transparent), 0 0 calc(11 * var(--k)) calc(1 * var(--k)) color-mix(in srgb, var(--c) 45%, transparent); }
+[data-layout="wide"] .dots i { --s: 6.6; transform: rotate(var(--a)) translateY(calc((var(--bw) / 2 + 2.6) * -1 * var(--k))) rotate(calc(var(--a) * -1)); }
 
 /* ---------- The living screen (js/mini-screen.js) ----------
    It paints the words as light, so here they only say how bright they are, and stay see-through. */
@@ -155,10 +199,16 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 .mini[data-live] .tube { opacity: 0; }
 /* A big bright area blinds more than letters do */
 .mini[data-live] .tube :is(.alaska, .types) input:checked + b { background: #b4b4b4; }
+.mini[data-live] .tube .days [aria-pressed="true"] { background: #989898; }
+.mini[data-live] .tube :is(.days [data-free="true"]:not([aria-pressed="true"]), .shut) { color: #ccc; }
+.mini[data-live] .tube .days span { color: #fff; }
 .mini[data-live] .tube .warn { color: #fff; }
 .mini[data-live] .field:has([aria-invalid="true"]) { border-color: #fff; background: #2c2c2c; }
 .mini[data-live] .field:has([aria-invalid="true"]) span { color: #fff; }
 .mini[data-live] :is(.case, .glass), .mini[data-live] .copy::before { display: none; }
+/* The words on the keys are part of the picture too, so they go down with them */
+.mini[data-live] :is(.copy > *, .size svg) { opacity: 0; transform: none !important; }
+.mini[data-live="solid"] .dots { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) { .mini * { transition: none !important; } .mini *::before, .mini *::after { transition: none !important; } }
 @media (forced-colors: active) { .case, .glass, .copy::before { display: none; } .mini { border: 1px solid; } .tube :is(.alaska, .types) input:checked + b { outline: 2px solid; } .mini > button { border: 1px solid ButtonBorder; } .size svg { stroke: ButtonText; } }

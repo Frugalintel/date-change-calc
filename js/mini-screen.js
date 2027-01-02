@@ -24,7 +24,9 @@ const MiniScreen = (() => {
         window: .06,        // the window of the room in the glass
         dust: .5,
         breath: .012, band: .018, noise: .012,      // at rest
-        strike: 1.25, settle: 230, fade: 85         // how much brighter a new letter is, and how fast it settles and goes, in ms
+        strike: 1.25, settle: 230, fade: 85,        // how much brighter a new letter is, and how fast it settles and goes, in ms
+        caret: { on: 400, off: 280, hold: 520, fade: 28 },      // the cursor: lit, dark, steady after a key, and how fast it goes out
+        press: { hold: 110, down: 20, up: 48, words: 170, flash: 190 }      // keys: shortest press, speed down and up, change of the words, flash after copying
     };
     const REST = 1000 / 24, AWAY = 1000 / 12;       // time between pictures at rest, and while another program is in front
     const MARGIN = 14;                              // room for the glow round the words, in px of the device
@@ -32,11 +34,13 @@ const MiniScreen = (() => {
     const VERT = `#version 300 es
 in vec2 a; out vec2 uv; uniform float flip; void main(){ uv=a*.5+.5; if(flip>.5) uv.y=1.-uv.y; gl_Position=vec4(a,0,1); }`;
     const HEAD = '#version 300 es\nprecision highp float; in vec2 uv; out vec4 o;\n';
-    // r: what glows now. g: what has glowed for a while, so the difference is what is new
-    const PHOSPHOR = HEAD + `uniform sampler2D text, last; uniform vec2 k; uniform float strike, open; void main(){
+    // r: all that glows now. g: what has glowed for a while, so the difference is what is new. b: the words alone. a: the cursor alone,
+    // which goes out faster than letters do and turns a letter under it dark
+    const PHOSPHOR = HEAD + `uniform sampler2D text, last; uniform vec2 k; uniform vec4 caret; uniform float strike, open, caretOn, caretK; void main(){
         vec2 q=uv; float y=(uv.y-.5)/max(open,.004)+.5; q.y=y; float on=step(abs(y-.5),.5);
-        float t=texture(text,q).r*on; t=min(1.,t+(1.-open)*.8*on*step(.02,1.-open)); vec2 b=texture(last,uv).rg;
-        float held=b.g*2.; float g=mix(held,t,k.y); float want=(t+strike*max(0.,t-held))*.44; o=vec4(max(want,b.r*k.x-.003),g*.5,0,1); }`;
+        float t=texture(text,q).r*on; t=min(1.,t+(1.-open)*.8*on*step(.02,1.-open)); vec4 b=texture(last,uv);
+        float held=b.g*2.; float g=mix(held,t,k.y); float want=(t+strike*max(0.,t-held))*.44, w=max(want,b.b*k.x-.003);
+        vec2 in1=step(caret.xy,q)*step(q,caret.zw); float c=max(in1.x*in1.y*on*caretOn*.5,b.a*caretK-.004); o=vec4(max(w*(1.-min(1.,c*2.)),c*(1.-.9*min(1.,t))),g*.5,w,c); }`;
     const BLUR = HEAD + `uniform sampler2D from; uniform vec2 step1; uniform float gain; void main(){ float s=texture(from,uv).r*.2270270;
         s+=(texture(from,uv+step1*1.3846154).r+texture(from,uv-step1*1.3846154).r)*.3162162; s+=(texture(from,uv+step1*3.2307692).r+texture(from,uv-step1*3.2307692).r)*.0702703; o=vec4(min(s*gain,1.)); }`;
     // The light of the screen on everything round it: each part of the screen has its own light picture, added up by how bright it is
@@ -44,9 +48,9 @@ in vec2 a; out vec2 uv; uniform float flip; void main(){ uv=a*.5+.5; if(flip>.5)
         float sum=0.; for(int i=0;i<int(zn.x*zn.y);i++){ float v=texture(zoneT,(vec2(float(i%int(zn.x)),float(i/int(zn.x)))+p)/zn).r; sum+=v*v*z[i]; }
         float d=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5; o=vec4(sqrt(sum*.25)+d/255.); }`;
     const LAST = HEAD + `
-uniform sampler2D lampT, lightT, keyT, textT, wordsT, g0, g1, g2, dustT;
+uniform sampler2D lampT, downT, capsT, lightT, keyT, textT, wordsT, g0, g1, g2, dustT;
 uniform vec2 size, head; uniform vec4 glass, seen, tube, pane; uniform vec3 tint; uniform float keyOn, lamp, spill, keyK, core, hot, lines, pitch, grain, bend, inner, win, dust, breath, band, noise, now, radius;
-uniform vec3 halo; uniform vec2 scale;
+uniform vec3 halo, split; uniform vec4 keyBox; uniform vec2 press; uniform float swap, flash;
 vec3 lin(vec3 c){ return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c)); }
 vec3 srgb(vec3 c){ c=max(c,0.); c=mix(c,.6+.4*(1.-exp(-(c-.6)/.4)),step(.6,c)); return mix(c*12.92,1.055*pow(max(c,1e-6),vec3(1./2.4))-.055,step(.0031308,c)); }
 float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
@@ -61,10 +65,12 @@ float room(vec2 d){
     float door=smoothstep(.05,.0,abs(d.x+.86)-.02)*smoothstep(.55,.1,abs(d.y-.1))*.2;
     return pane+top+door; }
 void main(){
-    vec2 p=vec2(uv.x,1.-uv.y)*size, duv=p/size; vec4 L=texture(lampT,duv); float m=L.a;
+    vec2 p=vec2(uv.x,1.-uv.y)*size, duv=p/size; float side=smoothstep(-1.5,1.5,dot(p,split.xy)-split.z), down=mix(press.y,press.x,side); vec4 L=texture(lampT,duv); if(down>0.) L.rgb=mix(L.rgb,texture(downT,duv).rgb,down); float m=L.a;
     vec3 col=lin(L.rgb)*lamp;
     if(m<.999){ float v=texture(lightT,uv).r, li=v*v*4.;
-        float kv=texture(keyT,duv).r; col+=tint*(li*spill+kv*kv*keyOn*keyK); col+=vec3(.5,.55,.5)*pow(kv*kv*keyOn,2.)*.16; }
+        float kv=texture(keyT,duv).r, hole=box(p,keyBox.xy,keyBox.zw,7.); kv*=1.-press.x*.8*smoothstep(-2.6,-.9,hole)*smoothstep(7.,2.,hole); kv*=(1.-.14*press.x)*(1.+.22*flash); col+=tint*(li*spill+kv*kv*keyOn*keyK); col+=vec3(.5,.55,.5)*pow(kv*kv*keyOn,2.)*.16;
+        // what is printed on the keys
+        vec3 cap=texture(capsT,duv-vec2(0.,1.5*down)/size).rgb; col=mix(col,mix(vec3(.49,.51,.38),vec3(.004,.006,.005),keyOn),(cap.g*smoothstep(.42,0.,swap)+cap.r*smoothstep(.42,1.,swap))*side); col=mix(col,vec3(.84,.80,.64),cap.b*(1.-side)); }
     if(m>.001){
         vec2 n=clamp((p-glass.xy)/glass.zw,-1.,1.), a=pow(abs(n),vec2(2.6)), s=24.*2.6*pow(abs(n),vec2(1.6))*sign(n)/glass.zw*(1.-a.yx);
         vec3 N=normalize(vec3(s,1.)); float sd=-box(p,seen.xy,seen.zw,radius);
@@ -101,7 +107,15 @@ void main(){
 
     /* ---------- The words: read from the elements, painted in shades of gray (how hard the beam hits) ---------- */
 
-    function paint(tube, ctx, area, unit, scale, caretOn) {
+    // What is still to be typed of MM/DD/YYYY
+    function rest(text) {
+        if (!/^\d{0,2}(\/\d{0,2}(\/\d{0,4})?)?$/.test(text)) return '';
+        const parts = text.split('/'), now = parts.length - 1;
+        return ['MM', 'DD', 'YYYY'].slice(now).map((part, i) => i ? part : part.slice(parts[now].length)).join('/');
+    }
+    // Gives back where the cursor is, as parts of the picture counted from its lower left corner
+    function paint(tube, ctx, area, unit, scale) {
+        let caret = null;
         const win = tube.ownerDocument.defaultView, doc = tube.ownerDocument, base = tube.parentElement.getBoundingClientRect();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.fillStyle = '#000';
@@ -139,8 +153,10 @@ void main(){
             }
             if (input) {
                 const focused = doc.activeElement === el, text = el.value, x = box.left - el.scrollLeft;
+                const ghost = focused && el.dataset.date ? rest(text) : '';
                 if (text) words(text, x, box.top, box.height, style, box);
-                else if (el.placeholder) { const hint = win.getComputedStyle(el, '::placeholder'); words(el.placeholder, box.left, box.top, box.height, { fontSize: hint.fontSize, fontFamily: style.fontFamily, color: hint.color }); }
+                if (ghost) { ctx.font = `${style.fontSize} ${style.fontFamily}`; words(ghost, x + ctx.measureText(text).width, box.top, box.height, { fontSize: style.fontSize, fontFamily: style.fontFamily, color: '#585858' }); }
+                else if (!text && el.placeholder) { const hint = win.getComputedStyle(el, '::placeholder'); words(el.placeholder, box.left, box.top, box.height, { fontSize: hint.fontSize, fontFamily: style.fontFamily, color: hint.color }); }
                 if (!focused) return;
                 ctx.font = `${style.fontSize} ${style.fontFamily}`;
                 const at = n => x + ctx.measureText(text.slice(0, n)).width, from = at(el.selectionStart), to = at(el.selectionEnd), size = parseFloat(style.fontSize), top = box.top + (box.height - size * 1.06) / 2, tall = size * 1.06;
@@ -150,10 +166,11 @@ void main(){
                     ctx.beginPath(); ctx.rect(from, top, to - from, tall); ctx.clip();
                     words(text, x, box.top, box.height, { fontSize: style.fontSize, fontFamily: style.fontFamily, color: '#00f' });
                     ctx.restore();
-                } else if (caretOn && doc.hasFocus()) {
-                    ctx.fillStyle = style.caretColor;
-                    if (el.selectionEnd === text.length) ctx.fillRect(from + unit, top, size * .46, tall);      // a block behind the last letter
-                    else ctx.fillRect(from - unit * .5, top, Math.max(1.5, unit * 1.5), tall);                   // a line between two letters
+                } else if (doc.hasFocus()) {
+                    // A block behind the last letter, a line between two letters
+                    const [left, w] = el.selectionEnd === text.length ? [from + unit * .4, ctx.measureText('0').width - unit * .4] : [from - unit * .75, Math.max(1.5, unit * 1.5)];
+                    const across = v => ((v - base.left) / unit - area[0]) / area[2], up = v => 1 - ((v - base.top) / unit - area[1]) / area[3];
+                    caret = [across(left), up(top + tall), across(left + w), up(top)];
                 }
                 return;
             }
@@ -170,6 +187,51 @@ void main(){
             }
         };
         for (const child of tube.children) visit(child);
+        return caret;
+    }
+
+    // When the cursor is lit: steady while keys are pressed, then blinking. `since` is the time of the last key
+    const blinkAt = (now, since) => { const { on, off, hold } = SET.caret, t = now - since - hold; return t < 0 || t % (on + off) >= off; };
+    const nextBlink = (now, since) => { const { on, off, hold } = SET.caret, t = now - since - hold; if (t < 0) return -t; const p = t % (on + off); return p < off ? off - p : on + off - p; };
+
+    /* ---------- The words on the keys. They are printed on them, so they move with them ---------- */
+
+    // A picture as big as the device. red: what the Copy key says now, green: what it said before, blue: the sign on the layout key
+    function caps(mini, scale, w, h) {
+        const doc = mini.ownerDocument, canvas = Object.assign(doc.createElement('canvas'), { width: Math.round(w * scale), height: Math.round(h * scale) }), ctx = canvas.getContext('2d');
+        let now = null, before = [], said = '';
+        // `unit` is how many px of the window one px of the device is. True when something has changed
+        return { canvas, draw(unit) {
+            const win = doc.defaultView, base = mini.getBoundingClientRect(), place = r => [(r.left - base.left) / unit, (r.top - base.top) / unit, r.width / unit, r.height / unit];
+            const words = [...mini.querySelectorAll('.copy > *')].filter(el => el.textContent).map(el => {
+                const range = doc.createRange(), style = win.getComputedStyle(el); range.selectNodeContents(el);
+                return [el.textContent, parseFloat(style.fontSize) / unit, style.fontFamily, ...place(range.getBoundingClientRect())];
+            });
+            const svg = mini.querySelector('.size svg'), sign = [svg.querySelector('path').getAttribute('d'), ...place(svg.getBoundingClientRect())], text = JSON.stringify(words), all = text + sign;
+            if (all === said) return false;
+            const changed = now && JSON.stringify(now) !== text;
+            if (changed) before = now;
+            now = words; said = all;
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.globalCompositeOperation = 'lighter'; ctx.textBaseline = 'alphabetic';
+            [[now, '#f00'], [before, '#0f0']].forEach(([list, color]) => list.forEach(([t, size, family, x, y, , high]) => {
+                ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.font = `${size}px ${family}`; ctx.fillStyle = color;
+                const m = ctx.measureText('x'), up = m.fontBoundingBoxAscent, down = m.fontBoundingBoxDescent;
+                ctx.fillText(t, x, y + (high - up - down) / 2 + up);
+            }));
+            const [d, x, y, wide] = sign, k = wide / 24 * scale;
+            ctx.setTransform(k, 0, 0, k, x * scale, y * scale); ctx.strokeStyle = '#00f'; ctx.lineWidth = 1.8; ctx.lineJoin = 'miter'; ctx.stroke(new (win.Path2D)(d));
+            return changed ? 'words' : true;
+        } };
+    }
+    // How far each key is down. A short click still goes all the way, so the movement is always whole
+    function pressing(state, now, near) {
+        const { hold, down, up } = SET.press;
+        if (state.down) { if (state.pushed !== state.down || state.up) state.since = now; state.pushed = state.down; state.up = false; }
+        else if (state.pushed) { state.up = true; if (now - state.since > hold) state.pushed = ''; }
+        ['copy', 'size'].forEach(name => { const to = state.pushed === name ? 1 : 0; state[name] += (to - state[name]) * near(to ? down : up); if (Math.abs(to - state[name]) < .004) state[name] = to; });
+        return Boolean(state.pushed) || state.copy > 0 || state.size > 0;
     }
 
     /* ---------- Dust, tiny scratches and the trace of a cloth ---------- */
@@ -246,30 +308,35 @@ void main(){
         /* Keys that are down and the knob are patches in the picture of the device */
         const face = Object.assign(doc.createElement('canvas'), { width: pictures.device.width, height: pictures.device.height }), fx = face.getContext('2d', { willReadFrequently: true });
         const mask = (() => { fx.drawImage(pictures.glass, 0, 0, face.width, face.height); return fx.getImageData(0, 0, face.width, face.height).data.filter((_, i) => i % 4 === 0); })();
-        const faceT = texture(), zoneT = texture(pictures.zones), spread = target(data.w / 2, data.h / 2), keyT = texture(pictures.key), dustT = texture(dustPicture(data.w, data.h));
+        const faceT = texture(), downT = texture(), capsT = texture(), zoneT = texture(pictures.zones), spread = target(data.w / 2, data.h / 2), keyT = texture(pictures.key), dustT = texture(dustPicture(data.w, data.h));
         let worn = '';
         function wearFace() {
-            const now = [state.color, state.down].join();
-            if (now === worn) return;
-            worn = now;
+            if (state.color === worn) return;
+            worn = state.color;
             fx.drawImage(pictures.device, 0, 0);
             const patch = name => { const box = data.patches[name]; if (pictures[name]) fx.drawImage(pictures[name], box[0], box[1]); };
             const turn = Object.keys(TINT).indexOf(state.color);
             if (turn) patch(`knob${turn}`);
-            if (state.down) patch(state.down);
-            const all = fx.getImageData(0, 0, face.width, face.height);
-            for (let i = 0; i < mask.length; i++) all.data[i * 4 + 3] = mask[i];
-            gl.bindTexture(gl.TEXTURE_2D, faceT);
-            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, all);
+            // Keys up, and both keys down
+            [faceT, downT].forEach((to, i) => {
+                if (i) { patch('size'); patch('copy'); }
+                const all = fx.getImageData(0, 0, face.width, face.height);
+                for (let j = 0; j < mask.length; j++) all.data[j * 4 + 3] = mask[j];
+                gl.bindTexture(gl.TEXTURE_2D, to);
+                gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, all);
+            });
         }
 
         const style = win.getComputedStyle(mini), number = name => parseFloat(style.getPropertyValue(name));
         const area = [number('--x') - MARGIN, number('--y') - MARGIN, number('--tw') + 2 * MARGIN, number('--th') + 2 * MARGIN];
+        // The Copy key, and the line between the two keys
+        const keyAt = ['--bx', '--by', '--bw', '--bh'].map(name => parseFloat(win.getComputedStyle(mini.querySelector('.copy')).getPropertyValue(name))), sizeAt = ['--bx', '--by', '--bw', '--bh'].map(name => parseFloat(win.getComputedStyle(mini.querySelector('.size')).getPropertyValue(name)));
+        const keyBox = [keyAt[0] + keyAt[2] / 2, keyAt[1] + keyAt[3] / 2, keyAt[2] / 2, keyAt[3] / 2], split = mini.dataset.layout === 'wide' ? [0, -1, -(keyAt[1] + keyAt[3] + sizeAt[1]) / 2] : [1, 0, (sizeAt[0] + sizeAt[2] + keyAt[0]) / 2];
         const [nx, ny] = data.zones, z = new Array(15).fill(0);
-        const state = { color: mini.dataset.color, down: '', ready: mini.dataset.state === 'ready', still: false, tint: tintOf(mini.dataset.color), key: 0, head: [0, 0], look: [0, 0], open: 0 };
-        let words, wctx, wordsT, back, front, glow, scale = 0, unit = 1, tiny, tctx, want = new Array(nx * ny).fill(0);
-        let dirty = true, born = null, last = null, drawn = -1e9, until = 0, blink = 0, gone = false, asked = 0, level = soft ? 2 : 0, slow = 0;
+        const state = { color: mini.dataset.color, down: '', ready: mini.dataset.state === 'ready', still: false, tint: tintOf(mini.dataset.color), key: 0, head: [0, 0], look: [0, 0], open: 0, copy: 0, size: 0, swap: 1, flash: 0, calm: 1 };
+        let print, caret = null, typed = 0, lit = true, forced = null, words, wctx, wordsT, back, front, glow, scale = 0, unit = 1, tiny, tctx, want = new Array(nx * ny).fill(0);
+        let dirty = true, born = null, last = null, drawn = -1e9, until = 0, gone = false, asked = 0, level = soft ? 2 : 0, slow = 0;
 
         function measure() {
             const k = parseFloat(mini.style.getPropertyValue('--k')) || 1, ratio = win.devicePixelRatio || 1;
@@ -287,14 +354,18 @@ void main(){
             wordsT = texture(); back = target(w, h); front = target(w, h);
             const part = px => { const q = Math.max(1, px * s); return [target(Math.ceil(w / q), Math.ceil(h / q)), target(Math.ceil(w / q), Math.ceil(h / q))]; };
             glow = [part(1), part(2.6), part(6.5)];
+            print = caps(mini, s, data.w, data.h);
             dirty = true;
         }
         function write() {
             measure();
-            paint(tube, wctx, area, unit, scale, blink % 2 === 0 || state.still);
+            caret = paint(tube, wctx, area, unit, scale);
             gl.bindTexture(gl.TEXTURE_2D, wordsT);
             gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
             gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, words);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+            const printed = print.draw(unit);
+            if (printed) { gl.bindTexture(gl.TEXTURE_2D, capsT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, print.canvas); if (printed === 'words') state.swap = 0; }
             // How bright each part of the screen is
             tctx.imageSmoothingQuality = 'high';
             tctx.drawImage(words, 0, 0, tiny.width, tiny.height);
@@ -313,14 +384,18 @@ void main(){
             const t = now - born;
             state.open = state.still ? 1 : Math.min(1, Math.max(0, (t - 60) / 380)) ** 2 * (3 - 2 * Math.min(1, Math.max(0, (t - 60) / 380)));
             tintOf(state.color).forEach((v, i) => { state.tint[i] += (v - state.tint[i]) * near(70); });
-            state.key += ((state.ready ? state.down === 'copy' ? .7 : 1 : 0) - state.key) * near(state.ready ? 45 : 110);
+            if (pressing(state, now, near)) until = Math.max(until, now + 60);
+            state.swap = state.still ? 1 : Math.min(1, state.swap + dt / SET.press.words);      // the old words go out, then the new ones come
+            state.flash -= state.flash * near(SET.press.flash);
+            state.calm += ((mini.dataset.dates ? .3 : 1) - state.calm) * near(90);      // the window in the glass gives way to the small days of the calendar
+            state.key += ((state.ready ? 1 : 0) - state.key) * near(state.ready ? 45 : 110);
             state.look.forEach((v, i) => { state.head[i] += (v - state.head[i]) * near(160); });
             for (let i = 0; i < nx * ny; i++) {
                 const goal = (want[i] ** .85) * state.open * 1.9;
                 z[i] += (goal + Math.max(0, goal - z[i]) * (state.still ? 0 : .9) - z[i]) * near(goal > z[i] ? 40 : 190);
             }
             if (fresh || now < until || screen.test || state.open < 1 || state.still) {
-                into(back, 'PHOSPHOR', { text: wordsT, last: front.t, k: [Math.exp(-dt / SET.fade) * (state.still ? 0 : 1), near(SET.settle)], strike: state.still ? 0 : SET.strike, open: state.open });
+                into(back, 'PHOSPHOR', { text: wordsT, last: front.t, k: [Math.exp(-dt / SET.fade) * (state.still ? 0 : 1), near(SET.settle)], strike: state.still ? 0 : SET.strike, open: state.open, caret: caret || [2, 2, 2, 2], caretOn: forced ?? (lit || state.still) ? 1 : 0, caretK: state.still || level > 1 ? 0 : Math.exp(-dt / SET.caret.fade) });
                 [back, front] = [front, back];
                 let from = front;
                 glow.forEach(([a, b], i) => {
@@ -334,10 +409,10 @@ void main(){
             const rest = state.still ? 0 : 1, sec = (now % 1e6) / 1000;
             if (fresh || now < until || state.still || screen.test) into(spread, 'LIGHT', { zoneT, zn: [nx, ny], z });
             into(null, 'LAST', {
-                lampT: faceT, lightT: spread.t, keyT, textT: front.t, wordsT, pane: data.pane, g0: glow[0][1].t, g1: glow[1][1].t, g2: glow[2][1].t, dustT,
+                lampT: faceT, downT, capsT, press: [state.copy, state.size], swap: state.swap, flash: state.flash, keyBox, split, lightT: spread.t, keyT, textT: front.t, wordsT, pane: data.pane, g0: glow[0][1].t, g1: glow[1][1].t, g2: glow[2][1].t, dustT,
                 size: [data.w, data.h], head: state.head, glass: data.glass, seen: data.seen, radius: data.radius, tube: area, tint: state.tint, keyOn: state.key * data.keyMax, keyK: SET.key,
                 lamp: SET.lamp, spill: SET.spill * data.zoneMax, core: SET.core, hot: SET.hot, halo: SET.halo, lines: SET.lines, pitch: Math.max(2, Math.round(2 * scale)) / scale, grain: SET.grain, bend: SET.bend, inner: SET.inner,
-                win: SET.window, dust: SET.dust, breath: SET.breath * rest, band: SET.band * rest, noise: SET.noise * rest, now: sec
+                win: SET.window * state.calm, dust: SET.dust, breath: SET.breath * rest, band: SET.band * rest, noise: SET.noise * rest, now: sec
             });
             screen.count++;
         }
@@ -346,16 +421,16 @@ void main(){
             asked = 0;
             if (gone || doc.hidden || screen.test) { last = null; return; }
             const busy = dirty || now < until, every = busy ? 0 : doc.hasFocus() ? REST : AWAY;
-            const beat = Math.floor(now / 530);
-            if (beat !== blink) { blink = beat; if (tube.querySelector('input:not([type="radio"]):focus')) { dirty = true; until = Math.max(until, now + 250); } }
+            // The cursor goes on and off by itself, the words need no new picture for that
+            if (caret && !state.still && lit !== blinkAt(now, typed)) { lit = !lit; until = Math.max(until, now + (level > 1 ? 30 : 130)); drawn = -1e9; }
             if (now - drawn >= every - 2) {
                 // Pictures that come too slowly: fewer of them, then only when something changes
-                if (busy && last !== null && now - last < 400) { slow = slow * .9 + (now - last) * .1; if (slow > 42 && level < 2) { level++; slow = 0; dirty = true; } }
+                if (busy && last !== null && now - last < 400) { slow = now - last > 42 ? slow + 1 : Math.max(0, slow - 2); if (slow > 14 && level < 2) { level++; slow = 0; dirty = true; } }
                 draw(now, last === null ? 16 : now - last);
                 last = drawn = now;
             }
             if (state.still && !dirty && now >= until) return;
-            if (level > 1 && now >= until && !dirty) { const wait = tube.querySelector('input:not([type="radio"]):focus') ? 530 : 0; if (wait) win.setTimeout(ask, wait); last = null; return; }
+            if (level > 1 && now >= until && !dirty) { if (caret) win.setTimeout(ask, nextBlink(now, typed) + 4); last = null; return; }
             ask();
         }
         const ask = () => { if (!asked && !gone) asked = win.requestAnimationFrame(loop); };
@@ -364,6 +439,7 @@ void main(){
         const quiet = win.matchMedia('(prefers-reduced-motion: reduce)');
         const calm = () => { state.still = quiet.matches; wake(); };
         const touch = () => { dirty = true; wake(); };
+        const key = () => { typed = win.performance.now(); lit = true; };
         const move = event => {
             if (state.still) return;
             const box = mini.getBoundingClientRect();
@@ -373,6 +449,7 @@ void main(){
         const on = [];
         const listen = (what, names, run) => names.split(' ').forEach(name => { what.addEventListener(name, run); on.push(() => what.removeEventListener(name, run)); });
         listen(mini, 'input change focusin focusout pointerover pointerout click keyup scroll', touch);
+        listen(mini, 'input focusin keydown pointerdown', key);
         listen(doc, 'selectionchange visibilitychange', touch);
         listen(win, 'focus blur resize', touch);
         listen(doc, 'pointermove', move);
@@ -381,7 +458,7 @@ void main(){
         state.still = quiet.matches;
 
         const screen = {
-            canvas, state, count: 0, test: false, soft, set: SET, step: (now, dt) => draw(now, dt), blink: n => { blink = n; dirty = true; },
+            canvas, state, count: 0, test: false, soft, set: SET, step: (now, dt) => draw(now, dt), blink: n => { forced = n % 2 === 0; dirty = true; },
             touch,
             set(part) { Object.assign(state, part); touch(); },
             stop() { gone = true; on.forEach(off => off()); canvas.remove(); delete mini.dataset.live; gl.getExtension('WEBGL_lose_context')?.loseContext(); }
@@ -391,5 +468,5 @@ void main(){
         wake();
         return screen;
     }
-    return { make, paint, dustPicture, load, tintOf, SET, TINT };      // the parts are used by js/mini-3d.js too
+    return { make, paint, caps, pressing, blinkAt, nextBlink, dustPicture, load, tintOf, SET, TINT };      // the parts are used by js/mini-3d.js too
 })();

@@ -100,6 +100,7 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 `mini.html` is a small calculator that opens in a window of its own and stays on top of other programs (Chrome and Edge on a computer; elsewhere it is an ordinary small window). Nothing on the main page links to it yet. It uses the same rules and messages as the site.
 
 - `js/mini.js` does the work: entries, answer, copying, layouts, colors and the window.
+- While a date box is being filled in, a calendar lies under it. Typing works as before and the calendar follows. Without a year (`7/15`), the year nearest to today is filled in on Tab or Enter; a pickup never comes before its pack date. The main page still asks for the year.
 - `js/mini-screen.js` draws the glass screen with the graphics card. The numbers that set its look are at the top, under `SET`. Without a graphics card the page shows a still picture of the device instead.
 - `js/mini-light/` holds the light on the device for each layout, `images/mini/` the still pictures.
 

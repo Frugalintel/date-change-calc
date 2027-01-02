@@ -2,7 +2,7 @@
    The small calculator of mini.html. It can move into a window of its own that stays on top of other programs
    (Document Picture-in-Picture, in Chrome and Edge on a computer). The rules and the messages are the site's own. */
 (() => {
-    const VERSION = '1';
+    const VERSION = '2';
     // Size of each layout's picture in px, and the boxes cut out of it: x, y, width, height (see css/mini.css for where the words go)
     const LAYOUTS = {
         tall: { name: 'Tall', w: 330, h: 566, icon: 'M7 3h10v18H7zM7 15h10' },
@@ -55,7 +55,14 @@
         home.style.minHeight = mini.parentElement === home && !alone ? '' : home.style.minHeight;
     }
 
-    $('color').addEventListener('click', () => { look.color = next(COLORS.map(([id]) => id), look.color); wear(); screen?.set({ color: look.color }); });
+    // The knob goes on to the next color. A click on one of the little lamps chooses that one
+    $('color').addEventListener('click', event => {
+        const near = event.detail ? [...mini.querySelectorAll('.dots i')].map(el => { const b = el.getBoundingClientRect(); return Math.hypot(event.clientX - b.left - b.width / 2, event.clientY - b.top - b.height / 2) / b.width; }) : [];
+        const lamp = near.findIndex(d => d < 1 && d === Math.min(...near));
+        look.color = lamp < 0 ? next(COLORS.map(([id]) => id), look.color) : COLORS[lamp][0];
+        wear();
+        screen?.set({ color: look.color });
+    });
     $('layout').addEventListener('click', () => {
         const win = view(), size = LAYOUTS[look.layout], k = Math.max(.9, Math.min(win.innerWidth / size.w, win.innerHeight / size.h));
         look.layout = next(Object.keys(LAYOUTS), look.layout);
@@ -99,7 +106,7 @@
 
     /* ---------- The answer ---------- */
 
-    let type = 'simple', result = null, done = new Set(), blocked = false;
+    let type = 'simple', result = null, done = new Set(), blocked = false, hush = false;
     const input = name => $(name).value;
     const alaska = () => mini.querySelector('[name="alaska"]:checked').value;
     const short = d => `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
@@ -154,10 +161,122 @@
             $('date').textContent = wrong.length ? '' : missing.length ? `Enter ${missing.join(', ').replace(/, (\w+)$/, ' and $1')}` : '';
             $('facts').textContent = $('spread').textContent = '';
         }
+        if (shown) days();
         screen?.set({ ready: Boolean(result) });
         $('warn').replaceChildren(...(result ? warnings(result) : wrong.map(id => errors[names[id]])).map(li));
         label();
     }
+
+    /* ---------- The calendar. It lies under the two dates while one of them is being filled in ---------- */
+
+    const el = (tag, name, text = '') => Object.assign(document.createElement(tag), { className: name, textContent: text });
+    const small = (name, text, say, run) => { const b = Object.assign(el('button', name, text), { type: 'button', tabIndex: -1, title: say }); b.setAttribute('aria-label', say); b.addEventListener('click', run); return b; };
+    const dates = el('div', 'dates'), title = el('strong', 'month'), grid = el('div', 'days'), hint = el('p', 'hint'), head = el('div', 'months');
+    let shown = '', month = null, drawn = '', picked = 0;      // shown: the box it is open for. month: the first day of the month it shows
+    const same = (a, b) => Boolean(a && b && +a === +b), today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+    const other = id => Calc.parseDate(input(id === 'pack' ? 'load' : 'pack'));
+    const start = id => other(id) || today();
+    const turn = n => { month = new Date(month.getFullYear(), month.getMonth() + n, 1); days(); screen?.touch(); };
+    dates.setAttribute('role', 'group');
+    head.append(small('step', '<', 'Previous month', () => turn(-1)), title, small('step', '>', 'Next month', () => turn(1)), small('shut', 'Close', 'Close the calendar', () => shut()));
+    dates.append(head, grid, hint);
+    $('tube').append(dates);
+
+    /* A date that still misses its year, or part of it: the year that brings it nearest to today. A pickup comes on or after its pack date.
+       `whole`: only when nothing of the year has been typed */
+    function guess(id, whole = false) {
+        const match = /^(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{0,3}))?$/.exec(input(id).trim());
+        if (!match || (whole && match[3])) return null;
+        const pack = id === 'load' && Calc.parseDate(input('pack')), now = today(), y = now.getFullYear();
+        const list = [y - 1, y, y + 1, y + 2, y + 3, y + 4].map(year => ({ year, date: Calc.parseDate(`${match[1]}/${match[2]}/${year}`) })).filter(({ year, date }) => date && (String(year).startsWith(match[3] || '') || String(year).slice(2) === match[3]));
+        const later = pack ? list.find(({ date }) => date >= pack) : null;
+        return (later || list.sort((a, b) => Math.abs(a.date - now) - Math.abs(b.date - now))[0])?.date || null;
+    }
+    const chosen = id => { const date = Calc.parseDate(input(id)); return date && !/^\d{2}\/\d{2}\/20$/.test(input(id)) ? date : guess(id); };      // .../20 is the start of a year
+
+    // `follow`: the month goes along with what is being typed
+    function show(id, follow = false) {
+        if (shown === id && !follow) return;
+        const part = /^(\d{2})\/?\d?$/.exec(input(id)), day = chosen(id) || (follow && part && part[1] >= 1 && part[1] <= 12 ? [0, 1, -1].map(n => new Date(today().getFullYear() + n, part[1] - 1, 1)).sort((a, b) => Math.abs(a - start(id)) - Math.abs(b - start(id)))[0] : null);
+        if (day || shown !== id) { const d = day || start(id); month = new Date(d.getFullYear(), d.getMonth(), 1); }
+        shown = id;
+        mini.dataset.dates = id;
+        dates.setAttribute('aria-label', id === 'pack' ? 'Pick the pack date' : 'Pick the pickup date');
+        days();
+        screen?.touch();
+    }
+    function shut() {
+        if (!shown) return;
+        shown = drawn = '';
+        delete mini.dataset.dates;
+        screen?.touch();
+    }
+    // The next box that is still empty. False when there is none
+    function onward(id) {
+        const to = (id === 'pack' ? ['load', 'weight', 'distance'] : ['weight', 'distance']).find(name => !input(name).trim());
+        shut();
+        if (to) $(to).focus();
+        return Boolean(to);
+    }
+    const rdd = d => `RDD ${d.toLocaleDateString('en-US', { weekday: 'short' })} ${look.layout === 'small' ? short(d) : Calc.toUS(d)}`;
+    const names = () => Object.entries(Calc.holidaysFor(month.getFullYear())).filter(([iso]) => iso.startsWith(Calc.toISO(month).slice(0, 7))).sort().map(([iso, name]) => `${+iso.slice(8)} ${name}`);
+    // Under the days: what the day under the pointer would give, what is wrong, or the RDD as it is
+    function tell(day = null) {
+        const answer = day && shown === 'load' && Calc.calculate({ pack: input('pack'), load: Calc.toISO(day), weight: input('weight'), distance: input('distance'), alaska: alaska() });
+        const why = day && Calc.nonBusinessReason(day), wrong = $(shown).getAttribute('aria-invalid') === 'true', half = !Calc.parseDate(input(shown)) && guess(shown, true);
+        const tight = look.layout === 'small';      // room for a few words only
+        hint.textContent = answer && !answer.errors ? rdd(answer.rdd)
+            : tight ? (half ? `Enter: ${half.getFullYear()}` : result && !day && !wrong ? rdd(result.rdd) : '')
+            : day ? (answer?.errors?.loadDate || why || '')
+            : wrong ? (Calc.calculate({ pack: input('pack'), load: input('load') }).errors?.[shown === 'pack' ? 'packDate' : 'loadDate'] || '')
+            : half ? `Enter for ${Calc.toUS(half)}`
+            : result ? rdd(result.rdd) : names().join(', ') || 'No federal holidays';
+    }
+    function days() {
+        const y = month.getFullYear(), m = month.getMonth(), mark = chosen(shown), beside = other(shown), now = today(), key = [shown, +month].join();
+        title.textContent = month.toLocaleDateString('en-US', { month: look.layout === 'small' ? 'short' : 'long', year: 'numeric' });
+        if (key !== drawn) {
+            drawn = key;
+            const count = new Date(y, m + 1, 0).getDate(), before = month.getDay();
+            grid.style.setProperty('--weeks', Math.ceil((before + count) / 7));
+            grid.replaceChildren(...['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(name => { const s = el('span', '', name); s.setAttribute('aria-hidden', 'true'); return s; }), ...Array.from({ length: count }, (_, i) => {
+                const date = new Date(y, m, i + 1), why = Calc.nonBusinessReason(date), name = Calc.holidaysFor(y)[Calc.toISO(date)];
+                const b = small('', i + 1, Calc.toLong(date) + (name ? `, ${name}` : ''), () => pick(date));
+                b.removeAttribute('title');
+                b.date = date;
+                if (!i) b.style.gridColumnStart = before + 1;
+                b.dataset.free = Boolean(why);
+                b.addEventListener('pointerenter', () => tell(date));
+                return b;
+            }));
+        }
+        grid.querySelectorAll('button').forEach(b => {
+            b.setAttribute('aria-pressed', same(b.date, mark));
+            b.dataset.mark = same(b.date, beside) ? 'other' : same(b.date, now) ? 'today' : '';
+        });
+        tell();
+    }
+    function pick(date) {
+        const id = shown;
+        if (!id) return;
+        picked = performance.now();
+        $(id).value = Calc.toUS(date);
+        if (!onward(id)) $(id).setSelectionRange(10, 10);
+        update();
+    }
+    grid.addEventListener('pointerleave', () => { if (shown) { tell(); screen?.touch(); } });
+    dates.addEventListener('pointerdown', event => event.preventDefault());
+    dates.addEventListener('mousedown', event => event.preventDefault());      // the box keeps the cursor
+    let rolled = 0;
+    dates.addEventListener('wheel', event => {
+        event.preventDefault();
+        if (event.timeStamp - rolled < 140 || Math.abs(event.deltaY) < 4) return;
+        rolled = event.timeStamp;
+        turn(Math.sign(event.deltaY));
+    }, { passive: false });
+    // The second half of a double-click would press what comes up in the place of the day
+    ['mousedown', 'click'].forEach(name => $('tube').addEventListener(name, event => { if (event.detail > 1 && performance.now() - picked < 500) { event.preventDefault(); event.stopPropagation(); } }, true));
+    mini.addEventListener('focusin', event => { if (shown && event.target !== $(shown) && !FIELDS.slice(0, 2).includes(event.target.id)) shut(); });
 
     /* ---------- Copying ---------- */
 
@@ -189,7 +308,9 @@
         let ok = false;
         try { ok = doc.execCommand('copy'); } catch { /* reported by copy() */ }
         area.remove();
+        hush = true;      // the calendar stays shut
         focused?.focus({ preventScroll: true });
+        hush = false;
         return ok;
     }
     async function copy(what) {
@@ -204,6 +325,7 @@
         if (ok) done.add(what === 'message' ? `message ${type}` : what);
         if (ok && what === 'message' && type === 'dpsr') done.add('dpsr');
         label();
+        if (ok) screen?.set({ flash: 1 });
         $('live').textContent = ok ? `${wording(what).name} copied. RDD ${Calc.toLong(result.rdd)}.` : 'Copying was blocked.';
     }
     $('copy').addEventListener('click', () => copy('message'));
@@ -226,35 +348,55 @@
             .replace(/^(\d{1,2}\/\d{2})$/, '$1/');
         if (text !== el.value) el.value = text;
     }
-    function tidy(id) { const date = Calc.parseDate(input(id)); if (date) $(id).value = Calc.toUS(date); }
+    function tidy(id) { const date = Calc.parseDate(input(id)) || guess(id, true); if (date) $(id).value = Calc.toUS(date); }
     FIELDS.forEach((id, i) => {
         const date = i < 2;
-        $(id).addEventListener('input', event => { if (date) slashes(event); update(); });
-        $(id).addEventListener('blur', () => { if (date) tidy(id); update(); });
+        $(id).addEventListener('input', event => {
+            if (date) slashes(event);
+            // Typed to the end: the calendar has done its work
+            if (date && /^\d{2}\/\d{2}\/\d{4}$/.test(input(id)) && Calc.parseDate(input(id))) shut(); else if (date) show(id, true);
+            update();
+        });
+        // Clicking another program also takes the focus away. The box is then still the one being filled in
+        $(id).addEventListener('blur', () => { if ($(id) === mini.ownerDocument.activeElement) return; if (date) tidy(id); update(); });
         $(id).addEventListener('focus', () => $(id).select());
+        // The first click in a box selects what is in it, so typing replaces it
+        $(id).addEventListener('mousedown', event => { if ($(id) !== mini.ownerDocument.activeElement && !event.button) { event.preventDefault(); $(id).focus(); } });
         if (!date) return;
+        $(id).dataset.date = 'yes';      // js/mini-screen.js shows what is still missing of MM/DD/YYYY
+        $(id).addEventListener('focus', () => { if (!hush) show(id); });
+        $(id).addEventListener('click', () => show(id));
         $(id).addEventListener('paste', event => {
             const day = Calc.parseDate(event.clipboardData?.getData('text'));
             if (!day) return;
             event.preventDefault();
             $(id).value = Calc.toUS(day);
+            shut();
             update();
         });
         $(id).addEventListener('keydown', event => {
-            const step = { ArrowUp: 1, ArrowDown: -1 }[event.key], day = step && Calc.parseDate(input(id));
-            if (!day) return;
+            if (event.key === 'Escape' && shown) { event.preventDefault(); return shut(); }
+            if (event.key === 'Tab') return shut();      // so that Tab finds the boxes under the calendar
+            const step = { ArrowUp: 1, ArrowDown: -1 }[event.key], months = { PageUp: -1, PageDown: 1 }[event.key];
+            if (!step && !months || event.altKey) return;
             event.preventDefault();
-            $(id).value = Calc.toUS(Calc.addDays(day, step));
+            const day = Calc.parseDate(input(id)) || guess(id);
+            if (!day) $(id).value = Calc.toUS(start(id));
+            else if (step) $(id).value = Calc.toUS(Calc.addDays(day, step));
+            else $(id).value = Calc.toUS(new Date(day.getFullYear(), day.getMonth() + months, Math.min(day.getDate(), new Date(day.getFullYear(), day.getMonth() + months + 1, 0).getDate())));
+            show(id, true);
             update();
         });
     });
     mini.addEventListener('keydown', event => {
         if (event.key !== 'Enter' || !event.target.matches('input, select')) return;
         event.preventDefault();
-        if (event.ctrlKey || event.metaKey) return void copy('message');
+        if (event.ctrlKey || event.metaKey) { shut(); return void copy('message'); }
         FIELDS.slice(0, 2).forEach(tidy);
+        if (shown && Calc.parseDate(input(shown)) && onward(shown)) return update();
         update(true);
-        mini.querySelector('[aria-invalid="true"]')?.focus();
+        const wrong = mini.querySelector('[aria-invalid="true"]');
+        if (wrong) wrong.focus(); else shut();
     });
     mini.addEventListener('change', event => {
         const { name, value, id } = event.target;
