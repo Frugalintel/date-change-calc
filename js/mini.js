@@ -99,8 +99,9 @@
         setTimeout(() => Object.keys(LAYOUTS).forEach(lightOf), 2500);
     }
     function dark() { asked++; screen?.stop(); screen = null; ['color', 'layout', 'copy'].forEach(id => $(id).removeAttribute('style')); }
+    const press = part => screen?.set({ down: part, pushed: part, since: 0, up: false });
     [['copy', 'copy'], ['layout', 'size']].forEach(([id, part]) => {
-        $(id).addEventListener('pointerdown', () => screen?.set({ down: part }));
+        $(id).addEventListener('pointerdown', () => press(part));
         ['pointerup', 'pointerleave', 'pointercancel'].forEach(name => $(id).addEventListener(name, () => screen?.set({ down: '' })));
     });
 
@@ -133,18 +134,19 @@
 
     // `all` also points out what is still empty
     function update(all = false) {
-        const answer = Calc.calculate({ pack: input('pack'), load: input('load'), weight: input('weight'), distance: input('distance'), alaska: alaska() });
+        const day = id => begun(id) && guess(id) ? Calc.toUS(guess(id)) : input(id);
+        const answer = Calc.calculate({ pack: day('pack'), load: day('load'), weight: input('weight'), distance: input('distance'), alaska: alaska() });
         const before = result && `${+result.load}|${+result.rdd}|${+result.pack}`;
         result = answer.errors ? null : answer;
         if (before !== (result && `${+result.load}|${+result.rdd}|${+result.pack}`)) done.clear();
         blocked = false;
-        [['pack', 'pack-day'], ['load', 'load-day']].forEach(([id, day]) => {
-            const date = Calc.parseDate(input(id));
-            $(day).textContent = date ? date.toLocaleDateString('en-US', { weekday: 'short' }) : '';
+        [['pack', 'pack-day'], ['load', 'load-day']].forEach(([id, name]) => {
+            const date = Calc.parseDate(day(id));
+            $(name).textContent = date ? date.toLocaleDateString('en-US', { weekday: 'short' }) : '';
         });
         const errors = answer.errors || {}, names = { pack: 'packDate', load: 'loadDate', weight: 'weight', distance: 'distance' };
-        // While a box is being typed in, it isn't wrong yet
-        const wrong = FIELDS.filter(id => errors[names[id]] && (all || (input(id).trim() && $(id) !== mini.ownerDocument.activeElement)));
+        // While a box is being typed in, it isn't wrong yet. A whole date is
+        const wrong = FIELDS.filter(id => errors[names[id]] && (all || (input(id).trim() && ($(id) !== mini.ownerDocument.activeElement || /^\d{2}\/\d{2}\/\d{4}$/.test(input(id))))));
         FIELDS.forEach(id => $(id).setAttribute('aria-invalid', wrong.includes(id)));
 
         mini.dataset.state = result ? 'ready' : 'empty';
@@ -182,17 +184,18 @@
     dates.append(head, grid, hint);
     $('tube').append(dates);
 
-    /* A date that still misses its year, or part of it: the year that brings it nearest to today. A pickup comes on or after its pack date.
-       `whole`: only when nothing of the year has been typed */
-    function guess(id, whole = false) {
+    /* A date that still misses its year, or part of it: the year that brings it nearest to the other date, so December and January go
+       together. Without another date, dates to come are likelier than past ones: from about two months back to ten months ahead */
+    function guess(id) {
         const match = /^(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{0,3}))?$/.exec(input(id).trim());
-        if (!match || (whole && match[3])) return null;
-        const pack = id === 'load' && Calc.parseDate(input('pack')), now = today(), y = now.getFullYear();
-        const list = [y - 1, y, y + 1, y + 2, y + 3, y + 4].map(year => ({ year, date: Calc.parseDate(`${match[1]}/${match[2]}/${year}`) })).filter(({ year, date }) => date && (String(year).startsWith(match[3] || '') || String(year).slice(2) === match[3]));
-        const later = pack ? list.find(({ date }) => date >= pack) : null;
-        return (later || list.sort((a, b) => Math.abs(a.date - now) - Math.abs(b.date - now))[0])?.date || null;
+        if (!match) return null;
+        const near = other(id) || Calc.addDays(today(), 120), y = near.getFullYear(), part = match[3] || '', away = d => Math.abs(d - near);
+        return [y - 1, y, y + 1].filter(year => String(year).startsWith(part) || String(year).slice(2) === part)
+            .map(year => Calc.parseDate(`${match[1]}/${match[2]}/${year}`)).filter(date => date && away(date) < 190 * 864e5).sort((a, b) => away(a) - away(b))[0] || null;
     }
-    const chosen = id => { const date = Calc.parseDate(input(id)); return date && !/^\d{2}\/\d{2}\/20$/.test(input(id)) ? date : guess(id); };      // .../20 is the start of a year
+    // .../20 is the start of a year, not 2020. What the calendar marks is also what Enter, Tab and Copy take
+    const begun = id => /^\d{1,2}[/.-]\d{1,2}[/.-]20$/.test(input(id).trim());
+    const chosen = id => (begun(id) ? null : Calc.parseDate(input(id))) || guess(id);
 
     // `follow`: the month goes along with what is being typed
     function show(id, follow = false) {
@@ -219,11 +222,11 @@
         return Boolean(to);
     }
     const rdd = d => `RDD ${d.toLocaleDateString('en-US', { weekday: 'short' })} ${look.layout === 'small' ? short(d) : Calc.toUS(d)}`;
-    const names = () => Object.entries(Calc.holidaysFor(month.getFullYear())).filter(([iso]) => iso.startsWith(Calc.toISO(month).slice(0, 7))).sort().map(([iso, name]) => `${+iso.slice(8)} ${name}`);
+    const names = () => Object.entries(Calc.holidaysFor(month.getFullYear())).filter(([iso]) => iso.startsWith(Calc.toISO(month).slice(0, 7))).sort().map(([iso, name]) => `${+iso.slice(8)} ${name.replace('Martin Luther King Jr.', 'MLK').replace('Thanksgiving Day', 'Thanksgiving')}`);
     // Under the days: what the day under the pointer would give, what is wrong, or the RDD as it is
     function tell(day = null) {
         const answer = day && shown === 'load' && Calc.calculate({ pack: input('pack'), load: Calc.toISO(day), weight: input('weight'), distance: input('distance'), alaska: alaska() });
-        const why = day && Calc.nonBusinessReason(day), wrong = $(shown).getAttribute('aria-invalid') === 'true', half = !Calc.parseDate(input(shown)) && guess(shown, true);
+        const why = day && Calc.nonBusinessReason(day), wrong = $(shown).getAttribute('aria-invalid') === 'true', half = (begun(shown) || !Calc.parseDate(input(shown))) && guess(shown);
         const tight = look.layout === 'small';      // room for a few words only
         hint.textContent = answer && !answer.errors ? rdd(answer.rdd)
             : tight ? (half ? `Enter: ${half.getFullYear()}` : result && !day && !wrong ? rdd(result.rdd) : '')
@@ -276,7 +279,12 @@
     }, { passive: false });
     // The second half of a double-click would press what comes up in the place of the day
     ['mousedown', 'click'].forEach(name => $('tube').addEventListener(name, event => { if (event.detail > 1 && performance.now() - picked < 500) { event.preventDefault(); event.stopPropagation(); } }, true));
-    mini.addEventListener('focusin', event => { if (shown && event.target !== $(shown) && !FIELDS.slice(0, 2).includes(event.target.id)) shut(); });
+    mini.addEventListener('focusin', event => {
+        if (event.target.id !== left) left = '';
+        // Screen readers put the focus on a day before they press it. The cursor belongs in the box
+        if (shown && dates.contains(event.target)) { hush = true; $(shown).focus({ preventScroll: true }); hush = false; return; }
+        if (shown && event.target !== $(shown) && !FIELDS.slice(0, 2).includes(event.target.id)) shut();
+    });
 
     /* ---------- Copying ---------- */
 
@@ -313,11 +321,15 @@
         hush = false;
         return ok;
     }
+    // Goes to a box. If there is something wrong in it, the calendar stays shut, so the reason can be read
+    function point(box) { hush = Boolean(box.value.trim()); box.focus(); hush = false; }
     async function copy(what) {
         FIELDS.slice(0, 2).forEach(tidy);
+        update();
         if (!result) {
             update(true);
-            (mini.querySelector('[aria-invalid="true"]') || $('load')).focus();
+            shut();
+            point(mini.querySelector('[aria-invalid="true"]') || $('load'));
             return;
         }
         const ok = await write(Calc.fillMessage(wording(what), result));
@@ -328,7 +340,7 @@
         if (ok) screen?.set({ flash: 1 });
         $('live').textContent = ok ? `${wording(what).name} copied. RDD ${Calc.toLong(result.rdd)}.` : 'Copying was blocked.';
     }
-    $('copy').addEventListener('click', () => copy('message'));
+    $('copy').addEventListener('click', event => { if (!event.detail) { press('copy'); screen?.set({ down: '' }); } copy('message'); });      // also goes down for Enter and Space
     mini.querySelectorAll('[data-copy]').forEach(el => el.addEventListener('click', () => copy(el.dataset.copy)));
 
     /* ---------- Typing ---------- */
@@ -348,7 +360,8 @@
             .replace(/^(\d{1,2}\/\d{2})$/, '$1/');
         if (text !== el.value) el.value = text;
     }
-    function tidy(id) { const date = Calc.parseDate(input(id)) || guess(id, true); if (date) $(id).value = Calc.toUS(date); }
+    function tidy(id) { const date = chosen(id); if (date) $(id).value = Calc.toUS(date); }
+    let left = '';      // the box that had the cursor when another program came in front
     FIELDS.forEach((id, i) => {
         const date = i < 2;
         $(id).addEventListener('input', event => {
@@ -358,13 +371,19 @@
             update();
         });
         // Clicking another program also takes the focus away. The box is then still the one being filled in
-        $(id).addEventListener('blur', () => { if ($(id) === mini.ownerDocument.activeElement) return; if (date) tidy(id); update(); });
-        $(id).addEventListener('focus', () => $(id).select());
+        $(id).addEventListener('blur', () => { if ($(id) === mini.ownerDocument.activeElement) { left = id; return; } if (date) tidy(id); update(); });
+        // Back from another program everything stays as it was: a calendar that opens now would catch the click
+        $(id).addEventListener('focus', () => {
+            const back = left === id;
+            left = '';
+            if (back) return;
+            $(id).select();
+            if (date && !hush) show(id);
+        });
         // The first click in a box selects what is in it, so typing replaces it
         $(id).addEventListener('mousedown', event => { if ($(id) !== mini.ownerDocument.activeElement && !event.button) { event.preventDefault(); $(id).focus(); } });
         if (!date) return;
         $(id).dataset.date = 'yes';      // js/mini-screen.js shows what is still missing of MM/DD/YYYY
-        $(id).addEventListener('focus', () => { if (!hush) show(id); });
         $(id).addEventListener('click', () => show(id));
         $(id).addEventListener('paste', event => {
             const day = Calc.parseDate(event.clipboardData?.getData('text'));
@@ -380,7 +399,7 @@
             const step = { ArrowUp: 1, ArrowDown: -1 }[event.key], months = { PageUp: -1, PageDown: 1 }[event.key];
             if (!step && !months || event.altKey) return;
             event.preventDefault();
-            const day = Calc.parseDate(input(id)) || guess(id);
+            const day = chosen(id);
             if (!day) $(id).value = Calc.toUS(start(id));
             else if (step) $(id).value = Calc.toUS(Calc.addDays(day, step));
             else $(id).value = Calc.toUS(new Date(day.getFullYear(), day.getMonth() + months, Math.min(day.getDate(), new Date(day.getFullYear(), day.getMonth() + months + 1, 0).getDate())));
@@ -396,7 +415,8 @@
         if (shown && Calc.parseDate(input(shown)) && onward(shown)) return update();
         update(true);
         const wrong = mini.querySelector('[aria-invalid="true"]');
-        if (wrong) wrong.focus(); else shut();
+        shut();      // first, so that the boxes under it can be reached
+        if (wrong) point(wrong);
     });
     mini.addEventListener('change', event => {
         const { name, value, id } = event.target;
@@ -448,7 +468,7 @@
         doc.documentElement.lang = 'en';
         doc.documentElement.dataset.alone = 'yes';
         doc.title = 'RDD';
-        doc.head.append(Object.assign(doc.createElement('link'), { rel: 'stylesheet', href: document.querySelector('link[rel="stylesheet"]').href }));
+        const dressed = new Promise(done => doc.head.append(Object.assign(doc.createElement('link'), { onload: done, onerror: done, rel: 'stylesheet', href: document.querySelector('link[rel="stylesheet"]').href }))), now = out;
         home.style.minHeight = '8rem';
         dark();
         doc.body.append(mini);
@@ -458,7 +478,7 @@
         out.addEventListener('resize', fit);
         out.addEventListener('pagehide', back, { once: true });
         fit();
-        shine();
+        dressed.then(() => { if (out === now) { fit(); shine(); } });      // the screen is measured from the styles
         (result ? $('copy') : $('load')).focus();
     });
     if (new URLSearchParams(location.search).has('window')) document.documentElement.dataset.alone = 'yes';

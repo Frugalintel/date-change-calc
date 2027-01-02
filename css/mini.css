@@ -106,6 +106,7 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 .tube .days [data-mark="today"] { text-decoration: underline; text-underline-offset: .2em; }
 .tube .days [data-mark="other"] { border-color: color-mix(in srgb, var(--lit) 60%, transparent); }
 .tube .days [aria-pressed="true"] { background: var(--lit); color: var(--ink); text-shadow: none; }
+.tube :is(#clear, #clear-small, .list button):focus-visible { outline: 1px solid var(--lit); outline-offset: 2px; }
 .hint { min-height: 1.2em; white-space: nowrap; overflow: hidden; }
 .mini[data-dates="pack"] .field:has(#pack), .mini[data-dates="load"] .field:has(#load) { border-color: var(--lit); }
 [data-layout="tall"][data-dates] .tube { align-content: start; gap: calc(12 * var(--k)); }
@@ -211,4 +212,4 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 .mini[data-live="solid"] .dots { opacity: 0; }
 
 @media (prefers-reduced-motion: reduce) { .mini * { transition: none !important; } .mini *::before, .mini *::after { transition: none !important; } }
-@media (forced-colors: active) { .case, .glass, .copy::before { display: none; } .mini { border: 1px solid; } .tube :is(.alaska, .types) input:checked + b { outline: 2px solid; } .mini > button { border: 1px solid ButtonBorder; } .size svg { stroke: ButtonText; } }
+@media (forced-colors: active) { .case, .glass, .copy::before { display: none; } .mini { border: 1px solid; } .tube :is(.alaska, .types) input:checked + b { outline: 2px solid; } .mini > button { border: 1px solid ButtonBorder; } .size svg { stroke: ButtonText; } .tube .days button { border-color: Canvas; } .tube .days [data-mark="other"] { border-color: CanvasText; } .tube .days [aria-pressed="true"] { outline: 2px solid; outline-offset: -2px; } }

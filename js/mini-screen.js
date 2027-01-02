@@ -143,7 +143,7 @@ void main(){
             edge('Top', box.left, box.top, box.width, fine); edge('Bottom', box.left, box.bottom - fine, box.width, fine);
             edge('Left', box.left, box.top, fine, box.height); edge('Right', box.right - fine, box.top, fine, box.height);
             if (style.outlineStyle !== 'none' && parseFloat(style.outlineWidth)) { const gap = parseFloat(style.outlineOffset) + fine / 2; ctx.strokeStyle = style.outlineColor; ctx.lineWidth = fine; ctx.strokeRect(box.left - gap, box.top - gap, box.width + 2 * gap, box.height + 2 * gap); }
-            if (style.textDecorationLine.includes('underline')) { ctx.fillStyle = style.color; const pad = [parseFloat(style.paddingLeft), parseFloat(style.paddingRight), parseFloat(style.paddingBottom)]; ctx.fillRect(box.left + pad[0], box.bottom - pad[2], box.width - pad[0] - pad[1], fine); }
+            if (style.textDecorationLine.includes('underline')) { ctx.fillStyle = style.color; const pad = [parseFloat(style.paddingLeft), parseFloat(style.paddingRight), parseFloat(style.paddingBottom)]; if (el.parentElement.className === 'days') { const r = doc.createRange(); r.selectNodeContents(el); const t = r.getBoundingClientRect(); ctx.fillRect(t.left, t.bottom - fine, t.width, fine); } else ctx.fillRect(box.left + pad[0], box.bottom - pad[2], box.width - pad[0] - pad[1], fine); }
             if (select) {
                 const text = el.selectedOptions[0]?.textContent || '', x = box.left + parseFloat(style.paddingLeft);
                 words(text, x, box.top, box.height, style);
@@ -209,7 +209,7 @@ void main(){
             });
             const svg = mini.querySelector('.size svg'), sign = [svg.querySelector('path').getAttribute('d'), ...place(svg.getBoundingClientRect())], text = JSON.stringify(words), all = text + sign;
             if (all === said) return false;
-            const changed = now && JSON.stringify(now) !== text;
+            const only = list => list.map(w => w[0]).join(), changed = now && only(now) !== only(words);      // not when only the size changes
             if (changed) before = now;
             now = words; said = all;
             ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -228,6 +228,7 @@ void main(){
     // How far each key is down. A short click still goes all the way, so the movement is always whole
     function pressing(state, now, near) {
         const { hold, down, up } = SET.press;
+        if (state.pushed && !state.since) state.since = now;      // pressed and let go between two pictures
         if (state.down) { if (state.pushed !== state.down || state.up) state.since = now; state.pushed = state.down; state.up = false; }
         else if (state.pushed) { state.up = true; if (now - state.since > hold) state.pushed = ''; }
         ['copy', 'size'].forEach(name => { const to = state.pushed === name ? 1 : 0; state[name] += (to - state[name]) * near(to ? down : up); if (Math.abs(to - state[name]) < .004) state[name] = to; });
