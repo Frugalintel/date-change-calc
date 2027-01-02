@@ -43,10 +43,10 @@ const LAMPS = (w, h) => { const m = Math.max(w, h); return [
 const VERT_HEAD = 'attribute vec2 front; varying vec2 vFront; varying vec3 vPlace;\n';
 const FRAG_HEAD = `varying vec2 vFront; varying vec3 vPlace; uniform mat3 normalMatrix;
 uniform sampler2D colorT, normalT, surfaceT, lightMapT, glowT, keyT, g0, g1, g2; uniform vec3 tint; uniform vec4 words; uniform vec2 size;
-uniform float lightK, albedoK, room, spill, keyK, keyOn, mirror, gloss, sunk, fixedLight; uniform vec3 lampAt[3], lampX[3], lampY[3], lampC[3];
+uniform float lightK, albedoK, room, spill, keyK, keyOn, mirror, gloss, sunk, turning; uniform vec3 lampAt[3], lampX[3], lampY[3], lampC[3];
 float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 vec3 unsrgb(vec3 c){ return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c)); }
-float part(sampler2D t,float i,float n){ vec2 e=.5/vec2(textureSize(t,0)); return texture2D(t,vec2(vFront.x,(i+clamp(1.-vFront.y,e.y*n,1.-e.y*n))/n)).r; }
+float part(sampler2D t,vec2 at,float i,float n){ vec2 e=.5/vec2(textureSize(t,0)); return texture2D(t,vec2(at.x,(i+clamp(1.-at.y,e.y*n,1.-e.y*n))/n)).r; }
 // The highlight of a lamp with a size: the point of it that is nearest to the way the look bounces off
 vec3 lampShine(vec3 P,vec3 n,vec3 v,vec3 f0,float rough){ vec3 sum=vec3(0.), r=reflect(-v,n); float a=rough*rough, nv=max(dot(n,v),.001);
     for(int i=0;i<3;i++){ vec3 L=lampAt[i]-P, nL=normalize(cross(lampX[i],lampY[i])); float hx=length(lampX[i]), hy=length(lampY[i]); vec3 X=lampX[i]/hx, Y=lampY[i]/hy;
@@ -57,11 +57,13 @@ vec3 lampShine(vec3 P,vec3 n,vec3 v,vec3 f0,float rough){ vec3 sum=vec3(0.), r=r
     return sum; }
 `;
 const shaped = {      // pieces of Three's shader, and what stands there instead
-    '#include <map_fragment>': 'diffuseColor.rgb=unsrgb(texture2D(colorT,vFront).rgb);',
-    '#include <roughnessmap_fragment>': 'float roughnessFactor=clamp(part(surfaceT,0.,3.),.06,1.);',
-    '#include <metalnessmap_fragment>': 'float metalnessFactor=part(surfaceT,1.,3.);',
-    '#include <normal_fragment_maps>': 'vec2 bumpXY=vec2(part(normalT,0.,2.),part(normalT,1.,2.))*2.-1.; normal=normalize(normalMatrix*vec3(bumpXY,sqrt(max(1.-dot(bumpXY,bumpXY),.0004)))); ',
-    '#include <lights_fragment_maps>': `float openTo=part(surfaceT,2.,3.); vec3 map=texture2D(lightMapT,vFront).rgb; map*=map*lightK/albedoK; vec3 eye=normalize(vec3(0.,0.,${DIST}.)-vPlace);
+    '#include <map_fragment>': `vec2 here=vFront; if(turning>.5) here=vPlace.xy*${DIST}./(${DIST}.-vPlace.z)/size+.5;      // the knob turns, its light stays where it is
+        diffuseColor.rgb=turning>.5?mix(vec3(.030,.030,.027),vec3(.62,.6,.5),step(19.9,vPlace.z)):unsrgb(texture2D(colorT,here).rgb);`,
+    '#include <roughnessmap_fragment>': 'float roughnessFactor=turning>.5?.36:clamp(part(surfaceT,here,0.,3.),.06,1.);',
+    '#include <metalnessmap_fragment>': 'float metalnessFactor=turning>.5?0.:part(surfaceT,here,1.,3.);',
+    '#include <normal_fragment_maps>': 'vec2 bumpXY=vec2(part(normalT,here,0.,2.),part(normalT,here,1.,2.))*2.-1.; if(turning<.5) normal=normalize(normalMatrix*vec3(bumpXY,sqrt(max(1.-dot(bumpXY,bumpXY),.0004)))); ',
+    '#include <lights_fragment_maps>': `float openTo=turning>.5?.85:part(surfaceT,here,2.,3.); vec3 map=texture2D(lightMapT,here).rgb;
+        if(turning>.5){ vec2 d=vec2(7.,0.)/size.x, e=vec2(0.,7.)/size.y; map=(texture2D(lightMapT,here+d).rgb+texture2D(lightMapT,here-d).rgb+texture2D(lightMapT,here+e).rgb+texture2D(lightMapT,here-e).rgb)*.25; } map*=map*lightK/albedoK; vec3 eye=normalize(vec3(0.,0.,${DIST}.)-vPlace);
         irradiance+=PI*map*room*mix(.62,1.,1.-sunk); radiance+=getIBLRadiance(geometryViewDir,geometryNormal,material.roughness)*room;
         #ifdef USE_CLEARCOAT
             clearcoatRadiance+=getIBLRadiance(geometryViewDir,geometryClearcoatNormal,material.clearcoatRoughness)*room;
@@ -75,7 +77,7 @@ const shaped = {      // pieces of Three's shader, and what stands there instead
             shine+=lampShine(vPlace*.01,normalize(nonPerturbedNormal),eye,vec3(.04),material.clearcoatRoughness)*material.clearcoat;
         #endif
         reflectedLight.directSpecular+=min(shine,vec3(1.6))*reached*room*smoothstep(.03,.2,nv);
-        float lit=texture2D(glowT,vFront).r, kv=texture2D(keyT,vFront).r; kv*=kv*keyOn;
+        float lit=texture2D(glowT,here).r, kv=texture2D(keyT,here).r; kv*=kv*keyOn;
         totalEmissiveRadiance+=tint*lit*lit*4.*spill+tint*kv*keyK*mix(1.,.76,sunk)+vec3(.5,.55,.5)*kv*kv*.16;
         if(gloss>0.){ // the words in the black rim: where does the look go when it bounces off here?
             vec3 r=reflect(-eye,geometryNormal); float far=(-44.-vPlace.z)/min(r.z,-.02); vec3 h=vPlace+r*far; vec2 q=h.xy*${DIST}./(${DIST}.-h.z), t=(vec2(q.x,-q.y)+size*.5-words.xy)/words.zw; t.y=1.-t.y;
@@ -149,8 +151,9 @@ async function make(mini, data) {
     canvas.setAttribute('aria-hidden', 'true');
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'low-power' });
     if (!gl) return null;
-    const pictures = Object.fromEntries(await Promise.all(Object.entries(data.pictures).map(async ([name, src]) => [name, await load(src)])));
     const info = gl.getExtension('WEBGL_debug_renderer_info'), soft = /swiftshader|software|llvmpipe|basic render/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '');
+    if (soft && !new URLSearchParams(location.search).has('always')) return null;      // drawn by the processor: too slow
+    const pictures = Object.fromEntries(await Promise.all(Object.entries(data.pictures).map(async ([name, src]) => [name, await load(src)])));
     const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true });
     renderer.toneMapping = NoToneMapping;
     renderer.autoClear = false;
@@ -186,7 +189,7 @@ async function make(mini, data) {
     };
     // `of` is how bright the material was while its light map was made
     const solid = (name, of, own = {}, looks = {}, head = FRAG_HEAD, pieces = shaped) => {
-        const uniforms = { ...shared, albedoK: u(of), sunk: u(0), gloss: u(0), ...own }, material = new MeshPhysicalMaterial({ envMap: around.texture, ...looks });
+        const uniforms = { ...shared, albedoK: u(of), sunk: u(0), gloss: u(0), turning: u(0), ...own }, material = new MeshPhysicalMaterial({ envMap: around.texture, ...looks });
         material.customProgramCacheKey = () => name === 'glass' ? 'glass' : `shape ${Boolean(looks.clearcoat)}`;
         material.onBeforeCompile = shader => {
             Object.assign(shader.uniforms, uniforms);
@@ -200,7 +203,7 @@ async function make(mini, data) {
     };
     solid('plate', .16);
     solid('ring', .05, { gloss: u(1) }, { clearcoat: .35, clearcoatRoughness: .12 });
-    const copy = solid('copy', .10, {}, { clearcoat: .5, clearcoatRoughness: .12 }), size = solid('lay', .06, {}, { clearcoat: .35, clearcoatRoughness: .18 }), knob = solid('knob', .06, {}, { clearcoat: .25, clearcoatRoughness: .2 });
+    const copy = solid('copy', .10, {}, { clearcoat: .5, clearcoatRoughness: .12 }), size = solid('lay', .06, {}, { clearcoat: .35, clearcoatRoughness: .18 }), knob = solid('knob', .06, { turning: u(1) }, { clearcoat: .25, clearcoatRoughness: .2 });
     solid('glass', 1, {}, { color: 0x000000, roughness: .05, side: DoubleSide }, GLASS_HEAD, glassed);
     // The knob turns round its own middle
     const axis = new Group(); axis.position.set(data.axis[0] - W / 2, H / 2 - data.axis[1], 0); scene.add(axis); axis.add(knob.mesh); knob.mesh.position.copy(axis.position).negate();

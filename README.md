@@ -103,6 +103,11 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 - `js/mini-screen.js` draws the glass screen with the graphics card. The numbers that set its look are at the top, under `SET`. Without a graphics card the page shows a still picture of the device instead.
 - `js/mini-light/` holds the light on the device for each layout, `images/mini/` the still pictures.
 
+`mini-3d.html` is the same calculator as a solid object, made with Three.js (the only page that loads it). Housing, glass, keys and knob are real shapes with physical materials.
+
+- `js/mini-3d.src.js` is the code to read and change. `js/mini-3d.js` is made from it, together with Three.js: in a folder with both installed (`npm i three esbuild`), run `npx esbuild mini-3d.src.js --bundle --minify --format=iife --outfile=mini-3d.js`.
+- `js/mini-3d/` holds the shapes, the materials and the soft light for each layout, made in Blender.
+
 ## Changing things
 
 | To change | Edit |

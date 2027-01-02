@@ -72,9 +72,8 @@
 
     let screen = null, asked = 0;
     const script = src => new Promise((done, fail) => document.head.append(Object.assign(document.createElement('script'), { src: `${src}?v=${VERSION}`, onload: done, onerror: fail })));
-    const solid = document.body.dataset.solid === 'yes';      // mini-3d.html: the device as real shapes (js/mini-3d.js)
-    const light = {}, folder = solid ? 'mini-3d' : 'mini-light';
-    const lightOf = layout => light[layout] ??= script(`js/${folder}/${layout}.js`).then(() => window.MiniLight[layout]).catch(() => null);
+    let solid = document.body.dataset.solid === 'yes', light = {};      // solid: mini-3d.html, the device as real shapes (js/mini-3d.js)
+    const lightOf = layout => light[layout] ??= script(`js/${solid ? 'mini-3d' : 'mini-light'}/${layout}.js`).then(() => window.MiniLight[layout]).catch(() => null);
     async function shine() {
         const turn = ++asked, { layout } = look;
         if (view().matchMedia('(forced-colors: active)').matches || typeof MiniScreen === 'undefined') return;
@@ -82,6 +81,8 @@
         if (!data || turn !== asked) return;
         const made = await (solid ? window.Mini3D : MiniScreen).make(mini, data).catch(() => null);
         if (turn !== asked) return void made?.stop();
+        // No real graphics card: real shapes would be slow, the flat glass screen is quick enough
+        if (!made && solid) { solid = false; light = {}; return shine(); }
         screen?.stop();
         screen = made;
         // The keys stand up from the housing, so they are seen a little further out
