@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>RDD mini window (test)</title>
+    <link rel="stylesheet" href="css/mini.css?v=1">
+</head>
+<body>
+<main>
+    <h1>Mini window test</h1>
+    <p>A small RDD calculator that stays on top of your email. Try it here, or open it in its own window.</p>
+    <button type="button" id="open" class="open">Open mini window</button>
+    <p id="status" class="status" role="status"></p>
+
+    <div id="home" class="home">
+        <section class="mini" id="mini" aria-label="RDD calculator" data-layout="tall" data-state="empty">
+            <div class="case" aria-hidden="true"></div>
+            <div class="tube" id="tube">
+                <div class="fields">
+                    <label class="field"><span>Pack</span><input id="pack" inputmode="numeric" autocomplete="off" placeholder="optional" maxlength="30"><em id="pack-day"></em></label>
+                    <label class="field"><span>Pickup</span><input id="load" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" maxlength="30"><em id="load-day"></em></label>
+                    <label class="field"><span>Weight</span><input id="weight" inputmode="numeric" autocomplete="off" maxlength="14"><em>lbs</em></label>
+                    <label class="field"><span>Miles</span><input id="distance" inputmode="numeric" autocomplete="off" maxlength="14"><em></em></label>
+                </div>
+                <div class="alaska" role="radiogroup" aria-label="To or from Alaska">
+                    <span aria-hidden="true">Alaska</span>
+                    <label title="Not to or from Alaska"><input type="radio" name="alaska" value="off" checked><b>Off</b></label>
+                    <label title="Anchorage, Fairbanks, all other areas"><input type="radio" name="alaska" value="standard"><b>+5</b></label>
+                    <label title="Adak, Kodiak, Juneau, Ketchikan, Sitka, nearby"><input type="radio" name="alaska" value="remote"><b>+16</b></label>
+                    <button type="button" id="clear">Clear</button>
+                </div>
+                <div class="answer">
+                    <p class="day" id="day">RDD</p>
+                    <p class="date" id="date"></p>
+                    <p class="facts" id="facts"></p>
+                    <p class="spread" id="spread"></p>
+                    <ul class="warn" id="warn"></ul>
+                </div>
+                <div class="types" id="types" role="radiogroup" aria-label="Message type"></div>
+                <div class="picks">
+                    <label>Alaska <select id="alaska-pick" aria-label="To or from Alaska"><option value="off">Off</option><option value="standard">+5</option><option value="remote">+16</option></select></label>
+                    <label>Type <select id="type-pick" aria-label="Message type"></select></label>
+                    <button type="button" id="clear-small">Clear</button>
+                </div>
+                <div class="list" id="list" aria-label="Copied so far">
+                    <button type="button" data-copy="agent"><i></i>Agent</button>
+                    <button type="button" data-copy="message"><i></i>Message</button>
+                    <button type="button" data-copy="dpsr"><i></i>DPS</button>
+                </div>
+            </div>
+            <div class="glass" aria-hidden="true"></div>
+            <button type="button" class="knob" id="color"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+            <button type="button" class="size" id="layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="layout-icon"/></svg></button>
+            <button type="button" class="copy" id="copy"><span id="copy-label">Copy</span><small id="copy-note"></small></button>
+            <p class="vh" id="live" aria-live="polite"></p>
+        </section>
+    </div>
+
+    <h2>What to check on your work computer</h2>
+    <ol>
+        <li>Open the mini window, then click into Outlook. It should stay on top.</li>
+        <li>Enter a shipment and press the big key. Paste into an email.</li>
+        <li>Turn the knob for another screen color. The small key changes the layout.</li>
+    </ol>
+    <p class="fine">Keep this tab open while you use it. Nothing you type is saved or sent.</p>
+</main>
+<script src="data/transit.js?v=2.13.0"></script>
+<script src="data/holidays.js?v=2.13.0"></script>
+<script src="data/messages.js?v=2.13.0"></script>
+<script src="js/calc.js?v=2.13.0"></script>
+<script src="js/mini.js?v=1"></script>
+</body>
+</html>
