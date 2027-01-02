@@ -202,6 +202,7 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 .mini[data-live] .tube :is(.alaska, .types) input:checked + b { background: #b4b4b4; }
 .mini[data-live] .tube .days [aria-pressed="true"] { background: #989898; }
 .mini[data-live] .tube :is(.days [data-free="true"]:not([aria-pressed="true"]), .shut) { color: #ccc; }
+.mini[data-live] .tube :is(.step, .days button:not([aria-pressed="true"]), .list button):hover, .mini[data-live] .tube .list button:focus-visible, .mini[data-live] .tube :is(.alaska, .types) input:not(:checked):is(:hover, :focus-visible) + b { background: #171717; color: #fff; }
 .mini[data-live] .tube .days span { color: #fff; }
 .mini[data-live] .tube .warn { color: #fff; }
 .mini[data-live] .field:has([aria-invalid="true"]) { border-color: #fff; background: #2c2c2c; }
