@@ -161,7 +161,7 @@ const MiniWindow = (() => {
 
     /* ---------- The answer ---------- */
 
-    let type = 'simple', result = null, done = new Set(), blocked = false, hush = false;
+    let type = 'simple', result = null, done = new Set(), blocked = false, hush = false, ask = '';       // ask: what a link said about Alaska that nobody understood
     const input = name => $(name).value;
     const alaska = () => mini.querySelector('[name="alaska"]:checked').value;
     const short = d => `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
@@ -180,6 +180,7 @@ const MiniWindow = (() => {
     function warnings(r) {
         const list = [], away = Math.round((r.load - new Date()) / 864e5);
         if (away < -180 || away > 550) list.push(`Check the pickup year, ${r.load.getFullYear()}`);
+        if (ask) list.push(`Link says alaska=${ask}. Set Alaska`);
         if (r.loadNote) list.push(`Pickup is on ${/^S(atur|un)day$/.test(r.loadNote) ? `a ${r.loadNote}` : r.loadNote}`);
         if (r.weight > 30000) list.push(`Check the weight, ${wide(r.weight)} lbs`);
         if (r.distance > 3000 && alaska() === 'off') list.push('Over 3,000 miles. Alaska?');
@@ -398,7 +399,7 @@ const MiniWindow = (() => {
         const text = filled(what);
         if (!text) return;      // the warning says why
         const ok = await write(text);
-        blocked = !ok;
+        blocked = !ok && what;
         if (ok) done.add(what === 'message' ? `message ${type}` : what);
         if (ok && what === 'message' && type === 'dpsr') done.add('dpsr');
         label();
@@ -408,6 +409,16 @@ const MiniWindow = (() => {
     }
     $('copy').addEventListener('click', event => { if (!event.detail) { press('copy'); screen?.set({ down: '' }); } copy('message'); });      // also goes down for Enter and Space
     mini.querySelectorAll('[data-copy]').forEach(el => el.addEventListener('click', () => copy(el.dataset.copy)));
+    mini.addEventListener('copy', event => {
+        const text = blocked && filled(blocked);
+        if (!text) return;
+        event.clipboardData.setData('text/plain', text);
+        event.preventDefault();
+    });
+    // Another wording: what was copied is not what would be copied now
+    const reworded = () => { done.clear(); update(); };
+    document.addEventListener('wording', reworded);
+    addEventListener('storage', event => { if (event.key === 'rddMessages') reworded(); });
 
     /* ---------- Typing ---------- */
 
@@ -486,11 +497,13 @@ const MiniWindow = (() => {
     });
     mini.addEventListener('change', event => {
         const { name, value, id } = event.target;
+        if (name === 'alaska' || id === 'alaska-pick') ask = '';
         if (id === 'alaska-pick') mini.querySelector(`[name="alaska"][value="${value}"]`).checked = true;
         if (name === 'type' || id === 'type-pick') type = value;
         if (name || id.endsWith('-pick')) update();
     });
     const clear = () => {
+        ask = '';
         FIELDS.forEach(id => { $(id).value = ''; });
         mini.querySelector('[name="alaska"]').checked = true;
         update();
@@ -502,7 +515,7 @@ const MiniWindow = (() => {
     /* ---------- Its own window ---------- */
 
     const floats = 'documentPictureInPicture' in window;
-    let out = null;
+    let out = null, plain = null;       // plain: the ordinary window, in browsers without the other kind
     const note = text => { if (status) status.textContent = text; };
     const told = () => { if (open) open.textContent = out ? 'Bring it back' : 'Open mini window'; document.dispatchEvent(new Event('mini')); };
 
@@ -511,6 +524,7 @@ const MiniWindow = (() => {
         if (!given) return;
         if ('load' in given) {
             FIELDS.forEach(id => { $(id).value = given[id] || ''; });
+            ask = given.ask || '';
             (mini.querySelector(`[name="alaska"][value="${CSS.escape(given.alaska || 'off')}"]`) || mini.querySelector('[name="alaska"]')).checked = true;
         }
         if (MESSAGES.some(({ id }) => id === given.type)) type = given.type;
@@ -535,8 +549,9 @@ const MiniWindow = (() => {
         if (out) { out.close(); return 'closed'; }
         const size = LAYOUTS[look.layout];
         if (!floats) {
+            if (plain && !plain.closed && !given) { plain.focus(); return 'plain'; }       // opening it again would empty it
             // No window that stays on top here: a small ordinary one, with its own copy of the calculator. The entries go after the #, which is never sent
-            const other = window.open(`${home ? location.pathname : 'mini-3d.html'}?window=1${given ? `#${new URLSearchParams(given)}` : ''}`, 'rddMini', `popup,width=${size.w},height=${size.h}`);
+            const other = plain = window.open(`${home ? location.pathname : 'mini-3d.html'}?window=1${given ? `#${new URLSearchParams(given)}` : ''}`, 'rddMini', `popup,width=${size.w},height=${size.h}`);
             note(other ? "This browser can't keep it on top. It opened as an ordinary small window." : 'The browser blocked the window. Allow pop-ups for this page and try again.');
             other?.focus();
             return other ? 'plain' : 'blocked';
@@ -567,7 +582,7 @@ const MiniWindow = (() => {
         (result ? $('copy') : $('load')).focus();
         return 'open';
     }
-    open?.addEventListener('click', () => toggle());
+    open?.addEventListener('click', event => event.detail > 1 || toggle());
     const handed = () => { if (location.hash.includes('=')) take(Object.fromEntries(new URLSearchParams(location.hash.slice(1)))); };
     if (home) {
         if (new URLSearchParams(location.search).has('window')) document.documentElement.dataset.alone = 'yes';
@@ -579,5 +594,5 @@ const MiniWindow = (() => {
     update();
     if (home) { handed(); shine(); }
 
-    return { toggle, warm: () => { engines(); lightOf(look.layout); }, isOpen: () => Boolean(out), color: () => look.color };
+    return { toggle, warm: () => { engines(); lightOf(look.layout); }, isOpen: () => Boolean(out), keeps: () => floats || Boolean(plain && !plain.closed), color: () => look.color };
 })();

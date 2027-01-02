@@ -28,19 +28,29 @@
     document.addEventListener('mini', show);
 
     // What is on this page goes along if it is new since the last time. Otherwise the mini window keeps its own
-    let given = '';
+    let given = {};
     function entries() {
-        const { pack, load, weight, distance, alaska } = App.readForm(), { type } = App.chosen();
-        const all = { pack, load, weight, distance, alaska, type }, now = JSON.stringify(all);
-        if (now === given) return null;
-        given = now;
-        return [pack, load, weight, distance].some(text => text.trim()) ? all : { type };
+        const { pack, load, weight, distance, alaska } = App.readForm(), { type } = App.chosen(), ask = App.askAlaska();
+        const before = mini.keeps() ? given : {}, shipment = JSON.stringify([pack, load, weight, distance, alaska, ask]);
+        given = { shipment, type };
+        if (shipment !== before.shipment && [pack, load, weight, distance].some(text => text.trim())) return { pack, load, weight, distance, alaska, ask, type };
+        return type === before.type ? null : { type };
     }
-    key.addEventListener('click', async () => {
-        if (!await quietly()) return alert('The mini window could not be loaded. Check the connection and try again.');
+    let busy = false;
+    async function press() {
+        if (!await quietly()) return 'The mini window could not be loaded. Check the connection and try again.';
+        // Browsers only open a window for a few seconds after a click
+        if (!mini.isOpen() && navigator.userActivation?.isActive === false) return 'The mini window took long to load. It is ready now: press the key again.';
         const before = given, went = await mini.toggle(mini.isOpen() ? null : entries());
-        if (went !== 'blocked') return;
+        if (went !== 'blocked') return '';
         given = before;
-        alert('The browser blocked the mini window. Allow pop-ups for this page and try again.');
+        return 'The browser blocked the mini window. Allow pop-ups for this page and try again.';
+    }
+    // The second half of a double-click, or a press while it is still opening, would close it again
+    key.addEventListener('click', async event => {
+        if (busy || event.detail > 1) return;
+        busy = true;
+        const problem = await press().finally(() => { busy = false; });
+        if (problem) alert(problem);
     });
 })();

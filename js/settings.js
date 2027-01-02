@@ -249,6 +249,7 @@
         else Look.store.remove('rddMessages');
         drawHint();
         App.renderMessage();
+        document.dispatchEvent(new Event('wording'));      // for the mini window
     }
     [text, noPack].forEach(area => {
         area.addEventListener('input', saveWording);

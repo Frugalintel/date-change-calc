@@ -150,7 +150,7 @@ Where the computer has a graphics card, the device is a solid object made with T
 
 After changing a file, raise its `?v=` number in `index.html` so browsers load the new copy.
 
-For Art Box, Semi truck, Boring, Dark fantasy and Movie poster, and for `js/check.js`, `js/check-panel.js`, `css/check.css` and everything of the mini window, raise the whole version instead: replace the old number with the new one in `index.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. They have to match, because a style's script knows where each letter is in its pictures.
+For Art Box, Semi truck, Boring, Dark fantasy and Movie poster, and for `js/check.js`, `js/check-panel.js`, `css/check.css` and everything of the mini window, raise the whole version instead: replace the old number with the new one in `index.html`, `mini.html` and `mini-3d.html`, at the top of `js/themes.js` (`VERSION`) and in every file in `css/art`. They have to match, because a style's script knows where each letter is in its pictures.
 
 The rules are in `js/calc.js`. The other files in `js` run the page, the calendar and Settings.
 
