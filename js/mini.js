@@ -72,22 +72,25 @@
 
     let screen = null, asked = 0;
     const script = src => new Promise((done, fail) => document.head.append(Object.assign(document.createElement('script'), { src: `${src}?v=${VERSION}`, onload: done, onerror: fail })));
-    const light = {};
-    const lightOf = layout => light[layout] ??= script(`js/mini-light/${layout}.js`).then(() => window.MiniLight[layout]).catch(() => null);
+    const solid = document.body.dataset.solid === 'yes';      // mini-3d.html: the device as real shapes (js/mini-3d.js)
+    const light = {}, folder = solid ? 'mini-3d' : 'mini-light';
+    const lightOf = layout => light[layout] ??= script(`js/${folder}/${layout}.js`).then(() => window.MiniLight[layout]).catch(() => null);
     async function shine() {
         const turn = ++asked, { layout } = look;
         if (view().matchMedia('(forced-colors: active)').matches || typeof MiniScreen === 'undefined') return;
         const data = await lightOf(layout);
         if (!data || turn !== asked) return;
-        const made = await MiniScreen.make(mini, data).catch(() => null);
+        const made = await (solid ? window.Mini3D : MiniScreen).make(mini, data).catch(() => null);
         if (turn !== asked) return void made?.stop();
         screen?.stop();
         screen = made;
+        // The keys stand up from the housing, so they are seen a little further out
+        Object.entries(screen && data.boxes || {}).forEach(([id, box]) => ['--bx', '--by', '--bw', '--bh'].forEach((name, i) => $(id).style.setProperty(name, box[i])));
         if (screen) { screen.lost = () => { screen?.stop(); screen = null; setTimeout(shine, 1000); }; window.miniScreen = screen; }
         // The other layouts come quietly afterwards
         setTimeout(() => Object.keys(LAYOUTS).forEach(lightOf), 2500);
     }
-    function dark() { asked++; screen?.stop(); screen = null; }
+    function dark() { asked++; screen?.stop(); screen = null; ['color', 'layout', 'copy'].forEach(id => $(id).removeAttribute('style')); }
     [['copy', 'copy'], ['layout', 'size']].forEach(([id, part]) => {
         $(id).addEventListener('pointerdown', () => screen?.set({ down: part }));
         ['pointerup', 'pointerleave', 'pointercancel'].forEach(name => $(id).addEventListener(name, () => screen?.set({ down: '' })));

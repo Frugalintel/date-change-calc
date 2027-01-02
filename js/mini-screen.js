@@ -391,5 +391,5 @@ void main(){
         wake();
         return screen;
     }
-    return { make };
+    return { make, paint, dustPicture, load, tintOf, SET, TINT };      // the parts are used by js/mini-3d.js too
 })();
