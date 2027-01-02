@@ -95,6 +95,14 @@ In Google Sheets or Excel, with the pickup date in A2, weight in B2 and distance
 =HYPERLINK("https://frugalintel.github.io/date-change-calc/?loadDate="&TEXT(A2,"yyyy-mm-dd")&"&weight="&B2&"&distance="&C2, "RDD")
 ```
 
+## The mini window (test)
+
+`mini.html` is a small calculator that opens in a window of its own and stays on top of other programs (Chrome and Edge on a computer; elsewhere it is an ordinary small window). Nothing on the main page links to it yet. It uses the same rules and messages as the site.
+
+- `js/mini.js` does the work: entries, answer, copying, layouts, colors and the window.
+- `js/mini-screen.js` draws the glass screen with the graphics card. The numbers that set its look are at the top, under `SET`. Without a graphics card the page shows a still picture of the device instead.
+- `js/mini-light/` holds the light on the device for each layout, `images/mini/` the still pictures.
+
 ## Changing things
 
 | To change | Edit |

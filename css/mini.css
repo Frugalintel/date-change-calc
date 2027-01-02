@@ -30,8 +30,8 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 .mini[data-color="amber"] { --lit: #ffbd42; --dim: #c98d22; --ink: #1c0f00; }
 .mini[data-color="blue"] { --lit: #74c7f7; --dim: #4c9ccb; --ink: #02121d; }
 .mini[data-color="white"] { --lit: #e5e9e7; --dim: #a3aca8; --ink: #0d100e; }
-.case, .glass { position: absolute; inset: 0; background: var(--case) center / 100% 100% no-repeat; }
-.glass { background-image: var(--glass); pointer-events: none; }
+.case { position: absolute; inset: 0; background: var(--case) center / 100% 100% no-repeat; }
+.glass { pointer-events: none; }
 /* Scan lines, and the way the light falls off toward the edge of the tube */
 .glass::before { content: ""; position: absolute; left: calc(var(--x) * var(--k)); top: calc(var(--y) * var(--k)); width: calc(var(--tw) * var(--k)); height: calc(var(--th) * var(--k)); margin: calc(-10 * var(--k)); padding: calc(10 * var(--k)); box-sizing: content-box; border-radius: calc(18 * var(--k)); background: repeating-linear-gradient(rgb(0 0 0 / .2) 0 1px, transparent 1px 3px); }
 
@@ -72,7 +72,6 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 .facts { color: var(--lit); }
 .warn { list-style: none; padding: 0; color: #ffc09e; text-shadow: none; }
 .warn li { margin: 0; }
-.warn li::before { content: "! "; }
 .mini { --aw: 230; --big: 36; }
 
 .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(2 * var(--k)); }
@@ -116,7 +115,7 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 [data-layout="small"] .facts { font-size: calc(12.5 * var(--k)); }
 [data-layout="small"] .warn { font-size: calc(12 * var(--k)); display: flex; gap: .8em; white-space: nowrap; overflow: hidden; }
 
-/* ---------- Knob and keys: cut-outs of the same picture lie over it, and change by opacity ---------- */
+/* ---------- Knob and keys. Without the living screen, the lit key is a cut-out that fades in ---------- */
 .mini > button { position: absolute; left: calc(var(--bx) * var(--k)); top: calc(var(--by) * var(--k)); width: calc(var(--bw) * var(--k)); height: calc(var(--bh) * var(--k)); border: 0; padding: 0; background: none; font: inherit; cursor: pointer; border-radius: calc(7 * var(--k)); outline-offset: 2px; }
 .mini > button:focus-visible { outline: 2px solid #ece7d2; }
 .mini > .knob { border-radius: 50%; }
@@ -129,14 +128,9 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 [data-layout="small"] .knob { --bx: 24; --by: 240; --bw: 44; --bh: 44; }
 [data-layout="small"] .size { --bx: 80; --by: 241; --bw: 42; --bh: 42; }
 [data-layout="small"] .copy { --bx: 134; --by: 239; --bw: 170; --bh: 46; }
-:is(.copy, .size)::before, .copy::after { content: ""; position: absolute; inset: calc(var(--pad) * -1 * var(--k)); background: var(--pic) center / 100% 100% no-repeat; opacity: 0; transition: opacity .07s; pointer-events: none; }
-.copy { --pad: 14; }
-.size { --pad: 8; }
-.copy::before { --pic: var(--key); }
-.copy::after { --pic: var(--key-down); }
-.size::before { --pic: var(--size-down); }
+.copy::before { content: ""; position: absolute; inset: calc(-13 * var(--k)); background: var(--key) center / 100% 100% no-repeat; opacity: 0; transition: opacity .07s; pointer-events: none; }
 [data-state="ready"] .copy::before { opacity: 1; }
-[data-state="ready"] .copy:active::after, .size:active::before { opacity: 1; transition-duration: 0s; }
+[data-state="ready"] .copy:active::before { opacity: .8; transition-duration: 0s; }
 .copy > * { position: relative; z-index: 1; display: block; color: #b9bda6; transition: color .07s; }
 .copy span { font-size: calc(18 * var(--k)); line-height: 1.1; }
 .copy small { font-size: calc(13 * var(--k)); line-height: 1.1; }
@@ -153,5 +147,18 @@ html[data-alone="yes"] .home { margin: 0; min-height: 0 !important; }
 .dots :nth-child(4) { --a: 54deg; --c: #e5e9e7; }
 [data-color="green"] .dots :nth-child(1), [data-color="amber"] .dots :nth-child(2), [data-color="blue"] .dots :nth-child(3), [data-color="white"] .dots :nth-child(4) { opacity: 1; box-shadow: 0 0 calc(4 * var(--k)) var(--c); }
 
+/* ---------- The living screen (js/mini-screen.js) ----------
+   It paints the words as light, so here they only say how bright they are, and stay see-through. */
+.screen { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mini[data-live] { --lit: #fff; --dim: #b0b0b0; }
+.mini[data-live] .tube { --ink: #00f; }
+.mini[data-live] .tube { opacity: 0; }
+/* A big bright area blinds more than letters do */
+.mini[data-live] .tube :is(.alaska, .types) input:checked + b { background: #b4b4b4; }
+.mini[data-live] .tube .warn { color: #fff; }
+.mini[data-live] .field:has([aria-invalid="true"]) { border-color: #fff; background: #2c2c2c; }
+.mini[data-live] .field:has([aria-invalid="true"]) span { color: #fff; }
+.mini[data-live] :is(.case, .glass), .mini[data-live] .copy::before { display: none; }
+
 @media (prefers-reduced-motion: reduce) { .mini * { transition: none !important; } .mini *::before, .mini *::after { transition: none !important; } }
-@media (forced-colors: active) { .case, .glass, .copy::before, .copy::after, .size::before { display: none; } .mini { border: 1px solid; } .tube :is(.alaska, .types) input:checked + b { outline: 2px solid; } .mini > button { border: 1px solid ButtonBorder; } }
+@media (forced-colors: active) { .case, .glass, .copy::before { display: none; } .mini { border: 1px solid; } .tube :is(.alaska, .types) input:checked + b { outline: 2px solid; } .mini > button { border: 1px solid ButtonBorder; } .size svg { stroke: ButtonText; } }

@@ -28,17 +28,13 @@
     if (!COLORS.some(([id]) => id === look.color)) look.color = 'green';
     const next = (list, now) => list[(list.indexOf(now) + 1) % list.length];
     const picture = name => `url("${new URL(`images/mini/${name}.webp?v=${VERSION}`, location.href)}")`;
-    const sharp = name => `image-set(${picture(`${name}-1`)} 1x, ${picture(name)} 2x)`;
 
     function wear() {
         const { layout, color } = look, name = `${layout}-${color}`;
         mini.dataset.layout = layout;
         mini.dataset.color = color;
-        mini.style.setProperty('--case', sharp(name));
-        mini.style.setProperty('--key', sharp(`${name}-key`));
-        mini.style.setProperty('--key-down', sharp(`${name}-down`));
-        mini.style.setProperty('--size-down', sharp(`${name}-size`));
-        mini.style.setProperty('--glass', sharp(`${layout}-glass`));
+        mini.style.setProperty('--case', picture(name));
+        mini.style.setProperty('--key', picture(`${name}-key`));
         const colors = COLORS.map(([id]) => id), layouts = Object.keys(LAYOUTS);
         const say = `Screen color: ${COLORS.find(([id]) => id === color)[1]}. Next: ${COLORS.find(([id]) => id === next(colors, color))[1]}`;
         $('color').title = say; $('color').setAttribute('aria-label', say);
@@ -59,7 +55,7 @@
         home.style.minHeight = mini.parentElement === home && !alone ? '' : home.style.minHeight;
     }
 
-    $('color').addEventListener('click', () => { look.color = next(COLORS.map(([id]) => id), look.color); wear(); });
+    $('color').addEventListener('click', () => { look.color = next(COLORS.map(([id]) => id), look.color); wear(); screen?.set({ color: look.color }); });
     $('layout').addEventListener('click', () => {
         const win = view(), size = LAYOUTS[look.layout], k = Math.max(.9, Math.min(win.innerWidth / size.w, win.innerHeight / size.h));
         look.layout = next(Object.keys(LAYOUTS), look.layout);
@@ -67,7 +63,34 @@
             const now = LAYOUTS[look.layout];
             try { win.resizeTo(Math.round(now.w * k) + win.outerWidth - win.innerWidth, Math.round(now.h * k) + win.outerHeight - win.innerHeight); } catch { /* the device then fits itself into the window as it is */ }
         }
+        dark();
         wear();
+        shine();
+    });
+
+    /* ---------- The living screen (js/mini-screen.js). Without it the plain look stays ---------- */
+
+    let screen = null, asked = 0;
+    const script = src => new Promise((done, fail) => document.head.append(Object.assign(document.createElement('script'), { src: `${src}?v=${VERSION}`, onload: done, onerror: fail })));
+    const light = {};
+    const lightOf = layout => light[layout] ??= script(`js/mini-light/${layout}.js`).then(() => window.MiniLight[layout]).catch(() => null);
+    async function shine() {
+        const turn = ++asked, { layout } = look;
+        if (view().matchMedia('(forced-colors: active)').matches || typeof MiniScreen === 'undefined') return;
+        const data = await lightOf(layout);
+        if (!data || turn !== asked) return;
+        const made = await MiniScreen.make(mini, data).catch(() => null);
+        if (turn !== asked) return void made?.stop();
+        screen?.stop();
+        screen = made;
+        if (screen) { screen.lost = () => { screen?.stop(); screen = null; setTimeout(shine, 1000); }; window.miniScreen = screen; }
+        // The other layouts come quietly afterwards
+        setTimeout(() => Object.keys(LAYOUTS).forEach(lightOf), 2500);
+    }
+    function dark() { asked++; screen?.stop(); screen = null; }
+    [['copy', 'copy'], ['layout', 'size']].forEach(([id, part]) => {
+        $(id).addEventListener('pointerdown', () => screen?.set({ down: part }));
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(name => $(id).addEventListener(name, () => screen?.set({ down: '' })));
     });
 
     /* ---------- The answer ---------- */
@@ -77,7 +100,7 @@
     const alaska = () => mini.querySelector('[name="alaska"]:checked').value;
     const short = d => `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
     const weekday = d => d.toLocaleDateString('en-US', { weekday: 'long' });
-    const li = text => Object.assign(document.createElement('li'), { textContent: text });
+    const li = text => Object.assign(document.createElement('li'), { textContent: `! ${text}` });
     const MUST = [['load', 'loadDate', 'pickup'], ['weight', 'weight', 'weight'], ['distance', 'distance', 'miles']];
 
     MESSAGES.forEach(({ id, name, about }) => {
@@ -127,6 +150,7 @@
             $('date').textContent = wrong.length ? '' : missing.length ? `Enter ${missing.join(', ').replace(/, (\w+)$/, ' and $1')}` : '';
             $('facts').textContent = $('spread').textContent = '';
         }
+        screen?.set({ ready: Boolean(result) });
         $('warn').replaceChildren(...(result ? warnings(result) : wrong.map(id => errors[names[id]])).map(li));
         label();
     }
@@ -249,12 +273,14 @@
     let out = null;
     function back() {
         out = null;
+        dark();
         home.append(mini);
         home.style.minHeight = '';
         home.removeAttribute('data-away');
         open.textContent = 'Open mini window';
         status.textContent = '';
         fit();
+        shine();
     }
     open.addEventListener('click', async () => {
         if (out) return void out.close();
@@ -278,6 +304,7 @@
         doc.title = 'RDD';
         doc.head.append(Object.assign(doc.createElement('link'), { rel: 'stylesheet', href: document.querySelector('link[rel="stylesheet"]').href }));
         home.style.minHeight = '8rem';
+        dark();
         doc.body.append(mini);
         home.dataset.away = 'yes';
         open.textContent = 'Bring it back';
@@ -285,6 +312,7 @@
         out.addEventListener('resize', fit);
         out.addEventListener('pagehide', back, { once: true });
         fit();
+        shine();
         (result ? $('copy') : $('load')).focus();
     });
     if (new URLSearchParams(location.search).has('window')) document.documentElement.dataset.alone = 'yes';
@@ -292,4 +320,5 @@
 
     wear();
     update();
+    shine();
 })();
